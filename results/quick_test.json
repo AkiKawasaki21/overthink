@@ -270,6 +270,7 @@
      "longest_thinking": 0.8516486123707301,
      "helps": true,
      "worth_times_training": 8.058817415283027,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.373611111111111,
       "2": 1.8904813490608319,
@@ -292,6 +293,7 @@
      "longest_thinking": 0.5519926532886246,
      "helps": true,
      "worth_times_training": 5.386904961105196,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.4097246650183104,
       "2": 1.8736272316724676,
@@ -314,6 +316,7 @@
      "longest_thinking": 0.32607810099499657,
      "helps": true,
      "worth_times_training": 3.673574668806108,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.301688188930282,
       "2": 1.6336999893854094,
@@ -336,6 +339,7 @@
      "longest_thinking": 0.1845283578134607,
      "helps": true,
      "worth_times_training": 2.4329094270819684,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9808060321263499,
       "2": 1.6659244671740956,
@@ -358,6 +362,7 @@
      "longest_thinking": 0.0697357181291482,
      "helps": true,
      "worth_times_training": 2.0278205227357318,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.0937698621657184,
       "2": 1.865430070668379,
@@ -380,6 +385,7 @@
      "longest_thinking": 0.13903085696261513,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.0982211736296406,
       "2": 1.8909471515946892,
@@ -402,6 +408,7 @@
      "longest_thinking": 0.12192309734828519,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.0947978226835833,
       "2": 1.894003220596353,
@@ -424,6 +431,7 @@
      "longest_thinking": 0.11764698181634178,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.1294715897289973,
       "2": 1.9553013254843563,
@@ -446,6 +454,7 @@
      "longest_thinking": 0.11895344048766071,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.1471712541068837,
       "2": 1.9861078679768556,
@@ -468,6 +477,7 @@
      "longest_thinking": 0.12360460156545897,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.168604275678626,
       "2": 2.0213501066904995,
@@ -490,6 +500,7 @@
      "longest_thinking": 0.12258645623249342,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.175464000092288,
       "2": 2.0296303372540305,
@@ -512,6 +523,7 @@
      "longest_thinking": 0.12707310175033282,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.180855386835143,
       "2": 2.036794563914367,
@@ -534,6 +546,7 @@
      "longest_thinking": 0.11865239895506532,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.1818989698241684,
       "2": 2.0397470343646726,
@@ -820,6 +833,7 @@
      "longest_thinking": 0.9362603646272483,
      "helps": true,
      "worth_times_training": 6.954430198988514,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.429070216049383,
       "2": 1.9851637074959037,
@@ -842,6 +856,7 @@
      "longest_thinking": 0.8041763716206337,
      "helps": true,
      "worth_times_training": 3.980422150489165,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.441783324507111,
       "2": 2.005596356007933,
@@ -864,6 +879,7 @@
      "longest_thinking": 0.5456071239422406,
      "helps": true,
      "worth_times_training": 2.6147474462038662,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.122048545188911,
       "2": 1.5164442935100628,
@@ -886,6 +902,7 @@
      "longest_thinking": 0.3903294736200272,
      "helps": true,
      "worth_times_training": 1.6050993169056185,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9928854469684407,
       "2": 1.3998299352783645,
@@ -908,6 +925,7 @@
      "longest_thinking": 0.11430905813565705,
      "helps": true,
      "worth_times_training": 1.818826236093059,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9040126938990989,
       "2": 1.4679163413741976,
@@ -930,6 +948,7 @@
      "longest_thinking": 0.09721732107953777,
      "helps": true,
      "worth_times_training": 1.364424313509305,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8741417755743295,
       "2": 1.499819022461474,
@@ -952,6 +971,7 @@
      "longest_thinking": 0.05256331599374864,
      "helps": true,
      "worth_times_training": 1.482335758989226,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8697076792635454,
       "2": 1.5279679581770225,
@@ -974,6 +994,7 @@
      "longest_thinking": 0.033322707724852296,
      "helps": true,
      "worth_times_training": 1.326921554645206,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.855030804398009,
       "2": 1.5048584433408447,
@@ -996,6 +1017,7 @@
      "longest_thinking": 0.02581436974698459,
      "helps": true,
      "worth_times_training": 1.1932870442589973,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.846965084769252,
       "2": 1.5076365570054855,
@@ -1018,6 +1040,7 @@
      "longest_thinking": 0.017564825189599342,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.842698615345281,
       "2": 1.5095833314363085,
@@ -1040,6 +1063,7 @@
      "longest_thinking": 0.024981156292717674,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8413558443946618,
       "2": 1.474668168148003,
@@ -1062,6 +1086,7 @@
      "longest_thinking": 0.011944840248962044,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8396407830374266,
       "2": 1.4727884328772312,
@@ -1084,6 +1109,7 @@
      "longest_thinking": 0.013115976288280873,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8391661409694255,
       "2": 1.4736895735838846,
@@ -1370,6 +1396,7 @@
      "longest_thinking": 0.9842040990641403,
      "helps": true,
      "worth_times_training": 5.639861236414482,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.4371445105820104,
       "2": 1.9950990106444701,
@@ -1392,6 +1419,7 @@
      "longest_thinking": 1.0597965627165622,
      "helps": true,
      "worth_times_training": 2.6504989404437067,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.7314706848323747,
       "2": 2.4328459351122707,
@@ -1414,6 +1442,7 @@
      "longest_thinking": 0.543146057486994,
      "helps": true,
      "worth_times_training": 2.2402896815566087,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.1156384636660346,
       "2": 1.6428806733303305,
@@ -1436,6 +1465,7 @@
      "longest_thinking": 0.3154941673440091,
      "helps": true,
      "worth_times_training": 1.6185387194861016,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9486292562159981,
       "2": 1.4132604587077875,
@@ -1458,6 +1488,7 @@
      "longest_thinking": 0.12135115940855254,
      "helps": true,
      "worth_times_training": 1.800849743271067,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.977028815712347,
       "2": 1.398123846674318,
@@ -1480,6 +1511,7 @@
      "longest_thinking": 0.07807616566657874,
      "helps": true,
      "worth_times_training": 1.680851008195339,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9674538734808917,
       "2": 1.4315430364066706,
@@ -1502,6 +1534,7 @@
      "longest_thinking": 0.06890343113125194,
      "helps": true,
      "worth_times_training": 1.353981980926801,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.940779489969204,
       "2": 1.4283313181172008,
@@ -1524,6 +1557,7 @@
      "longest_thinking": 0.03378687820404455,
      "helps": true,
      "worth_times_training": 1.465033172223374,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9030504501423358,
       "2": 1.4394488546701858,
@@ -1546,6 +1580,7 @@
      "longest_thinking": 0.028873212057288933,
      "helps": true,
      "worth_times_training": 1.258232950638245,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.877676253754494,
       "2": 1.441064766699501,
@@ -1568,6 +1603,7 @@
      "longest_thinking": 0.019709127276964472,
      "helps": true,
      "worth_times_training": 1.096448313110672,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.85973044717174,
       "2": 1.4510672113757048,
@@ -1590,6 +1626,7 @@
      "longest_thinking": 0.015242051825628294,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.856540465631422,
       "2": 1.4544634344043934,
@@ -1612,6 +1649,7 @@
      "longest_thinking": 0.007467667323365512,
      "helps": true,
      "worth_times_training": 1.0457576522291203,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8504161216959027,
       "2": 1.4556599874095766,
@@ -1634,6 +1672,7 @@
      "longest_thinking": 0.007091934680869605,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8482978752106827,
       "2": 1.4473928855440277,
@@ -1920,6 +1959,7 @@
      "longest_thinking": 1.0015274758851755,
      "helps": true,
      "worth_times_training": 5.490186486567399,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.4392539173789176,
       "2": 1.9472011947674435,
@@ -1942,6 +1982,7 @@
      "longest_thinking": 1.080571740437201,
      "helps": true,
      "worth_times_training": 2.5549174395380647,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.681328152540494,
       "2": 2.320326602665851,
@@ -1964,6 +2005,7 @@
      "longest_thinking": 0.5603158292669912,
      "helps": true,
      "worth_times_training": 2.1732603029237403,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 2.1449057182126907,
       "2": 1.6227230381991748,
@@ -1986,6 +2028,7 @@
      "longest_thinking": 0.3098763162906425,
      "helps": true,
      "worth_times_training": 1.6004069348371905,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9588870192813075,
       "2": 1.3454385898814176,
@@ -2008,6 +2051,7 @@
      "longest_thinking": 0.12686369118058446,
      "helps": true,
      "worth_times_training": 1.627680759126082,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9471378698876785,
       "2": 1.2739573781769198,
@@ -2030,6 +2074,7 @@
      "longest_thinking": 0.10865141895859848,
      "helps": true,
      "worth_times_training": 1.2516052289532382,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9409761791062377,
       "2": 1.3035736490880165,
@@ -2052,6 +2097,7 @@
      "longest_thinking": 0.07178020801835569,
      "helps": true,
      "worth_times_training": 1.2763396758800556,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.9254121729029325,
       "2": 1.310448049345264,
@@ -2074,6 +2120,7 @@
      "longest_thinking": 0.03822918234509995,
      "helps": true,
      "worth_times_training": 1.2685853429397538,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8812063623300261,
       "2": 1.3242181574387324,
@@ -2096,6 +2143,7 @@
      "longest_thinking": 0.021500860750074374,
      "helps": true,
      "worth_times_training": 1.367045447382985,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8604017209524113,
       "2": 1.324787560721271,
@@ -2118,6 +2166,7 @@
      "longest_thinking": 0.01700248103408919,
      "helps": true,
      "worth_times_training": 1.072052571638746,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8527817378057898,
       "2": 1.3659996723568923,
@@ -2140,6 +2189,7 @@
      "longest_thinking": 0.009960682036885875,
      "helps": true,
      "worth_times_training": 1.1494365475253143,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8469175032514598,
       "2": 1.4176627654178762,
@@ -2162,6 +2212,7 @@
      "longest_thinking": 0.006541117163557972,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8419995368138466,
       "2": 1.4160457360702376,
@@ -2184,6 +2235,7 @@
      "longest_thinking": 0.0050885387552215625,
      "helps": false,
      "worth_times_training": null,
+     "worth_is_beyond_the_curve": false,
      "by_budget": {
       "1": 1.8423554016332027,
       "2": 1.415760445306403,
@@ -2282,7 +2334,7 @@
    ],
    "first_not_helping": 24,
    "last_helping": 16,
-   "ratio": {
+   "ratio_best_budget": {
     "1": 0.35879871322816015,
     "2": 0.26822886574057486,
     "4": 0.2023333944445055,
@@ -2296,7 +2348,35 @@
     "128": 11.81612405365314,
     "192": 23.243345652883107,
     "256": 36.31507965590241
-   }
+   },
+   "ratio_longest_budget": {
+    "1": 0.35879871322816015,
+    "2": 0.26822886574057486,
+    "4": 0.20257638087604396,
+    "8": 0.21460650734583991,
+    "16": 0.25248818438102644,
+    "24": 1.0630028656036767,
+    "32": 1.702971903405196,
+    "48": 3.229095171124297,
+    "64": 5.222064255090132,
+    "96": 8.63115205470636,
+    "128": 12.216296024751298,
+    "192": 24.7630331313633,
+    "256": 37.94075065308934
+   },
+   "crossings_best_budget": [
+    [
+     16,
+     24
+    ]
+   ],
+   "crossings_longest_budget": [
+    [
+     16,
+     24
+    ]
+   ],
+   "match": true
   },
   {
    "ranks": 5,
@@ -2306,7 +2386,7 @@
    ],
    "first_not_helping": 96,
    "last_helping": 64,
-   "ratio": {
+   "ratio_best_budget": {
     "1": 0.38543981085486007,
     "2": 0.36141378573577915,
     "4": 0.3694710815797221,
@@ -2320,7 +2400,35 @@
     "128": 2.0772604018615572,
     "192": 2.665378692709755,
     "256": 4.7105034627299345
-   }
+   },
+   "ratio_longest_budget": {
+    "1": 0.38543981085486007,
+    "2": 0.36141378573577915,
+    "4": 0.3694710815797221,
+    "8": 0.48848058450798126,
+    "16": 0.4109405262489876,
+    "24": 0.6484379192810912,
+    "32": 0.5281481777591548,
+    "48": 0.657345111156608,
+    "64": 0.7945489907370404,
+    "96": 1.1227181148162766,
+    "128": 2.4684272500353264,
+    "192": 2.665378692709755,
+    "256": 4.7105034627299345
+   },
+   "crossings_best_budget": [
+    [
+     64,
+     96
+    ]
+   ],
+   "crossings_longest_budget": [
+    [
+     64,
+     96
+    ]
+   ],
+   "match": true
   },
   {
    "ranks": 8,
@@ -2330,7 +2438,7 @@
    ],
    "first_not_helping": 128,
    "last_helping": 192,
-   "ratio": {
+   "ratio_best_budget": {
     "1": 0.4033529274659559,
     "2": 0.3980941717615189,
     "4": 0.37189441657890426,
@@ -2344,7 +2452,43 @@
     "128": 1.0046906567857923,
     "192": 0.9451941568986452,
     "256": 1.2738640846133003
-   }
+   },
+   "ratio_longest_budget": {
+    "1": 0.4038349366608155,
+    "2": 0.3980941717615189,
+    "4": 0.37189441657890426,
+    "8": 0.4898327385638574,
+    "16": 0.5024432039860378,
+    "24": 0.5089078164568174,
+    "32": 0.6470057618303048,
+    "48": 0.5795331694544685,
+    "64": 0.7560180170635633,
+    "96": 0.9701878788183889,
+    "128": 1.1235325254562814,
+    "192": 1.0154496058577454,
+    "256": 1.4574972261539174
+   },
+   "crossings_best_budget": [
+    [
+     96,
+     128
+    ],
+    [
+     128,
+     192
+    ],
+    [
+     192,
+     256
+    ]
+   ],
+   "crossings_longest_budget": [
+    [
+     96,
+     128
+    ]
+   ],
+   "match": true
   },
   {
    "ranks": 13,
@@ -2354,7 +2498,7 @@
    ],
    "first_not_helping": 192,
    "last_helping": 128,
-   "ratio": {
+   "ratio_best_budget": {
     "1": 0.4105848115115479,
     "2": 0.4241305900113321,
     "4": 0.35828826233835204,
@@ -2368,7 +2512,35 @@
     "128": 0.7794598210868925,
     "192": 1.023121431419885,
     "256": 1.3860351764799062
-   }
+   },
+   "ratio_longest_budget": {
+    "1": 0.41058762630229145,
+    "2": 0.4241305900113321,
+    "4": 0.35828826233835204,
+    "8": 0.49107889038325353,
+    "16": 0.5676506468400493,
+    "24": 0.7786346627229597,
+    "32": 0.7056296115775071,
+    "48": 0.684007605593487,
+    "64": 0.6127181431484501,
+    "96": 0.9104758798596371,
+    "128": 0.8450023186000973,
+    "192": 1.1131995353403574,
+    "256": 1.3860351764799062
+   },
+   "crossings_best_budget": [
+    [
+     128,
+     192
+    ]
+   ],
+   "crossings_longest_budget": [
+    [
+     128,
+     192
+    ]
+   ],
+   "match": true
   }
  ]
 }

@@ -6,6 +6,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 CACHE="$ROOT/.cache"
 MAX_CORES=4
+# Scripts run several processes at once, so each one gets a single maths thread.
+MATHS_THREADS="${MATHS_THREADS:-1}"
 
 export UV_CACHE_DIR="$CACHE/uv"
 export UV_PYTHON_INSTALL_DIR="$CACHE/python"
@@ -23,10 +25,9 @@ export XDG_CACHE_HOME="$CACHE/xdg"
 export MPLCONFIGDIR="$CACHE/matplotlib"
 export TORCH_HOME="$CACHE/torch"
 
-# Another agent shares this machine, so maths libraries get at most 4 cores.
-export OMP_NUM_THREADS="$MAX_CORES"
-export OPENBLAS_NUM_THREADS="$MAX_CORES"
-export VECLIB_MAXIMUM_THREADS="$MAX_CORES"
+export OMP_NUM_THREADS="$MATHS_THREADS"
+export OPENBLAS_NUM_THREADS="$MATHS_THREADS"
+export VECLIB_MAXIMUM_THREADS="$MATHS_THREADS"
 
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 export PATH="$ROOT/.venv/bin:$PATH"

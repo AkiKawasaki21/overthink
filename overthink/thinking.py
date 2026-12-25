@@ -20,7 +20,7 @@ def think_simple(game: Leduc, trained: Strategy, budgets: Iterable[int]) -> dict
     One run serves every budget, since a longer solve passes through the shorter ones.
     """
     wanted = sorted(set(budgets))
-    if not wanted or wanted[0] < 1:
+    if not wanted or wanted[0] < 1 or any(int(b) != b for b in wanted):
         raise ValueError(f"budgets must be positive whole numbers, got {wanted}")
 
     starts = tuple(

@@ -7,6 +7,8 @@ from overthink.leduc import make_leduc
 from overthink.openspiel_bridge import openspiel_cfr_plus_losses, openspiel_loss
 from overthink.score import best_response_values, loss_per_hand
 from overthink.solver import average_strategy, start_training, train, uniform_strategy
+from overthink.thinking import think_simple
+from tests.card_level import card_level_loss
 
 RANDOM_PLAY_LOSS_3_RANKS = 2.3736
 LEDUC_VALUE_FIRST_PLAYER = -0.085606
@@ -82,3 +84,26 @@ def test_training_does_not_change_its_input_state():
     train(game, state, 2)
     for old, new in zip(before, state.regrets.round2, strict=True):
         np.testing.assert_array_equal(old, new)
+
+
+@pytest.mark.parametrize("ranks", [2, 3, 4, 5])
+def test_scoring_matches_dealing_real_cards(ranks):
+    game = make_leduc(ranks)
+    trained = average_strategy(train(game, start_training(game), 3))
+    bots = [uniform_strategy(game), random_strategy(game, 7), trained]
+    bots.append(think_simple(game, trained, [16])[16])
+    for bot in bots:
+        assert loss_per_hand(game, bot) == pytest.approx(card_level_loss(ranks, bot), abs=1e-12)
+
+
+@pytest.mark.parametrize("ranks", [3, 8])
+def test_one_pass_of_training_is_still_random_play(ranks):
+    game = make_leduc(ranks)
+    after_one = average_strategy(train(game, start_training(game), 1))
+    for ours, flat in zip(after_one.round1, uniform_strategy(game).round1, strict=True):
+        np.testing.assert_allclose(ours, flat, atol=1e-12)
+
+
+def test_too_few_ranks_is_rejected():
+    with pytest.raises(ValueError):
+        make_leduc(1)

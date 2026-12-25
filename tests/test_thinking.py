@@ -50,7 +50,8 @@ def test_thinking_helps_a_barely_trained_bot():
     assert loss_per_hand(game, thought) < 0.5 * loss_per_hand(game, trained)
 
 
-def test_bad_budget_is_rejected():
+@pytest.mark.parametrize("budgets", [[], [0], [1.5, 3]])
+def test_bad_budgets_are_rejected(budgets):
     game = make_leduc(3)
     with pytest.raises(ValueError):
-        think_simple(game, uniform_strategy(game), budgets=[0])
+        think_simple(game, uniform_strategy(game), budgets=budgets)

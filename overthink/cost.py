@@ -3,6 +3,10 @@
 A position is one point in the game tree: a decision, a chance event or an ending,
 for one pair of hands. Suits are merged, as everywhere in this code. CFR+ walks the
 tree once per player, so one pass or one thinking step visits each position twice.
+
+These are the positions a bot would have to visit when it thinks only about the hand in
+front of it. Our experiments solve every round-two position at once to score the bot
+exactly, so their running time is not the cost of playing one hand.
 """
 
 import numpy as np

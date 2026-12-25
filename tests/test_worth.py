@@ -1,7 +1,5 @@
 """Checks of the exchange rate between training and thinking, and of the cost unit."""
 
-import math
-
 import pytest
 
 from overthink.cost import (
@@ -10,7 +8,7 @@ from overthink.cost import (
     positions_per_thinking_step,
 )
 from overthink.leduc import OUTCOMES, make_leduc
-from overthink.worth import break_even_hands, training_needed
+from overthink.worth import break_even_hands, crossings, training_needed
 
 
 def test_training_needed_interpolates_between_passes():
@@ -28,8 +26,22 @@ def test_training_needed_is_one_pass_when_the_target_is_worse_than_one_pass():
     assert training_needed([4.0, 2.0], 9.0) == pytest.approx(1.0)
 
 
-def test_training_needed_is_infinite_when_never_reached():
-    assert math.isinf(training_needed([4.0, 2.0], 0.1))
+def test_training_needed_is_unknown_when_the_curve_never_gets_there():
+    assert training_needed([4.0, 2.0], 0.1) is None
+
+
+def test_training_needed_rejects_an_empty_curve():
+    with pytest.raises(ValueError):
+        training_needed([], 1.0)
+
+
+def test_crossings_reports_every_change_of_sign():
+    ratios = {16: 0.5, 64: 0.9, 128: 1.005, 192: 0.945, 256: 1.27}
+    assert crossings(ratios) == [(64, 128), (128, 192), (192, 256)]
+
+
+def test_crossings_is_empty_when_thinking_always_helps():
+    assert crossings({1: 0.5, 2: 0.6}) == []
 
 
 def test_break_even_hands_divides_extra_training_by_cost_per_hand():

@@ -12,7 +12,7 @@ from overthink.leduc import make_leduc
 from overthink.score import loss_per_hand
 from overthink.solver import average_strategy, start_training, train, uniform_strategy
 from overthink.thinking import think_simple
-from overthink.worth import training_needed
+from overthink.worth import crossings, training_needed
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 MAX_CORES = 4
@@ -59,15 +59,17 @@ def summarise(passes: int, curve: list, by_budget: dict) -> dict:
     """Put one training level next to its best thinking budget."""
     best = min(by_budget, key=lambda budget: by_budget[budget])
     trained = curve[passes - 1]
-    needed = training_needed(curve, by_budget[best])
+    helps = by_budget[best] < trained
+    needed = training_needed(curve, by_budget[best]) if helps else None
     return {
         "passes": passes,
         "trained": trained,
         "best_budget": best,
         "best_thinking": by_budget[best],
         "longest_thinking": by_budget[max(BUDGETS)],
-        "helps": by_budget[best] < trained,
-        "worth_times_training": needed / passes if by_budget[best] < trained else None,
+        "helps": helps,
+        "worth_times_training": needed / passes if needed is not None else None,
+        "worth_is_beyond_the_curve": helps and needed is None,
         "by_budget": by_budget,
     }
 
@@ -100,63 +102,91 @@ def compare_losses(deck: dict) -> list[dict]:
 
 
 def compare_stops(decks: list[dict]) -> list[dict]:
-    """List how thinking compares with training around each stopping point."""
+    """Check where thinking stops helping against the brief.
+
+    The curves can cross more than once, so the brief's range should start at the first
+    level that does not help and reach at least the last level that does.
+    """
     checks = []
     for deck in decks:
-        ratio = {r["passes"]: r["best_thinking"] / r["trained"] for r in deck["levels"]}
-        first_not_helping = next((p for p in LEVELS if ratio[p] >= 1.0), None)
-        last_helping = max(p for p in LEVELS if ratio[p] < 1.0)
+        best = {r["passes"]: r["best_thinking"] / r["trained"] for r in deck["levels"]}
+        longest = {r["passes"]: r["longest_thinking"] / r["trained"] for r in deck["levels"]}
+        first_not_helping = next((p for p in LEVELS if best[p] >= 1.0), None)
+        last_helping = max((p for p in LEVELS if best[p] < 1.0), default=None)
+        low, high = BRIEF_STOPS[deck["ranks"]]
+        match = first_not_helping == low and (last_helping or 0) <= high
         checks.append(
             {
                 "ranks": deck["ranks"],
-                "brief": BRIEF_STOPS[deck["ranks"]],
+                "brief": [low, high],
                 "first_not_helping": first_not_helping,
                 "last_helping": last_helping,
-                "ratio": ratio,
+                "ratio_best_budget": best,
+                "ratio_longest_budget": longest,
+                "crossings_best_budget": crossings(best),
+                "crossings_longest_budget": crossings(longest),
+                "match": match,
             }
         )
     return checks
 
 
-def markdown(decks, losses, stops) -> str:
-    """The report, in plain words."""
+def loss_table(losses: list[dict]) -> list[str]:
+    """Rows comparing three-rank losses with the brief."""
     lines = [
-        "# Quick test: brief versus our reproduction",
-        "",
-        "Made by `scripts/quick_test.py`. No randomness, so no intervals.",
-        "",
-        f"Random play, 3 ranks: brief {BRIEF_RANDOM_PLAY}, ours {decks[0]['random_play']:.4f}.",
-        "",
-        "## Loss per hand, 3 ranks",
-        "",
         "| Passes | Trained: brief | ours | With thinking: brief | ours "
         "| Worth x training: brief | ours | Match |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for c in losses:
         b, o = c["brief"], c["ours"]
+        worth = "none" if o[2] is None else f"{o[2]:.1f}"
         lines.append(
-            f"| {c['passes']} | {b[0]:.3f} | {o[0]:.3f} | {b[1]:.3f} | "
-            f"{o[1]:.3f} | {b[2] or 'none'} | "
-            f"{'none' if o[2] is None else format(o[2], '.1f')} | "
-            f"{'yes' if c['match'] else 'NO'} |"
+            f"| {c['passes']} | {b[0]:.3f} | {o[0]:.3f} | {b[1]:.3f} | {o[1]:.3f} "
+            f"| {b[2] or 'none'} | {worth} | {'yes' if c['match'] else 'NO'} |"
         )
-    lines += [
-        "",
-        "## Where thinking stops helping",
-        "",
-        "Each cell is loss with the best thinking budget divided by loss without "
-        "thinking. Above 1 means thinking hurts.",
-        "",
-        "| Ranks | Brief says | " + " | ".join(str(p) for p in LEVELS) + " |",
+    return lines
+
+
+def ratio_table(stops: list[dict], ratio: str, flips: str) -> list[str]:
+    """Rows of loss with thinking divided by loss without it."""
+    lines = [
+        "| Ranks | " + " | ".join(str(p) for p in LEVELS) + " | Flips between |",
         "|---" * (len(LEVELS) + 2) + "|",
     ]
     for s in stops:
-        low, high = s["brief"]
-        said = str(low) if low == high else f"{low} to {high}"
-        cells = " | ".join(f"{s['ratio'][p]:.2f}" for p in LEVELS)
-        lines.append(f"| {s['ranks']} | {said} | {cells} |")
-    return "\n".join(lines) + "\n"
+        cells = " | ".join(f"{s[ratio][p]:.2f}" for p in LEVELS)
+        between = ", ".join(f"{a} and {b}" for a, b in s[flips]) or "never"
+        lines.append(f"| {s['ranks']} | {cells} | {between} |")
+    return lines
+
+
+def markdown(decks: list[dict], losses: list[dict], stops: list[dict]) -> str:
+    """The report, in plain words."""
+    said = ", ".join(
+        f"{s['ranks']} ranks: {s['brief'][0]}"
+        + (f" to {s['brief'][1]}" if s["brief"][0] != s["brief"][1] else "")
+        + (" (match)" if s["match"] else " (NO MATCH)")
+        for s in stops
+    )
+    parts = [
+        "# Quick test: brief versus our reproduction",
+        "Made by `scripts/quick_test.py`. No randomness, so no intervals.",
+        f"Random play, 3 ranks: brief {BRIEF_RANDOM_PLAY}, ours {decks[0]['random_play']:.4f}.",
+        "## Loss per hand, 3 ranks",
+        "\n".join(loss_table(losses)),
+        "After 1 pass the trained bot still plays at random, because its average has only "
+        "seen the starting strategy. So the 1-pass row compares thinking with no training.",
+        "## Where thinking stops helping",
+        "Each cell is loss with thinking divided by loss without it, by passes of training. "
+        "Above 1 means thinking hurts.",
+        "**Best budget, chosen in hindsight** (what the brief used). "
+        f"The brief says it stops helping at: {said}.",
+        "\n".join(ratio_table(stops, "ratio_best_budget", "crossings_best_budget")),
+        f"**Always {max(BUDGETS):,} steps** (no hindsight, so a fairer test).",
+        "\n".join(ratio_table(stops, "ratio_longest_budget", "crossings_longest_budget")),
+    ]
+    return "\n\n".join(parts) + "\n"
 
 
 def main() -> None:
@@ -165,12 +195,14 @@ def main() -> None:
     losses, stops = compare_losses(decks[0]), compare_stops(decks)
     RESULTS.mkdir(exist_ok=True)
     payload = {"decks": decks, "loss_checks": losses, "stop_checks": stops}
-    (RESULTS / "quick_test.json").write_text(json.dumps(payload, indent=1))
+    (RESULTS / "quick_test.json").write_text(json.dumps(payload, indent=1, allow_nan=False))
     report = markdown(decks, losses, stops)
     (RESULTS / "quick_test.md").write_text(report)
     print(report)
     matched = sum(c["match"] for c in losses)
+    stops_matched = sum(c["match"] for c in stops)
     print(f"LOSS ROWS MATCHED: {matched} of {len(losses)}")
+    print(f"STOPPING POINTS MATCHED: {stops_matched} of {len(stops)}")
 
 
 if __name__ == "__main__":

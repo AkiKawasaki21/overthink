@@ -22,3 +22,12 @@ Everything tried, including what failed. Newest entries at the bottom.
   and worse at 256 (8), and 192 (13). Script: `scripts/quick_test.py`.
 - Semantic Scholar refused two of three citation lookups (rate limit), so the check of
   who cites the closest papers is partial. arXiv title and abstract searches worked.
+- Had an independent reviewer check the solver. It wrote its own scorer that deals real
+  cards one by one: same losses to 1e-15 for 2 to 5 ranks. No correctness bug found.
+  I added a card-by-card check of my own to the tests.
+- The review changed how results are reported:
+  - One pass of CFR+ still plays at random, so the brief's 8.1 times figure compares
+    thinking with an untrained bot.
+  - Picking the best budget in hindsight flatters thinking. With a fixed 1,024 steps,
+    thinking stops helping for 8 ranks between 96 and 128 passes, not 128 to 192.
+  - A curve can cross more than once, so every crossing is now listed.
