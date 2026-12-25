@@ -120,9 +120,10 @@ def test_finished_pieces_are_not_run_again(tiny, monkeypatch):
 
 def test_levels_near_covers_every_seed_that_may_be_left_out():
     steady = [8.0, 4.0, 2.0, 1.0, 0.5, 0.25]
-    assert levels_near([steady, steady], 1.0) == [1, 2, 3, 4]
+    assert levels_near([steady, steady], 1.0) == [2, 3]
     late = [8.0, 8.0, 8.0, 8.0, 4.0, 0.9]  # without the steady seed the point moves here
-    assert set(levels_near([steady, late], 1.0)) >= {2, 3, 4, 5}
+    both = levels_near([steady, late], 1.0)
+    assert set(both) >= {2, 3, 4, 5}
     assert levels_near([steady, steady], 0.01) == []
 
 

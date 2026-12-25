@@ -4,9 +4,9 @@ import math
 
 import pytest
 
-from overthink.rule import SHAPES, choose, fit, usual_miss
+from overthink.rule import MOST_WEIGHTS, SHAPES, SMALL_DECKS, choose, fit, guess, usual_miss
 
-SMALL = (3, 4, 5, 6, 8)
+SMALL = SMALL_DECKS
 NO_CHANGE, POWER, LEVELS_OFF = SHAPES
 
 
@@ -46,3 +46,39 @@ def test_the_usual_miss_is_a_factor():
 def test_a_shape_needs_enough_decks():
     with pytest.raises(ValueError):
         fit(POWER, {3: 1.0})
+
+
+def test_no_shape_has_more_weights_than_we_say():
+    assert max(len(shape.terms(3.0)) for shape in SHAPES) == MOST_WEIGHTS
+
+
+def test_big_decks_move_the_fit_but_never_the_shape():
+    decks = {**points(lambda n: 2.0 * n), 10: 5.0, 13: 5.0, 16: 5.0}
+    found = guess(decks)
+    assert found.shape is POWER
+    all_decks, small_decks = found.at(20)
+    assert small_decks == pytest.approx(40.0)
+    assert all_decks < 20
+
+
+def test_a_number_exists_if_the_biggest_deck_has_it():
+    decks = {**points(lambda n: 2.0 * n), 10: 20.0, 13: 26.0, 16: 32.0}
+    gone_when_big = {**decks, 16: None}
+    assert guess(gone_when_big).at(20) == (None, pytest.approx(40.0))
+    gone_at_8 = {**decks, 8: None}
+    assert guess(gone_at_8).at(20) == (pytest.approx(40.0), None)
+    missing_in_between = {**decks, 4: None, 13: None}
+    assert guess(missing_in_between).at(20) == (pytest.approx(40.0), pytest.approx(40.0))
+
+
+def test_a_number_that_never_exists_is_predicted_not_to():
+    found = guess(dict.fromkeys((*SMALL, 10, 13, 16)))
+    assert found.at(20) == (None, None)
+    assert found.shape is None
+
+
+def test_too_few_small_decks_leave_only_no_change():
+    few = {3: None, 4: None, 5: None, 6: 2.0, 8: 8.0, 10: 9.0, 13: 9.0, 16: 9.0}
+    found = guess(few)
+    assert found.shape is NO_CHANGE
+    assert found.at(20)[1] == pytest.approx(4.0)

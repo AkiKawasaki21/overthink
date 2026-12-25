@@ -157,21 +157,20 @@ def load_bots(sweep: Sweep, group: Group, seed: int) -> Bots:
 
 
 def levels_near(losses: ArrayLike, target: float) -> list[int]:
-    """Places of the training levels around the point where the typical loss falls to `target`.
+    """Places of the two training levels between which the typical loss falls to `target`.
 
     `losses` is [seed][level]. Intervals leave out one seed at a time, which can move that
-    point, so every such choice counts. One more level on each side is added to be safe.
+    point, so every such choice counts.
     """
     logs = np.log(np.maximum(np.array(losses), SMALLEST_LOSS))
-    count, last = len(logs), logs.shape[1] - 1
     choices = [logs.mean(axis=0)]
-    choices += [np.delete(logs, seed, axis=0).mean(axis=0) for seed in range(count)]
+    choices += [np.delete(logs, seed, axis=0).mean(axis=0) for seed in range(len(logs))]
     found: set[int] = set()
     for typical in choices:
         reached = np.flatnonzero(np.exp(typical) <= target)
         if len(reached):
-            found |= {int(reached[0]) + step for step in (-2, -1, 0, 1)}
-    return sorted(place for place in found if 0 <= place <= last)
+            found |= {int(reached[0]) - 1, int(reached[0])}
+    return sorted(place for place in found if place >= 0)
 
 
 def long_places(sweep: Sweep, group: Group) -> list[int]:
