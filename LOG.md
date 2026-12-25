@@ -270,3 +270,8 @@ Everything tried, including what failed. Newest entries at the bottom.
   range (`results/locked_time.md`).
 - Our numbers agree with 2601.17131: simple thinking gets worse as bots improve, and their fix
   (resolving with a prior) keeps most of its gain in poker without hurting strong bots.
+- Generated every report once more from the committed results: all came out identical.
+- **Pushed PREDICTION.md** (commit d433529, branch `stage-6`), before anyone trained or thought on a
+  locked game. For 20 ranks it says that thinking once stops helping after 124 passes, and thinking
+  before every move after 5. It also says that test 6 may well fail. The locked games stay closed
+  until the author writes that they may open.
