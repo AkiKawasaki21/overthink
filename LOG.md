@@ -226,3 +226,47 @@ Everything tried, including what failed. Newest entries at the bottom.
   random starts. On the four known decks the losses agree seed by seed. The middle difference is
   between 0.00000002% and 0.05%. After long training single losses can differ by more, because
   rounding errors grow (`results/rounding.md`).
+- **The open games are answered (full training passes).** Only question 8 is a yes in every scored
+  game. The plan asks for a yes everywhere, and the three games disagree: Leduc does what the quick
+  test suggested, Liar's Dice and Goofspiel often do not (`results/answers.md`).
+- 16 ranks breaks the pattern. Thinking once stops helping there after 61 passes, against 135 with
+  10 ranks and 154 with 13. I checked that it is not a bug: the package's Python gives the same
+  losses for 16 ranks. The cause is in the game (`scripts/bluffs.py`). A perfect opponent raises
+  with its weakest hands and calls a re-raise. The thinking bot believes that it is strong and
+  folds too often. Against bots with 96 passes, that is the best move for 0% of the weakest hands
+  with 8 ranks, 17.5% with 10, 53.3% with 13 and 98.8% with 16.
+- Two mistakes on the way to that. My first idea was a trap with strong hands. That is real, but
+  it only hurts bots that are already strong. And my first table lost a row, because two rows had
+  the same name, so I read the traps as bluffs. The check that compares each sentence with the
+  numbers refused to write the report, which is how I noticed.
+- I did not touch the rule after seeing this. It was fixed before (commit c9f7b2f), and
+  PREDICTION.md says that it knows nothing about bluffs.
+- Another fresh reviewer (Claude too) read the prediction script and the new reports before anything
+  was pushed. It fitted the curves again with its own code and got the same numbers. It found four
+  sentences that claimed too much or hid something, all fixed:
+  - PREDICTION.md did not show two stopping points that the rule uses, because they have no
+    interval (164 passes for Liar's Dice with 3 sides, 909 for Goofspiel).
+  - It warned about one way of thinking only, although both miss an open deck by more than 1.25.
+  - It said that bluffing pays more in bigger decks. That is only shown for bots with 96 passes,
+    a level that I picked after seeing the results. The report now says so too.
+  - The summary said that a bot that remembers everything should always train instead. That was
+    only measured for simple thinking and resolving.
+- Sampled training was first measured from one full pass on. With 13 ranks a bot is already better
+  than weak by then, so there was nothing to compare. I added an eighth, a quarter and half a pass
+  and ran all sampled games again. All 160 bots and every result on the old levels came out exactly
+  the same.
+- **Safe thinking is worth more when training is slow** (`results/training_kinds.md`). After sampled
+  passes and with small neural networks, loss falls more slowly, so the same gain matches more
+  training. The networks get stuck at 3% to 28% of random play's loss and never become strong. In
+  Liar's Dice with 5 sides they never even become weak bots.
+- The first version of that report crashed on networks. They count training in positions, so the
+  question about trends saw every game as equally big. The report now counts them in passes. The
+  frozen code did not change: it only scores full passes.
+- "Not reached" also hid good news: with networks, thinking often beats all the training we ran.
+  The reports now say "over 31.4" instead.
+- Computing time: all open games took about 4 core hours, so about 1 hour on 4 cores. My guess in
+  the plan was 6 to 14 hours. The locked games should take 2 to 3 hours. My first estimate for them
+  halved when I ran it again on an idle Mac, so it now measures with all 4 cores busy and gives a
+  range (`results/locked_time.md`).
+- Our numbers agree with 2601.17131: simple thinking gets worse as bots improve, and their fix
+  (resolving with a prior) keeps most of its gain in poker without hurting strong bots.

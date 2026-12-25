@@ -10,6 +10,9 @@ DOCUMENTS = ["README.md", "EXPLAIN.md"]
 NUMBER = r"-?\d[\d,]*(?:\.\d+)?%?"
 WITH_INTERVAL = re.compile(rf"{NUMBER} \({NUMBER} to {NUMBER}\)")
 LINK = re.compile(r"\]\(([^)#:]+)\)")
+CODE = re.compile(r"```.*?```", re.DOTALL)
+DECIMAL = re.compile(r"\d[\d,]*\.\d+")
+RESULT_ROW = re.compile(r"^\|.*(?:\d to \d|\(\d of \d\)).*\|$", re.MULTILINE)
 
 
 def generated() -> str:
@@ -25,10 +28,30 @@ def test_every_number_with_an_interval_comes_from_a_script(name):
     assert [number for number in typed if number not in made] == []
 
 
+@pytest.mark.parametrize("name", DOCUMENTS)
+def test_every_number_with_decimals_is_in_some_report(name):
+    made = set(DECIMAL.findall(generated()))
+    typed = DECIMAL.findall(CODE.sub("", (ROOT / name).read_text()))
+    assert [number for number in typed if number not in made] == []
+
+
+@pytest.mark.parametrize("name", DOCUMENTS)
+def test_every_row_of_results_is_copied_from_a_report(name):
+    rows = RESULT_ROW.findall((ROOT / name).read_text())
+    made = set(generated().splitlines())
+    assert [row for row in rows if row not in made] == []
+
+
 @pytest.mark.parametrize("name", [*DOCUMENTS, "PLAN.md", "DECISIONS.md", "RELATED.md"])
 def test_every_link_to_a_file_works(name):
     links = LINK.findall((ROOT / name).read_text())
     assert [link for link in links if not (ROOT / link).exists()] == []
+
+
+def test_the_other_patterns_find_what_they_should():
+    text = "| Simple | 1.04 to 1.84 |\n| 1 | Is it? | **no** (4 of 8) |\n| a file | how to |"
+    assert len(RESULT_ROW.findall(text)) == 2
+    assert DECIMAL.findall("up to 1.68 times, 1,234.5 hands, 27 hands") == ["1.68", "1,234.5"]
 
 
 def test_the_pattern_finds_what_it_should():

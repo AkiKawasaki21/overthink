@@ -1,7 +1,7 @@
 # Decisions
 
 Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25.
-For new choices I carry on with my pick until you write something. **New since then: 14 to 16.**
+For new choices I carry on with my pick until you write something. **New since then: 14 to 17.**
 
 ## 1. When does the bot think?
 
@@ -139,7 +139,17 @@ For new choices I carry on with my pick until you write something. **New since t
 - **The issue:** the plan sets the levels for full passes only.
 - **Options:** stop early and save time; train until bots are strong, which could take days for
   networks.
-- **My pick:** sampled training up to the cost of 4,096 full passes, networks up to 33.5 million
-  positions. That is enough for weak bots. Where it is not enough for strong ones, the reports say
-  "not reached".
+- **My pick:** sampled training from an eighth of a full pass up to the cost of 4,096, networks up to
+  33.5 million positions. That covers weak bots, except for networks in Liar's Dice with 5 sides.
+  It is rarely enough for strong ones. The reports then say "not reached".
+- **Your answer:**
+
+## 17. More decks between 13 and 20 ranks?
+
+- **The issue:** thinking once stops helping much earlier with 16 ranks than with 13, because
+  bluffing against it starts to pay (`results/bluffs.md`). Decks with 14, 15 or 18 ranks would show
+  whether that is a one-off or a real turn. The plan has no such decks.
+- **Options:** run them now, before the locked games open; run them after STOP 2; do not run them.
+- **My pick:** after STOP 2, as a side question. Running them now would tell me a lot about 20 ranks,
+  and the prediction should come only from the decks in the plan.
 - **Your answer:**

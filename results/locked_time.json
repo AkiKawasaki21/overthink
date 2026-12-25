@@ -1,0 +1,64 @@
+{
+ "seconds_per_position": {
+  "leduc": {
+   "full": 2.2599870094242046e-10,
+   "sampled": 2.5906474999999996e-08,
+   "network": 1.202741375e-06,
+   "simple": 2.2649001006652706e-10,
+   "resolving": 1.7871857921696057e-10,
+   "max_margin": 2.110749264403734e-10,
+   "one_step": 2.463884585592571e-07,
+   "resolving_with_prior": 1.8553396927525912e-10
+  },
+  "liars_dice": {
+   "full": 5.974444308745035e-10,
+   "sampled": 1.7791037500000007e-08,
+   "network": 6.60645125e-07,
+   "simple": 8.570666982995912e-10,
+   "resolving": 8.205083120464846e-10,
+   "max_margin": 9.360935959281237e-10,
+   "one_step": 5.346458231558359e-07,
+   "resolving_with_prior": 8.204716807574977e-10
+  },
+  "goofspiel": {
+   "full": 6.736558683848869e-09,
+   "sampled": 3.422605000000001e-08,
+   "network": 4.868429999999999e-07,
+   "simple": 8.98508781934305e-09,
+   "resolving": 4.046174658164328e-09,
+   "max_margin": 4.3211378686612306e-09,
+   "one_step": 1.976255088195047e-06,
+   "resolving_with_prior": 3.803114844564282e-09
+  }
+ },
+ "core_hours": {
+  "Leduc, 20 ranks, full": {
+   "training": 0.0016321083785179344,
+   "thinking": 0.9743440796396923
+  },
+  "Liar's Dice, 6 sides, full": {
+   "training": 0.0021046684467026784,
+   "thinking": 2.972349249473052
+  },
+  "Goofspiel, 5 cards, full": {
+   "training": 0.001482913812753399,
+   "thinking": 1.012857988044684
+  },
+  "Leduc, 20 ranks, sampled": {
+   "training": 0.7127251234133332,
+   "thinking": 0.46894262604475356
+  },
+  "Goofspiel, 5 cards, sampled": {
+   "training": 0.028701545690453342,
+   "thinking": 0.4835320962033003
+  },
+  "Leduc, 20 ranks, network": {
+   "training": 0.11210362133617778,
+   "thinking": 0.11723792018508246
+  },
+  "Goofspiel, 5 cards, network": {
+   "training": 0.04537705649493332,
+   "thinking": 0.12088550039472772
+  }
+ }
+}
