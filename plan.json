@@ -13,6 +13,7 @@
     "sampled": {
       "seeds": 20,
       "min_levels": 8,
+      "levels_double": true,
       "sizes": {"leduc": [3, 5, 8, 13, 20], "liars_dice": [3, 4, 5], "goofspiel": [4, 5]}
     },
     "network": {

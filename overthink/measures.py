@@ -18,7 +18,6 @@ WEAK_SHARE = 0.25  # a weak bot loses this share of what random play loses
 STRONG_SHARE = 0.001  # and a strong bot this share
 SMALLEST_LOSS = 1e-12  # keeps logs finite if a loss ever rounds to zero
 LONG_BUDGET = 4096  # only run near the strong bot, so it never decides a best budget
-ROOM = 2.0  # a limit on worth says little unless training went on at least this much longer
 
 Read = Callable[["Curves"], float | None]
 
@@ -167,34 +166,52 @@ def crossings_of(curves: Curves, budget: int) -> int:
     return sum(a != b for a, b in zip(helps, helps[1:], strict=False))
 
 
-def weak_worth(budget: int) -> Read:
-    """Worth for the weak bot."""
+def worth_at(strength: float, budget: int) -> Read:
+    """Worth for the bot of a chosen strength."""
 
     def read(curves: Curves) -> float | None:
-        bot = bot_at(curves, WEAK_SHARE)
+        bot = bot_at(curves, strength)
         return worth(curves, bot, budget) if bot else None
 
     return read
 
 
-def weak_worth_or_limit(budget: int) -> Read:
-    """Worth for the weak bot or, if that is off the training curve, the limit we can prove.
+def worth_or_limit_at(strength: float, budget: int) -> Read:
+    """The same or, if that is off the training curve, the limit we can prove.
 
     Thinking that is worse than our least training is worth at most that. Thinking that beats
-    our most training is worth at least that.
+    our most training is worth at least that: see `only_a_lower_limit`.
     """
 
     def read(curves: Curves) -> float | None:
-        bot = bot_at(curves, WEAK_SHARE)
-        if bot is None or budget not in bot.thinking or ROOM * bot.training > curves.levels[-1]:
+        bot = bot_at(curves, strength)
+        if bot is None or budget not in bot.thinking:
             return None
         exact = worth(curves, bot, budget)
         if exact is not None:
             return exact
-        limit = curves.levels[0 if bot.thinking[budget] > curves.trained[0] else -1]
-        return limit / bot.training
+        worse_than_least = bot.thinking[budget] > curves.trained[0]
+        return curves.levels[0 if worse_than_least else -1] / bot.training
 
     return read
+
+
+def only_a_lower_limit(curves: Curves, strength: float, budget: int) -> bool:
+    """Whether thinking beats all our training, so that its worth could be any higher number."""
+    bot = bot_at(curves, strength)
+    if bot is None or budget not in bot.thinking or worth(curves, bot, budget) is not None:
+        return False
+    return bot.thinking[budget] <= curves.trained[0]
+
+
+def weak_worth(budget: int) -> Read:
+    """Worth for the weak bot."""
+    return worth_at(WEAK_SHARE, budget)
+
+
+def weak_worth_or_limit(budget: int) -> Read:
+    """Worth for the weak bot, or the limit we can prove."""
+    return worth_or_limit_at(WEAK_SHARE, budget)
 
 
 def weak_hands(curves: Curves) -> float | None:
@@ -252,6 +269,29 @@ def measured(seeds: Sequence[Curves], read: Read) -> Interval | None:
     """
     try:
         return on_log_scale(interval(seeds, lambda chosen: _log(read(average(chosen)))))
+    except NotReachedError:
+        return None
+
+
+def planning_again(
+    once: Sequence[Curves], every: Sequence[Curves], strength: float, budget: int
+) -> Interval | None:
+    """Loss when thinking before every move, divided by loss when thinking once.
+
+    Both lists hold the same trained bots, seed by seed.
+    """
+    if [c.trained for c in once] != [c.trained for c in every]:
+        raise ValueError("both ways of thinking need the very same trained bots")
+
+    def log_ratio(chosen: Sequence[int]) -> float:
+        bots = [bot_at(average([seeds[i] for i in chosen]), strength) for seeds in (once, every)]
+        if any(bot is None or budget not in bot.thinking for bot in bots):
+            raise NotReachedError
+        first, again = (bot.thinking[budget] for bot in bots if bot is not None)
+        return _log(again / first)
+
+    try:
+        return on_log_scale(interval(range(len(once)), log_ratio))
     except NotReachedError:
         return None
 

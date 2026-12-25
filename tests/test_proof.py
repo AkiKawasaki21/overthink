@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from overthink import proof
+from overthink import locks, proof
 from overthink.runs import expected_runs
-from tests.made_up import PLAN, results
+from tests.made_up import PLAN, made_up_prediction, results
 from tests.repos import commit, git
 
 
@@ -35,16 +35,23 @@ def test_a_file_with_another_runs_results_is_caught(tmp_path):
     assert not proof.check_runs(tmp_path, PLAN, "open").passed
 
 
-@pytest.mark.parametrize("change", ["trained", "solver"])
-def test_every_kind_of_thinking_must_use_the_same_bots_and_solver(tmp_path, change):
-    runs = save_all(tmp_path)
+OTHER_BOTS = {
+    "loss_trained": lambda rows: [[x * 1.01 for x in row] for row in rows],
+    "solver": lambda _: "an older one",
+    "random_play_loss": lambda loss: loss * 1.01,  # this decides which bots are weak or strong
+    "positions_per_level": lambda positions: positions + 1,
+    "levels": lambda levels: [2 * level for level in levels],
+}
+
+
+@pytest.mark.parametrize("field", OTHER_BOTS)
+def test_every_kind_of_thinking_must_use_the_same_bots_and_solver(tmp_path, field):
+    runs = [run for run in save_all(tmp_path) if run.training == "sampled"]
     content = results(runs[1])
-    if change == "trained":
-        content["loss_trained"] = [[x * 1.01 for x in row] for row in content["loss_trained"]]
-    else:
-        content["solver"] = "an older one"
+    content[field] = OTHER_BOTS[field](content[field])
     save(tmp_path / runs[1].path, content)
-    assert not proof.check_runs(tmp_path, PLAN, "open").passed
+    check = proof.check_runs(tmp_path, PLAN, "open")
+    assert not check.passed and "other trained bots" in check.detail
 
 
 def test_unreadable_files_fail_without_crashing(tmp_path):
@@ -135,18 +142,19 @@ def test_uncommitted_or_unpushed_work_is_noticed(repo):
 
 def test_answers_are_worked_out_from_the_results(tmp_path):
     save_all(tmp_path, "open")
+    early = proof.check_open_answers(PLAN, tmp_path)
+    assert early.passed, early.detail
     save_all(tmp_path, "locked")
-    numbers = {"stopping_point": 10.0, "worth": 2.0, "break_even_hands": 1.0}
-    both = {"all_sizes": numbers, "small_sizes": numbers}
-    prediction = {"leduc-20": {"once": both, "every_move": both}}
-    text = "```json\n" + json.dumps(prediction) + "\n```"
+    text = "```json\n" + json.dumps(made_up_prediction()) + "\n```"
     check = proof.check_answers(PLAN, tmp_path, text)
     assert check.passed, check.detail
-    assert "once: 1 yes" in check.detail and "every move: 1 yes" in check.detail
+    for found in (early, check):
+        assert "once: 1 yes" in found.detail and "every move: 1 yes" in found.detail
+    assert "6 " in check.detail and "6 " not in early.detail
 
 
 def test_answers_without_results_or_prediction_fail(tmp_path):
-    assert not proof.check_answers(PLAN, tmp_path, "```json\n{}\n```").passed
+    assert not proof.check_open_answers(PLAN, tmp_path).passed
     save_all(tmp_path, "open")
     save_all(tmp_path, "locked")
     assert not proof.check_answers(PLAN, tmp_path, "").passed
@@ -155,7 +163,7 @@ def test_answers_without_results_or_prediction_fail(tmp_path):
 
 def test_solver_checks_must_cover_the_list_and_agree():
     rows = [
-        {"game": game, "method": method, "difference": 1e-10}
+        {"game": game, "method": method, "difference": 0.0 if method == proof.REFUSES else 1e-10}
         for game, method in proof.REQUIRED_SOLVER_CHECKS
     ]
     assert proof.check_solver(rows).passed
@@ -180,22 +188,101 @@ def test_a_results_file_cannot_set_its_own_limit():
     assert not proof.check_solver(rows).passed
 
 
+def test_the_solver_must_be_seen_to_refuse_locked_games():
+    rows = [
+        {"game": game, "method": method, "difference": 0.0}
+        for game, method in proof.REQUIRED_SOLVER_CHECKS
+    ]
+    refusals = [i for i, row in enumerate(rows) if row["method"] == proof.REFUSES]
+    assert {rows[i]["game"] for i in refusals} == {"leduc-20", "liars_dice-6", "goofspiel-5"}
+    rows[refusals[0]]["difference"] = 1.0  # it ran
+    assert not proof.check_solver(rows).passed
+
+
 def test_safe_kinds_may_lower_the_loss_but_not_raise_it():
     rows = [
         {"game": game, "method": method, "difference": 0.0}
         for game, method in proof.REQUIRED_SOLVER_CHECKS
     ]
-    safe = [i for i, row in enumerate(rows) if row["method"] == proof.SAFE]
-    rows[safe[0]]["difference"] = -0.3
-    assert proof.check_solver(rows).passed
-    rows[safe[0]]["difference"] = 0.001
-    assert not proof.check_solver(rows).passed
+    safe = [i for i, row in enumerate(rows) if row["method"] in proof.SAFE]
+    assert len(safe) == 2 * 3  # two kinds in three games
+    for place in safe:
+        rows[place]["difference"] = -0.3
+        assert proof.check_solver(rows).passed
+        rows[place]["difference"] = 0.001
+        assert not proof.check_solver(rows).passed
+        rows[place]["difference"] = 0.0
+
+
+def test_training_and_both_ways_of_thinking_are_checked_apart():
+    checked = {method for game, method in proof.REQUIRED_SOLVER_CHECKS if game == "leduc-13"}
+    assert checked == {
+        "openspiel",
+        "linear programming",
+        "python training",
+        "python thinking once",
+        "python thinking every move",
+        "cost of thinking",
+    }
+    assert set(proof.LIMITS) == {method for _, method in proof.REQUIRED_SOLVER_CHECKS}
 
 
 def test_summary_says_ready_only_when_everything_passes():
     good, bad = proof.Check("a", True, "fine"), proof.Check("b", False, "broken")
-    assert proof.summary([good], 2).endswith("READY FOR STOP 2")
-    assert proof.summary([good, bad], 2).endswith("NOT READY FOR STOP 2: 1 check failed")
+    assert proof.summary([good], "STOP 2").endswith("\nREADY FOR STOP 2")
+    assert proof.summary([good], "THE PREDICTION CHECK").endswith(
+        "\nREADY FOR THE PREDICTION CHECK"
+    )
+    assert proof.summary([good, bad], "STOP 2").endswith("NOT READY FOR STOP 2: 1 check failed")
+
+
+UNLOCK = locks.UNLOCK_TAG
+LOCKED_RESULT = "results/runs/leduc-20/full-simple.json"
+
+
+def test_the_locked_games_are_closed_until_the_tag_exists_anywhere(pushed_repo):
+    commit(pushed_repo, "PREDICTION.md")
+    assert proof.check_still_closed(pushed_repo).passed
+    git(pushed_repo, "tag", UNLOCK)
+    assert not proof.check_still_closed(pushed_repo).passed
+    git(pushed_repo, "push", "origin", UNLOCK)
+    git(pushed_repo, "tag", "-d", UNLOCK)
+    assert not proof.check_still_closed(pushed_repo).passed  # it is still on GitHub
+
+
+def test_opening_must_be_approved_before_the_first_locked_result(repo):
+    commit(repo, "PREDICTION.md")
+    assert not proof.check_opening_approved(repo, PLAN).passed
+    git(repo, "tag", UNLOCK)
+    commit(repo, LOCKED_RESULT)
+    assert proof.check_opening_approved(repo, PLAN).passed
+
+
+def test_approval_after_the_first_locked_result_fails(repo):
+    commit(repo, "PREDICTION.md")
+    commit(repo, LOCKED_RESULT)
+    git(repo, "tag", UNLOCK)
+    assert not proof.check_opening_approved(repo, PLAN).passed
+
+
+def test_approval_of_another_prediction_fails(repo):
+    commit(repo, "PREDICTION.md", "first guess")
+    git(repo, "tag", UNLOCK)
+    commit(repo, "PREDICTION.md", "second guess")
+    commit(repo, LOCKED_RESULT)
+    assert not proof.check_opening_approved(repo, PLAN).passed
+
+
+def test_the_prediction_must_be_public_and_complete(pushed_repo):
+    commit(pushed_repo, "PREDICTION.md", "about 2")
+    git(pushed_repo, "push", "-u", "origin", "main")
+    assert not proof.check_prediction_ready(pushed_repo, PLAN).passed
+    text = "```json\n" + json.dumps(made_up_prediction()) + "\n```"
+    commit(pushed_repo, "PREDICTION.md", text)
+    assert not proof.check_prediction_ready(pushed_repo, PLAN).passed  # not on GitHub yet
+    git(pushed_repo, "push")
+    check = proof.check_prediction_ready(pushed_repo, PLAN)
+    assert check.passed, check.detail
 
 
 def test_a_tag_must_be_the_same_on_github(pushed_repo):

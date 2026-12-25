@@ -1,7 +1,9 @@
 """Prove that a stage is finished.
 
-Usage: ./run python scripts/prove.py 1    (or 2)
-Prints one PASS or FAIL line per check, then READY FOR STOP n if all of them pass.
+Usage: ./run python scripts/prove.py 1            before STOP 1
+       ./run python scripts/prove.py prediction   before the locked games may open
+       ./run python scripts/prove.py 2            before STOP 2
+Prints one PASS or FAIL line per check, then READY FOR ... if all of them pass.
 """
 
 import json
@@ -10,12 +12,27 @@ import sys
 from pathlib import Path
 
 from overthink import proof
-from overthink.locks import PREDICTION
+from overthink.locks import PREDICTION, UNLOCK_TAG
 from overthink.proof import Check
 from overthink.runs import RUNS
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCUMENTS = ["README.md", "RELATED.md", "PLAN.md", "DECISIONS.md", "EXPLAIN.md", "LOG.md"]
+DOCUMENTS = [
+    "BRIEF.md",
+    "CLAUDE.md",
+    "README.md",
+    "RELATED.md",
+    "PLAN.md",
+    "DECISIONS.md",
+    "EXPLAIN.md",
+    "LOG.md",
+]
+# what each goal is called in the last line, and in EXPLAIN.md
+GOALS = {
+    "1": ("STOP 1", "STOP 1"),
+    "prediction": ("THE PREDICTION CHECK", "the prediction check"),
+    "2": ("STOP 2", "STOP 2"),
+}
 
 
 def read(name: str, empty):
@@ -43,7 +60,7 @@ def check_quick_test() -> Check:
     return Check("The quick test is reproduced", bool(rows) and matched == len(rows), detail)
 
 
-def check_documents(stop: int) -> Check:
+def check_documents(goal: str) -> Check:
     name = "The documents are there and up to date"
     for document in DOCUMENTS:
         path = ROOT / document
@@ -51,41 +68,69 @@ def check_documents(stop: int) -> Check:
             return Check(name, False, f"{document} is missing")
     if "How AI was used" not in (ROOT / "README.md").read_text():
         return Check(name, False, "README.md does not say how AI was used")
-    if f"*Updated at STOP {stop}.*" not in (ROOT / "EXPLAIN.md").read_text():
-        return Check(name, False, f"EXPLAIN.md is not updated for STOP {stop}")
+    if f"*Updated at {goal}.*" not in (ROOT / "EXPLAIN.md").read_text():
+        return Check(name, False, f"EXPLAIN.md is not updated for {goal}")
     return Check(name, True, ", ".join(DOCUMENTS))
 
 
-def checks_for(stop: int) -> list[Check]:
-    plan = read("plan.json", {})
-    runs = ROOT / RUNS
-    ending = [proof.check_no_co_authors(ROOT), proof.check_pushed(ROOT)]
-    if stop == 1:
-        untouched = proof.check_locked_untouched(ROOT / "results", plan)
-        return [check_quality(), check_quick_test(), check_documents(1), untouched, *ending]
+def before_stop_1(plan: dict) -> list[Check]:
+    return [
+        check_quality(),
+        check_quick_test(),
+        proof.check_locked_untouched(ROOT / "results", plan),
+        proof.check_still_closed(ROOT),
+    ]
+
+
+def solver_and_open_runs(plan: dict) -> list[Check]:
+    """What must hold before the locked games open, and still hold afterwards."""
     solver_checks = read("results/solver_checks.json", [])
     return [
         check_quality(),
         proof.check_tag_on_github(ROOT, proof.APPROVED_TAG),
         proof.check_plan_frozen(ROOT),
         proof.check_solver(solver_checks),
-        proof.check_one_solver(runs, solver_checks),
-        proof.check_runs(runs, plan, "open"),
-        proof.check_prediction_first(ROOT, plan),
-        proof.check_runs(runs, plan, "locked"),
-        proof.check_answers(plan, runs, prediction()),
-        check_documents(2),
-        *ending,
+        proof.check_one_solver(ROOT / RUNS, solver_checks),
+        proof.check_runs(ROOT / RUNS, plan, "open"),
     ]
 
 
+def before_the_prediction_check(plan: dict) -> list[Check]:
+    return [
+        *solver_and_open_runs(plan),
+        proof.check_open_answers(plan, ROOT / RUNS),
+        proof.check_prediction_ready(ROOT, plan),
+        proof.check_locked_untouched(ROOT / "results", plan),
+        proof.check_still_closed(ROOT),
+    ]
+
+
+def before_stop_2(plan: dict) -> list[Check]:
+    return [
+        *solver_and_open_runs(plan),
+        proof.check_prediction_first(ROOT, plan),
+        proof.check_tag_on_github(ROOT, UNLOCK_TAG),
+        proof.check_opening_approved(ROOT, plan),
+        proof.check_runs(ROOT / RUNS, plan, "locked"),
+        proof.check_answers(plan, ROOT / RUNS, prediction()),
+    ]
+
+
+CHECKS = {"1": before_stop_1, "prediction": before_the_prediction_check, "2": before_stop_2}
+
+
 def main() -> int:
-    if sys.argv[1:] not in (["1"], ["2"]):
+    if len(sys.argv) != 2 or sys.argv[1] not in GOALS:
         print(__doc__)
         return 2
-    stop = int(sys.argv[1])
-    checks = checks_for(stop)
-    print(proof.summary(checks, stop))
+    title, words = GOALS[sys.argv[1]]
+    checks = [
+        *CHECKS[sys.argv[1]](read("plan.json", {})),
+        check_documents(words),
+        proof.check_no_co_authors(ROOT),
+        proof.check_pushed(ROOT),
+    ]
+    print(proof.summary(checks, title))
     return 0 if all(check.passed for check in checks) else 1
 
 

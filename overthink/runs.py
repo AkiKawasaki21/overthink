@@ -2,7 +2,8 @@
 
 One file per game, kind of training and kind of thinking. Losses are nested lists,
 [seed][level] without thinking and [seed][level][budget] with it, once per timing.
-Seed 0 is the even start of the quick test. It is kept, but never averaged.
+Seed 0 is the even start of the quick test. It is kept, but never averaged. The one-step
+update also has an exact version, without a budget: [seed][level] under "exact".
 """
 
 import json
@@ -15,7 +16,8 @@ from overthink.measures import STRONG_SHARE, Curves, average, bot_at
 
 RUNS = Path("results/runs")
 EVEN_START = 0
-BELOW_ZERO = -1e-9  # a loss after thinking can only be negative by rounding
+BELOW_ZERO = -1e-9  # a loss can only be negative by rounding
+FULL, ONE_STEP = "full", "one_step"
 
 
 class Run(NamedTuple):
@@ -97,12 +99,18 @@ def _setup_problem(content: Mapping, run: Run, plan: Mapping) -> str | None:
     seeds, levels = content["seeds"], content["levels"]
     if len(set(seeds)) != len(seeds) or len(set(seeds) - {EVEN_START}) < setup["seeds"]:
         return f"needs {setup['seeds']} different seeds besides {EVEN_START}"
+    if run.training == FULL and EVEN_START not in seeds:
+        return "misses the even start of the quick test"
     if content["budgets"] != [*plan["budgets"], plan["long_budget"]]:
         return "does not use the planned budgets"
     if not _rising(levels) or len(levels) < setup.get("min_levels", 1):
         return "has too few training levels, or they do not rise"
     if "levels" in setup and levels != setup["levels"]:
         return "does not use the planned training levels"
+    if setup.get("levels_double") and any(
+        b != 2 * a for a, b in zip(levels, levels[1:], strict=False)
+    ):
+        return "has training levels that do not double"
     if set(content["timings"]) != set(plan["thinking"][run.thinking]):
         return "does not cover the planned timings"
     if not content["solver"]:
@@ -131,16 +139,30 @@ def _training_problem(content: Mapping) -> str | None:
     rows = content["loss_trained"]
     if not _has_shape(rows, (len(content["seeds"]), len(content["levels"]))):
         return "has rows or columns missing without thinking"
-    if not all(_is_number(value, above=0.0) for value in _numbers(rows)):
+    if not all(_is_number(value, above=BELOW_ZERO) for value in _numbers(rows)):
         return "has an impossible loss without thinking"
     if len({tuple(row) for row in rows}) != len(rows):
         return "has the same training curve for two seeds"
     return None
 
 
+def _exact_problem(content: Mapping) -> str | None:
+    """Whether the exact version of the one-step update is complete."""
+    exact, shape = content.get("exact", {}), (len(content["seeds"]), len(content["levels"]))
+    for field, above in (("loss", BELOW_ZERO), ("positions_per_hand", 0.0)):
+        table = exact.get(field)
+        if not _has_shape(table, shape):
+            return f"misses its exact version ({field})"
+        if not all(_is_number(value, above) for value in _numbers(table)):
+            return f"has an impossible number in its exact version ({field})"
+    return None
+
+
 def run_problem(content: Mapping, run: Run, plan: Mapping) -> str | None:
     """What is wrong with one results file, or None."""
     problem = _setup_problem(content, run, plan) or _training_problem(content)
+    if not problem and run.thinking == ONE_STEP:
+        problem = _exact_problem(content)
     if problem:
         return problem
     shape = (len(content["seeds"]), len(content["levels"]), len(content["budgets"]))

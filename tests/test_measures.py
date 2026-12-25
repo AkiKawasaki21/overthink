@@ -6,6 +6,8 @@ import pytest
 
 from overthink.measures import (
     LONG_BUDGET,
+    STRONG_SHARE,
+    WEAK_SHARE,
     Curves,
     average,
     best_break_even_hands,
@@ -13,6 +15,8 @@ from overthink.measures import (
     crossings_of,
     growth,
     measured,
+    only_a_lower_limit,
+    planning_again,
     ratio,
     stop,
     stopping_level,
@@ -21,6 +25,8 @@ from overthink.measures import (
     weak_worth,
     weak_worth_or_limit,
     worth,
+    worth_at,
+    worth_or_limit_at,
 )
 
 LEVELS = (1, 2, 4, 8, 16, 32)
@@ -62,6 +68,11 @@ def test_training_to_match_is_unknown_beyond_the_last_level():
 def test_training_to_match_uses_the_first_time_a_wobbly_curve_gets_there():
     wobbly = curves(trained=(8.0, 4.0, 1.0, 2.0, 0.5, 0.25))
     assert training_to_match(wobbly, 1.0) == pytest.approx(4.0)
+
+
+def test_weak_and_strong_bots_are_where_the_plan_puts_them():
+    # 25% and 0.1% of random play's loss, and long thinking is 4,096 steps
+    assert (WEAK_SHARE, STRONG_SHARE, LONG_BUDGET) == (0.25, 0.001, 4096)
 
 
 def test_averaging_uses_the_geometric_mean_for_losses():
@@ -127,11 +138,27 @@ def test_a_limit_on_worth_is_known_off_either_end():
     assert weak_worth_or_limit(10)(curves()) == pytest.approx(2.0)
 
 
-def test_no_limit_when_training_ends_soon_after_the_weak_bot():
-    late = curves(
-        trained=(8.0, 7.5, 7.0, 6.5, 6.0, 1.0), thinking=tuple((1.0, 0.01) for _ in LEVELS)
-    )
-    assert weak_worth_or_limit(10)(late) is None
+def test_an_exact_worth_needs_no_extra_training_beyond_it():
+    # a strong bot near the end of training still has an exact worth if the match is on the curve
+    strong = 8.0 / 24 / 8.0  # reached at 24 passes, of 32
+    slight = curves(thinking=tuple((loss, loss / 1.2) for loss in curves().trained))
+    assert worth_at(strong, 10)(slight) == pytest.approx(1.2, rel=0.02)
+    assert worth_or_limit_at(strong, 10)(slight) == worth_at(strong, 10)(slight)
+
+
+def test_worth_can_be_read_at_any_strength():
+    assert worth_at(0.25, 10)(curves()) == pytest.approx(2.0)
+    assert worth_at(1 / 16, 10)(curves()) == pytest.approx(2.0)
+    assert worth_at(0.001, 10)(curves()) is None
+
+
+def test_it_is_known_when_worth_is_only_a_lower_limit():
+    # better than all our training: worth is at least the limit, and nobody knows how much more
+    assert only_a_lower_limit(BETTER, 0.25, 10)
+    assert not only_a_lower_limit(AWFUL, 0.25, 10)  # an upper limit, which settles a no
+    assert not only_a_lower_limit(curves(), 0.25, 10)
+    assert not only_a_lower_limit(curves(), 0.001, 10)  # never that strong
+    assert not only_a_lower_limit(BETTER, 0.25, 4096)  # never run
 
 
 def test_break_even_hands_pick_the_best_value_budget():
@@ -194,6 +221,31 @@ def test_measured_gives_the_typical_value_and_an_interval():
 def test_measured_is_nothing_when_one_seed_decides_whether_it_is_reached():
     seeds = [scaled(1.0), scaled(1.0), scaled(0.1)]
     assert measured(seeds, lambda c: training_to_match(c, 0.2)) is None
+
+
+def times_worse(factor):
+    """The same trained bots, whose thinking leaves `factor` times the loss."""
+
+    def change(base):
+        return base._replace(
+            thinking=tuple(tuple(factor * loss for loss in row) for row in base.thinking)
+        )
+
+    return change
+
+
+def test_planning_again_is_compared_for_the_same_bots():
+    once = [scaled(factor) for factor in (0.8, 1.0, 1.25)]
+    every = [times_worse(factor)(c) for c, factor in zip(once, (1.4, 1.5, 1.6), strict=True)]
+    result = planning_again(once, every, 0.25, 10)
+    assert result.centre == pytest.approx((1.4 * 1.5 * 1.6) ** (1 / 3))
+    assert result.low < result.centre < result.high
+    assert planning_again(once, every, 0.0001, 10) is None
+
+
+def test_planning_again_needs_the_very_same_bots():
+    with pytest.raises(ValueError):
+        planning_again([scaled(1.0)] * 2, [scaled(1.1)] * 2, 0.25, 10)
 
 
 def test_growth_is_the_change_for_a_tenfold_bigger_game():

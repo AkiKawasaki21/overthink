@@ -76,10 +76,35 @@ def test_seeds_must_really_differ():
     assert "same" in run_problem(content, FULL, PLAN)
 
 
-def test_a_trained_bot_never_loses_nothing():
+@pytest.mark.parametrize("perfect", [0.0, -1e-15])
+def test_perfect_play_is_allowed_to_round_to_nothing(perfect):
     content = results(SAMPLED)
-    content["loss_trained"][1][0] = 0.0
+    content["loss_trained"][1][-1] = perfect
+    assert run_problem(content, SAMPLED, PLAN) is None
+    content["loss_trained"][1][-1] = -1e-6
     assert run_problem(content, SAMPLED, PLAN) is not None
+
+
+def test_full_training_keeps_the_even_start_of_the_quick_test():
+    without = results(FULL, seeds=[1, 2, 3, 4])
+    assert "even start" in run_problem(without, FULL, PLAN)
+    assert run_problem(results(SAMPLED, seeds=[1, 2]), SAMPLED, PLAN) is None
+
+
+def test_sampled_training_doubles_every_level():
+    content = results(SAMPLED)
+    assert "double" in run_problem(changed(content, levels=[10, 30]), SAMPLED, PLAN)
+
+
+@pytest.mark.parametrize("field", ["loss", "positions_per_hand"])
+def test_the_one_step_update_needs_its_exact_version(field):
+    run = Run("leduc-3", "sampled", "one_step")
+    content = results(run)
+    assert run_problem(content, run, PLAN) is None
+    content["exact"][field][0][0] = None
+    assert "exact" in run_problem(content, run, PLAN)
+    del content["exact"]
+    assert "exact" in run_problem(content, run, PLAN)
 
 
 def test_thinking_is_never_free():
