@@ -176,7 +176,7 @@ Everything tried, including what failed. Newest entries at the bottom.
   0.0000002. Starting from numbers of about 0.01 instead, so that rounding cannot decide a tie,
   the same chances agree to 11 decimals. The plan's limit is in chips per hand, so the check now
   compares losses. The report still shows how far any two chances are apart (at most 0.0000002).
-- **All 55 comparisons are within the plan's limits** (`results/solver_checks.md`). Losses match
+- **All the comparisons are within the plan's limits** (`results/solver_checks.md`). Losses match
   OpenSpiel to 15 decimals. Linear programming finds perfect play for all nine decks, 20 ranks
   included, and the fast solver agrees that it loses nothing.
 - Safe thinking really is safe once it is solved. After 1,024 steps it can still raise the loss by
@@ -187,8 +187,8 @@ Everything tried, including what failed. Newest entries at the bottom.
   This matches brute force and is 13 times faster.
 - Chose the open settings on 3-rank Leduc only, with random seeds that nothing else uses
   (`results/recipes.md`). Before the four network recipes in that table I tried about 25 by hand,
-  looking only at the loss without thinking. Averaging the weights over time made it worse. More
-  layers did not help enough to pay for themselves.
+  looking only at the loss without thinking. Averaging the weights over time made it worse. Twice
+  as many hidden units took almost four times the arithmetic and were no better.
 - A separate Claude reviewed the C++ before the one-step rewrite, with memory checkers switched
   on, and found nothing that must change. The rewrite is checked against brute force.
 - Twice I went over the limit of four cores, for up to two minutes. The second time I meant to
@@ -201,3 +201,28 @@ Everything tried, including what failed. Newest entries at the bottom.
   deck if the biggest deck the rule may see has it.
 - At first the runs with 4,096 steps covered one extra training level on each side of the strong
   bot. Nothing reads those, so I dropped them. That saved about an hour.
+- A fresh reviewer (another Claude) read the code for the runs, the rule and the reports. It found
+  no wrong result and no wrong prediction, but it did find mistakes, all fixed with tests:
+  - My first report on why the backfire fades had one sentence with the wrong sign. Another one was
+    false: I had written that bigger decks do not have fewer ties. I had counted how often the
+    bot's *own* moves lead to a decision, not how often the decision comes up. Counted properly,
+    real mixes fall from 57% to 35% of the strong bot's play between 3 and 16 ranks.
+  - The STOP 1 pilot `results/pilot_why.md` had the same mistake. The trained bots mix 26% to 51%
+    of their last fold-or-call play, not 21% to 34%. Its conclusion does not change: a bot that
+    plans before every move mixes none of it.
+  - If a solver comparison had ever produced "not a number", the check would have counted it as a
+    perfect match. That never happened. Now it would fail.
+  - In Goofspiel both players plan at the same moment and a simple plan serves both seats. A bot
+    that remembers everything was charged for it twice.
+  - "Not reached" could mean three different things. The reports now say which.
+- Adding the other safe kinds in Leduc to the solver proof made it fail. **The plain solver was
+  wrong, not the fast one.** After very little training and thinking, the opponent can win exactly
+  what it was promised. Whether it walks away is then a perfect tie, and the plain solver let a
+  rounding error of 1 in 10^17 decide it. The package's own Python agreed with the fast solver all
+  along. The plain solver now treats such a tie as one, and all three agree.
+- Checked the cost of the one-step update with a second count, because its cheapness stands out. It
+  matches to the last digit in all three games.
+- Compared the main runs with the STOP 1 pilots, which used the older Python code and the same
+  random starts. On the four known decks the losses agree seed by seed. The middle difference is
+  between 0.00000002% and 0.05%. After long training single losses can differ by more, because
+  rounding errors grow (`results/rounding.md`).

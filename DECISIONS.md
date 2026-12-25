@@ -1,7 +1,7 @@
 # Decisions
 
-Each real choice, my pick, and your answer. You answered them all at STOP 1, on
-2026-12-25. For new choices I carry on with my pick until you write something.
+Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25.
+For new choices I carry on with my pick until you write something. **New since then: 14 to 16.**
 
 ## 1. When does the bot think?
 
@@ -113,3 +113,33 @@ Each real choice, my pick, and your answer. You answered them all at STOP 1, on
   With safe thinking (b) scores better, and PLAN.md says so.
 - **Your answer:** (a), for both simple and safe thinking, in every game. "Once" does not
   change.
+
+## 14. The settings the plan left open
+
+- **The issue:** sampled training, the neural networks and the one-step update each need a few
+  settings. The plan says to choose the last two once, on 3-rank Leduc, but not what they are.
+- **Options:** the usual tricks from the papers, such as cutting regrets at zero or giving later
+  passes more weight; or whatever does best in a small test with its own random seeds.
+- **My pick:** what did best (`results/recipes.md`). Sampled training is the plain version. The
+  networks have two layers of 64 units. The one-step update takes a step of half the largest
+  payoff, with no pull towards even play.
+- **Your answer:**
+
+## 15. What the rule says when a number does not exist
+
+- **The issue:** a number can be missing in some decks. For example, there are no break-even hands
+  if thinking never pays. The plan says that the rule must then predict "does not exist", but not
+  how it decides.
+- **Options:** go by most of the open decks; go by the biggest one.
+- **My pick:** the biggest deck the rule may see. I fixed this before looking at any scored deck.
+- **Your answer:**
+
+## 16. How long sampled and network training run
+
+- **The issue:** the plan sets the levels for full passes only.
+- **Options:** stop early and save time; train until bots are strong, which could take days for
+  networks.
+- **My pick:** sampled training up to the cost of 4,096 full passes, networks up to 33.5 million
+  positions. That is enough for weak bots. Where it is not enough for strong ones, the reports say
+  "not reached".
+- **Your answer:**
