@@ -28,14 +28,15 @@ def nodes_from(root: int) -> tuple[int, ...]:
     return tuple(found)
 
 
-def last_own_node(index: int) -> int:
-    """Where the player who acts at `index` last made a decision, or the round's start."""
+def last_own_node(index: int) -> int | None:
+    """Where the player who acts at `index` last made a decision, or None if this is its first
+    one in the round."""
     above = index
     while above != 0:
         above = PARENT[above]
         if ROUND_TREE[above].player == ROUND_TREE[index].player:
-            break
-    return above
+            return above
+    return None
 
 
 class Reach(NamedTuple):

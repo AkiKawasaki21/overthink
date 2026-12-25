@@ -8,6 +8,7 @@ from overthink.cost import (
     chance_of_round_two,
     positions_in_game,
     positions_per_pass,
+    positions_per_plan,
     positions_per_thinking_step,
     thinking_positions_every_move,
     thinking_positions_per_hand,
@@ -89,9 +90,31 @@ def test_cost_of_thinking_before_every_move():
     game = make_leduc(3)
     bot = uniform_strategy(game)
     whole = thinking_positions_per_hand(game, bot, 10)
-    # seat one: 15 + 6/4 + 3/6 per hand in round two; seat two: 8/2 + 6/2 + 3/12
-    trained = thinking_positions_every_move(game, bot, 10, "trained")
-    assert trained / whole == pytest.approx((17 + 7.25) / 2 / 15)
-    # carried beliefs also need seat two to plan at the start: 15 more
-    carried = thinking_positions_every_move(game, bot, 10, "carried")
-    assert carried / whole == pytest.approx((17 + 22.25) / 2 / 15)
+    # seat one: 15 + 6/4 + 3/6 per hand in round two; seat two: 8/2 + 6/2 + 3/12, and
+    # nothing at the start of the round, because it waits for its turn
+    every = thinking_positions_every_move(game, bot, 10)
+    assert every / whole == pytest.approx((17 + 7.25) / 2 / 15)
+
+
+def test_cost_of_a_safe_plan():
+    # the opponent's choice to leave or stay adds 2 positions a walk, and finding the
+    # promises takes one extra walk without it
+    game = make_leduc(3)
+    pairs = int(np.count_nonzero(game.deal_with_public[0]))
+    assert positions_per_plan(game, 10) == 10 * 2 * 15 * pairs
+    assert positions_per_plan(game, 10, safe=True) == (10 * 2 * 17 + 15) * pairs
+    assert positions_per_plan(game, 10, root=4, safe=True) == (10 * 2 * 5 + 3) * pairs
+
+
+def test_a_safe_bot_pays_for_every_plan_it_makes():
+    game = make_leduc(3)
+    bot = uniform_strategy(game)
+    whole = positions_per_plan(game, 10, safe=True)
+    reached = chance_of_round_two(game, bot)
+    assert thinking_positions_per_hand(game, bot, 10, safe=True) == pytest.approx(reached * whole)
+    plans = [
+        chance_of_decision(game, bot, node) * positions_per_plan(game, 10, node, safe=True)
+        for node in range(6)
+    ]
+    every = thinking_positions_every_move(game, bot, 10, safe=True)
+    assert every == pytest.approx(sum(plans) / 2)  # each decision is one seat's plan

@@ -41,11 +41,17 @@ def even(weights):
 
 
 class Situation:
-    """CFR+ on the betting that follows `start`, for one public card and one stake."""
+    """CFR+ on the betting that follows `start`, for one public card and one stake.
 
-    def __init__(self, ranks, public, each, start, ranges, table):
+    With `promised`, the player `guest` may leave at the start and take what each hand was
+    promised. Their range is then decided by who stays.
+    """
+
+    def __init__(self, ranks, public, each, start, ranges, table, guest=None, promised=None):
         self.hands, self.public, self.each, self.start = range(ranks), public, each, start
-        self.ranges, self.table = ranges, table
+        self.ranges, self.table = [list(r) for r in ranges], table
+        self.guest, self.promised = guest, promised
+        self.leave_or_stay = [[0.0, 0.0] for _ in self.hands]
         after = [b for b in CHOICES if b.startswith(start)]
         self.regret = {(b, h): [0.0] * len(CHOICES[b]) for b in after for h in self.hands}
         self.total = {(b, h): [0.0] * len(CHOICES[b]) for b in after for h in self.hands}
@@ -99,11 +105,41 @@ class Situation:
         for step in range(1, steps + 1):
             for me in (0, 1):
                 self.plan = {key: even(regret) for key, regret in self.regret.items()}
+                doors = [even(regret) for regret in self.leave_or_stay]
+                if self.guest is not None:
+                    self.ranges[self.guest] = [stay for _leave, stay in doors]
                 for hand in self.hands:
-                    self.value(
+                    playing = self.value(
                         self.start, me, hand, self.ranges[me][hand], self.ranges[1 - me], step
                     )
+                    if me == self.guest:
+                        self.update_door(hand, doors[hand], playing)
         return {key: even(total) for key, total in self.total.items()}
+
+    def update_door(self, hand, door, playing):
+        options = (self.promised[hand], playing)
+        average = door[0] * options[0] + door[1] * options[1]
+        old = self.leave_or_stay[hand]
+        self.leave_or_stay[hand] = [
+            max(regret + option - average, 0.0) for regret, option in zip(old, options, strict=True)
+        ]
+
+    def best(self, betting, me, mine, their_reach, plan):
+        """The most one hand of `me` can win against `plan`, played from here on."""
+        if betting not in CHOICES:
+            return sum(
+                self.table.get(self.deal(me, mine, theirs), 0.0)
+                * reach
+                * self.payoff(betting, me, mine, theirs)
+                for theirs, reach in enumerate(their_reach)
+            )
+        options = []
+        for i, action in enumerate(CHOICES[betting]):
+            reach = their_reach
+            if len(betting) % 2 != me:
+                reach = [r * plan[betting, hand][i] for hand, r in enumerate(their_reach)]
+            options.append(self.best(betting + action, me, mine, reach, plan))
+        return max(options) if len(betting) % 2 == me else sum(options)
 
 
 def follow(ranges, plan, start, end):
@@ -140,9 +176,10 @@ def think(bot, ranks, steps, when):
             ranges = {"": first}
             plans = {"": Situation(ranks, public, each, "", first, table).solve(steps)}
             for betting in list(CHOICES)[1:]:
-                before = betting[:-2] if len(betting) > 1 else ""  # this player's last turn
-                source = plans[before] if when == "carried" else trained
-                start = before if when == "carried" else ""
+                source, start = trained, ""
+                if when == "carried" and len(betting) > 1:  # this player has had a turn
+                    start = betting[:-2]
+                    source = plans[start]
                 ranges[betting] = follow(ranges[start], source, start, betting)
                 plans[betting] = Situation(
                     ranks, public, each, betting, ranges[betting], table
@@ -152,3 +189,47 @@ def think(bot, ranks, steps, when):
                 for hand in range(ranks):
                     played[number, public, betting, hand] = plan[betting, hand]
     return played
+
+
+def think_safely(bot, ranks, steps, when):
+    """The same for the resolving gadget. `when` is "once" or "carried"."""
+    table, played = chances(ranks), {}
+    everyone = [[1.0] * ranks, [1.0] * ranks]
+    for number, ending in enumerate(ROUND_ONE_ENDINGS):
+        first = follow(everyone, as_plan(bot.round1, ranks), "", ending)
+        each = paid(ending, ANTE, RAISE_ONE)[0]
+        for public in range(ranks):
+            trained = as_plan(bot.round2, ranks, number, public)
+            for seat in (0, 1):
+                place = (ranks, public, each)
+                plans = plan_seat(place, seat, first, trained, table, steps, when)
+                for betting in CHOICES:
+                    if len(betting) % 2 != seat:
+                        continue
+                    for hand in range(ranks):
+                        played[number, public, betting, hand] = plans[betting][betting, hand]
+    return played
+
+
+def plan_seat(place, seat, first, trained, table, steps, when):
+    """One seat's plan at each of its decisions, keeping the promises of its last plan."""
+
+    def safe_plan(start, ranges, last_plan):
+        guest = 1 - seat
+        look = Situation(*place, start, ranges, table)
+        promised = [look.best(start, guest, h, ranges[seat], last_plan) for h in look.hands]
+        return Situation(*place, start, ranges, table, guest, promised).solve(steps)
+
+    if when == "once":
+        return dict.fromkeys(CHOICES, safe_plan("", first, trained))
+    ranges, plans = {}, {}
+    for betting in CHOICES:
+        if len(betting) % 2 != seat:
+            continue  # the other player's turn, so this one waits
+        before, reached, last_plan = "", first, trained
+        if len(betting) > 1:  # this player has had a turn
+            before = betting[:-2]
+            reached, last_plan = ranges[before], plans[before]
+        ranges[betting] = follow(reached, last_plan, before, betting)
+        plans[betting] = safe_plan(betting, ranges[betting], last_plan)
+    return plans

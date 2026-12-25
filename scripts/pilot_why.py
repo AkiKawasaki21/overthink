@@ -1,46 +1,50 @@
-"""Why does simple thinking go so wrong when the bot thinks again before every move?
+"""Which re-planned decisions do the harm when simple thinking plans before every move?
 
-Starts from the bot that thinks once, and swaps in its re-thought play at one decision at a
-time. Also counts how often the last decision (fold or call) is a mix rather than a fixed
+Starts from the bot that thinks once, and swaps in its re-planned play at some decisions
+only. Also counts how often the last decision (fold or call) is a mix rather than a fixed
 choice, weighted by how often the bot gets there.
 
-Usage: ./run python scripts/pilot_why.py
-Writes results/pilot_why.json and results/pilot_why.md. Takes under a minute.
+Usage: ./run python scripts/pilot_why.py            computes everything (under a minute)
+       ./run python scripts/pilot_why.py report     only rewrites the report
+Writes results/pilot_why.json and results/pilot_why.md.
 """
 
 import json
-import math
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
 from overthink.betting import walk_down
+from overthink.intervals import typical
 from overthink.leduc import ROUND_TREE, Leduc, Strategy, make_leduc
 from overthink.score import loss_per_hand
 from overthink.solver import average_strategy, start_training, train
-from overthink.thinking import think_every_move, think_simple
+from overthink.thinking import think_every_move, think_simple_many
 from overthink.values import round_two_start_reach
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 MAX_CORES = 4
 DECKS = [13, 8, 5, 3]  # slowest first
-SEEDS = [1, 2, 3]
+SEEDS = range(1, 11)
 PASSES = 256  # a strong bot in every deck
 STEPS = 512
 LAST_DECISIONS = (4, 5)  # the only decisions where nothing can follow but fold or call
 CALL = 1
-SWAPS = {
+SWAPS: dict[str, tuple[int, ...]] = {
+    "nothing (thinks once)": (),
     "the first reply": (1, 2),
     "the reply to a check-raise": (3,),
     "the last decision (fold or call)": LAST_DECISIONS,
+    "all but the last decision": (1, 2, 3),
     "every decision": (1, 2, 3, 4, 5),
 }
 SURE = 0.02  # a choice made less often than this counts as never
 
 
 def swapped(once: Strategy, every: Strategy, nodes: tuple[int, ...]) -> Strategy:
-    """The bot that thinks once, but re-thinks these decisions."""
+    """The bot that thinks once, but plans again at these decisions."""
     pairs = enumerate(zip(once.round2, every.round2, strict=True))
     return once._replace(round2=tuple(b if i in nodes else a for i, (a, b) in pairs))
 
@@ -59,70 +63,74 @@ def share_mixed(game: Leduc, bot: Strategy) -> float:
 
 
 def run_deck(ranks: int) -> dict:
-    """Average ratios (on logs) and shares over a few random starts."""
+    """Loss ratios and shares of mixed play, one number per random start."""
     game = make_leduc(ranks)
-    ratios: dict[str, list[float]] = {name: [] for name in ("nothing", *SWAPS)}
-    mixed: dict[str, list[float]] = {"trained": [], "once": [], "every move": []}
-    for seed in SEEDS:
-        trained = average_strategy(train(game, start_training(game, seed), PASSES))
-        once = think_simple(game, trained, [STEPS])[STEPS]
-        every = think_every_move(game, [trained], STEPS)[0]
-        loss = loss_per_hand(game, trained)
-        ratios["nothing"].append(loss_per_hand(game, once) / loss)
-        for name, nodes in SWAPS.items():
-            ratios[name].append(loss_per_hand(game, swapped(once, every, nodes)) / loss)
-        for name, bot in zip(mixed, (trained, once, every), strict=True):
-            mixed[name].append(share_mixed(game, bot))
+    bots = [average_strategy(train(game, start_training(game, s), PASSES)) for s in SEEDS]
+    once = think_simple_many(game, bots, [STEPS])[STEPS]
+    every = think_every_move(game, bots, STEPS)
+    losses = [loss_per_hand(game, bot) for bot in bots]
+    pairs = list(zip(once, every, losses, strict=True))
+    kinds = {"trained": bots, "thinks once": once, "plans before every move": every}
     return {
         "ranks": ranks,
-        "ratios": {k: math.exp(sum(map(math.log, v)) / len(v)) for k, v in ratios.items()},
-        "mixed": {k: sum(v) / len(v) for k, v in mixed.items()},
+        "ratios": {
+            name: [loss_per_hand(game, swapped(a, b, nodes)) / loss for a, b, loss in pairs]
+            for name, nodes in SWAPS.items()
+        },
+        "mixed": {name: [share_mixed(game, bot) for bot in made] for name, made in kinds.items()},
     }
+
+
+def ratio_cell(values: list[float]) -> str:
+    middle, low, high = typical(values)
+    digits = 0 if middle >= 10 else 1
+    return f"{middle:.{digits}f} ({low:.{digits}f} to {high:.{digits}f})"
 
 
 def report(decks: list[dict]) -> str:
     """The findings, in plain words."""
-    ranks = " | ".join(f"{deck['ranks']} ranks" for deck in decks)
-    rule = "|---" * (len(decks) + 1) + "|"
-
-    def row(title: str, table: str, key: str, form: str) -> str:
-        return f"| {title} | " + " | ".join(form.format(d[table][key]) for d in decks) + " |"
-
-    return "\n".join(
-        [
-            "# Why re-thinking every move goes wrong",
-            "",
-            f"Made by `scripts/pilot_why.py`. Leduc, simple thinking, bots with {PASSES} passes of "
-            f"training, {STEPS} steps per solve, average of {len(SEEDS)} random starts. Too few "
-            "starts for an interval: this only looks for the cause.",
-            "",
-            "**Loss with thinking divided by loss without it**, when the bot thinks once and then "
-            "re-thinks only...",
-            "",
-            f"| Re-thought | {ranks} |",
-            rule,
-            *(row(name, "ratios", name, "{:.0f}") for name in ("nothing", *SWAPS)),
-            "",
-            "**How much of its last fold-or-call play is a real mix**, not always the same choice",
-            "",
-            f"| Bot | {ranks} |",
-            rule,
-            *(row(name, "mixed", name, "{:.0%}") for name in ("trained", "once", "every move")),
-            "",
-            "At the last decision there is nothing left to plan. A fresh solve only asks which "
-            "choice is better against the hands it expects, and then always makes that choice. "
-            "Good play there is often a mix, and a perfect opponent punishes a bot that never "
-            "mixes.",
-            "",
-        ]
-    )
+    head = [
+        "| Plans again at | " + " | ".join(f"{deck['ranks']} ranks" for deck in decks) + " |",
+        "|---" * (len(decks) + 1) + "|",
+    ]
+    ratios = [
+        f"| {name} | " + " | ".join(ratio_cell(deck["ratios"][name]) for deck in decks) + " |"
+        for name in SWAPS
+    ]
+    mixed = [
+        f"| {name} | "
+        + " | ".join(f"{sum(d['mixed'][name]) / len(d['mixed'][name]):.0%}" for d in decks)
+        + " |"
+        for name in decks[0]["mixed"]
+    ]
+    parts = [
+        "# Why planning again goes wrong with simple thinking",
+        f"Made by `scripts/pilot_why.py`. Leduc, simple thinking, bots with {PASSES} passes of "
+        f"training, {STEPS} steps per plan, {len(SEEDS)} random starts, 95% intervals.",
+        "**Loss with thinking divided by loss without it**, when the bot thinks once and then "
+        "plans again only at some decisions:",
+        "\n".join([*head, *ratios]),
+        "No single decision is to blame. Planning again at any of them does great harm, even "
+        "when the last fold-or-call decision keeps its old plan.",
+        "Once the opponent has acted, many plans tie for best against the hands the bot expects. "
+        "Only some of them hold up against a perfect opponent. The opponent's move is already in "
+        "the past, so a fresh simple plan cannot see the difference and picks any of them.",
+        "**The last decision shows it most plainly.** How much of the fold-or-call play is a "
+        "real mix, not always the same choice:",
+        "\n".join([head[0].replace("Plans again at", "Bot"), head[1], *mixed]),
+        "Folding and calling often tie there, and good play mixes them. A fresh plan just picks "
+        "one side.",
+    ]
+    return "\n\n".join(parts) + "\n"
 
 
 def main() -> None:
-    with ProcessPoolExecutor(MAX_CORES) as pool:
-        decks = sorted(pool.map(run_deck, DECKS), key=lambda deck: deck["ranks"])
-    (RESULTS / "pilot_why.json").write_text(json.dumps(decks, indent=1, allow_nan=False))
-    text = report(decks)
+    saved = RESULTS / "pilot_why.json"
+    if sys.argv[1:] != ["report"]:
+        with ProcessPoolExecutor(MAX_CORES) as pool:
+            decks = sorted(pool.map(run_deck, DECKS), key=lambda deck: deck["ranks"])
+        saved.write_text(json.dumps(decks, allow_nan=False))
+    text = report(json.loads(saved.read_text()))
     (RESULTS / "pilot_why.md").write_text(text)
     print(text)
 
