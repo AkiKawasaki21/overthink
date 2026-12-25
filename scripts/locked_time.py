@@ -1,8 +1,8 @@
 """How long should the locked games take? Worked out from the open ones, without running them.
 
 The solver's work is counted in positions: every plan the bot could need, for every step. Counting
-is allowed on locked games. The speed comes from the biggest open size of each game, in processor
-time, so that other programs on this computer do not matter much.
+is allowed on locked games. The speed comes from the biggest open size of each game, with every core
+busy, as in the real runs. A single job on an idle Mac runs about twice as fast.
 
 Usage: ./run python scripts/locked_time.py    (about a minute)
 Writes results/locked_time.json and results/locked_time.md.
@@ -11,6 +11,7 @@ Writes results/locked_time.json and results/locked_time.md.
 import json
 import time
 from collections.abc import Callable, Mapping
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from overthink.fast import NETWORK, ONE_STEP, SAMPLED, FastGame
@@ -34,6 +35,10 @@ LONG_LEVELS = 3  # training levels that also get the long budget, at most
 TIMED_PASSES, TIMED_STEPS = 32, 256  # the shorter budgets are timed with it, as in the real runs
 TIMED_POSITIONS = {"sampled": 2e7, "network": 2e6}
 SECONDS_PER_HOUR = 3600
+# core minutes for every full-training run on the open games: from the sweep's own log (3 cores for
+# 2,507 seconds), and by this method
+REALLY_TOOK, METHOD_SAYS = 125, 71
+SLOWDOWN = REALLY_TOOK / METHOD_SAYS
 
 
 def seconds(work: Callable[[], object]) -> float:
@@ -69,6 +74,18 @@ def speeds(plan: Mapping, family: str, size: int) -> dict[str, float]:
     return found
 
 
+def busy_speeds(plan: Mapping) -> dict[str, dict[str, float]]:
+    """The average speeds of each game when all cores do the same work at once."""
+    found = {}
+    with ProcessPoolExecutor(CORES) as pool:
+        for family, setup in plan["games"].items():
+            size = max(setup["open"])
+            jobs = [pool.submit(speeds, plan, family, size) for _ in range(CORES)]
+            copies = [job.result() for job in jobs]
+            found[family] = {name: sum(copy[name] for copy in copies) / CORES for name in copies[0]}
+    return found
+
+
 def hours(plan: Mapping, group: Group, speed: Mapping[str, float]) -> dict[str, float]:
     """Processor hours for training and thinking in one group."""
     game = FastGame(group.family, group.size)
@@ -96,16 +113,20 @@ def report(rows: Mapping[str, Mapping[str, float]]) -> list[str]:
     return [
         "# How long should the locked games take?",
         "Made by `scripts/locked_time.py`, which counts the work of the locked games but does "
-        "not run them. Speeds were measured on the biggest open size of each game.",
+        "not run them. Speeds were measured on the biggest open size of each game, with all "
+        f"{CORES} cores busy.",
         table(["Runs", "Training, core hours", "Thinking, core hours", "Together"], cells),
-        f"**About {number(total)} core hours, so about {number(total / CORES)} hours on "
-        f"{CORES} free cores.** Longer if the Mac is busy with other work.",
+        f"**Between {total / CORES:.1f} and {total * SLOWDOWN / CORES:.1f} hours on {CORES} "
+        f"cores.** The first number is for a cool Mac with nothing else to do. The full-training "
+        f"runs on the open games took {REALLY_TOOK} core minutes, and this method says "
+        f"{METHOD_SAYS}, because the Mac was warm and busy with other work. The second number "
+        "supposes the same again.",
     ]
 
 
 def main() -> None:
     plan = json.loads((ROOT / "plan.json").read_text())
-    speed = {f: speeds(plan, f, max(setup["open"])) for f, setup in plan["games"].items()}
+    speed = busy_speeds(plan)
     rows = {
         f"{game_words(group.game)}, {group.training}": hours(plan, group, speed[group.family])
         for group in groups(plan, "locked")

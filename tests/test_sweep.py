@@ -6,13 +6,15 @@ import numpy as np
 import pytest
 
 from overthink import sweep as sweep_module
-from overthink.fast import FastGame
+from overthink.fast import SAMPLED, FastGame
 from overthink.leduc import make_leduc
+from overthink.measures import WEAK_SHARE
 from overthink.runs import run_problem
 from overthink.score import loss_per_hand
 from overthink.solver import average_strategy, start_training
 from overthink.solver import train as python_train
 from overthink.sweep import (
+    WALKS_PER_PASS,
     Group,
     Sweep,
     check_settings,
@@ -21,6 +23,7 @@ from overthink.sweep import (
     join,
     levels_near,
     long_places,
+    open_game,
     seeds_of,
     think_and_save,
     tidy,
@@ -148,3 +151,20 @@ def test_incomplete_results_are_refused(tiny, monkeypatch):
 
 def test_tidy_rounds_numbers_and_keeps_gaps():
     assert tidy({"a": [1.23456789012345, None], "b": 3}) == {"a": [1.23456789, None], "b": 3}
+
+
+def test_sampled_training_is_measured_before_the_first_full_pass():
+    """In big decks a bot is better than weak after one pass, so measuring must start earlier."""
+    assert sweep_module.SAMPLED_LEVELS[:4] == [0.125, 0.25, 0.5, 1.0]
+    game = open_game("leduc", 13)
+    pass_cost = WALKS_PER_PASS * game.positions
+    strategies, *_ = game.train_sampled(1, [0.125 * pass_cost, pass_cost], SAMPLED)
+    early, late = (game.loss(strategy) / game.loss(game.random_play()) for strategy in strategies)
+    assert late < WEAK_SHARE < early
+
+
+def test_more_measurements_do_not_change_sampled_training():
+    game = open_game("leduc", 3)
+    few, *_ = game.train_sampled(1, [4000.0, 8000.0], SAMPLED)
+    more, *_ = game.train_sampled(1, [500.0, 1000.0, 2000.0, 4000.0, 8000.0], SAMPLED)
+    np.testing.assert_array_equal(few, more[-2:])

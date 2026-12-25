@@ -4,9 +4,10 @@ import json
 
 import pytest
 
+from overthink.intervals import Interval
 from overthink.runs import Run
 from overthink.sweep import Group
-from overthink.tables import load_group
+from overthink.tables import NEVER_THIS_STRONG, load_group
 from scripts import locked_time, side_questions, thinking_kinds, training_kinds
 from tests.made_up import PLAN, results
 
@@ -22,7 +23,9 @@ WORLD = {
     "thinking": KINDS,
     "training": {name: {"seeds": 3, "sizes": SIZES} for name in ("full", "sampled", "network")},
 }
-SAFE = {"gain": 0.8, "floor": 0.0}
+# safe thinking is worth more after slow training
+SAFE_GAIN = {"full": 0.8, "sampled": 0.7, "network": 0.6}
+SLOWER = {"full": 1.0, "sampled": 2.0, "network": 4.0}
 # thinking is worth less after sampled training, and nothing after network training
 GAIN = {"full": 0.5, "sampled": 0.6, "network": 1.2}
 
@@ -40,11 +43,15 @@ def runs(tmp_path_factory):
 
 
 def write(folder, run, gain, timings):
-    settings = SAFE if run.thinking != "simple" else {"gain": gain, "floor": 0.05}
+    safe = {"gain": SAFE_GAIN[run.training], "floor": 0.0}
+    settings = safe if run.thinking != "simple" else {"gain": gain, "floor": 0.05}
     like = "simple" if run.thinking == "resolving_with_prior" else run.thinking
-    content = results(Run(run.folder, "full", like), **settings)
+    content = results(Run(run.folder, "full", like), speed=SLOWER[run.training], **settings)
     content |= {"training": run.training, "thinking": run.thinking}
     content["timings"] = {way: content["timings"][way] for way in timings}
+    if run.training == "network":  # these count positions, not passes
+        a_pass = content["positions_per_level"]
+        content |= {"levels": [n * a_pass for n in content["levels"]], "positions_per_level": 1.0}
     rows, columns = len(content["seeds"]), len(content["levels"])
     content["positions_visited"] = [[10.0] * columns] * rows
     content["arithmetic"] = [[5000.0] * columns] * rows
@@ -73,6 +80,18 @@ def test_other_training_is_judged_with_the_frozen_tests_on_its_own_games(runs):
     assert set(answers["full"]["1"]["once"].evidence) >= {"leduc-5", "liars_dice-3"}
 
 
+def test_networks_are_judged_in_passes_like_the_other_kinds(runs):
+    """Counted in positions, every game would look equally big to the questions about trends."""
+    full, network = (
+        training_kinds.source_of(runs, name)("leduc", 8, "simple", "once")[0]
+        for name in ("full", "network")
+    )
+    assert network.positions_per_level == full.positions_per_level
+    assert network.levels == pytest.approx(full.levels)
+    trend = training_kinds.judge(WORLD, runs, "network")["2"]["once"].evidence
+    assert trend["leduc, change per tenfold bigger game"] is not None
+
+
 def test_the_training_report_covers_everything(runs):
     verdicts = {"all": training_kinds.judge(WORLD, runs, "full")}
     ends = training_kinds.reach(WORLD, runs)
@@ -85,6 +104,30 @@ def test_the_training_report_covers_everything(runs):
     found = training_kinds.numbers(WORLD, runs)
     text = "\n".join(training_kinds.report(verdicts, found, ends, work))
     assert "neural networks" in text and "Liar's Dice, 3 sides" in text
+    stops = [found[name]["leduc-3"]["once"]["simple"]["stop"] for name in ("full", "sampled")]
+    assert stops[0].centre < stops[1].centre  # sampled training needs more passes to get there
+
+
+def test_the_training_report_refuses_a_sentence_that_is_not_true(runs):
+    found, ends = training_kinds.numbers(WORLD, runs), training_kinds.reach(WORLD, runs)
+    training_kinds.check_words(found, ends)
+    with pytest.raises(ValueError, match="is not worth more"):
+        training_kinds.check_words({**found, "sampled": found["full"]}, ends)
+    with pytest.raises(ValueError, match="no longer ends at a higher loss"):
+        training_kinds.check_words(found, {**ends, "network": ends["full"]})
+
+
+def test_the_short_table_shows_ranges_limits_and_gaps():
+    def cell(centre, words):
+        return {"weak_worth": centre and Interval(centre, 0.9, 9.9), "words": {"weak_worth": words}}
+
+    cells = [cell(1.5, "1.50 (0.900 to 9.90)"), cell(2.5, "2.50 (0.900 to 9.90)")]
+    assert training_kinds.span(cells) == "1.50 to 2.50"
+    beats_all = cell(None, "over 31.0")
+    assert training_kinds.span([*cells, beats_all]) == "1.50 to over 31.0"
+    missing = cell(None, NEVER_THIS_STRONG)
+    assert training_kinds.span([*cells, missing]) == "1.50 to 2.50 (2 of 3 games)"
+    assert training_kinds.span([missing]) == NEVER_THIS_STRONG
 
 
 def test_the_side_questions_are_answered(runs):

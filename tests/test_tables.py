@@ -14,16 +14,20 @@ from overthink.measures import (
     planning_again,
     stop,
     stopping_level,
+    strong_ratio,
     weak_hands,
     weak_worth,
+    worth_or_limit_at,
 )
 from overthink.runs import Run, read_curves
 from overthink.tables import (
     ALWAYS_HELPED,
     HURT_FROM_THE_START,
     NEVER_PAYS,
+    NEVER_THIS_STRONG,
     NOT_REACHED,
     SHAKY,
+    STRONGER_FROM_THE_START,
     UNSURE,
     Group,
     best_stored_value,
@@ -37,7 +41,9 @@ from overthink.tables import (
     share_kept,
     show,
     show_hands,
+    show_ratio,
     show_stop,
+    show_worth,
     table,
 )
 from tests.made_up import PLAN, results
@@ -99,6 +105,23 @@ def test_a_bot_that_remembers_everything_pays_once():
     assert cheap.centre == pytest.approx(2 * dear.centre)
     never = group(gain=1.5)
     assert best_stored_value(lambda steps: steps)(never.typical) == 0.0
+
+
+def test_worth_off_the_training_curve_shows_the_limit():
+    assert show_worth(group()) == show(measure(group(), weak_worth(1024)))
+    beats_all = group(gain=1e-7, floor=0.0)  # better than the most training we ran
+    most = worth_or_limit_at(WEAK_SHARE, 1024)(beats_all.typical)
+    assert show_worth(beats_all) == f"over {number(most)}"
+    ruins = group(gain=50.0)  # worse than our least training
+    least = worth_or_limit_at(WEAK_SHARE, 1024)(ruins.typical)
+    assert show_worth(ruins) == f"under {number(least)}"
+
+
+def test_a_missing_bot_says_whether_it_came_too_late_or_too_early():
+    assert show_worth(group(speed=1e6)) == NEVER_THIS_STRONG
+    assert show_ratio(group(speed=1000.0)) == NEVER_THIS_STRONG
+    assert show_worth(group(speed=0.1)) == STRONGER_FROM_THE_START
+    assert show_ratio(group()) == show(measure(group(), strong_ratio(1024)))
 
 
 def test_missing_numbers_say_why():
