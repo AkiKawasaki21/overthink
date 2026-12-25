@@ -14,15 +14,12 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import numpy as np
-
-from overthink.betting import walk_down
 from overthink.intervals import typical
-from overthink.leduc import ROUND_TREE, Leduc, Strategy, make_leduc
+from overthink.leduc import Strategy, make_leduc
+from overthink.mixing import share_mixed
 from overthink.score import loss_per_hand
 from overthink.solver import average_strategy, start_training, train
 from overthink.thinking import think_every_move, think_simple_many
-from overthink.values import round_two_start_reach
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
 MAX_CORES = 4
@@ -40,26 +37,12 @@ SWAPS: dict[str, tuple[int, ...]] = {
     "all but the last decision": (1, 2, 3),
     "every decision": (1, 2, 3, 4, 5),
 }
-SURE = 0.02  # a choice made less often than this counts as never
 
 
 def swapped(once: Strategy, every: Strategy, nodes: tuple[int, ...]) -> Strategy:
     """The bot that thinks once, but plans again at these decisions."""
     pairs = enumerate(zip(once.round2, every.round2, strict=True))
     return once._replace(round2=tuple(b if i in nodes else a for i, (a, b) in pairs))
-
-
-def share_mixed(game: Leduc, bot: Strategy) -> float:
-    """How much of the bot's last-decision play is a real mix of folding and calling."""
-    mixed = total = 0.0
-    for node in LAST_DECISIONS:
-        player = ROUND_TREE[node].player
-        start = round_two_start_reach(game, walk_down(player, bot.round1, np.ones(game.ranks)))
-        reach = walk_down(player, bot.round2, start).nodes[node]
-        call = bot.round2[node][CALL]
-        mixed += float((reach * ((call > SURE) & (call < 1 - SURE))).sum())
-        total += float(reach.sum())
-    return mixed / total
 
 
 def run_deck(ranks: int) -> dict:
@@ -77,7 +60,10 @@ def run_deck(ranks: int) -> dict:
             name: [loss_per_hand(game, swapped(a, b, nodes)) / loss for a, b, loss in pairs]
             for name, nodes in SWAPS.items()
         },
-        "mixed": {name: [share_mixed(game, bot) for bot in made] for name, made in kinds.items()},
+        "mixed": {
+            name: [share_mixed(game, bot, LAST_DECISIONS) for bot in made]
+            for name, made in kinds.items()
+        },
     }
 
 

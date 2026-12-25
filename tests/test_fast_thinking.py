@@ -77,6 +77,18 @@ def test_every_kind_matches_the_plain_solver(family, size, kind, timing):
         assert found.positions_per_hand[0] == pytest.approx(plain.positions_per_hand(), rel=1e-9)
 
 
+@pytest.mark.parametrize("kind", ["resolving", "max_margin"])
+def test_a_tie_at_the_door_is_not_decided_by_rounding(kind):
+    """After very little training and thinking, a last plan can be even play for every hand that
+    matters. The opponent then wins exactly what it was promised."""
+    fast, game, root, matching = both_ways("leduc", 3)
+    bot = fast.train([3], random_start(fast, 1))[0]
+    plain = Thinking(root, matching.to_openspiel(bot), kind, True, 4, opening_is_over("leduc"))
+    found = fast.think(bot, kind, "every_move", [4])
+    assert largest_gap(plain.played, matching.to_openspiel(found.strategies[0])) < 1e-9
+    assert found.losses[0] == pytest.approx(openspiel_loss(game, root, plain.played), abs=1e-12)
+
+
 @pytest.mark.parametrize(("family", "size"), SMALL_GAMES)
 @pytest.mark.parametrize("timing", TIMINGS)
 @pytest.mark.parametrize("kind", ["resolving", "max_margin"])
@@ -128,6 +140,51 @@ def test_the_one_step_update_matches_brute_force(family, size, settings):
     for playouts, strategy, limit in ((1, 0, 1e-8), (2, 1, 2e-5), (None, 2, 1e-9)):
         expected = one_step(root, plain, *settings, largest, over, playouts)
         assert largest_gap(expected, matching.to_openspiel(found.strategies[strategy])) < limit
+
+
+def playout_positions(root, bot, played, over, playouts: int) -> float:
+    """Positions per hand if every legal move of every own later decision gets some playouts.
+
+    `bot` plays the hands out, and `played` is how the bot really plays now.
+    """
+
+    def length(spot, hidden: bool = False) -> float:
+        shares = spot.weights if spot.chance else bot.get(spot.key, [])
+        after = (
+            p * length(c, spot.both_choose) for p, c in zip(shares, spot.children, strict=True)
+        )
+        return (0 if hidden else 1) + sum(after)
+
+    places: dict[tuple, list[float]] = {}  # seat and what everyone saw -> weight, length, chance
+
+    def go(spot, weight: float, chance: float, later: bool) -> None:
+        later = later or over(spot)
+        if later and spot.is_choice:
+            place = places.setdefault((spot.player, spot.seen), [0.0, 0.0, 0.0])
+            place[0] += weight
+            place[1] += weight * sum(length(child, spot.both_choose) for child in spot.children)
+            place[2] += chance
+        for i, child in enumerate(spot.children):
+            before, now = (
+                spot.weights[i] if spot.chance else plan[spot.key][i] for plan in (bot, played)
+            )
+            go(child, weight * before, chance * now, later)
+
+    go(root, 1.0, 1.0, False)
+    seats = 2
+    return sum(c * playouts * total / w for w, total, c in places.values() if w > 0) / seats
+
+
+@pytest.mark.parametrize(("family", "size"), SMALL_GAMES)
+def test_the_one_step_update_is_charged_for_its_playouts(family, size):
+    fast, _, root, matching = both_ways(family, size)
+    bot = fast.train([7], random_start(fast, 8))[0]
+    found = fast.one_step(bot, [1, 64])
+    for place, playouts in enumerate((1, 64)):
+        played = matching.to_openspiel(found.strategies[place])
+        over = opening_is_over(family)
+        cost = playout_positions(root, matching.to_openspiel(bot), played, over, playouts)
+        assert found.positions_per_hand[place] == pytest.approx(cost, rel=1e-9)
 
 
 def test_many_playouts_come_close_to_exact_values():

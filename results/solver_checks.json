@@ -364,6 +364,20 @@
   "details": "3 bots, loss, chances to 1e-11 (simple, resolving)"
  },
  {
+  "game": "leduc-3",
+  "method": "python thinking once",
+  "difference": 1.3994361225400098e-13,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 3e-12 (simple, resolving, max margin, resolving with prior)"
+ },
+ {
+  "game": "leduc-3",
+  "method": "python thinking every move",
+  "difference": 5.662137425588298e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 4e-11 (simple, resolving, max margin, resolving with prior)"
+ },
+ {
   "game": "leduc-20",
   "method": "refuses while locked",
   "difference": 0.0,

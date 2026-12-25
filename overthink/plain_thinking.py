@@ -16,6 +16,7 @@ from overthink.plain_games import (
 LEAVE_OR_STAY = 2  # positions a safe plan adds for every pair of hands
 WALKS_PER_STEP = 2
 PRIOR_SHARE = PRIOR_FLOOR = 1e-3  # as in arXiv 2601.17131
+ROUNDING = 1e-12  # a smaller share of a value is rounding, not a difference
 
 
 class Entrance:
@@ -57,7 +58,15 @@ class Entrance:
         return dict(zip(possible, even(self.stay[h] for h in possible), strict=True))
 
     def learn(self, wins: Mapping) -> None:
-        """The guest saw what each hand wins by playing on."""
+        """The guest saw what each hand wins by playing on.
+
+        That can be exactly what it was promised, for example when the last plan was even play and
+        the new one begins with it. Such a tie must not be decided by rounding.
+        """
+        wins = {
+            h: self.promised[h] if math.isclose(win, self.promised[h], rel_tol=ROUNDING) else win
+            for h, win in wins.items()
+        }
         if self.kind == "max_margin":
             chances = self._pick()
             gains = {h: (wins[h] - self.promised[h]) / self.weight[h] for h in chances}

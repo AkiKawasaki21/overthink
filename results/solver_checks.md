@@ -2,7 +2,7 @@
 
 Made by `scripts/check_solver.py` for solver version `a47e4da07627`. Differences are in chips per hand, for costs a share of the cost. Python and the fast solver are compared on runs of up to 32 passes and 32 steps, because rounding errors grow in longer ones. There the last column also says how far any two chances are apart. For the safe kinds the number is the most they raise any bot's loss: below zero means they always lower it.
 
-**55 comparisons, all within their limits.**
+**57 comparisons, all within their limits.**
 
 | Second opinion | Game | Largest difference | Allowed | What was compared |
 |---|---|---|---|---|
@@ -49,12 +49,14 @@ Made by `scripts/check_solver.py` for solver version `a47e4da07627`. Differences
 | python thinking once | leduc-8 | 1.4e-14 | 1e-09 | 3 bots, loss, chances to 2e-12 (simple, resolving) |
 | python thinking once | leduc-5 | 1.5e-15 | 1e-09 | 3 bots, loss, chances to 9e-13 (simple, resolving) |
 | python thinking once | leduc-3 | 1.5e-13 | 1e-09 | 3 bots, loss, chances to 4e-12 (simple, resolving) |
+| python thinking once | leduc-3 | 1.4e-13 | 1e-09 | 3 bots, loss, chances to 3e-12 (simple, resolving, max margin, resolving with prior) |
 | python thinking every move | goofspiel-4 | 2.8e-10 | 1e-09 | 3 bots, loss, chances to 1e-08 (simple, resolving, max margin, resolving with prior) |
 | python thinking every move | liars_dice-3 | 1.1e-15 | 1e-09 | 3 bots, loss, chances to 2e-10 (simple, resolving, max margin, resolving with prior) |
 | python thinking every move | leduc-13 | 5.8e-14 | 1e-09 | 3 bots, loss, chances to 2e-07 (simple, resolving) |
 | python thinking every move | leduc-8 | 4.6e-14 | 1e-09 | 3 bots, loss, chances to 3e-10 (simple, resolving) |
 | python thinking every move | leduc-5 | 1.5e-15 | 1e-09 | 3 bots, loss, chances to 5e-12 (simple, resolving) |
 | python thinking every move | leduc-3 | 2.2e-13 | 1e-09 | 3 bots, loss, chances to 1e-11 (simple, resolving) |
+| python thinking every move | leduc-3 | 5.7e-15 | 1e-09 | 3 bots, loss, chances to 4e-11 (simple, resolving, max margin, resolving with prior) |
 | safe resolving | leduc-3 | -2.9e-05 | 1e-06 | 11 bots, both timings, 4,096 steps (+3.3e-04 after 1,024) |
 | safe resolving | liars_dice-3 | 3.1e-07 | 1e-06 | 11 bots, both timings, 1,024 steps |
 | safe resolving | goofspiel-4 | -2.8e-07 | 1e-06 | 11 bots, both timings, 65,536 steps (+4.0e-05 after 1,024) |

@@ -21,8 +21,8 @@ Once the opponent has acted, many plans tie for best against the hands the bot e
 
 | Bot | 3 ranks | 5 ranks | 8 ranks | 13 ranks |
 |---|---|---|---|---|
-| trained | 21% | 22% | 27% | 34% |
-| thinks once | 20% | 25% | 29% | 38% |
+| trained | 51% | 26% | 29% | 35% |
+| thinks once | 48% | 23% | 29% | 32% |
 | plans before every move | 0% | 0% | 0% | 0% |
 
 Folding and calling often tie there, and good play mixes them. A fresh plan just picks one side.

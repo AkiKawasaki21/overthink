@@ -74,6 +74,11 @@ def random_start(game: FastGame, seed: int) -> np.ndarray:
     return NUDGE * np.random.default_rng(seed).exponential(size=game.strategy_size)
 
 
+def largest(*values: float) -> float:
+    """The largest number. Unlike `max`, it never hides a value that is not a number."""
+    return float(np.max(values))
+
+
 def is_locked(family: str, size: int) -> bool:
     return size in PLAN["games"][family]["locked"]
 
@@ -90,7 +95,7 @@ def with_openspiel(family: str, size: int) -> list[Found]:
         abs(fast.loss(x) - openspiel_loss(game, root, matching.to_openspiel(x))) for x in strategies
     ]
     words = "random play" if len(gaps) == 1 else f"random play and {len(gaps) - 1} other bots"
-    return [Found(family, size, proof.OPENSPIEL, max(gaps), f"losses of {words}")]
+    return [Found(family, size, proof.OPENSPIEL, largest(*gaps), f"losses of {words}")]
 
 
 def perfect_play(ranks: int) -> tuple[float, np.ndarray]:
@@ -140,8 +145,8 @@ class Gaps:
         self.chances: dict[str, float] = {}
 
     def add(self, method: str, gap: float, chances: float = 0.0) -> None:
-        self.worst[method] = max(self.worst.get(method, 0.0), abs(float(gap)))
-        self.chances[method] = max(self.chances.get(method, 0.0), float(chances))
+        self.worst[method] = largest(self.worst.get(method, 0.0), abs(gap))
+        self.chances[method] = largest(self.chances.get(method, 0.0), chances)
 
     def found(self, family: str, size: int, kinds: Iterable[str]) -> list[Found]:
         names = ", ".join(kind.replace("_", " ") for kind in kinds)
@@ -189,26 +194,37 @@ def with_python_leduc(ranks: int) -> list[Found]:
 
 
 def with_plain_python(family: str, size: int) -> list[Found]:
-    """The plain solver, which knows the rules only from OpenSpiel."""
+    """The plain solver, which knows the rules only from OpenSpiel.
+
+    OpenSpiel tells the two suits in Leduc apart, so random starts, nudges and positions would not
+    mean the same there. The package's own Python checks those. Here both solvers get the same
+    trained bot, and only their thinking is compared.
+    """
+    suits = family == "leduc"
+    nudge = 0.0 if suits else NUDGE
     game = load_game(family, size)
     root, fast, gaps = first_spot(game, family), FastGame(family, size), Gaps()
     matching, over = Matching(fast, root), opening_is_over(family)
     for seed, (passes, steps) in enumerate(SHORT_RUNS, start=1):
         start = random_start(fast, seed)
         ours = fast.train([passes], start)[0]
-        bot = plain_train(root, passes, matching.to_openspiel(start))
-        apart = np.abs(matching.to_flat(bot) - _seen(matching, ours)).max()
-        gaps.add("python training", fast.loss(ours) - openspiel_loss(game, root, bot), apart)
+        bot = matching.to_openspiel(ours)
+        if not suits:
+            bot = plain_train(root, passes, matching.to_openspiel(start))
+            apart = np.abs(matching.to_flat(bot) - _seen(matching, ours)).max()
+            gaps.add("python training", fast.loss(ours) - openspiel_loss(game, root, bot), apart)
         for kind in KINDS:
             for timing in TIMINGS:
                 every_move = timing == "every_move"
-                plain = Thinking(root, bot, kind, every_move, steps, over, NUDGE)
-                found = fast.think(ours, kind, timing, [steps], NUDGE)
+                plain = Thinking(root, bot, kind, every_move, steps, over, nudge)
+                found = fast.think(ours, kind, timing, [steps], nudge)
                 loss = openspiel_loss(game, root, plain.played)
                 played = matching.to_flat(plain.played)
                 apart = np.abs(played - _seen(matching, found.strategies[0])).max()
                 gaps.add(python_method(timing), found.losses[0] - loss, apart)
-                gaps.add(proof.COST, found.positions_per_hand[0] / plain.positions_per_hand() - 1)
+                if not suits:
+                    cost = plain.positions_per_hand()
+                    gaps.add(proof.COST, found.positions_per_hand[0] / cost - 1)
     return gaps.found(family, size, KINDS)
 
 
@@ -219,10 +235,12 @@ def _seen(matching: Matching, flat: np.ndarray) -> np.ndarray:
 
 def most_it_rises(fast: FastGame, bots: np.ndarray, kind: str, steps: int) -> float:
     """The most that thinking for this many steps raises the loss of any bot."""
-    return max(
-        fast.think(bot, kind, timing, [steps]).losses[0] - fast.loss(bot)
-        for bot in bots
-        for timing in TIMINGS
+    return largest(
+        *(
+            fast.think(bot, kind, timing, [steps]).losses[0] - fast.loss(bot)
+            for bot in bots
+            for timing in TIMINGS
+        )
     )
 
 
@@ -290,6 +308,7 @@ def jobs() -> list[Job]:
             if family == "leduc"
             else (with_plain_python, (family, size))
         )
+    others.append((with_plain_python, ("leduc", 3)))  # not required, but it covers every kind
     return [*leduc, *others, *((refuses, game) for game in wanted[proof.REFUSES])]
 
 
