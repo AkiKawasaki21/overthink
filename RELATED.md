@@ -22,11 +22,12 @@ published:**
 Nobody has turned these into an exchange rate, counted the cost of thinking per hand,
 or found a rule that predicts a bigger game.
 
-**I also found nobody who measured thinking once per hand against thinking before every
-move.** The two closest papers each picked a different way: 2601.17131 scores thinking once,
-2608.30635 thinks at every decision. In our first tests this choice decides the answer
-(`results/pilot.md`). But we must not call the danger itself new: the makers of Pluribus knew
-about it in 2019 (see below).
+**The danger of planning again before every move is known too, and so is measuring it.**
+Sokota et al. (2023) call it the non-correspondence problem, and Šustr et al. (2021) measured
+it in two tiny games. Both are below. The two closest papers each picked one way of thinking:
+2601.17131 scores thinking once, 2608.30635 thinks at every decision. What I found nobody
+doing is **putting a price on it**: how much planning again costs, for simple and for safe
+thinking, across training levels and game sizes.
 
 "Simple" means the first kind in the brief. Papers call it unsafe, or Bayesian. "Safe"
 kinds promise a loss no worse than the trained bot's, if solved fully.
@@ -116,6 +117,19 @@ training level, not one.*
   human at Stratego. Its thinking helps, but plays far worse than no thinking when the
   pull towards the trained strategy is removed. This is backfiring at full scale.
 
+- **[Abstracting imperfect information away](https://arxiv.org/abs/2301.09159) (Sokota et al.,
+  ICML 2023)** explains why planning again fails, and calls it the non-correspondence problem.
+  Once a player has moved, the player who moves later can pick any best reply to what is
+  expected. Many replies tie, and some of them can be exploited as badly as possible. It lists
+  three ways out: give the opponent an opt-out value (the resolving gadget and max-margin),
+  follow one search to the end of the hand (ReBeL), or, their own idea, add a small preference
+  for mixed play so that only one answer is best. It shows the problem in a version of
+  rock-paper-scissors and in Kuhn poker.
+- **[Sound algorithms](https://arxiv.org/abs/2006.08740) (Šustr et al., 2021)** shows what goes
+  wrong when a bot plans each spot separately. In a tiny coin-matching game each single plan
+  was within about 0.001 of perfect. The bot stitched together from them still lost 0.17, even
+  after a million steps. They saw the same in Kuhn poker. Keeping every plan in line with one
+  overall strategy, as DeepStack does, avoids it.
 - **[Pluribus](https://www.science.org/doi/10.1126/science.aay2400) (Brown and Sandholm,
   2019)** beat professionals at six-player poker with simple thinking. Its supplement says
   that planning from the latest decision can go badly wrong. So Pluribus always planned from
@@ -157,7 +171,8 @@ Our break-even hands (see PLAN.md) follows the same idea for a game.
    the cost of every hand played.
 2. **The full grid**: training level, thinking budget, kind of thinking and game size,
    under one set of rules, scored exactly.
-3. **Once per hand against before every move**, side by side.
+3. **The price of planning again before every move**, for simple and for safe thinking, at
+   every training level and game size.
 4. **Where thinking starts to hurt**, and how that point moves as the game grows.
 5. **Three kinds of training** under the same test: full passes, sampled passes and small
    neural networks.
@@ -170,6 +185,7 @@ thinking, thinking budgets, blueprint strength, game size, and when a bot thinks
 listed the newest arXiv papers on this kind of thinking, up to November 2026. I checked who
 cites 2608.30635 (one paper, not relevant) and 2106.06068 (23 papers).
 
-The same check for 2601.17131 and the ICML 2023 paper failed twice, because the citation
-service limits how often I may ask. So a very recent follow-up could be missing. I will try
-again before the paper is written.
+The same check failed twice for 2601.17131 and the ICML 2023 paper, because the citation
+service limits how often I may ask. The author's second reviewer ran it instead. The only
+papers found citing 2601.17131 are 2608.30635 and 2611.25981, and both are above. No list was
+available for the ICML 2023 paper, so a follow-up to that one could still be missing.

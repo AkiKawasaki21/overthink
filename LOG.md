@@ -69,10 +69,11 @@ Everything tried, including what failed. Newest entries at the bottom.
   The quick test thinks once per hand. The question says "before each move". I checked with my
   own code, and the reviewer was right. Thinking once stops helping after 28, 57, 87 and 180
   passes (3, 5, 8, 13 ranks). Thinking before every move stops helping after 6 to 8 passes in
-  every deck. The plan now runs both ways everywhere (`scripts/pilot.py`).
-- Found the main cause (`scripts/pilot_why.py`). At the last fold-or-call decision a fresh
-  solve always picks the same side. The trained bots mix 21% to 33% of that play, the bot
-  that re-thinks every move mixes none of it.
+  every deck *(old timing, see "Changes at STOP 1")*. The plan now runs both ways everywhere
+  (`scripts/pilot.py`).
+- Found the main cause (`scripts/pilot_why.py`) *(wrong, see "Changes at STOP 1")*. At the last
+  fold-or-call decision a fresh solve always picks the same side. The trained bots mix 21% to
+  33% of that play, the bot that re-thinks every move mixes none of it.
 - The quick test is right, but it is one run. Ten random starts moved the 8-rank stopping
   point between 68 and 187 passes. Full training now gets 20 random starts and intervals.
 - My first check of re-thinking and the package gave slightly different answers (23.14 and
@@ -93,8 +94,61 @@ Everything tried, including what failed. Newest entries at the bottom.
   cases, but less often when the ratio hovers around 1. The plan says so.
 - Nearly wrote that real poker bots avoid the simple kind. Checked first: Pluribus used it, but
   always planned from the start of the betting round, because its makers knew the danger. So
-  the danger is not our discovery. Measuring it is.
+  the danger is not our discovery. Measuring it is *(also wrong, see "Changes at STOP 1")*.
 - Seconds are an even worse unit than I thought: the same script gave time ratios of 1.4, 1.1
   and 3.1 for the same work.
 - Split slow work into even jobs. The test that made 340 git commits now makes 2. The four
   biggest test files went from 91 to 14 seconds.
+
+### Changes at STOP 1
+
+- The author answered every decision and asked for changes before approving. Nothing was tagged
+  or frozen until they were in.
+- Rewrote every commit on `main` and `stage-1` to use GitHub's private email address. Files,
+  dates and messages are identical, and both branches were force-pushed once.
+- My tests ran thinking on 4 ranks, a size the plan scores. I never looked at the results. The
+  tests now use only 3, 5, 8 and 13 ranks, and one test checks that.
+- **Two things I had written were wrong.** The last fold-or-call decision is not the main cause
+  of the harm: keep the old plan there, and planning again at the other moves still loses 95 to
+  134 times as much as not thinking (256 passes, 512 steps, new timing). And neither the danger
+  nor measuring it is ours: Sokota et al. (2023) named it, and Šustr et al. (2021) measured it
+  in tiny games. Read both papers and fixed this everywhere.
+- Built the resolving gadget and measured safe thinking on the four known decks
+  (`scripts/pilot_safe.py`). Rule set before the run: a number agrees with the second reviewer
+  if its 95% interval reaches the reviewer's range. **32 of 40 agree, 8 do not.** Seven misses
+  are safe thinking before every move with weak bots, one is simple thinking with 13 ranks.
+- Looked for the cause by trying other timings (throwaway script, same decks and starts). In
+  this repo the second player also plans at the start of the round, before the first player
+  has acted. If it makes its first plan only when it has to act, all 24 numbers I rechecked
+  reach the reviewer's ranges (16 safe, 8 simple). Not rechecked with that timing: where safe
+  thinking before every move starts to raise the loss.
+- Also tried keeping only the trained bot's promises at every new plan. That is not safe: strong
+  bots then lose 1.4 to 8.5 times as much as when thinking once (3, 5 and 8 ranks).
+- DeepStack plans only when it has to act (arXiv 1701.01724). The plan did not say which timing
+  we use. That is the author's choice, so I stopped and asked.
+- **The author chose waiting, for simple and safe thinking and in every game.** The second
+  reviewer had used waiting for the safe kind only, and has now run both kinds both ways. Its
+  numbers agree with ours for both timings. Every "every move" number above this line is from
+  the old timing.
+- Changed the code and the costs, and ran all four pilots again. "Once" gave exactly the same
+  numbers as before, as it should. **39 of 40 safe-pilot numbers now agree with the second
+  reviewer's.** The last one (simple thinking, strong bots, 13 ranks) is 186 (167 to 206) here
+  and at most 164 there. The reviewer gave no interval for this timing. For the other timing its
+  interval was about 13% wide on each side, and that much would close the gap.
+- Planning again everywhere, with 256 passes and 512 steps, loses 172 to 323 times as much as
+  not thinking. Keeping the old plan at the last fold-or-call decision still loses 95 to 134
+  times as much (`results/pilot_why.md`). The second reviewer got 167 to 358 and 88 to 131.
+- Asked for a review of the judging code before freezing it. The pass marks were right. It
+  found gaps in the proof, all fixed with tests:
+  - If thinking beats all our training, its worth has a provable lower limit. The code threw
+    small limits away without the plan saying so. Now a limit counts if it proves a yes, and
+    otherwise the answer is "not reached".
+  - A tiny game trained to perfect play could round to a loss of 0 and be called impossible.
+  - One line could stand for several solver checks. Training, thinking once, thinking every
+    move, resolving and max-margin must now each be checked.
+  - The lock accepted a prediction that was only on another local branch, not on GitHub.
+  - Results files of one game could disagree about what random play loses, which decides which
+    bots count as weak or strong.
+  - No test pinned the pass marks. I added tests and then moved every mark by 2% in a copy of
+    the code to see if they notice. My first version missed five things, such as whether a trend
+    must show in both games. Now all 32 changes tried make a test fail.

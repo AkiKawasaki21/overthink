@@ -1,26 +1,26 @@
 # Decisions
 
-Each real choice, my pick, and a space for your answer. I carry on with my pick until you
-write something. Numbers 1 to 5 matter most.
+Each real choice, my pick, and your answer. You answered them all at STOP 1, on
+2026-12-25. For new choices I carry on with my pick until you write something.
 
 ## 1. When does the bot think?
 
 - **The issue:** your question says "before each move". Your quick test thinks once per hand,
   when round two begins. These give very different answers. With 8 ranks, thinking once helps
-  until about 87 passes of training. Thinking before every move helps until about 7.
+  until about 87 passes of training. Thinking before every move helps until about 6.
 - **Options:** (a) once, as in the quick test; (b) before every move, as in the question;
   (c) both, and answer every test twice.
-- **My pick:** (c). It costs more computing. But the makers of the poker bot Pluribus warned
-  about this in 2019, I found nobody who has measured it, and a paper that reports only one
-  would mislead.
-- **Your answer:**
+- **My pick:** (c). It costs more computing. But earlier papers explain why planning again is
+  risky (see RELATED.md), and a paper that reports only one way would mislead.
+- **Your answer:** (c), and score the safe kind too. That is now tests 7 to 9 in PLAN.md.
+  Decision 13 settles what "every move" means for the player who acts second.
 
 ## 2. The unit for training and thinking
 
 - **Options:** positions visited; passes and steps; arithmetic operations; seconds.
 - **My pick:** positions visited. It means the same thing for training and thinking and
   does not depend on the computer. For neural networks I also report arithmetic.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 3. Comparing a one-time cost with a cost paid every hand
 
@@ -29,7 +29,7 @@ write something. Numbers 1 to 5 matter most.
 - **My pick:** break-even hands, always next to "worth X times the training". I also always
   report the case where the bot remembers everything, because it is the strongest argument
   against us in tiny games.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 4. What we can claim as new
 
@@ -40,14 +40,15 @@ write something. Numbers 1 to 5 matter most.
   tested on a bigger game; (c) lead with "once or every move decides the answer".
 - **My pick:** (b), with (c) as the second main point. The backfire stays in, credited to
   earlier work. Our new part is where it starts and how that moves.
-- **Your answer:**
+- **Your answer:** (b). Drop (c) as worded: once or every move only decides the answer for simple
+  thinking.
 
 ## 5. Which games stay locked until the end
 
 - **Options:** only Leduc with 20 ranks; the biggest size of all three games.
 - **My pick:** all three (20 ranks, 6 sides, 5 cards). Leduc with 20 ranks is the main test,
   because it is the only game with enough smaller sizes to fit a rule.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 6. Which thinking budget the main results use
 
@@ -55,7 +56,7 @@ write something. Numbers 1 to 5 matter most.
   fixed 1,024 steps.
 - **My pick:** a fixed 1,024. Nobody at the table can look up which budget would have been
   best. The hindsight version is still reported, as an upper limit.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 7. How many random starts for full training
 
@@ -63,7 +64,7 @@ write something. Numbers 1 to 5 matter most.
   answers. With 8 ranks the stopping point ranges from 68 to 187 passes.
 - **Options:** one run, as in the quick test; 20 random starts with 95% intervals.
 - **My pick:** 20 random starts. The quick test's start is still run and reported.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 8. A fifth kind of thinking
 
@@ -72,19 +73,19 @@ write something. Numbers 1 to 5 matter most.
 - **Options:** keep to your four kinds; add this one.
 - **My pick:** add it, reported but not part of any pass mark. Reviewers will ask, and it
   costs little.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 9. C++ or Rust for the fast solver
 
 - **My pick:** C++. The compiler is already on your Mac. Rust would need installing.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 10. Which Goofspiel
 
 - **Options:** prizes in a fixed or shuffled order; scored by points or by who wins.
 - **My pick:** hidden bids, prizes from high to low, scored by who wins. The two closest
   papers use hidden bids and falling prizes, and OpenSpiel has this version.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 11. Your email address in the commits
 
@@ -92,10 +93,23 @@ write something. Numbers 1 to 5 matter most.
   now. If you ever make it public, that address will be visible in its history.
 - **Options:** leave it; use GitHub's private address from now on.
 - **My pick:** leave it, since it is your own setting. Best decided before going public.
-- **Your answer:**
+- **Your answer:** use GitHub's private address. Done on 2026-12-25, before any tag: every commit on
+  `main` and `stage-1` now uses it, with its files, dates and message unchanged.
 
 ## 12. Branches
 
 - **My pick:** each stage gets its own branch, and `main` only gets work you have approved.
   Stage 1 is on `stage-1`.
-- **Your answer:**
+- **Your answer:** your pick.
+
+## 13. Does the second player plan while it waits?
+
+- **The issue:** the plan did not say. This repo's code also planned at the start of the
+  round, before the first player had acted. The second reviewer's safe numbers did not match
+  ours until we found this.
+- **Options:** (a) wait, and plan only right before its own decisions; (b) also plan at the
+  start of the round.
+- **My pick:** (a). It matches "before each move" and DeepStack, and costs one plan less.
+  With safe thinking (b) scores better, and PLAN.md says so.
+- **Your answer:** (a), for both simple and safe thinking, in every game. "Once" does not
+  change.
