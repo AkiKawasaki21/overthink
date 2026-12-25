@@ -15,7 +15,9 @@
       "bluffs_itself": 0.0688564224834672,
       "bluffed": 0.0,
       "traps_itself": 0.004375814911943886,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32708997954094343,
+      "folds_thinking": 0.34258526004093276
      },
      {
       "thinks": 11.15173304849187,
@@ -24,7 +26,9 @@
       "bluffs_itself": 0.0812217986948861,
       "bluffed": 0.0,
       "traps_itself": 0.006321857590221306,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31731773456489315,
+      "folds_thinking": 0.3230998654698998
      },
      {
       "thinks": 2.087335468191188,
@@ -33,7 +37,9 @@
       "bluffs_itself": 0.08495393626798094,
       "bluffed": 0.0,
       "traps_itself": 0.0040035388748159775,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32689831420459686,
+      "folds_thinking": 0.32702904199210453
      },
      {
       "thinks": 2.6140598280878544,
@@ -42,7 +48,9 @@
       "bluffs_itself": 0.0754013150687274,
       "bluffed": 0.0,
       "traps_itself": 0.0026059381609585867,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3253318931537701,
+      "folds_thinking": 0.32624266444118255
      },
      {
       "thinks": 7.505423524291682,
@@ -51,7 +59,9 @@
       "bluffs_itself": 0.06789251198237294,
       "bluffed": 0.0,
       "traps_itself": 0.005088790232145061,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3252172562947346,
+      "folds_thinking": 0.34192297783599745
      },
      {
       "thinks": 2.6762080411597062,
@@ -60,7 +70,9 @@
       "bluffs_itself": 0.08369294060251285,
       "bluffed": 0.0,
       "traps_itself": 0.0036876723193079906,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3115106827787273,
+      "folds_thinking": 0.3230404857878564
      },
      {
       "thinks": 7.681138661170076,
@@ -69,7 +81,9 @@
       "bluffs_itself": 0.08654590591661082,
       "bluffed": 0.0,
       "traps_itself": 0.002906347139033259,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3253444294272027,
+      "folds_thinking": 0.32731258930014057
      },
      {
       "thinks": 8.327912612336753,
@@ -78,7 +92,9 @@
       "bluffs_itself": 0.07033855900822193,
       "bluffed": 0.0,
       "traps_itself": 0.005875457977363393,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32901317768455923,
+      "folds_thinking": 0.3406806697114635
      },
      {
       "thinks": 1.9999477589052097,
@@ -87,7 +103,9 @@
       "bluffs_itself": 0.08032003457651778,
       "bluffed": 0.0,
       "traps_itself": 0.003043267185200222,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32359416924782264,
+      "folds_thinking": 0.3255954991080081
      },
      {
       "thinks": 6.312416438334372,
@@ -96,7 +114,9 @@
       "bluffs_itself": 0.07873462798968729,
       "bluffed": 0.0,
       "traps_itself": 0.004672005657126066,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3199475370917552,
+      "folds_thinking": 0.3277714500457984
      },
      {
       "thinks": 6.589261253295774,
@@ -105,7 +125,9 @@
       "bluffs_itself": 0.07336503301206519,
       "bluffed": 0.0,
       "traps_itself": 0.0014316355290431037,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.335717015977867,
+      "folds_thinking": 0.33062024072515744
      },
      {
       "thinks": 1.6686636590271573,
@@ -114,7 +136,9 @@
       "bluffs_itself": 0.08646986752894084,
       "bluffed": 0.0,
       "traps_itself": 0.006875382874468617,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31493531374172595,
+      "folds_thinking": 0.3239310005443861
      },
      {
       "thinks": 1.4855249060885223,
@@ -123,7 +147,9 @@
       "bluffs_itself": 0.07490874258994842,
       "bluffed": 0.0,
       "traps_itself": 0.002836958499817786,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33086580678722477,
+      "folds_thinking": 0.33010754129198444
      },
      {
       "thinks": 1.9949993316697225,
@@ -132,7 +158,9 @@
       "bluffs_itself": 0.08883259568859173,
       "bluffed": 0.0,
       "traps_itself": 0.00919312069943187,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33496468773129356,
+      "folds_thinking": 0.33032572519782344
      },
      {
       "thinks": 5.55246209769155,
@@ -141,7 +169,9 @@
       "bluffs_itself": 0.07837945519842054,
       "bluffed": 0.0,
       "traps_itself": 0.01192534196520217,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33363400878028965,
+      "folds_thinking": 0.32888573073858224
      },
      {
       "thinks": 1.4059941102785447,
@@ -150,7 +180,9 @@
       "bluffs_itself": 0.08645123383868351,
       "bluffed": 0.0,
       "traps_itself": 0.0030495444002393824,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3209455850625998,
+      "folds_thinking": 0.32450905184981593
      },
      {
       "thinks": 2.233693073235356,
@@ -159,7 +191,9 @@
       "bluffs_itself": 0.07095616118973239,
       "bluffed": 0.0,
       "traps_itself": 0.002376280960816783,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3288930215861916,
+      "folds_thinking": 0.3280602837809687
      },
      {
       "thinks": 4.7729642527244405,
@@ -168,7 +202,9 @@
       "bluffs_itself": 0.07556149915581314,
       "bluffed": 0.0,
       "traps_itself": 0.0027374174112324177,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3323436863471111,
+      "folds_thinking": 0.32770181330748094
      },
      {
       "thinks": 2.5963168402619714,
@@ -177,7 +213,9 @@
       "bluffs_itself": 0.08011848292985459,
       "bluffed": 0.0,
       "traps_itself": 0.0034688814701603126,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32276799260353656,
+      "folds_thinking": 0.3267515906737781
      },
      {
       "thinks": 6.02190221689752,
@@ -186,7 +224,9 @@
       "bluffs_itself": 0.07161178126274831,
       "bluffed": 0.0,
       "traps_itself": 0.002723999023683994,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32380182064987156,
+      "folds_thinking": 0.32703337184260944
      }
     ],
     "strong": [
@@ -197,7 +237,9 @@
       "bluffs_itself": 0.07649898480996074,
       "bluffed": 0.0,
       "traps_itself": 0.0018769265749607508,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3279809229959584,
+      "folds_thinking": 0.3273797555938706
      },
      {
       "thinks": 61.13494868086552,
@@ -206,7 +248,9 @@
       "bluffs_itself": 0.07358835136868987,
       "bluffed": 0.0,
       "traps_itself": 0.00039819492613731613,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33081270127172946,
+      "folds_thinking": 0.32720879868323643
      },
      {
       "thinks": 36.26196105506147,
@@ -215,7 +259,9 @@
       "bluffs_itself": 0.07336577712201264,
       "bluffed": 0.0,
       "traps_itself": 0.0002521709551020454,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3328246114640236,
+      "folds_thinking": 0.33120344747241615
      },
      {
       "thinks": 22.612082153858207,
@@ -224,7 +270,9 @@
       "bluffs_itself": 0.07425672702912613,
       "bluffed": 0.0,
       "traps_itself": 0.0001641402607876512,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.328525627223238,
+      "folds_thinking": 0.32712414416809976
      },
      {
       "thinks": 64.12449786837638,
@@ -233,7 +281,9 @@
       "bluffs_itself": 0.07389752586617941,
       "bluffed": 0.0,
       "traps_itself": 0.0003217827300085572,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.32549547152244174,
+      "folds_thinking": 0.32699189926795535
      },
      {
       "thinks": 16.35467369411564,
@@ -242,7 +292,9 @@
       "bluffs_itself": 0.07377686837151516,
       "bluffed": 0.0,
       "traps_itself": 0.00036610846147070597,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3275637571374113,
+      "folds_thinking": 0.32689487031149134
      },
      {
       "thinks": 51.65670310271661,
@@ -251,7 +303,9 @@
       "bluffs_itself": 0.07571951546272138,
       "bluffed": 0.0,
       "traps_itself": 0.00034600969148268414,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32668240940176374,
+      "folds_thinking": 0.3271212710819363
      },
      {
       "thinks": 82.66927932133432,
@@ -260,7 +314,9 @@
       "bluffs_itself": 0.07241772422105638,
       "bluffed": 0.0,
       "traps_itself": 0.0003760144138589848,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3302424404814838,
+      "folds_thinking": 0.33514588252941635
      },
      {
       "thinks": 12.324877376118154,
@@ -269,7 +325,9 @@
       "bluffs_itself": 0.0739191554725918,
       "bluffed": 0.0,
       "traps_itself": 0.00019168630971715684,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33026147913034026,
+      "folds_thinking": 0.32743203488033545
      },
      {
       "thinks": 7.180477910495888,
@@ -278,7 +336,9 @@
       "bluffs_itself": 0.07501837983479809,
       "bluffed": 0.0,
       "traps_itself": 0.00047011346594319476,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3361089181002443,
+      "folds_thinking": 0.32913128533647584
      },
      {
       "thinks": 14.786133747754374,
@@ -287,7 +347,9 @@
       "bluffs_itself": 0.07348136426031768,
       "bluffed": 0.0,
       "traps_itself": 0.00042297773981986303,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3302019447143326,
+      "folds_thinking": 0.3280336467250423
      },
      {
       "thinks": 29.45416232388854,
@@ -296,7 +358,9 @@
       "bluffs_itself": 0.0739460593233592,
       "bluffed": 0.0,
       "traps_itself": 0.0004330598304048414,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32939555523445896,
+      "folds_thinking": 0.32759742211139464
      },
      {
       "thinks": 10.897021362606619,
@@ -305,7 +369,9 @@
       "bluffs_itself": 0.07772188667683522,
       "bluffed": 0.0,
       "traps_itself": 0.0008031938736397355,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.326877985190478,
+      "folds_thinking": 0.328395816786411
      },
      {
       "thinks": 26.776321421162994,
@@ -314,7 +380,9 @@
       "bluffs_itself": 0.07489823906467298,
       "bluffed": 0.0,
       "traps_itself": 0.0007764901576995898,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32736586040330345,
+      "folds_thinking": 0.3274551929084353
      },
      {
       "thinks": 28.09849976673378,
@@ -323,7 +391,9 @@
       "bluffs_itself": 0.0729818192385985,
       "bluffed": 0.0,
       "traps_itself": 0.00075114166923676,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3338188948906697,
+      "folds_thinking": 0.32893597842456873
      },
      {
       "thinks": 19.228801349222056,
@@ -332,7 +402,9 @@
       "bluffs_itself": 0.07304365783673279,
       "bluffed": 0.0,
       "traps_itself": 0.00019208169274235074,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.33496876512890644,
+      "folds_thinking": 0.32872883926763835
      },
      {
       "thinks": 10.072523340490193,
@@ -341,7 +413,9 @@
       "bluffs_itself": 0.07119766218863575,
       "bluffed": 0.0,
       "traps_itself": 0.00014967483973975842,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33225896232859625,
+      "folds_thinking": 0.3393183600019828
      },
      {
       "thinks": 43.67499121776732,
@@ -350,7 +424,9 @@
       "bluffs_itself": 0.07259499155671284,
       "bluffed": 0.0,
       "traps_itself": 0.0001724217460321718,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3323745670181981,
+      "folds_thinking": 0.3391603099578985
      },
      {
       "thinks": 19.526273671822942,
@@ -359,7 +435,9 @@
       "bluffs_itself": 0.07357418895123971,
       "bluffed": 0.0,
       "traps_itself": 0.00022611587055196936,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32792764048940043,
+      "folds_thinking": 0.3283663828043442
      },
      {
       "thinks": 94.25939852044142,
@@ -368,7 +446,9 @@
       "bluffs_itself": 0.07264031338172117,
       "bluffed": 0.0,
       "traps_itself": 0.0001715765618813944,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3300669118137632,
+      "folds_thinking": 0.3275965040749407
      }
     ]
    }
@@ -388,7 +468,9 @@
       "bluffs_itself": 0.1543640376881009,
       "bluffed": 0.0,
       "traps_itself": 0.0008973835433084366,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2868728810426156,
+      "folds_thinking": 0.2900712255229525
      },
      {
       "thinks": 1.0425157747581744,
@@ -397,7 +479,9 @@
       "bluffs_itself": 0.1494045472515169,
       "bluffed": 0.0,
       "traps_itself": 0.004150976752250934,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2820867390091861,
+      "folds_thinking": 0.2906004630724178
      },
      {
       "thinks": 2.904996664804835,
@@ -406,7 +490,9 @@
       "bluffs_itself": 0.18085534074063633,
       "bluffed": 0.0,
       "traps_itself": 0.0008435916221517213,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2932559496419099,
+      "folds_thinking": 0.29009397307801515
      },
      {
       "thinks": 1.5530759686449673,
@@ -415,7 +501,9 @@
       "bluffs_itself": 0.14958176047629698,
       "bluffed": 1.0,
       "traps_itself": 0.0032014873873194858,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2855345848407737,
+      "folds_thinking": 0.2902940998323635
      },
      {
       "thinks": 1.94088194223114,
@@ -424,7 +512,9 @@
       "bluffs_itself": 0.16758683783128117,
       "bluffed": 0.0,
       "traps_itself": 0.0022574892476754293,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2863358190879626,
+      "folds_thinking": 0.28988388619390465
      },
      {
       "thinks": 1.7333051654131229,
@@ -433,7 +523,9 @@
       "bluffs_itself": 0.1693992460859405,
       "bluffed": 0.0,
       "traps_itself": 0.000543871564032572,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.290774831708456,
+      "folds_thinking": 0.29012656887538657
      },
      {
       "thinks": 2.0365372446268455,
@@ -442,7 +534,9 @@
       "bluffs_itself": 0.17948863612440583,
       "bluffed": 0.0,
       "traps_itself": 0.00030895159735270893,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2938109567122784,
+      "folds_thinking": 0.290215225698151
      },
      {
       "thinks": 2.5057230790240537,
@@ -451,7 +545,9 @@
       "bluffs_itself": 0.15504051981368347,
       "bluffed": 0.0,
       "traps_itself": 0.0012436104639062379,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2947642224979388,
+      "folds_thinking": 0.29012387595156913
      },
      {
       "thinks": 2.0429902155159474,
@@ -460,7 +556,9 @@
       "bluffs_itself": 0.1490408597452854,
       "bluffed": 0.0,
       "traps_itself": 0.0009216905556124642,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.28575325565634496,
+      "folds_thinking": 0.29050423473644255
      },
      {
       "thinks": 2.879420531767616,
@@ -469,7 +567,9 @@
       "bluffs_itself": 0.16065552045649104,
       "bluffed": 0.0,
       "traps_itself": 0.003216758508424209,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29083865760969096,
+      "folds_thinking": 0.2900720464561401
      },
      {
       "thinks": 2.1080140734866166,
@@ -478,7 +578,9 @@
       "bluffs_itself": 0.1626699150190836,
       "bluffed": 0.0,
       "traps_itself": 0.0013127759029276987,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.28697013445131087,
+      "folds_thinking": 0.2902547155380287
      },
      {
       "thinks": 0.880585013735347,
@@ -487,7 +589,9 @@
       "bluffs_itself": 0.17114019083910834,
       "bluffed": 1.0,
       "traps_itself": 0.0010670210242356903,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29671491183641957,
+      "folds_thinking": 0.2902214580485336
      },
      {
       "thinks": 2.9863358603273547,
@@ -496,7 +600,9 @@
       "bluffs_itself": 0.16971449787352644,
       "bluffed": 0.0,
       "traps_itself": 0.002665359682194501,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2932644196961326,
+      "folds_thinking": 0.2901923470650214
      },
      {
       "thinks": 2.2040675534911407,
@@ -505,7 +611,9 @@
       "bluffs_itself": 0.17239767692651692,
       "bluffed": 0.0,
       "traps_itself": 0.0008728281600873993,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2871996815493991,
+      "folds_thinking": 0.28997246560734535
      },
      {
       "thinks": 2.0189335168252343,
@@ -514,7 +622,9 @@
       "bluffs_itself": 0.15928269973567932,
       "bluffed": 0.0,
       "traps_itself": 0.0009685811565141665,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.28634244317345026,
+      "folds_thinking": 0.2899513534912771
      },
      {
       "thinks": 3.1873982786893,
@@ -523,7 +633,9 @@
       "bluffs_itself": 0.1673100597268267,
       "bluffed": 0.0,
       "traps_itself": 0.000636614420937532,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.28410803836589954,
+      "folds_thinking": 0.2898653613891802
      },
      {
       "thinks": 2.9713772062249655,
@@ -532,7 +644,9 @@
       "bluffs_itself": 0.16134067594977333,
       "bluffed": 0.0,
       "traps_itself": 0.001708456565354093,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2926285782024774,
+      "folds_thinking": 0.2899787894574957
      },
      {
       "thinks": 3.288182908856408,
@@ -541,7 +655,9 @@
       "bluffs_itself": 0.17160916581755323,
       "bluffed": 0.0,
       "traps_itself": 0.0009157844289124781,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2902762656390854,
+      "folds_thinking": 0.28985818043167644
      },
      {
       "thinks": 3.524657913660645,
@@ -550,7 +666,9 @@
       "bluffs_itself": 0.17552533655522354,
       "bluffed": 0.0,
       "traps_itself": 0.0014491541153603673,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2940868830641318,
+      "folds_thinking": 0.29008303517109785
      },
      {
       "thinks": 3.3510158426597147,
@@ -559,7 +677,9 @@
       "bluffs_itself": 0.15013152913837327,
       "bluffed": 0.0,
       "traps_itself": 0.002099662228582647,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29207211479951134,
+      "folds_thinking": 0.2902844535354982
      }
     ],
     "strong": [
@@ -570,7 +690,9 @@
       "bluffs_itself": 0.17220000632566357,
       "bluffed": 1.0,
       "traps_itself": 5.6523508896700225e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29682577287196377,
+      "folds_thinking": 0.2894798967400488
      },
      {
       "thinks": 9.280446776814664,
@@ -579,7 +701,9 @@
       "bluffs_itself": 0.1746564565539719,
       "bluffed": 1.0,
       "traps_itself": 0.0002614576266028186,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29859737967683436,
+      "folds_thinking": 0.28965712791472964
      },
      {
       "thinks": 27.38374064735229,
@@ -588,7 +712,9 @@
       "bluffs_itself": 0.1764713785124236,
       "bluffed": 0.0,
       "traps_itself": 5.313531646020581e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2992817916082729,
+      "folds_thinking": 0.2893402305747997
      },
      {
       "thinks": 24.27963512460146,
@@ -597,7 +723,9 @@
       "bluffs_itself": 0.1731465041832055,
       "bluffed": 1.0,
       "traps_itself": 0.00020165212764285074,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29856968879656004,
+      "folds_thinking": 0.28931903101054934
      },
      {
       "thinks": 15.047328420835264,
@@ -606,7 +734,9 @@
       "bluffs_itself": 0.17523330411660942,
       "bluffed": 1.0,
       "traps_itself": 0.00014219250456137442,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2955693400862616,
+      "folds_thinking": 0.28926368768401395
      },
      {
       "thinks": 6.2724959399237,
@@ -615,7 +745,9 @@
       "bluffs_itself": 0.17355949496747017,
       "bluffed": 1.0,
       "traps_itself": 3.425684526698668e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29623966533330054,
+      "folds_thinking": 0.2893277844228471
      },
      {
       "thinks": 23.007821539458014,
@@ -624,7 +756,9 @@
       "bluffs_itself": 0.1744256306781499,
       "bluffed": 1.0,
       "traps_itself": 1.9459938274813487e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2992601342443642,
+      "folds_thinking": 0.28939013707719824
      },
      {
       "thinks": 11.028541702165858,
@@ -633,7 +767,9 @@
       "bluffs_itself": 0.17221481856942794,
       "bluffed": 1.0,
       "traps_itself": 7.833130844084744e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29942666226782183,
+      "folds_thinking": 0.289291070414592
      },
      {
       "thinks": 18.436712242745674,
@@ -642,7 +778,9 @@
       "bluffs_itself": 0.17286773741516012,
       "bluffed": 0.0,
       "traps_itself": 5.80545349963695e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.298357781284991,
+      "folds_thinking": 0.2894053555342445
      },
      {
       "thinks": 21.151638080376564,
@@ -651,7 +789,9 @@
       "bluffs_itself": 0.17279719554033438,
       "bluffed": 0.0,
       "traps_itself": 0.0002026140099462002,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2993952199186725,
+      "folds_thinking": 0.289429401861734
      },
      {
       "thinks": 7.534325202724237,
@@ -660,7 +800,9 @@
       "bluffs_itself": 0.17373468556139127,
       "bluffed": 1.0,
       "traps_itself": 8.268783284674464e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2984385667217093,
+      "folds_thinking": 0.2894145808253702
      },
      {
       "thinks": 19.157930119558213,
@@ -669,7 +811,9 @@
       "bluffs_itself": 0.17429171416628364,
       "bluffed": 1.0,
       "traps_itself": 6.720846711094932e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2992025423358973,
+      "folds_thinking": 0.28958990078602365
      },
      {
       "thinks": 11.707516842451952,
@@ -678,7 +822,9 @@
       "bluffs_itself": 0.1743603648436837,
       "bluffed": 1.0,
       "traps_itself": 0.00016788304491744584,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29921010087255107,
+      "folds_thinking": 0.289329148140743
      },
      {
       "thinks": 17.413284526547564,
@@ -687,7 +833,9 @@
       "bluffs_itself": 0.17236142666186724,
       "bluffed": 1.0,
       "traps_itself": 5.497683865485567e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2969344941587824,
+      "folds_thinking": 0.289253736529312
      },
      {
       "thinks": 8.936410040384683,
@@ -696,7 +844,9 @@
       "bluffs_itself": 0.1727288091486653,
       "bluffed": 1.0,
       "traps_itself": 6.1008033884333866e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29672512948491503,
+      "folds_thinking": 0.28942242202368745
      },
      {
       "thinks": 17.150055314314727,
@@ -705,7 +855,9 @@
       "bluffs_itself": 0.17614176860497052,
       "bluffed": 1.0,
       "traps_itself": 4.009844079931208e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2982847037114436,
+      "folds_thinking": 0.28932675792960605
      },
      {
       "thinks": 21.994567545616878,
@@ -714,7 +866,9 @@
       "bluffs_itself": 0.1726527097493372,
       "bluffed": 0.0,
       "traps_itself": 0.00010761057586970587,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29939757467382855,
+      "folds_thinking": 0.2893484486621297
      },
      {
       "thinks": 6.10645273701083,
@@ -723,7 +877,9 @@
       "bluffs_itself": 0.1743893174006226,
       "bluffed": 1.0,
       "traps_itself": 5.768252571721452e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.29916529476352804,
+      "folds_thinking": 0.28930694347800834
      },
      {
       "thinks": 28.128347739190435,
@@ -732,7 +888,9 @@
       "bluffs_itself": 0.17857659410070648,
       "bluffed": 1.0,
       "traps_itself": 9.127788908438677e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2994585849878016,
+      "folds_thinking": 0.2893600208034498
      },
      {
       "thinks": 30.83857242282142,
@@ -741,7 +899,9 @@
       "bluffs_itself": 0.17181509587145496,
       "bluffed": 0.0,
       "traps_itself": 0.00013225145206007582,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.2995593540573861,
+      "folds_thinking": 0.28932585113619175
      }
     ]
    }
@@ -761,7 +921,9 @@
       "bluffs_itself": 0.03216597734664982,
       "bluffed": 0.0,
       "traps_itself": 0.0019561685912674594,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3098566387849648,
+      "folds_thinking": 0.3119223269326643
      },
      {
       "thinks": 1.6615714483241397,
@@ -770,7 +932,9 @@
       "bluffs_itself": 0.02651746117701401,
       "bluffed": 0.0,
       "traps_itself": 0.0008010314081896532,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3167569868374207,
+      "folds_thinking": 0.30875908057535684
      },
      {
       "thinks": 1.9330294928062415,
@@ -779,7 +943,9 @@
       "bluffs_itself": 0.030063680448480682,
       "bluffed": 0.0,
       "traps_itself": 0.0013441529102128202,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3184025645947025,
+      "folds_thinking": 0.3160334488167088
      },
      {
       "thinks": 1.8124050301572898,
@@ -788,7 +954,9 @@
       "bluffs_itself": 0.07278434073146603,
       "bluffed": 0.0,
       "traps_itself": 0.0020340249264771864,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3102246728787365,
+      "folds_thinking": 0.31561735091322984
      },
      {
       "thinks": 2.19856241363801,
@@ -797,7 +965,9 @@
       "bluffs_itself": 0.03991486846838694,
       "bluffed": 0.0,
       "traps_itself": 0.0012342790716079683,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3092352328619471,
+      "folds_thinking": 0.3091153067845247
      },
      {
       "thinks": 2.0748838374537097,
@@ -806,7 +976,9 @@
       "bluffs_itself": 0.048403149883400574,
       "bluffed": 0.0,
       "traps_itself": 0.002387911773192537,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31079489583790715,
+      "folds_thinking": 0.31472019356425524
      },
      {
       "thinks": 1.803286485922174,
@@ -815,7 +987,9 @@
       "bluffs_itself": 0.05828517591682763,
       "bluffed": 0.0,
       "traps_itself": 0.0020004702561273093,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31062548892195047,
+      "folds_thinking": 0.3061621638291968
      },
      {
       "thinks": 2.733708694509665,
@@ -824,7 +998,9 @@
       "bluffs_itself": 0.05195049453747232,
       "bluffed": 0.0,
       "traps_itself": 0.0004741610998215203,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3123028556262545,
+      "folds_thinking": 0.3153536520740041
      },
      {
       "thinks": 1.4528088239114165,
@@ -833,7 +1009,9 @@
       "bluffs_itself": 0.028940714383728156,
       "bluffed": 0.0,
       "traps_itself": 0.0009163527920872343,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3122807764546784,
+      "folds_thinking": 0.31238191259865045
      },
      {
       "thinks": 1.8730988016816659,
@@ -842,7 +1020,9 @@
       "bluffs_itself": 0.044606888500002925,
       "bluffed": 0.0,
       "traps_itself": 0.0020244403505281896,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31141040562143546,
+      "folds_thinking": 0.313967130109026
      },
      {
       "thinks": 1.9840068351104987,
@@ -851,7 +1031,9 @@
       "bluffs_itself": 0.053427836560649276,
       "bluffed": 0.0,
       "traps_itself": 0.0017290302897942128,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3060426697932193,
+      "folds_thinking": 0.3061481298267428
      },
      {
       "thinks": 0.9720722604448327,
@@ -860,7 +1042,9 @@
       "bluffs_itself": 0.04782168269796958,
       "bluffed": 0.0,
       "traps_itself": 0.0006226801309619451,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3155558774736935,
+      "folds_thinking": 0.30932471409548445
      },
      {
       "thinks": 1.8991259301276524,
@@ -869,7 +1053,9 @@
       "bluffs_itself": 0.043286205427440605,
       "bluffed": 0.0,
       "traps_itself": 0.0009372666566315191,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.30779825072993505,
+      "folds_thinking": 0.31169958440826967
      },
      {
       "thinks": 1.5724748993335151,
@@ -878,7 +1064,9 @@
       "bluffs_itself": 0.03458091318798595,
       "bluffed": 0.0,
       "traps_itself": 0.0022823651472123384,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31194693609864804,
+      "folds_thinking": 0.30720800881220983
      },
      {
       "thinks": 1.8089483524145678,
@@ -887,7 +1075,9 @@
       "bluffs_itself": 0.021402665819241214,
       "bluffed": 0.0,
       "traps_itself": 0.001048760726682033,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3225837913103982,
+      "folds_thinking": 0.3210320158799934
      },
      {
       "thinks": 2.445104108263577,
@@ -896,7 +1086,9 @@
       "bluffs_itself": 0.030402774068925015,
       "bluffed": 0.0,
       "traps_itself": 0.0013079333272563518,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3157959558143854,
+      "folds_thinking": 0.31139075604783045
      },
      {
       "thinks": 1.3709522741804605,
@@ -905,7 +1097,9 @@
       "bluffs_itself": 0.026369961646857454,
       "bluffed": 0.0,
       "traps_itself": 0.0017418617203129086,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3150383839173023,
+      "folds_thinking": 0.311450075828342
      },
      {
       "thinks": 2.1734164661955653,
@@ -914,7 +1108,9 @@
       "bluffs_itself": 0.0676926958855026,
       "bluffed": 0.0,
       "traps_itself": 0.0033419989339912365,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3137101179901025,
+      "folds_thinking": 0.3137488174796449
      },
      {
       "thinks": 3.285103947090673,
@@ -923,7 +1119,9 @@
       "bluffs_itself": 0.07002157586526452,
       "bluffed": 0.0,
       "traps_itself": 0.0012526083500549801,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31211009957635727,
+      "folds_thinking": 0.3098881866822454
      },
      {
       "thinks": 2.5656064014012863,
@@ -932,7 +1130,9 @@
       "bluffs_itself": 0.018440798201576177,
       "bluffed": 0.0,
       "traps_itself": 0.002207969377738209,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31126746502393204,
+      "folds_thinking": 0.31245970424475655
      }
     ],
     "strong": [
@@ -943,7 +1143,9 @@
       "bluffs_itself": 0.0646835808372996,
       "bluffed": 0.0,
       "traps_itself": 0.000276870165398264,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3153242455968062,
+      "folds_thinking": 0.31523366169020156
      },
      {
       "thinks": 12.234814313639792,
@@ -952,7 +1154,9 @@
       "bluffs_itself": 0.020530392206778388,
       "bluffed": 0.0,
       "traps_itself": 0.0001133755543692554,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.324272717774358,
+      "folds_thinking": 0.32325587799082944
      },
      {
       "thinks": 3.468331077498839,
@@ -961,7 +1165,9 @@
       "bluffs_itself": 0.02123952702874619,
       "bluffed": 0.0,
       "traps_itself": 0.00019024732338128922,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3237849205940913,
+      "folds_thinking": 0.3222230160719919
      },
      {
       "thinks": 4.755851834056873,
@@ -970,7 +1176,9 @@
       "bluffs_itself": 0.07056861185244005,
       "bluffed": 0.0,
       "traps_itself": 0.0002878897147883567,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.317543405860528,
+      "folds_thinking": 0.3166846195677269
      },
      {
       "thinks": 6.064008185874934,
@@ -979,7 +1187,9 @@
       "bluffs_itself": 0.03862089207066039,
       "bluffed": 0.0,
       "traps_itself": 0.00017469611373439634,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31881185516259375,
+      "folds_thinking": 0.32023571238030796
      },
      {
       "thinks": 6.731502661066106,
@@ -988,7 +1198,9 @@
       "bluffs_itself": 0.07181741842185767,
       "bluffed": 0.0,
       "traps_itself": 0.00033797778501898254,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31769080703493535,
+      "folds_thinking": 0.31659824910940154
      },
      {
       "thinks": 2.491816974010352,
@@ -997,7 +1209,9 @@
       "bluffs_itself": 0.07307132901088248,
       "bluffed": 0.0,
       "traps_itself": 0.0002831404885861124,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3172200957113026,
+      "folds_thinking": 0.3143668838464539
      },
      {
       "thinks": 6.3372537650416625,
@@ -1006,7 +1220,9 @@
       "bluffs_itself": 0.07443316971738083,
       "bluffed": 0.0,
       "traps_itself": 6.711132298057511e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3174662737065405,
+      "folds_thinking": 0.31583567747260644
      },
      {
       "thinks": 4.6484872487243925,
@@ -1015,7 +1231,9 @@
       "bluffs_itself": 0.025996920599449823,
       "bluffed": 0.0,
       "traps_itself": 0.00012969779304347528,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32271208332337764,
+      "folds_thinking": 0.3226401104262511
      },
      {
       "thinks": 6.686027561556322,
@@ -1024,7 +1242,9 @@
       "bluffs_itself": 0.054429834657178024,
       "bluffed": 0.0,
       "traps_itself": 0.00028653314299791007,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3190867298597326,
+      "folds_thinking": 0.31995859845808017
      },
      {
       "thinks": 5.293265730136214,
@@ -1033,7 +1253,9 @@
       "bluffs_itself": 0.04886856534178994,
       "bluffed": 0.0,
       "traps_itself": 0.00024472169957690464,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31604109596021424,
+      "folds_thinking": 0.31548869108117145
      },
      {
       "thinks": 5.8797027486639415,
@@ -1042,7 +1264,9 @@
       "bluffs_itself": 0.017477671470587552,
       "bluffed": 0.0,
       "traps_itself": 8.813225589004184e-05,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3221939574554714,
+      "folds_thinking": 0.31688839403100194
      },
      {
       "thinks": 5.490111299157328,
@@ -1051,7 +1275,9 @@
       "bluffs_itself": 0.06610632564252168,
       "bluffed": 0.0,
       "traps_itself": 0.00013265787795708757,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3200864464586301,
+      "folds_thinking": 0.3204641513273172
      },
      {
       "thinks": 7.470419517567972,
@@ -1060,7 +1286,9 @@
       "bluffs_itself": 0.017502846542716916,
       "bluffed": 0.0,
       "traps_itself": 0.0003230390359138086,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32076690679690284,
+      "folds_thinking": 0.31676866822450517
      },
      {
       "thinks": 4.623575543502243,
@@ -1069,7 +1297,9 @@
       "bluffs_itself": 0.026532227174205163,
       "bluffed": 0.0,
       "traps_itself": 0.00014843841024536554,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3242386735772516,
+      "folds_thinking": 0.32361142132807225
      },
      {
       "thinks": 6.505995723415751,
@@ -1078,7 +1308,9 @@
       "bluffs_itself": 0.01979254692186453,
       "bluffed": 0.0,
       "traps_itself": 0.00018512091353676969,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.32235991289654736,
+      "folds_thinking": 0.32074889463643835
      },
      {
       "thinks": 7.212105671601788,
@@ -1087,7 +1319,9 @@
       "bluffs_itself": 0.018418944323164408,
       "bluffed": 0.0,
       "traps_itself": 0.0002465378213088796,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3226493059926607,
+      "folds_thinking": 0.32094565123022883
      },
      {
       "thinks": 9.389006397350828,
@@ -1096,7 +1330,9 @@
       "bluffs_itself": 0.07480408174538127,
       "bluffed": 0.0,
       "traps_itself": 0.0004730163860853355,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.31898887805274745,
+      "folds_thinking": 0.3168825446396106
      },
      {
       "thinks": 9.186714761821072,
@@ -1105,7 +1341,9 @@
       "bluffs_itself": 0.06093591262476408,
       "bluffed": 0.0,
       "traps_itself": 0.00017729038417606965,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3199941995549895,
+      "folds_thinking": 0.3198901849605594
      },
      {
       "thinks": 7.196070395809296,
@@ -1114,7 +1352,9 @@
       "bluffs_itself": 0.02223487073422813,
       "bluffed": 0.0,
       "traps_itself": 0.00031250928449504806,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.321728762355645,
+      "folds_thinking": 0.3224505882334855
      }
     ]
    }
@@ -1134,7 +1374,9 @@
       "bluffs_itself": 0.03403287292837546,
       "bluffed": 0.0,
       "traps_itself": 0.0032235026936642194,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3356005786095115,
+      "folds_thinking": 0.3197568825647723
      },
      {
       "thinks": 1.1696232253180863,
@@ -1143,7 +1385,9 @@
       "bluffs_itself": 0.025180471191329375,
       "bluffed": 0.0,
       "traps_itself": 0.0037644901207873572,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3388711999724895,
+      "folds_thinking": 0.31953551127806396
      },
      {
       "thinks": 0.8335398042673574,
@@ -1152,7 +1396,9 @@
       "bluffs_itself": 0.040407082456835476,
       "bluffed": 0.0,
       "traps_itself": 0.0026636231592361646,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3342064971933468,
+      "folds_thinking": 0.3114366506611663
      },
      {
       "thinks": 1.2958852683109867,
@@ -1161,7 +1407,9 @@
       "bluffs_itself": 0.03308668376460657,
       "bluffed": 0.0,
       "traps_itself": 0.00553525065986259,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.336973721210023,
+      "folds_thinking": 0.3198644656787498
      },
      {
       "thinks": 1.6102380130570255,
@@ -1170,7 +1418,9 @@
       "bluffs_itself": 0.03824810833188352,
       "bluffed": 0.0,
       "traps_itself": 0.007527199485885816,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3361306528261619,
+      "folds_thinking": 0.3231845242497128
      },
      {
       "thinks": 1.0358651274102737,
@@ -1179,7 +1429,9 @@
       "bluffs_itself": 0.03567578636511945,
       "bluffed": 0.0,
       "traps_itself": 0.0027709042711106992,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3389726979241364,
+      "folds_thinking": 0.33499379891496517
      },
      {
       "thinks": 0.9282716816252501,
@@ -1188,7 +1440,9 @@
       "bluffs_itself": 0.03762777946235924,
       "bluffed": 0.0,
       "traps_itself": 0.001592380687612995,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.34122514251588226,
+      "folds_thinking": 0.31729537444484235
      },
      {
       "thinks": 1.14225207919616,
@@ -1197,7 +1451,9 @@
       "bluffs_itself": 0.029352181420415843,
       "bluffed": 0.0,
       "traps_itself": 0.0010396281285168785,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33840726157694817,
+      "folds_thinking": 0.30583174992997897
      },
      {
       "thinks": 1.3182059578045142,
@@ -1206,7 +1462,9 @@
       "bluffs_itself": 0.03125103319457234,
       "bluffed": 0.0,
       "traps_itself": 0.001753738918422589,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33428905181540297,
+      "folds_thinking": 0.3174680548125676
      },
      {
       "thinks": 0.9943084918968117,
@@ -1215,7 +1473,9 @@
       "bluffs_itself": 0.04146220760483717,
       "bluffed": 0.0,
       "traps_itself": 0.00217184429349098,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33784335749693106,
+      "folds_thinking": 0.31275628801410355
      },
      {
       "thinks": 0.9311295084475595,
@@ -1224,7 +1484,9 @@
       "bluffs_itself": 0.03800807603812966,
       "bluffed": 0.0,
       "traps_itself": 0.0025360795227962842,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33744645734832684,
+      "folds_thinking": 0.3249936828115368
      },
      {
       "thinks": 1.0745601728550178,
@@ -1233,7 +1495,9 @@
       "bluffs_itself": 0.02945937231563601,
       "bluffed": 0.0,
       "traps_itself": 0.002088756347048054,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33647383459115565,
+      "folds_thinking": 0.32443797139094144
      },
      {
       "thinks": 1.4187422086819343,
@@ -1242,7 +1506,9 @@
       "bluffs_itself": 0.041564867605655934,
       "bluffed": 0.0,
       "traps_itself": 0.0024638611049329143,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33745085816051595,
+      "folds_thinking": 0.32757383754562125
      },
      {
       "thinks": 1.1539191287517672,
@@ -1251,7 +1517,9 @@
       "bluffs_itself": 0.03288302968605469,
       "bluffed": 0.0,
       "traps_itself": 0.0011247395838383137,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3388107020955751,
+      "folds_thinking": 0.32199720937151743
      },
      {
       "thinks": 0.9044983693858615,
@@ -1260,7 +1528,9 @@
       "bluffs_itself": 0.033114562143729966,
       "bluffed": 0.0,
       "traps_itself": 0.008821086690442197,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.337696938481597,
+      "folds_thinking": 0.32603758053830706
      },
      {
       "thinks": 1.3288385617879994,
@@ -1269,7 +1539,9 @@
       "bluffs_itself": 0.019340837071386435,
       "bluffed": 0.0,
       "traps_itself": 0.0014882156963729918,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3303445943350988,
+      "folds_thinking": 0.3192834455001232
      },
      {
       "thinks": 1.1258711031290862,
@@ -1278,7 +1550,9 @@
       "bluffs_itself": 0.019183988991879234,
       "bluffed": 0.0,
       "traps_itself": 0.0013879130757194185,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3342744534814574,
+      "folds_thinking": 0.31542855669017444
      },
      {
       "thinks": 1.108609933843187,
@@ -1287,7 +1561,9 @@
       "bluffs_itself": 0.03101446315519703,
       "bluffed": 0.0,
       "traps_itself": 0.0013327758504082482,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3289345862734732,
+      "folds_thinking": 0.32098684144919515
      },
      {
       "thinks": 0.9584403433142468,
@@ -1296,7 +1572,9 @@
       "bluffs_itself": 0.031490385471288046,
       "bluffed": 0.0,
       "traps_itself": 0.0009131441659411609,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33535682387916643,
+      "folds_thinking": 0.32681098170987427
      },
      {
       "thinks": 0.8972285497075316,
@@ -1305,7 +1583,9 @@
       "bluffs_itself": 0.0449356435494083,
       "bluffed": 0.0,
       "traps_itself": 0.0008077719822707927,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33331914440970073,
+      "folds_thinking": 0.31296848426392515
      }
     ],
     "strong": [
@@ -1316,7 +1596,9 @@
       "bluffs_itself": 0.02872841159574331,
       "bluffed": 0.0,
       "traps_itself": 0.00046050915692137873,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.34690146640983316,
+      "folds_thinking": 0.34516716309620404
      },
      {
       "thinks": 2.5340763038986114,
@@ -1325,7 +1607,9 @@
       "bluffs_itself": 0.025766807064978317,
       "bluffed": 0.0,
       "traps_itself": 0.00046470152136183715,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.34427058627337104,
+      "folds_thinking": 0.3438293166270018
      },
      {
       "thinks": 3.3066801149820892,
@@ -1334,7 +1618,9 @@
       "bluffs_itself": 0.030273435477256336,
       "bluffed": 0.0,
       "traps_itself": 0.0013257190180251763,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.34170910583097114,
+      "folds_thinking": 0.3408393900730106
      },
      {
       "thinks": 4.04567044819973,
@@ -1343,7 +1629,9 @@
       "bluffs_itself": 0.019103176931524746,
       "bluffed": 0.0,
       "traps_itself": 0.0010602410079963963,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3432701775950582,
+      "folds_thinking": 0.34224581770648793
      },
      {
       "thinks": 3.4200065364008787,
@@ -1352,7 +1640,9 @@
       "bluffs_itself": 0.03185430727076733,
       "bluffed": 0.0,
       "traps_itself": 0.0010981560883634419,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.34526599471305125,
+      "folds_thinking": 0.3417550482337683
      },
      {
       "thinks": 2.8099849386570463,
@@ -1361,7 +1651,9 @@
       "bluffs_itself": 0.02989538546420861,
       "bluffed": 0.0,
       "traps_itself": 0.0004466782982506186,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.34177717907919636,
+      "folds_thinking": 0.336060145986481
      },
      {
       "thinks": 3.190006180696266,
@@ -1370,7 +1662,9 @@
       "bluffs_itself": 0.031143167351584986,
       "bluffed": 0.0,
       "traps_itself": 0.00022572994942716672,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.34491141733347436,
+      "folds_thinking": 0.33941671227891934
      },
      {
       "thinks": 2.9461265269069155,
@@ -1379,7 +1673,9 @@
       "bluffs_itself": 0.029170949922244054,
       "bluffed": 0.0,
       "traps_itself": 0.0016663215004888118,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3438012387589428,
+      "folds_thinking": 0.34227233048677325
      },
      {
       "thinks": 3.958491001305185,
@@ -1388,7 +1684,9 @@
       "bluffs_itself": 0.0269637827102573,
       "bluffed": 0.0,
       "traps_itself": 0.00043035442838164486,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3380626246379418,
+      "folds_thinking": 0.3297171393126588
      },
      {
       "thinks": 2.5559402384918375,
@@ -1397,7 +1695,9 @@
       "bluffs_itself": 0.029258932126426742,
       "bluffed": 0.0,
       "traps_itself": 0.00039298685281814993,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33903493758650677,
+      "folds_thinking": 0.32264289837618454
      },
      {
       "thinks": 3.1885157579727528,
@@ -1406,7 +1706,9 @@
       "bluffs_itself": 0.02676938261848444,
       "bluffed": 0.0,
       "traps_itself": 0.0013967796259466232,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3400391159371682,
+      "folds_thinking": 0.33532054442602705
      },
      {
       "thinks": 2.929589761135551,
@@ -1415,7 +1717,9 @@
       "bluffs_itself": 0.02777577161905419,
       "bluffed": 0.0,
       "traps_itself": 0.0007628786456779657,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3382472006981989,
+      "folds_thinking": 0.3364282690362054
      },
      {
       "thinks": 5.547000106513717,
@@ -1424,7 +1728,9 @@
       "bluffs_itself": 0.027712383793295315,
       "bluffed": 0.0,
       "traps_itself": 0.000490853918494845,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3465982218148095,
+      "folds_thinking": 0.34114306371620784
      },
      {
       "thinks": 3.9598425595302853,
@@ -1433,7 +1739,9 @@
       "bluffs_itself": 0.022723271804800056,
       "bluffed": 0.0,
       "traps_itself": 0.00032023589097021914,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.34541825652076247,
+      "folds_thinking": 0.3361935934762488
      },
      {
       "thinks": 4.522457154730701,
@@ -1442,7 +1750,9 @@
       "bluffs_itself": 0.02646436688269949,
       "bluffed": 0.0,
       "traps_itself": 0.0014376281265919442,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3470205379421727,
+      "folds_thinking": 0.34262711773474674
      },
      {
       "thinks": 3.8904950206373106,
@@ -1451,7 +1761,9 @@
       "bluffs_itself": 0.02589224280584498,
       "bluffed": 0.0,
       "traps_itself": 0.00019330598228593896,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3419717451968494,
+      "folds_thinking": 0.34306848621174796
      },
      {
       "thinks": 3.2078938765393143,
@@ -1460,7 +1772,9 @@
       "bluffs_itself": 0.0296598171987464,
       "bluffed": 0.0,
       "traps_itself": 0.0005821271668877791,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.34339184861134847,
+      "folds_thinking": 0.3345669643609509
      },
      {
       "thinks": 3.0857002663414375,
@@ -1469,7 +1783,9 @@
       "bluffs_itself": 0.028619860436278205,
       "bluffed": 0.0,
       "traps_itself": 0.0005805916633700671,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3439147012145286,
+      "folds_thinking": 0.3446892097191679
      },
      {
       "thinks": 3.67521128016128,
@@ -1478,7 +1794,9 @@
       "bluffs_itself": 0.026297200609573163,
       "bluffed": 1.0,
       "traps_itself": 0.0002735174512739654,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3458188875658608,
+      "folds_thinking": 0.3484993426450967
      },
      {
       "thinks": 2.988691960636519,
@@ -1487,7 +1805,9 @@
       "bluffs_itself": 0.032141892173850564,
       "bluffed": 0.0,
       "traps_itself": 0.001813608136263863,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.33989197324579795,
+      "folds_thinking": 0.33639764764887237
      }
     ]
    }
@@ -1507,7 +1827,9 @@
       "bluffs_itself": 0.025849653716854906,
       "bluffed": 0.0,
       "traps_itself": 0.22543644148247755,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3649324894999715,
+      "folds_thinking": 0.3402461326755665
      },
      {
       "thinks": 1.0726798840730616,
@@ -1516,7 +1838,9 @@
       "bluffs_itself": 0.01778064920074053,
       "bluffed": 0.0,
       "traps_itself": 0.21651628417279067,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3524262853129005,
+      "folds_thinking": 0.3437895511263872
      },
      {
       "thinks": 0.7555530314330673,
@@ -1525,7 +1849,9 @@
       "bluffs_itself": 0.04472291747531705,
       "bluffed": 0.0,
       "traps_itself": 0.20741421268649113,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.372333069599917,
+      "folds_thinking": 0.3655818054425902
      },
      {
       "thinks": 1.219731051335829,
@@ -1534,7 +1860,9 @@
       "bluffs_itself": 0.027972997876344656,
       "bluffed": 0.0,
       "traps_itself": 0.20948078136703735,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36314050483120414,
+      "folds_thinking": 0.3558034243380672
      },
      {
       "thinks": 1.1358704185298811,
@@ -1543,7 +1871,9 @@
       "bluffs_itself": 0.024777125727706892,
       "bluffed": 0.0,
       "traps_itself": 0.20771215885303815,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36320436929482075,
+      "folds_thinking": 0.35106028929559374
      },
      {
       "thinks": 1.1922745744519587,
@@ -1552,7 +1882,9 @@
       "bluffs_itself": 0.036512323217138654,
       "bluffed": 0.0,
       "traps_itself": 0.2081153071495406,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36664156730472336,
+      "folds_thinking": 0.3498931540218548
      },
      {
       "thinks": 1.5747001018672042,
@@ -1561,7 +1893,9 @@
       "bluffs_itself": 0.02428828015630441,
       "bluffed": 0.0,
       "traps_itself": 0.2108126954525774,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3631849452011541,
+      "folds_thinking": 0.3300205748389984
      },
      {
       "thinks": 1.164671548644525,
@@ -1570,7 +1904,9 @@
       "bluffs_itself": 0.03656712624147376,
       "bluffed": 0.0,
       "traps_itself": 0.20227850212380644,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3668526663332202,
+      "folds_thinking": 0.35274719523065334
      },
      {
       "thinks": 1.2424282161514426,
@@ -1579,7 +1915,9 @@
       "bluffs_itself": 0.02841005387821034,
       "bluffed": 0.0,
       "traps_itself": 0.2216377625947432,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36468402552928414,
+      "folds_thinking": 0.34789536644336416
      },
      {
       "thinks": 0.9349761662738374,
@@ -1588,7 +1926,9 @@
       "bluffs_itself": 0.030343726023883986,
       "bluffed": 0.0,
       "traps_itself": 0.2114746281987934,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.36865117161181177,
+      "folds_thinking": 0.353780392473685
      },
      {
       "thinks": 1.3900866602647712,
@@ -1597,7 +1937,9 @@
       "bluffs_itself": 0.03511352943177998,
       "bluffed": 0.0,
       "traps_itself": 0.19895130354261753,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.366640982814797,
+      "folds_thinking": 0.3838010692484178
      },
      {
       "thinks": 1.075074718345357,
@@ -1606,7 +1948,9 @@
       "bluffs_itself": 0.03919927472291053,
       "bluffed": 0.0,
       "traps_itself": 0.21565746895698487,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3628133902322593,
+      "folds_thinking": 0.3670749911442846
      },
      {
       "thinks": 0.9054750553957922,
@@ -1615,7 +1959,9 @@
       "bluffs_itself": 0.03461383972616889,
       "bluffed": 0.0,
       "traps_itself": 0.22639014647890993,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.370515727345176,
+      "folds_thinking": 0.3619079138378835
      },
      {
       "thinks": 0.8414900582470859,
@@ -1624,7 +1970,9 @@
       "bluffs_itself": 0.03457534456808338,
       "bluffed": 0.0,
       "traps_itself": 0.21584519841714325,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3677257349241654,
+      "folds_thinking": 0.3684823959981173
      },
      {
       "thinks": 0.8847562508289929,
@@ -1633,7 +1981,9 @@
       "bluffs_itself": 0.03187211699524249,
       "bluffed": 0.0,
       "traps_itself": 0.21408376310999003,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.35778430781539683,
+      "folds_thinking": 0.3391912042617729
      },
      {
       "thinks": 0.9906560424644233,
@@ -1642,7 +1992,9 @@
       "bluffs_itself": 0.04601091496220213,
       "bluffed": 0.0,
       "traps_itself": 0.20246209110106975,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.364043025940922,
+      "folds_thinking": 0.32527256438880187
      },
      {
       "thinks": 0.8738515421356147,
@@ -1651,7 +2003,9 @@
       "bluffs_itself": 0.024390038743461552,
       "bluffed": 0.0,
       "traps_itself": 0.22063803390383432,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36862485580456117,
+      "folds_thinking": 0.35479096412493677
      },
      {
       "thinks": 1.0104366944532597,
@@ -1660,7 +2014,9 @@
       "bluffs_itself": 0.030511609272037686,
       "bluffed": 0.0,
       "traps_itself": 0.21480937626281943,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3665762171831137,
+      "folds_thinking": 0.3505717085092444
      },
      {
       "thinks": 0.9375550749619918,
@@ -1669,7 +2025,9 @@
       "bluffs_itself": 0.03867970082504065,
       "bluffed": 0.0,
       "traps_itself": 0.20993838893548575,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3665913672146372,
+      "folds_thinking": 0.3526195313796736
      },
      {
       "thinks": 1.3460195380400988,
@@ -1678,7 +2036,9 @@
       "bluffs_itself": 0.027407318237582808,
       "bluffed": 0.0,
       "traps_itself": 0.21583692080183434,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3630676404918873,
+      "folds_thinking": 0.3264000464731913
      }
     ],
     "strong": [
@@ -1689,7 +2049,9 @@
       "bluffs_itself": 0.019066127101522886,
       "bluffed": 0.0,
       "traps_itself": 0.23417033020995745,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.36478679979775724,
+      "folds_thinking": 0.34226994124673926
      },
      {
       "thinks": 3.2456711349727514,
@@ -1698,7 +2060,9 @@
       "bluffs_itself": 0.019910603866179336,
       "bluffed": 0.0,
       "traps_itself": 0.23189594200985147,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3617782787561959,
+      "folds_thinking": 0.34700015436135867
      },
      {
       "thinks": 3.00282060626592,
@@ -1707,7 +2071,9 @@
       "bluffs_itself": 0.01963745430073513,
       "bluffed": 0.0,
       "traps_itself": 0.23201260768280915,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.37125953859788124,
+      "folds_thinking": 0.34113781845207475
      },
      {
       "thinks": 6.954989915882791,
@@ -1716,7 +2082,9 @@
       "bluffs_itself": 0.02209060997080648,
       "bluffed": 0.0,
       "traps_itself": 0.23262452000845518,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36456316752597995,
+      "folds_thinking": 0.3488043675573401
      },
      {
       "thinks": 2.8683379659382164,
@@ -1725,7 +2093,9 @@
       "bluffs_itself": 0.01732196252893473,
       "bluffed": 0.0,
       "traps_itself": 0.2342779765651705,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3660747378804903,
+      "folds_thinking": 0.34610128341023894
      },
      {
       "thinks": 3.132402147075689,
@@ -1734,7 +2104,9 @@
       "bluffs_itself": 0.022786005036786475,
       "bluffed": 0.0,
       "traps_itself": 0.23310282293032836,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36681228503877805,
+      "folds_thinking": 0.3463692710368455
      },
      {
       "thinks": 4.385776784804997,
@@ -1743,7 +2115,9 @@
       "bluffs_itself": 0.01840072078987762,
       "bluffed": 0.0,
       "traps_itself": 0.2351531685206559,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3664434649936405,
+      "folds_thinking": 0.3455479054879805
      },
      {
       "thinks": 4.512658079111083,
@@ -1752,7 +2126,9 @@
       "bluffs_itself": 0.028601705269512674,
       "bluffed": 0.0,
       "traps_itself": 0.23567489031357536,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3674334656130054,
+      "folds_thinking": 0.34879577058778494
      },
      {
       "thinks": 4.592708962981539,
@@ -1761,7 +2137,9 @@
       "bluffs_itself": 0.018785963891517064,
       "bluffed": 0.0,
       "traps_itself": 0.23606330938095743,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.36580291627446904,
+      "folds_thinking": 0.3533508445993408
      },
      {
       "thinks": 8.792374918760922,
@@ -1770,7 +2148,9 @@
       "bluffs_itself": 0.018827783819632418,
       "bluffed": 0.0,
       "traps_itself": 0.23296781643861947,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3680171003409489,
+      "folds_thinking": 0.3298674485541614
      },
      {
       "thinks": 6.254347141879377,
@@ -1779,7 +2159,9 @@
       "bluffs_itself": 0.018295512193347498,
       "bluffed": 0.0,
       "traps_itself": 0.2325464723262561,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.367083200291069,
+      "folds_thinking": 0.3421928219407204
      },
      {
       "thinks": 7.039498572024649,
@@ -1788,7 +2170,9 @@
       "bluffs_itself": 0.0181250000064973,
       "bluffed": 0.0,
       "traps_itself": 0.23386917621540806,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.36422206392068907,
+      "folds_thinking": 0.3441822628787303
      },
      {
       "thinks": 4.361169353018869,
@@ -1797,7 +2181,9 @@
       "bluffs_itself": 0.017436885377140186,
       "bluffed": 0.0,
       "traps_itself": 0.23438018802326233,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.36780916409426617,
+      "folds_thinking": 0.3441091509074744
      },
      {
       "thinks": 4.713619610492525,
@@ -1806,7 +2192,9 @@
       "bluffs_itself": 0.018070274974003084,
       "bluffed": 0.0,
       "traps_itself": 0.23700714767873335,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.36790489708342367,
+      "folds_thinking": 0.3420348159721472
      },
      {
       "thinks": 3.887323849905701,
@@ -1815,7 +2203,9 @@
       "bluffs_itself": 0.021973293402444676,
       "bluffed": 0.0,
       "traps_itself": 0.23409505737353484,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3624522236094357,
+      "folds_thinking": 0.34514706463238115
      },
      {
       "thinks": 4.954355511393115,
@@ -1824,7 +2214,9 @@
       "bluffs_itself": 0.021945416478484504,
       "bluffed": 0.0,
       "traps_itself": 0.23340463568377753,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3669474369293902,
+      "folds_thinking": 0.34398063369198373
      },
      {
       "thinks": 5.087572711225061,
@@ -1833,7 +2225,9 @@
       "bluffs_itself": 0.016928177575043772,
       "bluffed": 0.0,
       "traps_itself": 0.23470159883560301,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.36918458513299646,
+      "folds_thinking": 0.36187349480582615
      },
      {
       "thinks": 9.00317130084097,
@@ -1842,7 +2236,9 @@
       "bluffs_itself": 0.02300051256166094,
       "bluffed": 0.0,
       "traps_itself": 0.23460444638480935,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36631837467827166,
+      "folds_thinking": 0.34610268985823056
      },
      {
       "thinks": 5.8632239108141855,
@@ -1851,7 +2247,9 @@
       "bluffs_itself": 0.01843280722163616,
       "bluffed": 0.0,
       "traps_itself": 0.23300229434748856,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3656008010226698,
+      "folds_thinking": 0.3405811919382795
      },
      {
       "thinks": 4.044866783795585,
@@ -1860,7 +2258,9 @@
       "bluffs_itself": 0.023077338789482746,
       "bluffed": 0.0,
       "traps_itself": 0.23600290874572008,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.367899791644246,
+      "folds_thinking": 0.3359530447212058
      }
     ]
    }
@@ -1880,7 +2280,9 @@
       "bluffs_itself": 0.029253048013057174,
       "bluffed": 0.0,
       "traps_itself": 0.22744238122005003,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3749316715094676,
+      "folds_thinking": 0.3564884030521817
      },
      {
       "thinks": 1.0697834479035226,
@@ -1889,7 +2291,9 @@
       "bluffs_itself": 0.05977581884722595,
       "bluffed": 0.0,
       "traps_itself": 0.23257641098196527,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.36632896811860033,
+      "folds_thinking": 0.34852220948753226
      },
      {
       "thinks": 0.7878019528119793,
@@ -1898,7 +2302,9 @@
       "bluffs_itself": 0.05882639269262226,
       "bluffed": 0.0,
       "traps_itself": 0.22404684677310752,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3804100837290961,
+      "folds_thinking": 0.3746575506917271
      },
      {
       "thinks": 0.8687020189407382,
@@ -1907,7 +2313,9 @@
       "bluffs_itself": 0.039931036425295253,
       "bluffed": 1.0,
       "traps_itself": 0.22512420204484573,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3793528269085419,
+      "folds_thinking": 0.3871897538706021
      },
      {
       "thinks": 0.8625823390159685,
@@ -1916,7 +2324,9 @@
       "bluffs_itself": 0.051719177346531336,
       "bluffed": 0.0,
       "traps_itself": 0.23311695309488592,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.375107052142533,
+      "folds_thinking": 0.3559348649766339
      },
      {
       "thinks": 1.002404021506522,
@@ -1925,7 +2335,9 @@
       "bluffs_itself": 0.06050243230187792,
       "bluffed": 0.0,
       "traps_itself": 0.2332498113952942,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3775614512046619,
+      "folds_thinking": 0.3309756394559462
      },
      {
       "thinks": 0.6718134472238984,
@@ -1934,7 +2346,9 @@
       "bluffs_itself": 0.040051329854008,
       "bluffed": 0.0,
       "traps_itself": 0.21473206792238447,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3781899244746242,
+      "folds_thinking": 0.35812994615767635
      },
      {
       "thinks": 1.1928291403488152,
@@ -1943,7 +2357,9 @@
       "bluffs_itself": 0.044681460752094164,
       "bluffed": 0.0,
       "traps_itself": 0.22504903131688317,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3783008541009396,
+      "folds_thinking": 0.35837336876843034
      },
      {
       "thinks": 1.1173972389424647,
@@ -1952,7 +2368,9 @@
       "bluffs_itself": 0.033656530389437535,
       "bluffed": 0.0,
       "traps_itself": 0.24467589576585194,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.37672045384215175,
+      "folds_thinking": 0.35883330694627846
      },
      {
       "thinks": 0.9450716102536167,
@@ -1961,7 +2379,9 @@
       "bluffs_itself": 0.03935140626394947,
       "bluffed": 0.0,
       "traps_itself": 0.23313145562508297,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.37164315118760144,
+      "folds_thinking": 0.3593690512015645
      },
      {
       "thinks": 0.5821714773240441,
@@ -1970,7 +2390,9 @@
       "bluffs_itself": 0.04398910684276426,
       "bluffed": 0.5,
       "traps_itself": 0.21619610656850563,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3824404254637361,
+      "folds_thinking": 0.3837480491168095
      },
      {
       "thinks": 1.2303210935723954,
@@ -1979,7 +2401,9 @@
       "bluffs_itself": 0.04736981647079901,
       "bluffed": 0.0,
       "traps_itself": 0.21094165842771379,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.37406674572897897,
+      "folds_thinking": 0.375562377194127
      },
      {
       "thinks": 0.750933645976925,
@@ -1988,7 +2412,9 @@
       "bluffs_itself": 0.07055048215354406,
       "bluffed": 0.0,
       "traps_itself": 0.22862839743866556,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3732185119046749,
+      "folds_thinking": 0.37716791232596775
      },
      {
       "thinks": 1.114495949041521,
@@ -1997,7 +2423,9 @@
       "bluffs_itself": 0.051612822324989704,
       "bluffed": 1.0,
       "traps_itself": 0.224014154291692,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3779279845716227,
+      "folds_thinking": 0.3913401216616468
      },
      {
       "thinks": 1.3266952559050709,
@@ -2006,7 +2434,9 @@
       "bluffs_itself": 0.04709168093310004,
       "bluffed": 0.0,
       "traps_itself": 0.2255735538341708,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.37794663294558517,
+      "folds_thinking": 0.36044521853570355
      },
      {
       "thinks": 1.160085678998009,
@@ -2015,7 +2445,9 @@
       "bluffs_itself": 0.05037090953670788,
       "bluffed": 0.0,
       "traps_itself": 0.24075006336883223,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.37340120508849006,
+      "folds_thinking": 0.3778056768102307
      },
      {
       "thinks": 0.9690267216921457,
@@ -2024,7 +2456,9 @@
       "bluffs_itself": 0.04885321714632407,
       "bluffed": 0.0,
       "traps_itself": 0.2383958450876915,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3781613330882216,
+      "folds_thinking": 0.37509366986477133
      },
      {
       "thinks": 0.649183174247182,
@@ -2033,7 +2467,9 @@
       "bluffs_itself": 0.05552695575599003,
       "bluffed": 1.0,
       "traps_itself": 0.22595652268957364,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3817567835369629,
+      "folds_thinking": 0.38369820622609785
      },
      {
       "thinks": 0.8764351595643153,
@@ -2042,7 +2478,9 @@
       "bluffs_itself": 0.06641133544712997,
       "bluffed": 0.0,
       "traps_itself": 0.22774059297178742,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.37573063516649624,
+      "folds_thinking": 0.3737082342444333
      },
      {
       "thinks": 0.8017992105921162,
@@ -2051,7 +2489,9 @@
       "bluffs_itself": 0.028990324207692535,
       "bluffed": 0.0,
       "traps_itself": 0.22969198254133302,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.37320317185642277,
+      "folds_thinking": 0.36347055609713563
      }
     ],
     "strong": [
@@ -2062,7 +2502,9 @@
       "bluffs_itself": 0.03625660025230176,
       "bluffed": 0.0,
       "traps_itself": 0.2382870098536792,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.37552539940556795,
+      "folds_thinking": 0.37172440588712385
      },
      {
       "thinks": 1.2887309011858143,
@@ -2071,7 +2513,9 @@
       "bluffs_itself": 0.05432711286050366,
       "bluffed": 0.0,
       "traps_itself": 0.2385750930132324,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.36637227137890255,
+      "folds_thinking": 0.3856759302737381
      },
      {
       "thinks": 2.4109166377465816,
@@ -2080,7 +2524,9 @@
       "bluffs_itself": 0.03763683236256184,
       "bluffed": 1.0,
       "traps_itself": 0.23632203471588686,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.38119698017783465,
+      "folds_thinking": 0.4112022167828359
      },
      {
       "thinks": 3.1892614664488104,
@@ -2089,7 +2535,9 @@
       "bluffs_itself": 0.040994118139280764,
       "bluffed": 1.0,
       "traps_itself": 0.23547115581300496,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.38032802811558986,
+      "folds_thinking": 0.41385925067790424
      },
      {
       "thinks": 1.7045359970966785,
@@ -2098,7 +2546,9 @@
       "bluffs_itself": 0.049889020793482855,
       "bluffed": 0.5,
       "traps_itself": 0.2368599591592193,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.37366497100074214,
+      "folds_thinking": 0.3832396885165844
      },
      {
       "thinks": 1.75885218488863,
@@ -2107,7 +2557,9 @@
       "bluffs_itself": 0.05893280733212975,
       "bluffed": 0.0,
       "traps_itself": 0.24051247825028815,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3756403757937553,
+      "folds_thinking": 0.34938258392632454
      },
      {
       "thinks": 1.8137380010520519,
@@ -2116,7 +2568,9 @@
       "bluffs_itself": 0.024988512544831906,
       "bluffed": 1.0,
       "traps_itself": 0.237745151560468,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3794879342946597,
+      "folds_thinking": 0.3897900074470874
      },
      {
       "thinks": 1.7983875039978334,
@@ -2125,7 +2579,9 @@
       "bluffs_itself": 0.0383935400911435,
       "bluffed": 0.5,
       "traps_itself": 0.23973952615979144,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.37761112775602457,
+      "folds_thinking": 0.38476111786440526
      },
      {
       "thinks": 1.723780048462859,
@@ -2134,7 +2590,9 @@
       "bluffs_itself": 0.030151147926084428,
       "bluffed": 0.5,
       "traps_itself": 0.24025052106773737,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.37630167425152444,
+      "folds_thinking": 0.3899275197306992
      },
      {
       "thinks": 2.575401570964461,
@@ -2143,7 +2601,9 @@
       "bluffs_itself": 0.032962692657715065,
       "bluffed": 0.5,
       "traps_itself": 0.2384727449606118,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.37277274000273386,
+      "folds_thinking": 0.38532349961806
      },
      {
       "thinks": 2.3547402409012252,
@@ -2152,7 +2612,9 @@
       "bluffs_itself": 0.031508554039314594,
       "bluffed": 1.0,
       "traps_itself": 0.23625070167369924,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.38301815267732703,
+      "folds_thinking": 0.40916263143171244
      },
      {
       "thinks": 3.1209181028277277,
@@ -2161,7 +2623,9 @@
       "bluffs_itself": 0.025448177311471094,
       "bluffed": 1.0,
       "traps_itself": 0.2372259162814115,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3793006702005324,
+      "folds_thinking": 0.39950782037675914
      },
      {
       "thinks": 1.8606528627457006,
@@ -2170,7 +2634,9 @@
       "bluffs_itself": 0.06750449595977565,
       "bluffed": 0.5,
       "traps_itself": 0.2391570332658927,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3708289123952079,
+      "folds_thinking": 0.3918204667182158
      },
      {
       "thinks": 2.3018732320669404,
@@ -2179,7 +2645,9 @@
       "bluffs_itself": 0.05413816733733513,
       "bluffed": 1.0,
       "traps_itself": 0.2341367287726325,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3741695792382311,
+      "folds_thinking": 0.3889685817272421
      },
      {
       "thinks": 1.916555798255434,
@@ -2188,7 +2656,9 @@
       "bluffs_itself": 0.03452235900769657,
       "bluffed": 1.0,
       "traps_itself": 0.24044995322915025,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.37681305720424035,
+      "folds_thinking": 0.40744986216535706
      },
      {
       "thinks": 1.3333048256877635,
@@ -2197,7 +2667,9 @@
       "bluffs_itself": 0.0444098709997765,
       "bluffed": 0.5,
       "traps_itself": 0.23853977317310138,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.373868419295125,
+      "folds_thinking": 0.4034046021488916
      },
      {
       "thinks": 1.9339675241298233,
@@ -2206,7 +2678,9 @@
       "bluffs_itself": 0.05190683409680756,
       "bluffed": 1.0,
       "traps_itself": 0.24106743018701646,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.378502273350978,
+      "folds_thinking": 0.3905677180037511
      },
      {
       "thinks": 2.079594287605989,
@@ -2215,7 +2689,9 @@
       "bluffs_itself": 0.0444115510922312,
       "bluffed": 0.5,
       "traps_itself": 0.23613162701186585,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3827846370785616,
+      "folds_thinking": 0.40707171217990257
      },
      {
       "thinks": 1.8376492016341301,
@@ -2224,7 +2700,9 @@
       "bluffs_itself": 0.05849342664822446,
       "bluffed": 0.5,
       "traps_itself": 0.2365178909546753,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.37598715017256745,
+      "folds_thinking": 0.3849584408522993
      },
      {
       "thinks": 3.5108424842238177,
@@ -2233,7 +2711,9 @@
       "bluffs_itself": 0.026539554478588565,
       "bluffed": 0.5,
       "traps_itself": 0.23857562869983556,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3747275317455074,
+      "folds_thinking": 0.37866461285382974
      }
     ]
    }
@@ -2253,7 +2733,9 @@
       "bluffs_itself": 0.03504055321917029,
       "bluffed": 0.0,
       "traps_itself": 0.32316551332000965,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.3892945280983577,
+      "folds_thinking": 0.37731433756505983
      },
      {
       "thinks": 0.68638101985252,
@@ -2262,7 +2744,9 @@
       "bluffs_itself": 0.04951883357669227,
       "bluffed": 0.0,
       "traps_itself": 0.3126826768745585,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.3894106365619894,
+      "folds_thinking": 0.3895423218191003
      },
      {
       "thinks": 0.8768337558562707,
@@ -2271,7 +2755,9 @@
       "bluffs_itself": 0.03582181358155035,
       "bluffed": 0.6666666666666666,
       "traps_itself": 0.3062344631507877,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.3905849026868641,
+      "folds_thinking": 0.41243723868082455
      },
      {
       "thinks": 0.8073362746902377,
@@ -2280,7 +2766,9 @@
       "bluffs_itself": 0.041350283364084646,
       "bluffed": 0.0,
       "traps_itself": 0.3111210395590944,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.38533549058346767,
+      "folds_thinking": 0.364110124628309
      },
      {
       "thinks": 0.8371238509718417,
@@ -2289,7 +2777,9 @@
       "bluffs_itself": 0.03946080611006555,
       "bluffed": 0.6666666666666666,
       "traps_itself": 0.32080469009558205,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.38668942292859315,
+      "folds_thinking": 0.40710407470244575
      },
      {
       "thinks": 0.7571962288638027,
@@ -2298,7 +2788,9 @@
       "bluffs_itself": 0.05634739618272893,
       "bluffed": 0.6666666666666666,
       "traps_itself": 0.3135100245408385,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3935502549067252,
+      "folds_thinking": 0.4037861355504847
      },
      {
       "thinks": 0.7426708779610053,
@@ -2307,7 +2799,9 @@
       "bluffs_itself": 0.06170024461353991,
       "bluffed": 0.0,
       "traps_itself": 0.31346270891846506,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.39450913049517655,
+      "folds_thinking": 0.39407249735536554
      },
      {
       "thinks": 0.7133642784980986,
@@ -2316,7 +2810,9 @@
       "bluffs_itself": 0.03713967346198963,
       "bluffed": 0.0,
       "traps_itself": 0.3162905926919277,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.38596213143243874,
+      "folds_thinking": 0.3917799561334433
      },
      {
       "thinks": 0.9363105470030282,
@@ -2325,7 +2821,9 @@
       "bluffs_itself": 0.058866730712945285,
       "bluffed": 0.0,
       "traps_itself": 0.32715927341952084,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.3853941274735626,
+      "folds_thinking": 0.40170489228479395
      },
      {
       "thinks": 0.8202585706366503,
@@ -2334,7 +2832,9 @@
       "bluffs_itself": 0.04425100829784831,
       "bluffed": 0.3333333333333333,
       "traps_itself": 0.3142838627081002,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.3896000794537955,
+      "folds_thinking": 0.407129556646692
      },
      {
       "thinks": 0.8382965325637117,
@@ -2343,7 +2843,9 @@
       "bluffs_itself": 0.037847412128773794,
       "bluffed": 1.0,
       "traps_itself": 0.3115294769626941,
-      "trapped": 0.6666666666666666
+      "trapped": 0.6666666666666666,
+      "folds_without": 0.3845042088885376,
+      "folds_thinking": 0.40653502869808167
      },
      {
       "thinks": 1.1529799541104548,
@@ -2352,7 +2854,9 @@
       "bluffs_itself": 0.03560529995584522,
       "bluffed": 1.0,
       "traps_itself": 0.310291988755032,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.3823704120790551,
+      "folds_thinking": 0.4441002775530365
      },
      {
       "thinks": 0.6305830927232854,
@@ -2361,7 +2865,9 @@
       "bluffs_itself": 0.057116334659481294,
       "bluffed": 0.0,
       "traps_itself": 0.32329860965736334,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3935549942298455,
+      "folds_thinking": 0.410756766846998
      },
      {
       "thinks": 0.9037024432925903,
@@ -2370,7 +2876,9 @@
       "bluffs_itself": 0.04452201272548445,
       "bluffed": 1.0,
       "traps_itself": 0.31892970352277655,
-      "trapped": 0.6666666666666666
+      "trapped": 0.6666666666666666,
+      "folds_without": 0.3939819760037863,
+      "folds_thinking": 0.41700657842054495
      },
      {
       "thinks": 0.8531005153445661,
@@ -2379,7 +2887,9 @@
       "bluffs_itself": 0.043642315421137556,
       "bluffed": 0.3333333333333333,
       "traps_itself": 0.32649233936542404,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.38899334555337,
+      "folds_thinking": 0.4291608590570116
      },
      {
       "thinks": 0.8690109632853547,
@@ -2388,7 +2898,9 @@
       "bluffs_itself": 0.043323740014887056,
       "bluffed": 1.0,
       "traps_itself": 0.29561863035881153,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.39257753211444607,
+      "folds_thinking": 0.40957891428029036
      },
      {
       "thinks": 0.8288752412979327,
@@ -2397,7 +2909,9 @@
       "bluffs_itself": 0.05137513779269981,
       "bluffed": 1.0,
       "traps_itself": 0.3247113890377488,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.39252877939965125,
+      "folds_thinking": 0.4100014490959716
      },
      {
       "thinks": 0.7946010666976251,
@@ -2406,7 +2920,9 @@
       "bluffs_itself": 0.04199802992490459,
       "bluffed": 1.0,
       "traps_itself": 0.3097452990000245,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3871498670553368,
+      "folds_thinking": 0.4098013194585657
      },
      {
       "thinks": 0.7079599948440437,
@@ -2415,7 +2931,9 @@
       "bluffs_itself": 0.05252307617352218,
       "bluffed": 1.0,
       "traps_itself": 0.32019303464503723,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.39158974943576685,
+      "folds_thinking": 0.42512366788582534
      },
      {
       "thinks": 1.0019141869705745,
@@ -2424,7 +2942,9 @@
       "bluffs_itself": 0.04875648170574285,
       "bluffed": 1.0,
       "traps_itself": 0.3251190211774523,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3854493360962674,
+      "folds_thinking": 0.46978860044271004
      }
     ],
     "strong": [
@@ -2435,7 +2955,9 @@
       "bluffs_itself": 0.03934477777449009,
       "bluffed": 0.6666666666666666,
       "traps_itself": 0.2965211070231007,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.38858811601949594,
+      "folds_thinking": 0.3955303415243559
      },
      {
       "thinks": 1.694230514482024,
@@ -2444,7 +2966,9 @@
       "bluffs_itself": 0.0475811137249443,
       "bluffed": 0.6666666666666666,
       "traps_itself": 0.294976351674313,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3894106365619894,
+      "folds_thinking": 0.402854379356922
      },
      {
       "thinks": 1.2535981355484525,
@@ -2453,7 +2977,9 @@
       "bluffs_itself": 0.04710136739225623,
       "bluffed": 0.3333333333333333,
       "traps_itself": 0.2960363830604786,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3907023357639832,
+      "folds_thinking": 0.4192993007521917
      },
      {
       "thinks": 1.0930935299222055,
@@ -2462,7 +2988,9 @@
       "bluffs_itself": 0.04476774242444707,
       "bluffed": 0.0,
       "traps_itself": 0.2944864834311152,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3853793718021207,
+      "folds_thinking": 0.3701917643803945
      },
      {
       "thinks": 1.4627414574074356,
@@ -2471,7 +2999,9 @@
       "bluffs_itself": 0.04579495746308213,
       "bluffed": 0.6666666666666666,
       "traps_itself": 0.2982714217800711,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3867816337099752,
+      "folds_thinking": 0.41227491155600354
      },
      {
       "thinks": 1.2968956270140408,
@@ -2480,7 +3010,9 @@
       "bluffs_itself": 0.06705230299191134,
       "bluffed": 1.0,
       "traps_itself": 0.2949306098962043,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3934385363656503,
+      "folds_thinking": 0.4118623371259227
      },
      {
       "thinks": 1.3766270687866926,
@@ -2489,7 +3021,9 @@
       "bluffs_itself": 0.06975236697045568,
       "bluffed": 0.0,
       "traps_itself": 0.29388674523082964,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.39356034137515816,
+      "folds_thinking": 0.37013088442793285
      },
      {
       "thinks": 1.0332541734721699,
@@ -2498,7 +3032,9 @@
       "bluffs_itself": 0.05046565303113169,
       "bluffed": 0.0,
       "traps_itself": 0.29583740592663754,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.385853157299585,
+      "folds_thinking": 0.3960699095492305
      },
      {
       "thinks": 2.2687463742136527,
@@ -2507,7 +3043,9 @@
       "bluffs_itself": 0.06720895854833007,
       "bluffed": 0.6666666666666666,
       "traps_itself": 0.29771673288761724,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.38491480491237495,
+      "folds_thinking": 0.41119083304956333
      },
      {
       "thinks": 1.4507143110886436,
@@ -2516,7 +3054,9 @@
       "bluffs_itself": 0.05080534250961254,
       "bluffed": 1.0,
       "traps_itself": 0.30070237724383403,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.39047864068812826,
+      "folds_thinking": 0.41484406104569027
      },
      {
       "thinks": 1.6152736653279305,
@@ -2525,7 +3065,9 @@
       "bluffs_itself": 0.041097847205820166,
       "bluffed": 1.0,
       "traps_itself": 0.29327490715443627,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3845042088885377,
+      "folds_thinking": 0.41133475864551355
      },
      {
       "thinks": 1.8306709294456986,
@@ -2534,7 +3076,9 @@
       "bluffs_itself": 0.042252113107486854,
       "bluffed": 1.0,
       "traps_itself": 0.2931238750871689,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3823704120790552,
+      "folds_thinking": 0.4539354326116094
      },
      {
       "thinks": 1.3708042044828257,
@@ -2543,7 +3087,9 @@
       "bluffs_itself": 0.06891189718399697,
       "bluffed": 0.6666666666666666,
       "traps_itself": 0.2959634689386863,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3934413722297226,
+      "folds_thinking": 0.4123073066967121
      },
      {
       "thinks": 1.3744922107527142,
@@ -2552,7 +3098,9 @@
       "bluffs_itself": 0.048947099231957,
       "bluffed": 1.0,
       "traps_itself": 0.2948191594897062,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3939850746352543,
+      "folds_thinking": 0.42814607830814705
      },
      {
       "thinks": 2.2667073259507733,
@@ -2561,7 +3109,9 @@
       "bluffs_itself": 0.04447144178460669,
       "bluffed": 0.3333333333333333,
       "traps_itself": 0.2956285477035678,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.38903268047592815,
+      "folds_thinking": 0.4430424741101641
      },
      {
       "thinks": 0.9756451449969209,
@@ -2570,7 +3120,9 @@
       "bluffs_itself": 0.0556242613056128,
       "bluffed": 1.0,
       "traps_itself": 0.2933111327187988,
-      "trapped": 0.3333333333333333
+      "trapped": 0.3333333333333333,
+      "folds_without": 0.39277554115521923,
+      "folds_thinking": 0.41285597223120446
      },
      {
       "thinks": 1.8863693012564609,
@@ -2579,7 +3131,9 @@
       "bluffs_itself": 0.05668607477598045,
       "bluffed": 1.0,
       "traps_itself": 0.2959070923815933,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3908068670977881,
+      "folds_thinking": 0.41958366208424874
      },
      {
       "thinks": 1.4586875839875593,
@@ -2588,7 +3142,9 @@
       "bluffs_itself": 0.05056746885137853,
       "bluffed": 1.0,
       "traps_itself": 0.2953440332176982,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3876511973444225,
+      "folds_thinking": 0.4092974088941245
      },
      {
       "thinks": 1.5724013622804207,
@@ -2597,7 +3153,9 @@
       "bluffs_itself": 0.06011314633095702,
       "bluffed": 1.0,
       "traps_itself": 0.2960467784461805,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.3915897494357667,
+      "folds_thinking": 0.4447992097711269
      },
      {
       "thinks": 2.3448453943866454,
@@ -2606,7 +3164,9 @@
       "bluffs_itself": 0.04895369764498634,
       "bluffed": 1.0,
       "traps_itself": 0.2976249018533825,
-      "trapped": 0.0
+      "trapped": 0.0,
+      "folds_without": 0.38544933609626736,
+      "folds_thinking": 0.4971983696629921
      }
     ]
    }
@@ -2626,7 +3186,9 @@
       "bluffs_itself": 0.03621792154573468,
       "bluffed": 0.75,
       "traps_itself": 0.3690525264551888,
-      "trapped": 0.75
+      "trapped": 0.75,
+      "folds_without": 0.39920553439477285,
+      "folds_thinking": 0.42453317060505935
      },
      {
       "thinks": 1.2544603696577545,
@@ -2635,7 +3197,9 @@
       "bluffs_itself": 0.04644966028237346,
       "bluffed": 1.0,
       "traps_itself": 0.3708791806910389,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.39306383829117286,
+      "folds_thinking": 0.5386006772779992
      },
      {
       "thinks": 1.0538558694126794,
@@ -2644,7 +3208,9 @@
       "bluffs_itself": 0.03643293657081313,
       "bluffed": 1.0,
       "traps_itself": 0.3555286595773745,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3967261796162978,
+      "folds_thinking": 0.48233740215535675
      },
      {
       "thinks": 0.9448097977549487,
@@ -2653,7 +3219,9 @@
       "bluffs_itself": 0.04803342435109857,
       "bluffed": 1.0,
       "traps_itself": 0.37400870313547413,
-      "trapped": 0.25
+      "trapped": 0.25,
+      "folds_without": 0.3995061631690149,
+      "folds_thinking": 0.4243117102629458
      },
      {
       "thinks": 1.2937023369417686,
@@ -2662,7 +3230,9 @@
       "bluffs_itself": 0.04049076393155164,
       "bluffed": 1.0,
       "traps_itself": 0.37051684370875104,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39827605596217713,
+      "folds_thinking": 0.48255426416669883
      },
      {
       "thinks": 1.0280119161443448,
@@ -2671,7 +3241,9 @@
       "bluffs_itself": 0.03367348520685928,
       "bluffed": 1.0,
       "traps_itself": 0.36194650394648537,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39316098256328585,
+      "folds_thinking": 0.41812021485097917
      },
      {
       "thinks": 1.0913735151097594,
@@ -2680,7 +3252,9 @@
       "bluffs_itself": 0.03404524627904674,
       "bluffed": 1.0,
       "traps_itself": 0.37630969486955446,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3957520225155489,
+      "folds_thinking": 0.41155610411381216
      },
      {
       "thinks": 1.1882522653450427,
@@ -2689,7 +3263,9 @@
       "bluffs_itself": 0.04619498332978336,
       "bluffed": 1.0,
       "traps_itself": 0.35961952690769605,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3851602131515834,
+      "folds_thinking": 0.4812584694120628
      },
      {
       "thinks": 1.029740686545659,
@@ -2698,7 +3274,9 @@
       "bluffs_itself": 0.026726044904706273,
       "bluffed": 1.0,
       "traps_itself": 0.3758264889151005,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3837120103269794,
+      "folds_thinking": 0.5248160549230535
      },
      {
       "thinks": 1.2455168427392107,
@@ -2707,7 +3285,9 @@
       "bluffs_itself": 0.023131056973946414,
       "bluffed": 1.0,
       "traps_itself": 0.3922672768504125,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.38210416076982323,
+      "folds_thinking": 0.47496005760499943
      },
      {
       "thinks": 1.097196223072965,
@@ -2716,7 +3296,9 @@
       "bluffs_itself": 0.03455511005338725,
       "bluffed": 1.0,
       "traps_itself": 0.3779322377440161,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3958221342668025,
+      "folds_thinking": 0.4389348405088259
      },
      {
       "thinks": 1.083289635439003,
@@ -2725,7 +3307,9 @@
       "bluffs_itself": 0.0318990358734186,
       "bluffed": 1.0,
       "traps_itself": 0.37350338391445087,
-      "trapped": 0.75
+      "trapped": 0.75,
+      "folds_without": 0.39437863190710193,
+      "folds_thinking": 0.5071021845925775
      },
      {
       "thinks": 1.301749931223745,
@@ -2734,7 +3318,9 @@
       "bluffs_itself": 0.029021496854127297,
       "bluffed": 1.0,
       "traps_itself": 0.37943559581742886,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.3923054388249594,
+      "folds_thinking": 0.46766899698518066
      },
      {
       "thinks": 1.4111906538195595,
@@ -2743,7 +3329,9 @@
       "bluffs_itself": 0.034884273262225034,
       "bluffed": 1.0,
       "traps_itself": 0.3659360876709975,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39019281340010825,
+      "folds_thinking": 0.5796461143331033
      },
      {
       "thinks": 1.431380579746948,
@@ -2752,7 +3340,9 @@
       "bluffs_itself": 0.03011101817589078,
       "bluffed": 1.0,
       "traps_itself": 0.3581936871043398,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39191601760657196,
+      "folds_thinking": 0.5142140474683977
      },
      {
       "thinks": 1.2930138744718223,
@@ -2761,7 +3351,9 @@
       "bluffs_itself": 0.03665464804355233,
       "bluffed": 1.0,
       "traps_itself": 0.36666750566515494,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3953394786324673,
+      "folds_thinking": 0.4824689196619934
      },
      {
       "thinks": 1.254870550336338,
@@ -2770,7 +3362,9 @@
       "bluffs_itself": 0.04201680533261314,
       "bluffed": 1.0,
       "traps_itself": 0.3866936626132108,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.39809460393547347,
+      "folds_thinking": 0.46492810234721715
      },
      {
       "thinks": 1.16293641874959,
@@ -2779,7 +3373,9 @@
       "bluffs_itself": 0.0324992444369668,
       "bluffed": 1.0,
       "traps_itself": 0.37611278841803175,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.39373443877913616,
+      "folds_thinking": 0.4586202127441193
      },
      {
       "thinks": 1.2707950314844052,
@@ -2788,7 +3384,9 @@
       "bluffs_itself": 0.027853492514761248,
       "bluffed": 1.0,
       "traps_itself": 0.36917253347309675,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39053376910688564,
+      "folds_thinking": 0.536402995359482
      },
      {
       "thinks": 1.3879290398515853,
@@ -2797,7 +3395,9 @@
       "bluffs_itself": 0.03676058689772923,
       "bluffed": 1.0,
       "traps_itself": 0.370419127139687,
-      "trapped": 0.5
+      "trapped": 0.5,
+      "folds_without": 0.39091713987699844,
+      "folds_thinking": 0.4911674635354408
      }
     ],
     "strong": [
@@ -2808,7 +3408,9 @@
       "bluffs_itself": 0.0451137971203775,
       "bluffed": 0.75,
       "traps_itself": 0.3718979862380346,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3992055343947728,
+      "folds_thinking": 0.4265688869428346
      },
      {
       "thinks": 2.586800167186937,
@@ -2817,7 +3419,9 @@
       "bluffs_itself": 0.05256482523550474,
       "bluffed": 0.75,
       "traps_itself": 0.37095908305598063,
-      "trapped": 0.75
+      "trapped": 0.75,
+      "folds_without": 0.39306383829117286,
+      "folds_thinking": 0.5393198899436029
      },
      {
       "thinks": 2.422995004505644,
@@ -2826,7 +3430,9 @@
       "bluffs_itself": 0.041847212660897394,
       "bluffed": 0.75,
       "traps_itself": 0.36966620412481427,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39672617961629775,
+      "folds_thinking": 0.49484511563184475
      },
      {
       "thinks": 1.8059239814440082,
@@ -2835,7 +3441,9 @@
       "bluffs_itself": 0.05732758838912074,
       "bluffed": 0.75,
       "traps_itself": 0.3703734292076491,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39994028953358823,
+      "folds_thinking": 0.44724147436016365
      },
      {
       "thinks": 2.1754670152915057,
@@ -2844,7 +3452,9 @@
       "bluffs_itself": 0.047488091328233784,
       "bluffed": 0.75,
       "traps_itself": 0.3761170196914452,
-      "trapped": 0.75
+      "trapped": 0.75,
+      "folds_without": 0.398276055962177,
+      "folds_thinking": 0.49721187425233454
      },
      {
       "thinks": 1.8798659473842902,
@@ -2853,7 +3463,9 @@
       "bluffs_itself": 0.03545284599942034,
       "bluffed": 0.75,
       "traps_itself": 0.36683683999960165,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3926509786610109,
+      "folds_thinking": 0.43473493168043575
      },
      {
       "thinks": 1.3196304680318305,
@@ -2862,7 +3474,9 @@
       "bluffs_itself": 0.047070228330243755,
       "bluffed": 0.75,
       "traps_itself": 0.3800660032738366,
-      "trapped": 0.75
+      "trapped": 0.75,
+      "folds_without": 0.39711618114421987,
+      "folds_thinking": 0.41203760464052286
      },
      {
       "thinks": 3.3379238423889595,
@@ -2871,7 +3485,9 @@
       "bluffs_itself": 0.048865334482155715,
       "bluffed": 0.5,
       "traps_itself": 0.37003991199348596,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3851602131515834,
+      "folds_thinking": 0.496453012254294
      },
      {
       "thinks": 2.5644638559298505,
@@ -2880,7 +3496,9 @@
       "bluffs_itself": 0.02910904753863445,
       "bluffed": 0.75,
       "traps_itself": 0.3729312173172501,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3838169003191852,
+      "folds_thinking": 0.5370084153840704
      },
      {
       "thinks": 1.9318221582640163,
@@ -2889,7 +3507,9 @@
       "bluffs_itself": 0.02919716386154496,
       "bluffed": 0.75,
       "traps_itself": 0.3722182342065923,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3824990457143937,
+      "folds_thinking": 0.48137605298889774
      },
      {
       "thinks": 1.7381634384251456,
@@ -2898,7 +3518,9 @@
       "bluffs_itself": 0.05298295850544425,
       "bluffed": 0.75,
       "traps_itself": 0.37455003032550543,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3958221342668027,
+      "folds_thinking": 0.4354591910994141
      },
      {
       "thinks": 2.306430766202725,
@@ -2907,7 +3529,9 @@
       "bluffs_itself": 0.03628201805092901,
       "bluffed": 0.75,
       "traps_itself": 0.3728341939726687,
-      "trapped": 0.75
+      "trapped": 0.75,
+      "folds_without": 0.39437863190710204,
+      "folds_thinking": 0.5223151125034783
      },
      {
       "thinks": 2.263058746100935,
@@ -2916,7 +3540,9 @@
       "bluffs_itself": 0.030118690511950017,
       "bluffed": 0.75,
       "traps_itself": 0.36001941904887763,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39230543882495944,
+      "folds_thinking": 0.47730663122080125
      },
      {
       "thinks": 2.946494128238757,
@@ -2925,7 +3551,9 @@
       "bluffs_itself": 0.03203950048896184,
       "bluffed": 0.75,
       "traps_itself": 0.37500453666746236,
-      "trapped": 0.75
+      "trapped": 0.75,
+      "folds_without": 0.3901928134001082,
+      "folds_thinking": 0.6445637769162194
      },
      {
       "thinks": 2.5665656155543983,
@@ -2934,7 +3562,9 @@
       "bluffs_itself": 0.033706742898631646,
       "bluffed": 0.75,
       "traps_itself": 0.3675937212530321,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.3919160176065719,
+      "folds_thinking": 0.5245305629371558
      },
      {
       "thinks": 2.40153870121925,
@@ -2943,7 +3573,9 @@
       "bluffs_itself": 0.038241114242572594,
       "bluffed": 1.0,
       "traps_itself": 0.3707057354985883,
-      "trapped": 0.75
+      "trapped": 0.75,
+      "folds_without": 0.3953394786324672,
+      "folds_thinking": 0.49440782137329004
      },
      {
       "thinks": 2.1851035945233392,
@@ -2952,7 +3584,9 @@
       "bluffs_itself": 0.056005859953095975,
       "bluffed": 0.75,
       "traps_itself": 0.36547276796570843,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39809460393547347,
+      "folds_thinking": 0.4639556279941832
      },
      {
       "thinks": 1.8989657447907669,
@@ -2961,7 +3595,9 @@
       "bluffs_itself": 0.039870955583283296,
       "bluffed": 0.75,
       "traps_itself": 0.373639992703882,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.393734438779136,
+      "folds_thinking": 0.4641597932322251
      },
      {
       "thinks": 3.3029554932436946,
@@ -2970,7 +3606,9 @@
       "bluffs_itself": 0.034634315348959055,
       "bluffed": 0.75,
       "traps_itself": 0.3675997113680372,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39053376910688564,
+      "folds_thinking": 0.5482415316264121
      },
      {
       "thinks": 2.759739250019817,
@@ -2979,7 +3617,9 @@
       "bluffs_itself": 0.034878016369590134,
       "bluffed": 1.0,
       "traps_itself": 0.3732529074541214,
-      "trapped": 1.0
+      "trapped": 1.0,
+      "folds_without": 0.39164670989175415,
+      "folds_thinking": 0.5082613935911708
      }
     ]
    }

@@ -28,4 +28,4 @@ Made by `scripts/summary.py` from [answers.md](answers.md), [thinking_kinds.md](
 | Resolving with prior | every move | 1.30 to 1.54 | 0.137 to 6.75 | 0.443 to 0.846 |
 | One-step | every move | 1.02 to 1.09 | 51.1 to 26,744 | 0.967 to 1.41 |
 
-A bot in such a small game could also remember every plan. Then the matching extra training costs at most 0.382 of what the plans cost, so training is the cheaper way everywhere.
+A bot in such a small game could also remember every plan. With simple thinking or resolving, the matching extra training then costs at most 0.382 of what the plans cost, so training is the cheaper way in every open game.

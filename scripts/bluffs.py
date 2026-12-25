@@ -6,7 +6,8 @@ decks. In every open Leduc deck the bot thinks once with the simple kind. Two th
   everywhere else.
 - Whether a perfect opponent lies. The thinking bot believes that a player who raises is strong
   and that one who checks is weak. So how often do the weakest hands raise (a bluff), and how often
-  do the strongest check (a trap), compared with what the trained bot itself does?
+  do the strongest check (a trap), compared with what the trained bot itself does? And does the
+  thinking bot fold too often to a bluff?
 
 Usage: ./run python scripts/bluffs.py           computes everything (a minute or two)
        ./run python scripts/bluffs.py report    only rewrites the report
@@ -22,11 +23,12 @@ from pathlib import Path
 
 import numpy as np
 
+from overthink.betting import walk_down
 from overthink.intervals import Interval, interval, typical
 from overthink.leduc import OUTCOMES, Leduc, Strategy, make_leduc
 from overthink.leduc_layout import from_fast, to_fast
 from overthink.measures import STRONG_SHARE
-from overthink.opponent import habit, perfect_lies
+from overthink.opponent import SECOND, habit, perfect_lies
 from overthink.runs import EVEN_START
 from overthink.sweep import Group, levels_of, open_game, seeds_of, train
 from overthink.tables import BUDGET, RESULTS, number, save, show, table
@@ -38,6 +40,7 @@ FEW = 4  # the weakest and the strongest quarter of the hands
 NEXT_TO_IT = 10  # ranks: the decks from here up are compared with the biggest one
 SMALL_CHANGE = 0.05  # a change of a ratio that hardly matters
 CHECKED, RERAISED = 0, 3  # ways to end round one: two checks; a raise, a re-raise and a call
+AFTER_RAISE, FOLD = 2, 0  # a place in either round, and a move there, see ROUND_TREE
 BOTS = {"same": f"Bots with {PASSES} passes of training", "strong": "Strong bots"}
 RATIOS = {
     "thinks": "Loss with thinking ÷ loss without",
@@ -45,6 +48,8 @@ RATIOS = {
     "old_after_checks": "The same, but keeps its old plan after two checks",
 }
 SHARES = {
+    "folds_without": "Folds to a bluff after a raise and a re-raise, %: without thinking",
+    "folds_thinking": "Folds to a bluff after a raise and a re-raise, %: with thinking",
     "bluffs_itself": "Bluff, trained bot itself: weakest hands that raise and call a re-raise, %",
     "bluffed": "Bluff, perfect opponent of the thinking bot, %",
     "traps_itself": "Trap, trained bot itself: strongest hands that check back, %",
@@ -57,6 +62,16 @@ def keep_old(old: Strategy, new: Strategy, ending: int) -> Strategy:
     here = (np.arange(OUTCOMES) == ending)[None, :, None, None]
     pairs = zip(old.round2, new.round2, strict=True)
     return old._replace(round2=tuple(np.where(here, a, b) for a, b in pairs))
+
+
+def folds_to_a_bluff(game: Leduc, bot: Strategy, plan: Strategy) -> float:
+    """Round one was a raise, a re-raise by the bot, and a call by one of the weakest hands. Now
+    that hand raises again. How often does the bot fold if it follows `plan`?"""
+    weak = (np.arange(game.ranks) < max(1, game.ranks // FEW)).astype(float)
+    own = walk_down(SECOND, bot.round1, np.ones(game.ranks))
+    chance = np.einsum("kij,j->ki", game.deal_with_public, weak) * own.ends[RERAISED]
+    folds = plan.round2[AFTER_RAISE][FOLD, RERAISED]  # [public card, hand]
+    return float((chance * folds).sum() / chance.sum())
 
 
 def look_at(game: Leduc, flat: np.ndarray) -> dict[str, float]:
@@ -77,7 +92,12 @@ def look_at(game: Leduc, flat: np.ndarray) -> dict[str, float]:
         "traps_itself": own.checks_back[-few:],
         "trapped": perfect.checks_back[-few:],
     }
-    return ratios | {name: float(hands.mean()) for name, hands in shares.items()}
+    return {
+        **ratios,
+        **{name: float(hands.mean()) for name, hands in shares.items()},
+        "folds_without": folds_to_a_bluff(game, bot, bot),
+        "folds_thinking": folds_to_a_bluff(game, bot, new),
+    }
 
 
 def run_deck(plan: Mapping, ranks: int) -> dict:
@@ -143,6 +163,8 @@ def check_words(decks: Sequence[Mapping]) -> None:
         "one spot decides that": read(biggest, "same", "old_after_reraise").high < 1,
         "that spot hardly matters in the decks next to it": max(map(change, near)) < SMALL_CHANGE,
         "bluffing pays more and more": bluffs == sorted(bluffs) and bluffs[-1].low > 50,
+        "the thinking bot folds more often": read(biggest, "same", "folds_thinking").low
+        > read(biggest, "same", "folds_without").high,
         "it hardly ever pays in small decks": all(
             read(deck, "same", "bluffed").centre < read(near[0], "same", "bluffed").centre
             for deck in small
@@ -178,18 +200,23 @@ def report(decks: Sequence[Mapping]) -> list[str]:
         f"# Why does {ranks} ranks break the pattern?",
         "Made by `scripts/bluffs.py`. Leduc, simple thinking, once per hand, "
         f"{BUDGET:,} steps, 20 random starts, 95% intervals in brackets. A side question: "
-        "reported, not scored, and looked at only after the scored results were in. Weakest and "
-        "strongest mean a quarter of the hands, at least one.",
+        "reported, not scored, and looked at only after the scored results were in. "
+        f"{PASSES} passes were also chosen afterwards, because they lie between the stopping "
+        f"points of {ranks} and {near[-1]['ranks']} ranks. Weakest and strongest mean a quarter of "
+        "the hands, at least one.",
         f"**The puzzle.** In bigger decks, thinking once keeps helping for longer. Not with "
         f"{ranks} ranks: there it stops much earlier than with {others}. After {PASSES} passes of "
         f"training, thinking multiplies the loss by {here('same', 'thinks')}. With {others} ranks "
-        "it still helps.",
-        "**In bigger decks, bluffing starts to pay.** The thinking bot trusts what the "
-        "opponent's moves say about its cards. It believes that a player who raises and then calls "
+        "the middle value is still below 1.",
+        f"**After {PASSES} passes, bluffing pays more and more from {near[0]['ranks']} ranks up.** "
+        "The thinking bot trusts what the opponent's moves say about its cards. It believes that a "
+        "player who raises and then calls "
         f"a re-raise is strong. With {ranks} ranks the trained bot does that with its weakest "
         f"hands only {here('same', 'bluffs_itself', '%')} of the time. A perfect opponent of the "
         f"thinking bot does it {here('same', 'bluffed', '%')} of the time. That is {steps}, and "
-        f"{most(small, 'same', 'bluffed')} at most in smaller decks.",
+        f"{most(small, 'same', 'bluffed')} at most in smaller decks. It pays because the bot folds "
+        f"too often: when such a hand raises again, it folds {here('same', 'folds_thinking', '%')} "
+        f"of the time with thinking and {here('same', 'folds_without', '%')} without.",
         f"**With {ranks} ranks that one spot decides the answer.** If the bot keeps its old plan "
         "after a raise and a re-raise, thinking multiplies the loss by "
         f"{here('same', 'old_after_reraise')}, so it would still help. With {others} ranks this "
@@ -201,8 +228,9 @@ def report(decks: Sequence[Mapping]) -> list[str]:
         f"{most([*small, *near], 'strong', 'trapped')} at most. Keeping the old plan there takes "
         f"the loss from {here('strong', 'thinks')} times to "
         f"{here('strong', 'old_after_checks')} times what it is without thinking.",
-        "**What we do not know:** why such lies pay more in bigger decks, and how much they pay "
-        "in an even bigger one. A smooth rule does not see this coming.",
+        f"**What we do not know:** why such lies pay so much more with {ranks} ranks than in "
+        "smaller decks, and how much they pay in an even bigger one. A smooth rule does not see "
+        "this coming.",
     ]
     for name, words in BOTS.items():
         parts += [f"## {words}", deck_table(decks, name)]

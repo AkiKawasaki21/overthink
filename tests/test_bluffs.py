@@ -21,6 +21,16 @@ def test_the_old_plan_stays_after_one_way_to_end_round_one():
     assert both.round1 is old.round1
 
 
+def test_even_play_folds_one_time_in_three():
+    game = make_leduc(5)
+    even = uniform_strategy(game)
+    assert bluffs.folds_to_a_bluff(game, even, even) == pytest.approx(1 / 3)
+    folds = tuple(np.zeros_like(block) for block in even.round2)
+    folds[bluffs.AFTER_RAISE][bluffs.FOLD] = 1.0
+    always = even._replace(round2=folds)
+    assert bluffs.folds_to_a_bluff(game, even, always) == pytest.approx(1.0)
+
+
 def test_one_bot_gives_every_number():
     game = make_leduc(3)
     bot = average_strategy(train(game, start_training(game, 1), 20))
@@ -34,8 +44,10 @@ def made_up_decks(**changes):
     """Decks for which every sentence of the report is true, unless changed."""
     calm = {"thinks": 0.8, "old_after_reraise": 0.8, "old_after_checks": 0.8}
     calm |= {"bluffs_itself": 0.04, "bluffed": 0.0, "traps_itself": 0.3, "trapped": 0.3}
+    calm |= {"folds_without": 0.4, "folds_thinking": 0.4}
     near = {**calm, "bluffed": 0.4}
     storm = {**calm, "thinks": 1.2, "old_after_reraise": 0.9, "bluffed": 0.9}
+    storm |= {"folds_thinking": 0.5}
     hurt = {**storm, "thinks": 2.0, "old_after_checks": 1.0, "trapped": 0.9} | changes
 
     def seeds(values):

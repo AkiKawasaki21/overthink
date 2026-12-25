@@ -89,9 +89,9 @@ def report(answers: Mapping, kinds: Mapping, side: Mapping, plan: Mapping) -> li
         f"**What each kind of thinking does**, from the lowest to the highest of the {len(games)} "
         "scored games. 1,024 steps per plan, and the best budget for break-even hands.",
         table(["Kind", "Thinking", *COLUMNS.values()], spans(kinds, games)),
-        "A bot in such a small game could also remember every plan. Then the matching extra "
-        f"training costs at most {number(best)} of what the plans cost, so training is the "
-        "cheaper way everywhere.",
+        "A bot in such a small game could also remember every plan. With simple thinking or "
+        f"resolving, the matching extra training then costs at most {number(best)} of what the "
+        "plans cost, so training is the cheaper way in every open game.",
     ]
 
 

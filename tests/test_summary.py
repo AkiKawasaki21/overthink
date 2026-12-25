@@ -79,7 +79,7 @@ def test_the_summary_counts_the_games_and_shows_the_ranges():
     text = "\n".join(summary.report(*small_reports(stored=0.4), PLAN))
     assert "**no** (6 of 7)" in text
     assert "| Simple | once | 1.50 to 1.50 | never | 0.900 to 0.900 |" in text
-    assert "at most 0.400 of what the plans cost" in text
+    assert "costs at most 0.400 of what the plans cost" in text
 
 
 def test_the_summary_refuses_a_sentence_that_is_no_longer_true():
