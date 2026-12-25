@@ -53,3 +53,9 @@ Everything tried, including what failed. Newest entries at the bottom.
   the Mac were busy. Nothing in this project was at fault. One more reason not to measure
   cost in seconds.
 - Asked a second independent reviewer to attack PLAN.md before any full run.
+- Defined the stopping point in code (`overthink/stopping.py`): fit a curve that can only
+  rise, then read where it crosses 1. On the quick-test decks with 1,024 steps it gives 24,
+  84, 105 and 160 passes for 3, 5, 8 and 13 ranks. As a share of random play's loss, the
+  trained bot is then at 5.7%, 0.82%, 0.73% and 0.33%.
+- Split the tests over two processes (36 to 15 seconds on a busy machine).
+- Froze the proof script together with the plan, so neither can be softened later.
