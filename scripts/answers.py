@@ -9,11 +9,10 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from overthink.answers import QUESTIONS, Verdict, open_answers
-from overthink.intervals import Interval
 from overthink.runs import RUNS
+from overthink.tables import WAYS, game_words, show
 
 ROOT = Path(__file__).resolve().parent.parent
-WAYS = {"once": "Once", "every_move": "Every move"}
 MARKS = {
     "1": "worth above 1.25 in every game",
     "2": "a downward trend in both games: the whole interval below 1",
@@ -25,17 +24,13 @@ MARKS = {
 }
 
 
-def show(value) -> str:
-    """Three digits that matter, with the 95% interval."""
-    if isinstance(value, Interval):
-        return f"{value.centre:.3g} ({value.low:.3g} to {value.high:.3g})"
-    if isinstance(value, float):
-        return f"{value:.3g}"
-    if value is None:
-        return "not reached"
+def words(value) -> str:
+    """One piece of evidence, as the report writes it."""
     if isinstance(value, list):
-        return ", ".join(value) or "none"
-    return str(value)
+        return ", ".join(game_words(game) for game in value) or "none"
+    if isinstance(value, int | str):
+        return str(value)
+    return show(value)
 
 
 def flat(evidence: Mapping, before: str = "") -> dict[str, object]:
@@ -66,11 +61,11 @@ def evidence_table(verdicts: Mapping[str, Verdict]) -> str:
     columns = {way: flat(verdict.evidence) for way, verdict in verdicts.items()}
     names = list(dict.fromkeys(name for column in columns.values() for name in column))
     lines = [
-        "| | " + " | ".join(WAYS[way] for way in columns) + " |",
+        "| | " + " | ".join(f"Thinking {WAYS[way]}" for way in columns) + " |",
         "|---" * (len(columns) + 1) + "|",
     ]
     for name in names:
-        cells = [show(column[name]) if name in column else "" for column in columns.values()]
+        cells = [words(column[name]) if name in column else "" for column in columns.values()]
         lines.append(f"| {name} | {' | '.join(cells)} |")
     return "\n".join(lines)
 
@@ -80,7 +75,9 @@ def report(found: Mapping[str, Mapping[str, Verdict]]) -> str:
         "# Answers on the open games",
         "Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Full "
         "training passes, 20 random starts, 95% intervals in brackets. Tests 6 and 9 need the "
-        "locked game. A weak bot loses 25% of what random play loses, a strong one 0.1%.",
+        "locked game. A weak bot loses 25% of what random play loses, a strong one 0.1%. "
+        "Crossings count how often the raw ratio crosses 1. More than one means that the interval "
+        "of that stopping point is too narrow.",
         summary(found),
     ]
     for key, verdicts in found.items():

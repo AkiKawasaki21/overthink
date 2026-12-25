@@ -15,6 +15,7 @@ from overthink.solver import train as python_train
 from overthink.sweep import (
     Group,
     Sweep,
+    check_settings,
     first_regrets,
     groups,
     join,
@@ -116,6 +117,14 @@ def test_finished_pieces_are_not_run_again(tiny, monkeypatch):
     monkeypatch.setattr(sweep_module, "train", lambda *_: pytest.fail("trained again"))
     monkeypatch.setattr(sweep_module, "think", lambda *_: pytest.fail("thought again"))
     assert run(tiny, group, "simple") == first
+
+
+def test_pieces_made_with_other_settings_are_not_reused(tiny, monkeypatch):
+    check_settings(tiny)
+    check_settings(tiny)
+    monkeypatch.setattr(sweep_module, "NETWORK_LEVELS", [20_000, 80_000])
+    with pytest.raises(ValueError, match="other settings"):
+        check_settings(tiny)
 
 
 def test_levels_near_covers_every_seed_that_may_be_left_out():

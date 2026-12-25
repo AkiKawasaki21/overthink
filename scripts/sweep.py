@@ -21,6 +21,7 @@ from overthink.runs import RUNS
 from overthink.sweep import (
     Group,
     Sweep,
+    check_settings,
     groups,
     join,
     long_places,
@@ -87,6 +88,7 @@ def main() -> int:
         and (len(words) < 3 or group.game in words[2:])
     ]
     began = time.perf_counter()
+    check_settings(sweep)
     say(f"solver {built_version()}, {len(chosen)} groups", began)
     with ProcessPoolExecutor(CORES) as pool:
         for training in plan["training"]:

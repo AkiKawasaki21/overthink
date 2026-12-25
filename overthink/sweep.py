@@ -91,6 +91,25 @@ def seeds_of(plan: Mapping, training: str) -> list[int]:
     return [EVEN_START, *random_seeds] if training == "full" else random_seeds
 
 
+def check_settings(sweep: Sweep) -> None:
+    """Stop if the saved pieces were made with other settings than the ones in use now.
+
+    The folder of the pieces is named after the solver, but these settings live in Python.
+    """
+    settings = {
+        "sampled": [SAMPLED._asdict(), SAMPLED_LEVELS],
+        "network": [NETWORK._asdict(), NETWORK_LEVELS],
+        "one_step": ONE_STEP._asdict(),
+        "full": [sweep.plan["training"]["full"]["levels"], TINY],
+        "budgets": [sweep.plan["budgets"], sweep.plan["long_budget"]],
+    }
+    path = sweep.pieces / "settings.json"
+    if not path.exists():
+        _write_json(path, settings)
+    elif json.loads(path.read_text()) != settings:
+        raise ValueError(f"other settings made the pieces in {sweep.pieces}: move them away first")
+
+
 def positions_per_level(game: FastGame, training: str) -> float:
     return 1.0 if training == "network" else WALKS_PER_PASS * game.positions
 
