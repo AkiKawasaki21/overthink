@@ -13,3 +13,12 @@ Everything tried, including what failed. Newest entries at the bottom.
   Checked `~/.local/bin`, `~/.local/share` and `~/.cache` before and after: nothing
   was written outside this folder. OpenSpiel includes `universal_poker`, a possible
   second check for Leduc with more ranks.
+- Read the six papers in the brief, plus eleven more found by searching (see RELATED.md).
+- Wrote a small reference solver in Python (`overthink/`), tests first. It matches
+  OpenSpiel on 3 ranks: random strategies and CFR+ training agree to nine decimals.
+- **Quick test reproduced.** All five loss rows in the brief match to three decimals,
+  and the 8.1, 3.7 and 2.0 times-the-training figures match to one decimal. Stopping
+  points match too: 24 passes (3 ranks), 96 (5), a tie at 128 then 5% better at 192
+  and worse at 256 (8), and 192 (13). Script: `scripts/quick_test.py`.
+- Semantic Scholar refused two of three citation lookups (rate limit), so the check of
+  who cites the closest papers is partial. arXiv title and abstract searches worked.

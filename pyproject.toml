@@ -12,8 +12,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mypy",
     "pytest",
     "pytest-cov",
+    "ruff",
 ]
 
 [tool.uv]
@@ -23,3 +25,20 @@ package = false
 testpaths = ["tests"]
 cache_dir = ".cache/pytest"
 addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+cache-dir = ".cache/ruff"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+cache_dir = ".cache/mypy"
+files = ["overthink", "scripts"]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.coverage.run]
+source = ["overthink"]
+data_file = ".cache/coverage"

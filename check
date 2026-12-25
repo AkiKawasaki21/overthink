@@ -1,0 +1,14 @@
+#!/bin/bash
+# Runs every quality check side by side. Usage: ./check
+cd "$(dirname "$0")" || exit 1
+mkdir -p .cache/check
+./run ruff check . > .cache/check/lint.txt 2>&1 & lint=$!
+./run mypy > .cache/check/types.txt 2>&1 & types=$!
+./run python -m pytest --cov --cov-report=term-missing > .cache/check/tests.txt 2>&1 & tests=$!
+status=0
+wait $lint || { status=1; echo "LINT FAILED"; }
+wait $types || { status=1; echo "TYPES FAILED"; }
+wait $tests || { status=1; echo "TESTS FAILED"; }
+tail -n 20 .cache/check/lint.txt .cache/check/types.txt .cache/check/tests.txt
+[ $status -eq 0 ] && echo "ALL CHECKS PASSED"
+exit $status
