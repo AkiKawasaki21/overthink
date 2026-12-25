@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 APPROVED_TAG = "stop-1-approved"
+FROZEN = ("PLAN.md", "plan.json", "overthink/proof.py", "scripts/prove.py")
 RUNS = Path("results/runs")
 QUESTIONS = [str(number) for number in range(1, 7)]
 ALLOWED_ANSWERS = {"yes", "no", "not reached"}
@@ -137,11 +138,11 @@ def check_prediction_first(repo: Path, plan: Mapping) -> Check:
 
 
 def check_plan_frozen(repo: Path) -> Check:
-    """PLAN.md and plan.json are exactly what was approved."""
-    name = "The plan is unchanged since STOP 1"
+    """The plan, and the code that judges it, are exactly what was approved."""
+    name = "The plan and this proof are unchanged since STOP 1"
     if _git(repo, "rev-parse", "--verify", APPROVED_TAG).returncode != 0:
         return Check(name, False, f"the tag {APPROVED_TAG} does not exist yet")
-    changed = _git(repo, "diff", "--name-only", APPROVED_TAG, "--", "PLAN.md", "plan.json").stdout
+    changed = _git(repo, "diff", "--name-only", APPROVED_TAG, "--", *FROZEN).stdout
     return Check(name, not changed, f"changed: {changed.split()}" if changed else "no changes")
 
 

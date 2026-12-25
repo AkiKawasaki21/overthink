@@ -13,8 +13,8 @@ published:**
    2026). This paper is closer to our question than 2608.30635, which the brief calls
    the closest.
 2. **At the same strength, simple thinking can hurt in a small deck and help in a big
-   one.** Shown by the ICML 2023 paper for 3 and 13 ranks, starting from a bot that
-   loses 0.150 a hand.
+   one.** Shown by the ICML 2023 paper for 3 and 13 ranks, starting from bots of equal
+   strength (0.150 by their measure).
 3. **Loss against training, with and without thinking, in Leduc.** Shown by Student of
    Games (2023) and by [2312.15220](https://arxiv.org/abs/2312.15220) (2024), both with
    neural networks and safe thinking.
@@ -80,9 +80,10 @@ flips.*
 **[Opponent-limited online search](https://proceedings.mlr.press/v202/liu23k.html) (Liu
 et al., ICML 2023).** Makes thinking cheaper by limiting what the opponent may do.
 Starting from a loss of 0.150, simple thinking gave 0.195 with 3 ranks but 0.044 with 13.
-(Their table has a second row with the same 3-rank label, at 0.142.) Also shows safe
-thinking needs more steps as games grow. *We add: this comparison at every training
-level, not one.*
+(Their table has a second row with the same 3-rank label, at 0.142. They define total loss
+as the sum over both seats, ours is the average, so do not compare the numbers directly.)
+Also shows safe thinking needs more steps as games grow. *We add: this comparison at every
+training level, not one.*
 
 ## Others that matter
 

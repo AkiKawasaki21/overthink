@@ -125,13 +125,14 @@ def test_editing_the_prediction_after_unlocking_fails(repo):
     assert not proof.check_prediction_first(repo, PLAN).passed
 
 
-def test_changed_plan_is_noticed(repo):
-    commit(repo, "PLAN.md")
-    commit(repo, "plan.json")
+@pytest.mark.parametrize("edited", proof.FROZEN)
+def test_a_changed_plan_or_proof_is_noticed(repo, edited):
+    for name in proof.FROZEN:
+        commit(repo, name)
     assert not proof.check_plan_frozen(repo).passed  # nobody has approved it yet
     git(repo, "tag", proof.APPROVED_TAG)
     assert proof.check_plan_frozen(repo).passed
-    commit(repo, "PLAN.md", "easier pass marks")
+    commit(repo, edited, "easier pass marks")
     assert not proof.check_plan_frozen(repo).passed
 
 
