@@ -32,7 +32,7 @@ Goofspiel, the safer kinds of thinking, sampled training or neural networks.
 | **Positions visited** | Same meaning for training and thinking. Does not depend on the computer or the code. Standard in this field. | Ignores that a neural network does far more arithmetic per position. |
 | Passes and steps | Simplest. | Not comparable: one pass costs as much as 16 steps with 3 ranks, but 66 with 13. |
 | Arithmetic operations | Fair to neural networks. | Depends on how cleverly the code is written. |
-| Seconds | What you really wait for. | Measures the code. From 3 to 13 ranks a pass visits 86 times more positions but takes only 1.4 times longer. |
+| Seconds | What you really wait for. | Measures the code and how busy the computer is. From 3 to 13 ranks a pass visits 86 times more positions but takes only 1.4 times longer. The same set of checks once took 7 seconds and later 87. |
 
 **I recommend positions visited.** A position is one point in the game tree for one pair
 of hands. Every visit counts once, including a visit made to train a network. For
@@ -181,7 +181,9 @@ seeds, on logs. Exact results have no interval and will say so.
 ## 10. Practical limits
 
 At most 4 cores and 5 GB. Each result is saved to its own file as it finishes, so a drive
-disconnect costs minutes. I expect under 6 hours of computing in total, mostly networks.
+disconnect costs minutes. I estimate 4 to 9 hours of computing, and longer if the Mac is
+busy with other work. If it runs far over, I first cut sampled training from 20 seeds to 10,
+never lower, and say so.
 
 ## 11. When I will stop early and tell you
 
