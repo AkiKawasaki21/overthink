@@ -156,3 +156,48 @@ Everything tried, including what failed. Newest entries at the bottom.
   must change. It tried the approval steps in a scratch repository, and they work. Its advice
   for later: never commit a results file whose name holds a locked game before they open, not
   even an allowed one. The proof looks at all history, so STOP 2 could then never pass.
+
+### Stage 2: the fast solver
+
+- STOP 1 approved. Merged `stage-1` into `main` and tagged it `stop-1-approved` (4a18d73).
+- Wrote the solver in C++ (`solver/`). All three games share one tree of what everyone at the
+  table can see, so training, thinking and scoring are written once. The locks are written twice,
+  in Python and in the C++, and the C++ refuses even if Python forgets to ask.
+- Wrote a third, very plain solver in Python that walks OpenSpiel's own games one history at a
+  time (`overthink/plain_games.py`, `plain_thinking.py`). It shares no rules with the C++. It
+  found one real mistake in the fast solver: resolving with a prior was scaled by hands that
+  cannot occur in Goofspiel. The plain solver had a mistake too: its perfect opponent could see
+  the bot's cards. Both are fixed.
+- **Exact ties make two right programs play differently.** If a hand wins whatever it does, a
+  rounding error of 1 in 10^17 picks the move. To compare two solvers I break such ties the same
+  way in both. No experiment uses that.
+- The first version of `scripts/check_solver.py` failed on 3-rank Leduc. It compared every single
+  chance, starting from random numbers of about a billionth, and some chances differed by
+  0.0000002. Starting from numbers of about 0.01 instead, so that rounding cannot decide a tie,
+  the same chances agree to 11 decimals. The plan's limit is in chips per hand, so the check now
+  compares losses. The report still shows how far any two chances are apart (at most 0.0000002).
+- **All 55 comparisons are within the plan's limits** (`results/solver_checks.md`). Losses match
+  OpenSpiel to 15 decimals. Linear programming finds perfect play for all nine decks, 20 ranks
+  included, and the fast solver agrees that it loses nothing.
+- Safe thinking really is safe once it is solved. After 1,024 steps it can still raise the loss by
+  up to 0.0003 chips a hand with 3 ranks. In Goofspiel resolving needs 65,536 steps to get
+  rid of the last 0.00004.
+- The one-step update first used random playouts, averaged over 16 draws. That added fake loss, up
+  to 2.2 times for strong bots. It now works out the average over every way the playouts can go.
+  This matches brute force and is 13 times faster.
+- Chose the open settings on 3-rank Leduc only, with random seeds that nothing else uses
+  (`results/recipes.md`). Before the four network recipes in that table I tried about 25 by hand,
+  looking only at the loss without thinking. Averaging the weights over time made it worse. More
+  layers did not help enough to pay for themselves.
+- A separate Claude reviewed the C++ before the one-step rewrite, with memory checkers switched
+  on, and found nothing that must change. The rewrite is checked against brute force.
+- Twice I went over the limit of four cores, for up to two minutes. The second time I meant to
+  pause the main runs during the tests, but the command did not work. Fixed.
+
+### Stages 3 to 5: the main runs
+
+- Before looking at any scored deck I settled how the rule treats a number that does not exist, for
+  example break-even hands when thinking never pays (commit c9f7b2f). A number exists in a bigger
+  deck if the biggest deck the rule may see has it.
+- At first the runs with 4,096 steps covered one extra training level on each side of the strong
+  bot. Nothing reads those, so I dropped them. That saved about an hour.

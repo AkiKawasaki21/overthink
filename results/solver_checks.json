@@ -1,0 +1,387 @@
+[
+ {
+  "game": "leduc-20",
+  "method": "linear programming",
+  "difference": 3.469446951953614e-15,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.0921465 for the first player"
+ },
+ {
+  "game": "leduc-16",
+  "method": "linear programming",
+  "difference": 1.6237011735142914e-15,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.0926347 for the first player"
+ },
+ {
+  "game": "leduc-13",
+  "method": "linear programming",
+  "difference": 3.3306690738754696e-15,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.0926739 for the first player"
+ },
+ {
+  "game": "leduc-10",
+  "method": "linear programming",
+  "difference": 9.992007221626409e-16,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.0985754 for the first player"
+ },
+ {
+  "game": "leduc-8",
+  "method": "linear programming",
+  "difference": 4.440892098500626e-16,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.0990993 for the first player"
+ },
+ {
+  "game": "leduc-6",
+  "method": "linear programming",
+  "difference": 4.163336342344337e-16,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.1045436 for the first player"
+ },
+ {
+  "game": "leduc-5",
+  "method": "linear programming",
+  "difference": 5.551115123125783e-16,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.1127689 for the first player"
+ },
+ {
+  "game": "leduc-4",
+  "method": "linear programming",
+  "difference": 1.6653345369377348e-16,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.1022429 for the first player"
+ },
+ {
+  "game": "leduc-3",
+  "method": "linear programming",
+  "difference": 3.885780586188048e-16,
+  "solver": "a47e4da07627",
+  "details": "perfect play wins -0.0856064 for the first player"
+ },
+ {
+  "game": "leduc-3",
+  "method": "safe resolving",
+  "difference": -2.9449959905808454e-05,
+  "solver": "a47e4da07627",
+  "details": "11 bots, both timings, 4,096 steps (+3.3e-04 after 1,024)"
+ },
+ {
+  "game": "leduc-3",
+  "method": "safe max-margin",
+  "difference": -5.211376258382194e-05,
+  "solver": "a47e4da07627",
+  "details": "11 bots, both timings, 4,096 steps (+1.7e-04 after 1,024)"
+ },
+ {
+  "game": "liars_dice-3",
+  "method": "safe resolving",
+  "difference": 3.1097619442033153e-07,
+  "solver": "a47e4da07627",
+  "details": "11 bots, both timings, 1,024 steps"
+ },
+ {
+  "game": "liars_dice-3",
+  "method": "safe max-margin",
+  "difference": 2.4878134785577544e-07,
+  "solver": "a47e4da07627",
+  "details": "11 bots, both timings, 1,024 steps"
+ },
+ {
+  "game": "goofspiel-4",
+  "method": "safe resolving",
+  "difference": -2.81742119845644e-07,
+  "solver": "a47e4da07627",
+  "details": "11 bots, both timings, 65,536 steps (+4.0e-05 after 1,024)"
+ },
+ {
+  "game": "goofspiel-4",
+  "method": "safe max-margin",
+  "difference": -7.927280405950563e-05,
+  "solver": "a47e4da07627",
+  "details": "11 bots, both timings, 1,024 steps"
+ },
+ {
+  "game": "goofspiel-5",
+  "method": "openspiel",
+  "difference": 4.440892098500626e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play"
+ },
+ {
+  "game": "goofspiel-4",
+  "method": "openspiel",
+  "difference": 1.1102230246251565e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "liars_dice-6",
+  "method": "openspiel",
+  "difference": 2.220446049250313e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play"
+ },
+ {
+  "game": "liars_dice-5",
+  "method": "openspiel",
+  "difference": 1.1102230246251565e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "liars_dice-4",
+  "method": "openspiel",
+  "difference": 6.938893903907228e-18,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "liars_dice-3",
+  "method": "openspiel",
+  "difference": 2.220446049250313e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "leduc-13",
+  "method": "openspiel",
+  "difference": 8.881784197001252e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "leduc-10",
+  "method": "openspiel",
+  "difference": 4.440892098500626e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "leduc-8",
+  "method": "openspiel",
+  "difference": 1.5265566588595902e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "leduc-6",
+  "method": "openspiel",
+  "difference": 1.3877787807814457e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "leduc-5",
+  "method": "openspiel",
+  "difference": 8.881784197001252e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "leduc-4",
+  "method": "openspiel",
+  "difference": 4.440892098500626e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "leduc-3",
+  "method": "openspiel",
+  "difference": 1.1102230246251565e-16,
+  "solver": "a47e4da07627",
+  "details": "losses of random play and 3 other bots"
+ },
+ {
+  "game": "goofspiel-4",
+  "method": "python training",
+  "difference": 1.3877787807814457e-16,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 3e-14"
+ },
+ {
+  "game": "goofspiel-4",
+  "method": "python thinking once",
+  "difference": 4.2609399342197207e-10,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 4e-09 (simple, resolving, max margin, resolving with prior)"
+ },
+ {
+  "game": "goofspiel-4",
+  "method": "cost of thinking",
+  "difference": 2.272737553710158e-11,
+  "solver": "a47e4da07627",
+  "details": "3 bots, cost per hand (simple, resolving, max margin, resolving with prior)"
+ },
+ {
+  "game": "goofspiel-4",
+  "method": "python thinking every move",
+  "difference": 2.806246485187458e-10,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 1e-08 (simple, resolving, max margin, resolving with prior)"
+ },
+ {
+  "game": "liars_dice-3",
+  "method": "python training",
+  "difference": 2.7755575615628914e-17,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 2e-15"
+ },
+ {
+  "game": "liars_dice-3",
+  "method": "python thinking once",
+  "difference": 5.974387651264124e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 8e-12 (simple, resolving, max margin, resolving with prior)"
+ },
+ {
+  "game": "liars_dice-3",
+  "method": "cost of thinking",
+  "difference": 2.3314683517128287e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, cost per hand (simple, resolving, max margin, resolving with prior)"
+ },
+ {
+  "game": "liars_dice-3",
+  "method": "python thinking every move",
+  "difference": 1.0894063429134349e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 2e-10 (simple, resolving, max margin, resolving with prior)"
+ },
+ {
+  "game": "leduc-13",
+  "method": "python training",
+  "difference": 4.440892098500626e-16,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 1e-14"
+ },
+ {
+  "game": "leduc-13",
+  "method": "python thinking once",
+  "difference": 2.220446049250313e-16,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 5e-13 (simple, resolving)"
+ },
+ {
+  "game": "leduc-13",
+  "method": "cost of thinking",
+  "difference": 5.662137425588298e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, cost per hand (simple, resolving)"
+ },
+ {
+  "game": "leduc-13",
+  "method": "python thinking every move",
+  "difference": 5.839773109528323e-14,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 2e-07 (simple, resolving)"
+ },
+ {
+  "game": "leduc-8",
+  "method": "python training",
+  "difference": 2.220446049250313e-16,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 3e-14"
+ },
+ {
+  "game": "leduc-8",
+  "method": "python thinking once",
+  "difference": 1.4488410471358293e-14,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 2e-12 (simple, resolving)"
+ },
+ {
+  "game": "leduc-8",
+  "method": "cost of thinking",
+  "difference": 6.8833827526759706e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, cost per hand (simple, resolving)"
+ },
+ {
+  "game": "leduc-8",
+  "method": "python thinking every move",
+  "difference": 4.6407322429331543e-14,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 3e-10 (simple, resolving)"
+ },
+ {
+  "game": "leduc-5",
+  "method": "python training",
+  "difference": 1.5265566588595902e-16,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 2e-14"
+ },
+ {
+  "game": "leduc-5",
+  "method": "python thinking once",
+  "difference": 1.5265566588595902e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 9e-13 (simple, resolving)"
+ },
+ {
+  "game": "leduc-5",
+  "method": "cost of thinking",
+  "difference": 1.1102230246251565e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, cost per hand (simple, resolving)"
+ },
+ {
+  "game": "leduc-5",
+  "method": "python thinking every move",
+  "difference": 1.4988010832439613e-15,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 5e-12 (simple, resolving)"
+ },
+ {
+  "game": "leduc-3",
+  "method": "python training",
+  "difference": 1.1685097334179773e-14,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 7e-13"
+ },
+ {
+  "game": "leduc-3",
+  "method": "python thinking once",
+  "difference": 1.5401568909112484e-13,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 4e-12 (simple, resolving)"
+ },
+ {
+  "game": "leduc-3",
+  "method": "cost of thinking",
+  "difference": 1.8762769116165146e-14,
+  "solver": "a47e4da07627",
+  "details": "3 bots, cost per hand (simple, resolving)"
+ },
+ {
+  "game": "leduc-3",
+  "method": "python thinking every move",
+  "difference": 2.1960211427085596e-13,
+  "solver": "a47e4da07627",
+  "details": "3 bots, loss, chances to 1e-11 (simple, resolving)"
+ },
+ {
+  "game": "leduc-20",
+  "method": "refuses while locked",
+  "difference": 0.0,
+  "solver": "a47e4da07627",
+  "details": "13 attempts to train or think, all refused"
+ },
+ {
+  "game": "liars_dice-6",
+  "method": "refuses while locked",
+  "difference": 0.0,
+  "solver": "a47e4da07627",
+  "details": "13 attempts to train or think, all refused"
+ },
+ {
+  "game": "goofspiel-5",
+  "method": "refuses while locked",
+  "difference": 0.0,
+  "solver": "a47e4da07627",
+  "details": "13 attempts to train or think, all refused"
+ }
+]
