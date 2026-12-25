@@ -66,28 +66,28 @@
   "family": "liars_dice",
   "size": 3,
   "locked": false,
-  "positions": 1147,
+  "positions": 1143,
   "thinking_spots": 63
  },
  {
   "family": "liars_dice",
   "size": 4,
   "locked": false,
-  "positions": 8181,
+  "positions": 8176,
   "thinking_spots": 255
  },
  {
   "family": "liars_dice",
   "size": 5,
   "locked": false,
-  "positions": 51181,
+  "positions": 51175,
   "thinking_spots": 1023
  },
  {
   "family": "liars_dice",
   "size": 6,
   "locked": true,
-  "positions": 294883,
+  "positions": 294876,
   "thinking_spots": 4095
  },
  {

@@ -32,7 +32,7 @@ Goofspiel, the safer kinds of thinking, sampled training or neural networks.
 | **Positions visited** | Same meaning for training and thinking. Does not depend on the computer or the code. Standard in this field. | Ignores that a neural network does far more arithmetic per position. |
 | Passes and steps | Simplest. | Not comparable: one pass costs as much as 16 steps with 3 ranks, but 66 with 13. |
 | Arithmetic operations | Fair to neural networks. | Depends on how cleverly the code is written. |
-| Seconds | What you really wait for. | Measures the code and how busy the computer is. From 3 to 13 ranks a pass visits 86 times more positions but takes only 1.4 times longer. The same set of checks once took 7 seconds and later 87. |
+| Seconds | What you really wait for. | Measures the code and how busy the computer is. From 3 to 13 ranks a pass visits 86 times more positions but takes less than twice as long. The same set of checks once took 7 seconds and later 87. |
 
 **I recommend positions visited.** A position is one point in the game tree for one pair
 of hands. Every visit counts once, including a visit made to train a network. For

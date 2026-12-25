@@ -25,12 +25,17 @@ def spiel_name(family: str, size: int) -> str:
     return f"goofspiel(imp_info=True,points_order=descending,num_cards={size})"
 
 
+def is_private_deal(state) -> bool:
+    """Chance before anyone has acted. Leduc counts leave this out, so every game does."""
+    return state.is_chance_node() and all(move.player < 0 for move in state.full_history())
+
+
 def walk(name: str) -> int:
     """Count every position by visiting each one."""
     count, stack = 0, [pyspiel.load_game(name).new_initial_state()]
     while stack:
         state = stack.pop()
-        count += 1
+        count += not is_private_deal(state)
         if state.is_simultaneous_node():
             for first in state.legal_actions(0):
                 for second in state.legal_actions(1):
@@ -75,7 +80,8 @@ def markdown(rows: list[dict]) -> str:
     lines = [
         "# How big is each game?",
         "",
-        "Made by `scripts/game_sizes.py`. Leduc counts treat the two suits as one.",
+        "Made by `scripts/game_sizes.py`. Leduc counts treat the two suits as one. The private "
+        "deal at the start is not counted.",
         "",
         "| Game | Size | Positions | Places to think | Status |",
         "|---|---|---|---|---|",

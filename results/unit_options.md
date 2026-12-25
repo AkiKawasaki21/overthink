@@ -7,12 +7,12 @@ Simple thinking only. No randomness, so no intervals. Timings vary a little.
 
 | Ranks | Thinking spots | Positions per pass | Positions per thinking step | Steps for the price of a pass | Time per pass (ms) |
 |---|---|---|---|---|---|
-| 3 | 15 | 3,870 | 240 | 16 | 0.27 |
-| 5 | 25 | 18,750 | 720 | 26 | 0.28 |
-| 8 | 40 | 77,520 | 1,890 | 41 | 0.31 |
-| 13 | 65 | 332,670 | 5,040 | 66 | 0.38 |
+| 3 | 15 | 3,870 | 240 | 16 | 0.90 |
+| 5 | 25 | 18,750 | 720 | 26 | 0.95 |
+| 8 | 40 | 77,520 | 1,890 | 41 | 0.83 |
+| 13 | 65 | 332,670 | 5,040 | 66 | 1.02 |
 
-From 3 to 13 ranks a pass visits 86 times more positions but takes only 1.4 times longer in this code, because the computer handles many hands at once. Time measures the code, not the game.
+From 3 to 13 ranks a pass visits 86 times more positions but takes only 1.1 times longer in this code, because the computer handles many hands at once. Time measures the code, not the game.
 
 ## After 4 passes of training
 

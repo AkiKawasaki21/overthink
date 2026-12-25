@@ -15,6 +15,7 @@ class Stop(NamedTuple):
 
     level: float
     trained_loss: float
+    hurt_from_the_start: bool = False  # the real point is then at or before `level`
 
 
 def rising_fit(values: Sequence[float]) -> list[float]:
@@ -42,7 +43,7 @@ def stopping_point(
     if after is None:
         return None
     if after == 0:
-        return Stop(levels[0], trained[0])
+        return Stop(levels[0], trained[0], hurt_from_the_start=True)
     before = after - 1
     share = -fit[before] / (fit[after] - fit[before])
     return Stop(

@@ -39,8 +39,14 @@ def test_never_reached_is_said_plainly():
     assert stopping_point([1, 2, 4], [1.0, 1.0, 1.0], [0.5, 0.6, 0.7]) is None
 
 
-def test_hurting_from_the_start_stops_at_the_first_level():
-    assert stopping_point([1, 2, 4], [1.0, 1.0, 1.0], [1.5, 2.0, 3.0]).level == 1
+def test_hurting_from_the_start_is_flagged():
+    stop = stopping_point([1, 2, 4], [1.0, 1.0, 1.0], [1.5, 2.0, 3.0])
+    assert stop.level == 1
+    assert stop.hurt_from_the_start
+
+
+def test_a_real_crossing_is_not_flagged():
+    assert not stopping_point([1, 2], [1.0, 1.0], [0.5, 2.0]).hurt_from_the_start
 
 
 @pytest.mark.parametrize("levels", [[], [1, 1], [2, 1]])

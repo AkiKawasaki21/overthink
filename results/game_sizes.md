@@ -1,6 +1,6 @@
 # How big is each game?
 
-Made by `scripts/game_sizes.py`. Leduc counts treat the two suits as one.
+Made by `scripts/game_sizes.py`. Leduc counts treat the two suits as one. The private deal at the start is not counted.
 
 | Game | Size | Positions | Places to think | Status |
 |---|---|---|---|---|
@@ -13,9 +13,9 @@ Made by `scripts/game_sizes.py`. Leduc counts treat the two suits as one.
 | Leduc, ranks | 13 | 166,335 | 65 | open |
 | Leduc, ranks | 16 | 309,840 | 80 | open |
 | Leduc, ranks | 20 | 604,500 | 100 | **locked** |
-| Liar's Dice, sides | 3 | 1,147 | 63 | open |
-| Liar's Dice, sides | 4 | 8,181 | 255 | open |
-| Liar's Dice, sides | 5 | 51,181 | 1,023 | open |
-| Liar's Dice, sides | 6 | 294,883 | 4,095 | **locked** |
+| Liar's Dice, sides | 3 | 1,143 | 63 | open |
+| Liar's Dice, sides | 4 | 8,176 | 255 | open |
+| Liar's Dice, sides | 5 | 51,175 | 1,023 | open |
+| Liar's Dice, sides | 6 | 294,876 | 4,095 | **locked** |
 | Goofspiel, cards | 4 | 737 | 12 | open |
 | Goofspiel, cards | 5 | 18,426 | 39 | **locked** |

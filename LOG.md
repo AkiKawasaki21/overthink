@@ -59,3 +59,9 @@ Everything tried, including what failed. Newest entries at the bottom.
   trained bot is then at 5.7%, 0.82%, 0.73% and 0.33%.
 - Split the tests over two processes (36 to 15 seconds on a busy machine).
 - Froze the proof script together with the plan, so neither can be softened later.
+- A code review showed the proof script could be fooled: empty results files, one game's data
+  copied into another's folder, or answers without evidence all passed. Fixed, with a test
+  for each. It found no errors in the reported numbers. It also cannot catch deliberate
+  faking, which is why the commit order on GitHub matters.
+- The time per pass moved from 1.4 to 1.1 times between two runs of the same script. Position
+  counts did not move at all.

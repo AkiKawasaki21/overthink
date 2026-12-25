@@ -103,6 +103,11 @@ def best_value(deck: dict, passes: int) -> dict:
     return max(rows, key=lambda r: r["break_even_hands"] or 0.0)
 
 
+def show(value: float | None, digits: int) -> str:
+    """A number, or a plain note if more training than we ran would be needed."""
+    return f"over {CURVE_PASSES} passes" if value is None else f"{value:.{digits}f}"
+
+
 def markdown(decks: list[dict], timings: dict[int, float]) -> str:
     """The report, in plain words."""
     first, last = decks[0], decks[-1]
@@ -147,10 +152,10 @@ def markdown(decks: list[dict], timings: dict[int, float]) -> str:
             hands = best["break_even_hands"]
             lines.append(
                 f"| {d['ranks']} | {long['loss_trained']:.3f} | {long['loss_thinking']:.3f} "
-                f"| {long['worth_times_training']:.2f} | {long['break_even_hands']:.1f} "
+                f"| {show(long['worth_times_training'], 2)} | {show(long['break_even_hands'], 1)} "
                 f"| {best['budget'] if hands else 'none'} "
-                f"| {format(best['loss_thinking'], '.3f') if hands else 'none'} | {hands:.0f} "
-                f"| {best['extra_training_over_stored_thinking']:.2f} |"
+                f"| {show(best['loss_thinking'], 3) if hands else 'none'} | {show(hands, 0)} "
+                f"| {show(best['extra_training_over_stored_thinking'], 2)} |"
             )
     top = max(r["extra_training_over_stored_thinking"] or 0 for d in decks for r in d["rows"])
     lines += [

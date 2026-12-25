@@ -44,7 +44,7 @@ def check_documents(stop: int) -> Check:
             return Check(name, False, f"{document} is missing")
     if "How AI was used" not in (ROOT / "README.md").read_text():
         return Check(name, False, "README.md does not say how AI was used")
-    if f"STOP {stop}" not in (ROOT / "EXPLAIN.md").read_text():
+    if f"*Updated at STOP {stop}.*" not in (ROOT / "EXPLAIN.md").read_text():
         return Check(name, False, f"EXPLAIN.md is not updated for STOP {stop}")
     return Check(name, True, ", ".join(DOCUMENTS))
 
@@ -54,10 +54,11 @@ def checks_for(stop: int) -> list[Check]:
     runs = ROOT / proof.RUNS
     ending = [proof.check_no_co_authors(ROOT), proof.check_pushed(ROOT)]
     if stop == 1:
-        untouched = proof.check_locked_untouched(runs, plan)
+        untouched = proof.check_locked_untouched(ROOT / "results", plan)
         return [check_quality(), check_quick_test(), check_documents(1), untouched, *ending]
     return [
         check_quality(),
+        proof.check_tag_on_github(ROOT, proof.APPROVED_TAG),
         proof.check_plan_frozen(ROOT),
         proof.check_solver(read("results/solver_checks.json", [])),
         proof.check_runs(runs, plan, "open"),
