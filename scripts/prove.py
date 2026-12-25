@@ -63,11 +63,13 @@ def checks_for(stop: int) -> list[Check]:
     if stop == 1:
         untouched = proof.check_locked_untouched(ROOT / "results", plan)
         return [check_quality(), check_quick_test(), check_documents(1), untouched, *ending]
+    solver_checks = read("results/solver_checks.json", [])
     return [
         check_quality(),
         proof.check_tag_on_github(ROOT, proof.APPROVED_TAG),
         proof.check_plan_frozen(ROOT),
-        proof.check_solver(read("results/solver_checks.json", [])),
+        proof.check_solver(solver_checks),
+        proof.check_one_solver(runs, solver_checks),
         proof.check_runs(runs, plan, "open"),
         proof.check_prediction_first(ROOT, plan),
         proof.check_runs(runs, plan, "locked"),

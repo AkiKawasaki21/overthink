@@ -5,15 +5,21 @@ import math
 import pytest
 
 from overthink.measures import (
+    LONG_BUDGET,
     Curves,
     average,
     best_break_even_hands,
     bot_at,
+    crossings_of,
     growth,
     measured,
     ratio,
     stop,
+    stopping_level,
+    stopping_loss,
     training_to_match,
+    weak_worth,
+    weak_worth_or_limit,
     worth,
 )
 
@@ -98,9 +104,34 @@ def test_halving_the_loss_is_worth_twice_the_training_here():
     assert worth(curves(), bot, 1) == pytest.approx(1.0)
 
 
-def test_worth_beyond_the_curve_is_the_least_it_could_be():
-    better = curves(thinking=tuple((loss, 0.01) for loss in curves().trained))
-    assert worth(better, bot_at(better, 0.25), 10) == pytest.approx(32 / 4)
+def test_a_bot_already_past_the_target_at_the_first_level_is_not_judged():
+    # its first level loses half of random play, so nobody knows when it passed 75%
+    head_start = curves(random_play_loss=16.0)
+    assert bot_at(head_start, 0.75) is None
+    assert bot_at(head_start, 0.5).training == pytest.approx(1.0)
+
+
+BETTER = curves(thinking=tuple((loss, 0.01) for loss in curves().trained))
+AWFUL = curves(thinking=tuple((loss, 100.0) for loss in curves().trained))
+
+
+@pytest.mark.parametrize("off_the_curve", [BETTER, AWFUL])
+def test_worth_off_either_end_of_the_curve_is_unknown(off_the_curve):
+    assert worth(off_the_curve, bot_at(off_the_curve, 0.25), 10) is None
+    assert weak_worth(10)(off_the_curve) is None
+
+
+def test_a_limit_on_worth_is_known_off_either_end():
+    assert weak_worth_or_limit(10)(BETTER) == pytest.approx(32 / 4)  # at least this
+    assert weak_worth_or_limit(10)(AWFUL) == pytest.approx(1 / 4)  # at most this
+    assert weak_worth_or_limit(10)(curves()) == pytest.approx(2.0)
+
+
+def test_no_limit_when_training_ends_soon_after_the_weak_bot():
+    late = curves(
+        trained=(8.0, 7.5, 7.0, 6.5, 6.0, 1.0), thinking=tuple((1.0, 0.01) for _ in LEVELS)
+    )
+    assert weak_worth_or_limit(10)(late) is None
 
 
 def test_break_even_hands_pick_the_best_value_budget():
@@ -115,6 +146,16 @@ def test_break_even_hands_are_zero_when_thinking_only_hurts():
     assert best_break_even_hands(worse, bot_at(worse, 0.25)) == (0.0, None)
 
 
+def test_break_even_hands_ignore_the_long_budget():
+    # it is only run near the strong bot, so it must not decide anything elsewhere
+    with_long = curves(
+        budgets=(10, LONG_BUDGET),
+        thinking=tuple((loss / 2, loss / 4) for loss in curves().trained),
+        positions_per_hand=tuple((50.0, 1.0) for _ in LEVELS),
+    )
+    assert best_break_even_hands(with_long, bot_at(with_long, 0.25)) == (pytest.approx(8.0), 10)
+
+
 def test_ratio_compares_thinking_with_no_thinking():
     assert ratio(bot_at(curves(), 0.1), 10) == pytest.approx(0.5)
     assert ratio(bot_at(curves(), 0.1), 7) is None
@@ -125,6 +166,22 @@ def test_stopping_point_of_a_curve():
     floor = curves(thinking=tuple((1.0, 1.0) for _ in LEVELS))
     assert stop(floor, 10).level == pytest.approx(8.0)
     assert stop(curves(), 10) is None
+
+
+def test_no_stopping_point_when_thinking_hurts_from_the_first_level():
+    harmful = curves(thinking=tuple((2 * loss, 3 * loss) for loss in curves().trained))
+    assert stop(harmful, 10).hurt_from_the_start
+    assert stopping_level(10)(harmful) is None
+    assert stopping_loss(10)(harmful) is None
+
+
+def test_crossings_are_counted_before_smoothing():
+    ratios = (0.5, 1.5, 0.8, 0.9, 1.2, 2.0)
+    wobbly = curves(
+        thinking=tuple((x, x * r) for x, r in zip(curves().trained, ratios, strict=True))
+    )
+    assert crossings_of(wobbly, 10) == 3
+    assert crossings_of(curves(), 10) == 0
 
 
 def test_measured_gives_the_typical_value_and_an_interval():

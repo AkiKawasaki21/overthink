@@ -17,6 +17,8 @@ started, so there are no final results yet.
 | [DECISIONS.md](DECISIONS.md) | Choices that need the author's answer |
 | [RELATED.md](RELATED.md) | What others did and what is new here |
 | [results/quick_test.md](results/quick_test.md) | The first test, reproduced |
+| [results/pilot.md](results/pilot.md) | Thinking once against before every move, with random starts |
+| [results/pilot_why.md](results/pilot_why.md) | Why thinking before every move goes wrong |
 | [results/unit_options.md](results/unit_options.md) | Ways to compare training with thinking |
 | [LOG.md](LOG.md) | Everything tried, including what failed |
 
@@ -35,6 +37,10 @@ caches all stay inside this folder.
 
 ```bash
 ./run python scripts/quick_test.py
+```
+
+```bash
+./run python scripts/pilot.py
 ```
 
 ## How AI was used

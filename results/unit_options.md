@@ -1,18 +1,18 @@
 # Putting training and thinking on one scale
 
 Made by `scripts/unit_options.py` from the four deck sizes in the quick test.
-Simple thinking only. No randomness, so no intervals. Timings vary a little.
+Simple thinking, once per hand. One run per deck, from the even start the brief used, so no intervals. `pilot.md` shows how much another start moves these numbers. Timings vary.
 
 ## What one pass and one thinking step cost
 
 | Ranks | Thinking spots | Positions per pass | Positions per thinking step | Steps for the price of a pass | Time per pass (ms) |
 |---|---|---|---|---|---|
-| 3 | 15 | 3,870 | 240 | 16 | 0.90 |
-| 5 | 25 | 18,750 | 720 | 26 | 0.95 |
-| 8 | 40 | 77,520 | 1,890 | 41 | 0.83 |
-| 13 | 65 | 332,670 | 5,040 | 66 | 1.02 |
+| 3 | 15 | 3,870 | 240 | 16 | 0.61 |
+| 5 | 25 | 18,750 | 720 | 26 | 0.66 |
+| 8 | 40 | 77,520 | 1,890 | 41 | 1.15 |
+| 13 | 65 | 332,670 | 5,040 | 66 | 1.88 |
 
-From 3 to 13 ranks a pass visits 86 times more positions but takes only 1.1 times longer in this code, because the computer handles many hands at once. Time measures the code, not the game.
+From 3 to 13 ranks a pass visits 86 times more positions but takes only 3.1 times longer in this code, because the computer handles many hands at once. Time measures the code, not the game.
 
 ## After 4 passes of training
 
@@ -39,6 +39,6 @@ From 3 to 13 ranks a pass visits 86 times more positions but takes only 1.1 time
 | 3 | 0.023 | 0.119 | 0.39 | 0.0 | none | none | 0 | 0.00 |
 | 5 | 0.032 | 0.026 | 1.13 | 0.4 | 128 | 0.024 | 4 | 0.10 |
 | 8 | 0.038 | 0.029 | 1.19 | 0.8 | 128 | 0.027 | 8 | 0.13 |
-| 13 | 0.035 | 0.022 | 1.36 | 2.1 | 128 | 0.023 | 15 | 0.16 |
+| 13 | 0.035 | 0.021 | 1.36 | 2.1 | 128 | 0.023 | 15 | 0.16 |
 
 The last column supposes the bot remembers every position it has thought about, so it pays once. It is the matching extra training divided by that total. Below 1 means training is cheaper. The highest value anywhere in this test is 0.63.

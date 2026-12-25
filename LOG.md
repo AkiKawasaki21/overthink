@@ -65,3 +65,36 @@ Everything tried, including what failed. Newest entries at the bottom.
   faking, which is why the commit order on GitHub matters.
 - The time per pass moved from 1.4 to 1.1 times between two runs of the same script. Position
   counts did not move at all.
+- **A second reviewer found that the plan hid the most important choice: when the bot thinks.**
+  The quick test thinks once per hand. The question says "before each move". I checked with my
+  own code, and the reviewer was right. Thinking once stops helping after 28, 57, 87 and 180
+  passes (3, 5, 8, 13 ranks). Thinking before every move stops helping after 6 to 8 passes in
+  every deck. The plan now runs both ways everywhere (`scripts/pilot.py`).
+- Found the main cause (`scripts/pilot_why.py`). At the last fold-or-call decision a fresh
+  solve always picks the same side. The trained bots mix 21% to 33% of that play, the bot
+  that re-thinks every move mixes none of it.
+- The quick test is right, but it is one run. Ten random starts moved the 8-rank stopping
+  point between 68 and 187 passes. Full training now gets 20 random starts and intervals.
+- My first check of re-thinking and the package gave slightly different answers (23.14 and
+  22.76). Not a bug: a nudge of one part in 10^15 moves such results just as much
+  (`scripts/rounding.py`). So solvers can only be compared to nine decimals on short runs.
+  The tests now include a second thinking solver written with plain loops. It agrees to nine
+  decimals for all three ways of thinking.
+- Wrote the six tests as code (`overthink/answers.py`) and froze it with the plan. Asked for a
+  review before freezing. It found real holes, which I reproduced and fixed:
+  - Thinking that always hurts could pass test 4, because "hurts from the first level" was
+    treated as a stopping point.
+  - Worth that ran off the end of the training curve was treated as exact, which could fake a
+    trend in test 2.
+  - A bot that was already strong at our first level was judged anyway in test 3.
+  - Results with the same numbers for every seed, or a loss of zero, were accepted.
+  - None of the numbers reported so far changed.
+- Checked the 95% interval by simulation. It holds the truth 93% to 97% of the time in normal
+  cases, but less often when the ratio hovers around 1. The plan says so.
+- Nearly wrote that real poker bots avoid the simple kind. Checked first: Pluribus used it, but
+  always planned from the start of the betting round, because its makers knew the danger. So
+  the danger is not our discovery. Measuring it is.
+- Seconds are an even worse unit than I thought: the same script gave time ratios of 1.4, 1.1
+  and 3.1 for the same work.
+- Split slow work into even jobs. The test that made 340 git commits now makes 2. The four
+  biggest test files went from 91 to 14 seconds.

@@ -22,22 +22,30 @@ published:**
 Nobody has turned these into an exchange rate, counted the cost of thinking per hand,
 or found a rule that predicts a bigger game.
 
+**I also found nobody who measured thinking once per hand against thinking before every
+move.** The two closest papers each picked a different way: 2601.17131 scores thinking once,
+2608.30635 thinks at every decision. In our first tests this choice decides the answer
+(`results/pilot.md`). But we must not call the danger itself new: the makers of Pluribus knew
+about it in 2019 (see below).
+
 "Simple" means the first kind in the brief. Papers call it unsafe, or Bayesian. "Safe"
 kinds promise a loss no worse than the trained bot's, if solved fully.
 
 ## Who varied what
 
-| Paper | Training levels | Thinking budgets | Game sizes | Exact scoring | Exchange rate |
-|---|---|---|---|---|---|
-| 2608.30635 (2026) | 3 | 3 (2, 5, 10 seconds) | 1 per game | yes, small games | no |
-| 2601.17131 (2026) | 25, plus 20 random bots | 1, plus curves for one bot | 1 per game | yes | no |
-| ICML 2023 (Liu et al.) | 1 | many | 4 Leduc decks and flop hold'em | yes | no |
-| 1705.02955 (2017) | 3 | 1 | 3 poker games | yes | no |
-| 2304.13138 (2023) | 1 for scoring | 1 | 2 games | approximate | no |
-| 2104.03113 (2021) | up to 21 per run | several (1 to 512 nodes) | 7 boards | no, uses ratings | **yes** |
-| Student of Games (2023) | many | several | 1 per game | yes, small games | no |
-| 2312.15220 (2024) | 150 | 3 depths | 1 per game | yes, small games | no |
-| **This project** | many | many | up to 9 per family | yes | **yes** |
+| Paper | Training levels | Thinking budgets | Game sizes | Thinks | Exact scoring | Exchange rate |
+|---|---|---|---|---|---|---|
+| 2608.30635 (2026) | 3 | 3 (2, 5, 10 seconds) | 1 per game | every move | yes, small games | no |
+| 2601.17131 (2026) | 25, plus 20 random bots | 1, plus curves for one bot | 1 per game | once | yes | no |
+| ICML 2023 (Liu et al.) | 1 | many | 4 Leduc decks and flop hold'em | once | yes | no |
+| 1705.02955 (2017) | 3 | 1 | 3 poker games | once | yes | no |
+| 2304.13138 (2023) | 1 for scoring | 1 | 2 games | every move | approximate | no |
+| 2104.03113 (2021) | up to 21 per run | several (1 to 512 nodes) | 7 boards | every move | no, uses ratings | **yes** |
+| Student of Games (2023) | many | several | 1 per game | every move | yes, small games | no |
+| 2312.15220 (2024) | 150 | 3 depths | 1 per game | every move | yes, small games | no |
+| **This project** | many | many | up to 9 per family | **both** | yes | **yes** |
+
+"Thinks" is about the exactly scored tests. Some papers use the other way in play tests.
 
 ## The papers in the brief
 
@@ -108,6 +116,23 @@ training level, not one.*
   human at Stratego. Its thinking helps, but plays far worse than no thinking when the
   pull towards the trained strategy is removed. This is backfiring at full scale.
 
+- **[Pluribus](https://www.science.org/doi/10.1126/science.aay2400) (Brown and Sandholm,
+  2019)** beat professionals at six-player poker with simple thinking. Its supplement says
+  that planning from the latest decision can go badly wrong. So Pluribus always planned from
+  the start of the betting round and kept its own earlier moves fixed. It also says simple
+  thinking is usually fine when many cards could come just before, citing 1705.02955. That
+  fits our finding that the harm fades with more ranks. I found no measurement of either point
+  in the paper or its supplement.
+- **[DeepStack](https://arxiv.org/abs/1701.01724) (Moravčík et al., 2017)** plans before every
+  move and keeps a limit on what the opponent can win, which is the resolving idea.
+- **Bots for games too big to score exactly.** Simple or unsafe search clearly helped in a
+  collectible card game ([2609.06816](https://arxiv.org/abs/2609.06816), 2026), and thinking
+  gave most of the strength in competitive Pokémon
+  ([2608.29197](https://arxiv.org/abs/2608.29197), 2026). Both report win rates in one game.
+- **[Safe subgame resolving in multiplayer games](https://arxiv.org/abs/2611.25981) (Li and
+  Huang, November 2026)** shows that thinking can raise the loss with three or more players,
+  and gives a check for it. We only study two players.
+
 **Thinking backfires elsewhere too.** Deeper search can give worse moves in chess-like
 games ([Nau, 1982](https://www.cs.umd.edu/~nau/papers/nau1982investigation.pdf);
 [Nguyen and Ramanujan, 2024](https://arxiv.org/abs/2212.05208)), and longer reasoning can
@@ -132,16 +157,19 @@ Our break-even hands (see PLAN.md) follows the same idea for a game.
    the cost of every hand played.
 2. **The full grid**: training level, thinking budget, kind of thinking and game size,
    under one set of rules, scored exactly.
-3. **Where thinking starts to hurt**, and how that point moves as the game grows.
-4. **Three kinds of training** under the same test: full passes, sampled passes and small
+3. **Once per hand against before every move**, side by side.
+4. **Where thinking starts to hurt**, and how that point moves as the game grows.
+5. **Three kinds of training** under the same test: full passes, sampled passes and small
    neural networks.
-5. **A rule** fitted on small games and tested on a bigger game nobody has looked at.
+6. **A rule** fitted on small games and tested on a bigger game nobody has looked at.
 
 ## How I searched, and what I could have missed
 
 I read the six papers in the brief and searched the web and arXiv for training against
-thinking, thinking budgets, blueprint strength and game size in hidden-information
-games. I checked who cites 2608.30635 (one paper, not relevant) and 2106.06068 (23
-papers). The same check for 2601.17131 and the ICML 2023 paper failed because the citation
-service limited my requests, so a very recent follow-up could be missing. I will try
+thinking, thinking budgets, blueprint strength, game size, and when a bot thinks. I also
+listed the newest arXiv papers on this kind of thinking, up to November 2026. I checked who
+cites 2608.30635 (one paper, not relevant) and 2106.06068 (23 papers).
+
+The same check for 2601.17131 and the ICML 2023 paper failed twice, because the citation
+service limits how often I may ask. So a very recent follow-up could be missing. I will try
 again before the paper is written.

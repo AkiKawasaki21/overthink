@@ -39,7 +39,7 @@ So **tests 1 to 5 are scored only on sizes nobody here has seen thinking results
 | **Positions visited** | Same meaning for training and thinking. Does not depend on the computer or the code. Standard in this field. | Ignores that a neural network does far more arithmetic per position. |
 | Passes and steps | Simplest. | Not comparable: one pass costs as much as 16 steps with 3 ranks, but 66 with 13. |
 | Arithmetic operations | Fair to neural networks. | Depends on how cleverly the code is written. |
-| Seconds | What you really wait for. | Measures the code and how busy the computer is. From 3 to 13 ranks a pass visits 86 times more positions but takes less than twice as long. |
+| Seconds | What you really wait for. | Measures the code and how busy the computer is. From 3 to 13 ranks a pass visits 86 times more positions. The time went up 1.1, 1.4 and 3.1 times in three runs of the same script. |
 
 **I recommend positions visited.** A position is one point in the game tree for one pair
 of hands. Every visit counts, including visits made to train a network. For networks I
@@ -63,7 +63,9 @@ plan for working out what the opponent was promised.
 > Break-even hands = (extra training that gives the same loss) ÷ (average thinking per hand)
 
 If you will play fewer hands than this, think. If more, train instead. How often a hand
-reaches the thinking stage is taken from the bot playing itself.
+reaches the thinking stage is taken from the bot playing itself. The number uses whichever
+budget up to 1,024 steps gives the best value, so it is an upper limit: the most hands for
+which thinking can ever be the cheaper choice.
 
 What this looks like after 16 passes, thinking once (one run each, from
 `results/unit_options.md`):
@@ -124,7 +126,8 @@ start, but anywhere from 68 to 187 passes from ten random ones (`results/pilot.m
    strategy's guess about the opponent. Reported, but not part of any test below.
 
 Budgets are 1 to 1,024 steps, doubling. Bots close to "strong" also get 4,096. Tests use a
-fixed 1,024 steps per plan, never the best budget picked afterwards.
+fixed 1,024 steps per plan, never the best budget picked afterwards. The one exception is
+break-even hands, which ask how long thinking can ever pay (section 2).
 
 ### When the bot thinks: both ways, everywhere
 
@@ -132,7 +135,8 @@ Each game opens with moves played from training: round one in Leduc, the first b
 Dice, the first card in Goofspiel. After that there are two ways to think:
 
 - **Once.** The bot plans the whole rest of the hand and follows that plan. This is the quick
-  test's way, and how 2601.17131 does it.
+  test's way, and how 2601.17131 does it. The poker bot Pluribus came close to it: it planned
+  many times, but always from the start of the betting round.
 - **Every move.** The bot plans again before each of its later decisions. Each new plan
   starts from the beliefs, and the promises to the opponent, of its last plan. This is what
   the question says ("before each move"), and how 2608.30635 does it.
@@ -149,7 +153,8 @@ Dice, the first card in Goofspiel. After that there are two ways to think:
 
 The main cause is the last fold-or-call decision (`results/pilot_why.md`). Good play there is
 often a mix. A fresh plan at that point has nothing left to plan, so it always picks the same
-side, and a perfect opponent punishes that.
+side, and a perfect opponent punishes that. The makers of Pluribus warned about planning from
+the latest decision in 2019. I found nobody who has measured how much it matters.
 
 So every test is answered twice, once for each way. The one-step update only exists as an
 every-move method.
@@ -172,9 +177,17 @@ that can only rise, so there is one crossing.
 | 5 | Do the safer kinds fix it? | For the same strong bots, resolving **and** max-margin keep the ratio below 1.05 in **every** scored game. | yes | yes |
 | 6 | Does a simple rule predict the locked game? | See section 7. | not sure | not sure |
 
-"Above", "below" and "trend" always mean the whole 95% interval, not just the middle value.
-One clear no makes the answer no. If a bot never gets weak or strong enough to measure, the
-answer is "not reached", which is not a yes or a no.
+**How to read an answer.**
+- "Above", "below" and "trend" mean the whole 95% interval, not just the middle value. If the
+  interval crosses the line, that game is a no. So "no" means "not shown".
+- One game that says no makes the whole answer no.
+- "Not reached" means there was nothing to measure: the bot never got weak or strong enough
+  while we watched, or thinking never stopped helping, or it hurt from the very first level.
+- Worth can run off either end of the training curve. Test 1 then uses the limit we can still
+  prove. Test 2 says "not reached".
+- If the ratio hovers around 1, or crosses it more than once, the interval for the stopping
+  point is too narrow. In simulations it then held the truth as rarely as two times in three,
+  not 95%. I will say so wherever that happens.
 
 The same measurements for sampled and network training are reported with intervals, to show
 whether each answer carries over. They are not scored.
@@ -217,8 +230,11 @@ have too few sizes to fit a rule. It is never edited after unlocking.
 - **Two codebases**: C++ against the Python reference, training and both ways of thinking, to
   nine decimals. Only on runs of up to 32 passes and steps, because rounding errors grow in
   longer ones, even when both programs are right (`results/rounding.md`).
+- **Costs**: the positions charged for thinking must match the Python count for Leduc.
 - **Theory**: resolving and max-margin, solved fully, must never raise the loss. I will also
   report how much solving error is left after 1,024 steps.
+- **One solver**: every results file names the solver version that made it, and it must be the
+  version that passed these checks.
 
 ## 9. Practical limits
 

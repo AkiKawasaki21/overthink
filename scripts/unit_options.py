@@ -117,7 +117,8 @@ def markdown(decks: list[dict], timings: dict[int, float]) -> str:
         "# Putting training and thinking on one scale",
         "",
         "Made by `scripts/unit_options.py` from the four deck sizes in the quick test.",
-        "Simple thinking only. No randomness, so no intervals. Timings vary a little.",
+        "Simple thinking, once per hand. One run per deck, from the even start the brief used, so "
+        "no intervals. `pilot.md` shows how much another start moves these numbers. Timings vary.",
         "",
         "## What one pass and one thinking step cost",
         "",

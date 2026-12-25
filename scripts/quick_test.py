@@ -171,7 +171,8 @@ def markdown(decks: list[dict], losses: list[dict], stops: list[dict]) -> str:
     )
     parts = [
         "# Quick test: brief versus our reproduction",
-        "Made by `scripts/quick_test.py`. No randomness, so no intervals.",
+        "Made by `scripts/quick_test.py`. One run per deck, from the even start the brief used, so "
+        "no intervals. `pilot.md` shows how much another start moves these numbers.",
         f"Random play, 3 ranks: brief {BRIEF_RANDOM_PLAY}, ours {decks[0]['random_play']:.4f}.",
         "## Loss per hand, 3 ranks",
         "\n".join(loss_table(losses)),

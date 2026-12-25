@@ -15,7 +15,7 @@ from overthink.measures import STRONG_SHARE, Curves, average, bot_at
 
 RUNS = Path("results/runs")
 EVEN_START = 0
-SMALLEST_LOSS = -1e-9  # a loss can only be negative by rounding
+BELOW_ZERO = -1e-9  # a loss after thinking can only be negative by rounding
 
 
 class Run(NamedTuple):
@@ -105,46 +105,50 @@ def _setup_problem(content: Mapping, run: Run, plan: Mapping) -> str | None:
         return "does not use the planned training levels"
     if set(content["timings"]) != set(plan["thinking"][run.thinking]):
         return "does not cover the planned timings"
+    if not content["solver"]:
+        return "does not say which solver made it"
     return None
 
 
-def _bad_number(values, may_be_missing: bool = False) -> bool:
-    return any(
-        not may_be_missing if number is None else not _possible(number)
-        for number in _numbers(values)
-    )
+def _is_number(value, above: float) -> bool:
+    return isinstance(value, (int, float)) and math.isfinite(value) and value > above
 
 
-def _possible(number) -> bool:
-    return isinstance(number, (int, float)) and math.isfinite(number) and number >= SMALLEST_LOSS
-
-
-def _table_problem(table, shape: Sequence[int]) -> str | None:
+def _table_problem(table, shape: Sequence[int], above: float) -> str | None:
     """Whether every number is there. Only the long budget, which comes last, may have gaps."""
     if not _has_shape(table, shape):
         return "has rows or columns missing"
-    if _bad_number([[row[:-1] for row in seed] for seed in table]):
+    rows = [row for seed in table for row in seed]
+    if not all(_is_number(value, above) for row in rows for value in row[:-1]):
         return "has a gap or an impossible number"
-    if _bad_number([[row[-1] for row in seed] for seed in table], may_be_missing=True):
+    if not all(row[-1] is None or _is_number(row[-1], above) for row in rows):
         return "has an impossible number for the long budget"
+    return None
+
+
+def _training_problem(content: Mapping) -> str | None:
+    """Whether the losses without thinking are complete, possible and from different seeds."""
+    rows = content["loss_trained"]
+    if not _has_shape(rows, (len(content["seeds"]), len(content["levels"]))):
+        return "has rows or columns missing without thinking"
+    if not all(_is_number(value, above=0.0) for value in _numbers(rows)):
+        return "has an impossible loss without thinking"
+    if len({tuple(row) for row in rows}) != len(rows):
+        return "has the same training curve for two seeds"
     return None
 
 
 def run_problem(content: Mapping, run: Run, plan: Mapping) -> str | None:
     """What is wrong with one results file, or None."""
-    problem = _setup_problem(content, run, plan)
+    problem = _setup_problem(content, run, plan) or _training_problem(content)
     if problem:
         return problem
-    seeds, levels = len(content["seeds"]), len(content["levels"])
-    if not _has_shape(content["loss_trained"], (seeds, levels)):
-        return "has rows or columns missing without thinking"
-    if _bad_number(content["loss_trained"]):
-        return "has an impossible loss without thinking"
+    shape = (len(content["seeds"]), len(content["levels"]), len(content["budgets"]))
     for timing, table in content["timings"].items():
-        for field in ("loss", "positions_per_hand"):
-            problem = _table_problem(table[field], (seeds, levels, len(content["budgets"])))
-            if problem:
-                return f"{problem} ({timing}, {field})"
+        problem = _table_problem(table["loss"], shape, above=BELOW_ZERO)
+        problem = problem or _table_problem(table["positions_per_hand"], shape, above=0.0)
+        if problem:
+            return f"{problem} ({timing})"
         if _misses_long_budget(read_curves(content, timing), plan["long_budget"]):
             return f"misses the long budget for the strong bot ({timing})"
     return None

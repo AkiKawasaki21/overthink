@@ -47,6 +47,7 @@ def results(run, gain=0.5, floor=0.0, speed=1.0, seeds=None):
         "seeds": seeds,
         "levels": levels,
         "budgets": budgets,
+        "solver": "made up",
         "random_play_loss": RANDOM_PLAY,
         "positions_per_level": 100.0 * size**3,
         "loss_trained": trained,
@@ -58,5 +59,5 @@ def results(run, gain=0.5, floor=0.0, speed=1.0, seeds=None):
 
 
 def _loss(level, seed, speed):
-    wobble = 1 + 0.02 * (seed % 3 - 1)  # seeds differ by a couple of percent
+    wobble = 1 + 0.01 * (seed - 2)  # every seed differs by a percent or so
     return RANDOM_PLAY * wobble / (1 + level / speed)

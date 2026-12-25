@@ -17,6 +17,8 @@ from overthink.stopping import Stop, stopping_point
 WEAK_SHARE = 0.25  # a weak bot loses this share of what random play loses
 STRONG_SHARE = 0.001  # and a strong bot this share
 SMALLEST_LOSS = 1e-12  # keeps logs finite if a loss ever rounds to zero
+LONG_BUDGET = 4096  # only run near the strong bot, so it never decides a best budget
+ROOM = 2.0  # a limit on worth says little unless training went on at least this much longer
 
 Read = Callable[["Curves"], float | None]
 
@@ -75,11 +77,13 @@ def _between(first: float, second: float, share: float) -> float:
 
 
 def _where(curves: Curves, target: float) -> tuple[int, float] | None:
-    """The first place the trained loss falls to `target`: a level and a share of the way
-    to it from the level before."""
+    """The first place the trained loss falls to `target`: a level, and a share of the way to
+    it from the level before. None off either end, where nobody saw it happen."""
     losses = curves.trained
-    if losses[0] <= target:
+    if math.isclose(losses[0], target, rel_tol=1e-9):
         return 0, 1.0
+    if losses[0] < target:
+        return None
     for index in range(1, len(losses)):
         before, after = losses[index - 1], losses[index]
         if after <= target:
@@ -88,7 +92,7 @@ def _where(curves: Curves, target: float) -> tuple[int, float] | None:
 
 
 def training_to_match(curves: Curves, target: float) -> float | None:
-    """The least training that alone brings the loss to `target`, or None if none did."""
+    """The least training that alone brings the loss to `target`, or None if we cannot tell."""
     place = _where(curves, target)
     if place is None:
         return None
@@ -119,12 +123,12 @@ def bot_at(curves: Curves, strength: float) -> Bot | None:
 def worth(curves: Curves, bot: Bot, budget: int) -> float | None:
     """Training that would match the thinking bot, divided by the training it had.
 
-    If even our longest training does not match it, this is the least it could be.
+    None if the thinking bot is worse than our least training, or better than our most.
     """
     if budget not in bot.thinking:
         return None
     needed = training_to_match(curves, bot.thinking[budget])
-    return (curves.levels[-1] if needed is None else needed) / bot.training
+    return None if needed is None else needed / bot.training
 
 
 def best_break_even_hands(curves: Curves, bot: Bot) -> tuple[float, int | None]:
@@ -132,7 +136,7 @@ def best_break_even_hands(curves: Curves, bot: Bot) -> tuple[float, int | None]:
     best: tuple[float, int | None] = (0.0, None)
     for budget in bot.thinking:
         times = worth(curves, bot, budget)
-        if times is None or times <= 1:
+        if times is None or times <= 1 or budget >= LONG_BUDGET:
             continue
         extra = (times - 1) * bot.training * curves.positions_per_level
         hands = extra / bot.cost[budget]
@@ -155,12 +159,40 @@ def stop(curves: Curves, budget: int) -> Stop | None:
     return stopping_point(curves.levels, curves.trained, thinking)
 
 
+def crossings_of(curves: Curves, budget: int) -> int:
+    """How often the raw ratio crosses 1. More than once makes the stopping point shaky."""
+    column = curves.budgets.index(budget)
+    pairs = zip(curves.thinking, curves.trained, strict=True)
+    helps = [loss is not None and loss < plain for row, plain in pairs for loss in [row[column]]]
+    return sum(a != b for a, b in zip(helps, helps[1:], strict=False))
+
+
 def weak_worth(budget: int) -> Read:
     """Worth for the weak bot."""
 
     def read(curves: Curves) -> float | None:
         bot = bot_at(curves, WEAK_SHARE)
         return worth(curves, bot, budget) if bot else None
+
+    return read
+
+
+def weak_worth_or_limit(budget: int) -> Read:
+    """Worth for the weak bot or, if that is off the training curve, the limit we can prove.
+
+    Thinking that is worse than our least training is worth at most that. Thinking that beats
+    our most training is worth at least that.
+    """
+
+    def read(curves: Curves) -> float | None:
+        bot = bot_at(curves, WEAK_SHARE)
+        if bot is None or budget not in bot.thinking or ROOM * bot.training > curves.levels[-1]:
+            return None
+        exact = worth(curves, bot, budget)
+        if exact is not None:
+            return exact
+        limit = curves.levels[0 if bot.thinking[budget] > curves.trained[0] else -1]
+        return limit / bot.training
 
     return read
 
@@ -181,11 +213,17 @@ def strong_ratio(budget: int) -> Read:
     return read
 
 
+def _seen_stop(curves: Curves, budget: int) -> Stop | None:
+    """The stopping point, unless thinking hurt from our first level and we missed it."""
+    found = stop(curves, budget)
+    return None if found is None or found.hurt_from_the_start else found
+
+
 def stopping_level(budget: int) -> Read:
     """The training level where thinking stops helping."""
 
     def read(curves: Curves) -> float | None:
-        found = stop(curves, budget)
+        found = _seen_stop(curves, budget)
         return found.level if found else None
 
     return read
@@ -195,7 +233,7 @@ def stopping_loss(budget: int) -> Read:
     """How strong a bot is when thinking stops helping: its share of random play's loss."""
 
     def read(curves: Curves) -> float | None:
-        found = stop(curves, budget)
+        found = _seen_stop(curves, budget)
         return found.trained_loss / curves.random_play_loss if found else None
 
     return read

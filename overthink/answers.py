@@ -13,7 +13,11 @@ from typing import NamedTuple
 
 from overthink.intervals import Interval
 from overthink.measures import (
+    LONG_BUDGET,
     Curves,
+    Read,
+    average,
+    crossings_of,
     growth,
     measured,
     stopping_level,
@@ -21,10 +25,11 @@ from overthink.measures import (
     strong_ratio,
     weak_hands,
     weak_worth,
+    weak_worth_or_limit,
 )
 from overthink.runs import Run, load_curves
 
-BUDGET, LONG_BUDGET = 1024, 4096
+BUDGET = 1024
 MIN_WORTH = 1.25  # question 1: a weak bot must gain at least this much training
 MIN_HARM = 1.10  # question 3: a strong bot must lose at least 10% more
 MAX_SAFE = 1.05  # question 5: a safer kind may cost a strong bot at most 5%
@@ -79,32 +84,41 @@ def _every_size(plan, source, timing, thinking, read, passes) -> tuple[list[str]
     return answers, evidence
 
 
-def _every_trend(plan, source, timing, read, passes) -> Verdict:
-    """Judge how one measure changes with size, in families with enough sizes."""
-    answers, evidence = [], {}
+def _every_trend(
+    plan: Mapping,
+    source: Source,
+    timing: str,
+    read: Read,
+    describe: Callable[[list[Curves]], object],
+) -> Verdict:
+    """Yes if a measure falls with size, in every family with enough sizes to tell."""
+    answers: list[str] = []
+    evidence: dict[str, object] = {}
     for family, setup in plan["games"].items():
         if len(setup["scored"]) < SIZES_FOR_A_TREND:
             continue
         sizes = [source(family, size, "simple", timing) for size in setup["scored"]]
         found = growth(sizes, [seeds[0].positions_per_level for seeds in sizes], read)
-        answers.append(_judge(found, passes))
+        answers.append(_judge(found, lambda trend: trend.high < 1))
         evidence[f"{family}, change per tenfold bigger game"] = found
         for size, seeds in zip(setup["scored"], sizes, strict=True):
-            evidence[f"{family}-{size}"] = measured(seeds, read)
+            evidence[f"{family}-{size}"] = describe(seeds)
     return Verdict(combine(answers), evidence)
 
 
 def is_thinking_worth_it(plan: Mapping, source: Source, timing: str) -> Verdict:
     """Question 1: worth for a weak bot is above 1.25 in every scored game."""
+    read = weak_worth_or_limit(BUDGET)
     answers, evidence = _every_size(
-        plan, source, timing, "simple", weak_worth(BUDGET), lambda found: found.low > MIN_WORTH
+        plan, source, timing, "simple", read, lambda found: found.low > MIN_WORTH
     )
     return Verdict(combine(answers), evidence)
 
 
 def does_worth_shrink(plan: Mapping, source: Source, timing: str) -> Verdict:
     """Question 2: worth falls as the game grows."""
-    return _every_trend(plan, source, timing, weak_worth(BUDGET), lambda found: found.high < 1)
+    read = weak_worth(BUDGET)
+    return _every_trend(plan, source, timing, read, lambda seeds: measured(seeds, read))
 
 
 def does_thinking_backfire(plan: Mapping, source: Source, timing: str) -> Verdict:
@@ -121,7 +135,15 @@ def does_thinking_backfire(plan: Mapping, source: Source, timing: str) -> Verdic
 
 def does_the_backfire_point_move(plan: Mapping, source: Source, timing: str) -> Verdict:
     """Question 4: in bigger games a bot can get stronger before thinking starts to hurt."""
-    return _every_trend(plan, source, timing, stopping_loss(BUDGET), lambda found: found.high < 1)
+
+    def describe(seeds: list[Curves]) -> dict:
+        return {
+            "stopping loss": measured(seeds, stopping_loss(BUDGET)),
+            "stopping point": measured(seeds, stopping_level(BUDGET)),
+            "crossings": crossings_of(average(seeds), BUDGET),
+        }
+
+    return _every_trend(plan, source, timing, stopping_loss(BUDGET), describe)
 
 
 def do_safer_kinds_fix_it(plan: Mapping, source: Source, timing: str) -> Verdict:
@@ -147,14 +169,24 @@ RULE_QUESTION = "Does a simple rule predict the locked game?"
 
 
 def three_numbers(seeds: list[Curves]) -> dict[str, float | None]:
-    """What the rule must predict for one game."""
-    reads = {
-        "stopping_point": stopping_level(BUDGET),
-        "worth": weak_worth(BUDGET),
-        "break_even_hands": weak_hands,
+    """What the rule must predict for one game, read off the typical curve.
+
+    None means the number does not exist there, for example because thinking never pays.
+    """
+    typical = average(seeds)
+    return {
+        "stopping_point": stopping_level(BUDGET)(typical),
+        "worth": weak_worth(BUDGET)(typical),
+        "break_even_hands": weak_hands(typical) or None,
     }
-    found = {name: measured(seeds, read) for name, read in reads.items()}
-    return {name: value.centre if value else None for name, value in found.items()}
+
+
+def _check_guess(guess: Mapping) -> None:
+    """A prediction names each number, or says with null that it does not exist."""
+    for numbers in (guess["all_sizes"], guess["small_sizes"]):
+        for name, value in numbers.items():
+            if value is not None and not value > 0:
+                raise ValueError(f"the prediction for {name} must be above zero or null")
 
 
 def _off(guess: float, truth: float) -> float:
@@ -184,6 +216,7 @@ def rule_predicts(source: Source, timing: str, prediction: Mapping) -> Verdict:
     truth = three_numbers(source(*TARGET, "simple", timing))
     copied = three_numbers(source(*LONG_JUMP_FROM, "simple", timing))
     guess = prediction["{}-{}".format(*TARGET)][timing]
+    _check_guess(guess)
     right = [
         _is_right(real, copied[name], guess["all_sizes"][name], guess["small_sizes"][name])
         for name, real in truth.items()

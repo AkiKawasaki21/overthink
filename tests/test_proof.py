@@ -35,6 +35,18 @@ def test_a_file_with_another_runs_results_is_caught(tmp_path):
     assert not proof.check_runs(tmp_path, PLAN, "open").passed
 
 
+@pytest.mark.parametrize("change", ["trained", "solver"])
+def test_every_kind_of_thinking_must_use_the_same_bots_and_solver(tmp_path, change):
+    runs = save_all(tmp_path)
+    content = results(runs[1])
+    if change == "trained":
+        content["loss_trained"] = [[x * 1.01 for x in row] for row in content["loss_trained"]]
+    else:
+        content["solver"] = "an older one"
+    save(tmp_path / runs[1].path, content)
+    assert not proof.check_runs(tmp_path, PLAN, "open").passed
+
+
 def test_unreadable_files_fail_without_crashing(tmp_path):
     runs = save_all(tmp_path)
     (tmp_path / runs[0].path).write_text('{"game": "leduc-3", ')
@@ -150,6 +162,14 @@ def test_solver_checks_must_cover_the_list_and_agree():
     assert not proof.check_solver(rows[1:]).passed
     for wrong in (0.1, -0.1, None, float("nan")):
         assert not proof.check_solver([{**rows[0], "difference": wrong}, *rows[1:]]).passed
+
+
+def test_results_must_come_from_the_solver_that_was_checked(tmp_path):
+    save_all(tmp_path)
+    assert proof.check_one_solver(tmp_path, [{"solver": "made up"}]).passed
+    assert not proof.check_one_solver(tmp_path, [{"solver": "newer"}]).passed
+    assert not proof.check_one_solver(tmp_path, [{"solver": "made up"}, {}]).passed
+    assert not proof.check_one_solver(tmp_path, []).passed
 
 
 def test_a_results_file_cannot_set_its_own_limit():

@@ -1,6 +1,6 @@
 # Quick test: brief versus our reproduction
 
-Made by `scripts/quick_test.py`. No randomness, so no intervals.
+Made by `scripts/quick_test.py`. One run per deck, from the even start the brief used, so no intervals. `pilot.md` shows how much another start moves these numbers.
 
 Random play, 3 ranks: brief 2.3736, ours 2.3736.
 
@@ -26,7 +26,7 @@ Each cell is loss with thinking divided by loss without it, by passes of trainin
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 3 | 0.36 | 0.27 | 0.20 | 0.21 | 0.25 | 1.06 | 1.70 | 3.23 | 5.18 | 8.63 | 11.82 | 23.24 | 36.32 | 16 and 24 |
 | 5 | 0.39 | 0.36 | 0.37 | 0.49 | 0.41 | 0.64 | 0.52 | 0.65 | 0.73 | 1.03 | 2.08 | 2.67 | 4.71 | 64 and 96 |
-| 8 | 0.40 | 0.40 | 0.37 | 0.49 | 0.50 | 0.50 | 0.65 | 0.57 | 0.68 | 0.89 | 1.00 | 0.95 | 1.27 | 96 and 128, 128 and 192, 192 and 256 |
+| 8 | 0.40 | 0.40 | 0.37 | 0.49 | 0.50 | 0.50 | 0.65 | 0.57 | 0.68 | 0.89 | 1.01 | 0.94 | 1.27 | 96 and 128, 128 and 192, 192 and 256 |
 | 13 | 0.41 | 0.42 | 0.36 | 0.49 | 0.57 | 0.78 | 0.71 | 0.68 | 0.61 | 0.89 | 0.78 | 1.02 | 1.39 | 128 and 192 |
 
 **Always 1,024 steps** (no hindsight, so a fairer test).
@@ -36,4 +36,4 @@ Each cell is loss with thinking divided by loss without it, by passes of trainin
 | 3 | 0.36 | 0.27 | 0.20 | 0.21 | 0.25 | 1.06 | 1.70 | 3.23 | 5.22 | 8.63 | 12.22 | 24.76 | 37.94 | 16 and 24 |
 | 5 | 0.39 | 0.36 | 0.37 | 0.49 | 0.41 | 0.65 | 0.53 | 0.66 | 0.79 | 1.12 | 2.47 | 2.67 | 4.71 | 64 and 96 |
 | 8 | 0.40 | 0.40 | 0.37 | 0.49 | 0.50 | 0.51 | 0.65 | 0.58 | 0.76 | 0.97 | 1.12 | 1.02 | 1.46 | 96 and 128 |
-| 13 | 0.41 | 0.42 | 0.36 | 0.49 | 0.57 | 0.78 | 0.71 | 0.68 | 0.61 | 0.91 | 0.85 | 1.11 | 1.39 | 128 and 192 |
+| 13 | 0.41 | 0.42 | 0.36 | 0.49 | 0.57 | 0.78 | 0.71 | 0.68 | 0.61 | 0.91 | 0.84 | 1.11 | 1.39 | 128 and 192 |

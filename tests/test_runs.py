@@ -70,6 +70,28 @@ def test_every_planned_budget_needs_a_real_number(field, bad):
     assert run_problem(content, SAMPLED, PLAN) is not None
 
 
+def test_seeds_must_really_differ():
+    content = results(FULL)
+    content["loss_trained"] = [content["loss_trained"][0]] * len(content["seeds"])
+    assert "same" in run_problem(content, FULL, PLAN)
+
+
+def test_a_trained_bot_never_loses_nothing():
+    content = results(SAMPLED)
+    content["loss_trained"][1][0] = 0.0
+    assert run_problem(content, SAMPLED, PLAN) is not None
+
+
+def test_thinking_is_never_free():
+    content = results(SAMPLED)
+    content["timings"]["once"]["positions_per_hand"][0][0][0] = 0.0
+    assert run_problem(content, SAMPLED, PLAN) is not None
+
+
+def test_every_file_says_which_solver_made_it():
+    assert run_problem(changed(results(SAMPLED), solver=""), SAMPLED, PLAN) is not None
+
+
 def test_full_training_must_use_the_planned_levels():
     content = results(FULL)
     shifted = changed(content, levels=[level + 1 for level in content["levels"]])

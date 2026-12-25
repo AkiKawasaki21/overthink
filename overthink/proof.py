@@ -29,8 +29,11 @@ FROZEN = (
     *(
         f"tests/{name}.py"
         for name in (
+            "conftest",
             "made_up",
+            "repos",
             "test_answers",
+            "test_cost",
             "test_intervals",
             "test_locks",
             "test_measures",
@@ -42,14 +45,15 @@ FROZEN = (
 )
 
 OPENSPIEL, LINEAR, PYTHON = "openspiel", "linear programming", "python reference"
-SAFE = "safe kinds never hurt"
-# The most two methods may disagree, in chips per hand. Set here, never in a results file.
-# Python and C++ are compared on short runs, because rounding errors grow in long ones.
-LIMITS = {OPENSPIEL: 1e-6, LINEAR: 1e-5, PYTHON: 1e-9, SAFE: 1e-6}
+SAFE, COST = "safe kinds never hurt", "cost of thinking"
+# The most two methods may disagree, in chips per hand (for costs, as a share of the cost).
+# Set here, never in a results file. Python and C++ are compared on short runs, because
+# rounding errors grow in long ones.
+LIMITS = {OPENSPIEL: 1e-6, LINEAR: 1e-5, PYTHON: 1e-9, SAFE: 1e-6, COST: 1e-9}
 REQUIRED_SOLVER_CHECKS = (
     *((f"leduc-{ranks}", OPENSPIEL) for ranks in (3, 4, 5, 6, 8, 10, 13)),
     *((f"leduc-{ranks}", LINEAR) for ranks in (3, 4, 5, 6, 8, 10, 13, 16, 20)),
-    *((f"leduc-{ranks}", PYTHON) for ranks in (3, 5, 8, 13)),
+    *((f"leduc-{ranks}", method) for ranks in (3, 5, 8, 13) for method in (PYTHON, COST)),
     *((f"liars_dice-{sides}", OPENSPIEL) for sides in (3, 4, 5, 6)),
     *((f"goofspiel-{cards}", OPENSPIEL) for cards in (4, 5)),
     *((game, SAFE) for game in ("leduc-3", "liars_dice-3", "goofspiel-4")),
@@ -65,20 +69,37 @@ class Check(NamedTuple):
 
 
 def check_runs(folder: Path, plan: Mapping, status: str) -> Check:
-    """Every promised results file exists, is complete and is about the right game."""
+    """Every promised results file exists, is complete and is about the right bots."""
     name = f"All {status} runs are complete"
     runs = expected_runs(plan, status)
     missing = [run for run in runs if not (folder / run.path).exists()]
     if missing:
         return Check(name, False, f"{len(missing)} of {len(runs)} files are missing")
+    bots: dict[tuple[str, str], tuple] = {}
     for run in runs:
         try:
-            problem = run_problem(json.loads((folder / run.path).read_text()), run, plan)
+            content = json.loads((folder / run.path).read_text())
+            problem = run_problem(content, run, plan)
+            # every kind of thinking must have been given the very same trained bots
+            made: tuple = (content["solver"], content["seeds"], content["loss_trained"])
         except (ValueError, KeyError, TypeError) as error:
-            problem = f"cannot be read ({type(error).__name__}: {error})"
+            problem, made = f"cannot be read ({type(error).__name__}: {error})", ()
+        if not problem and bots.setdefault((run.folder, run.training), made) != made:
+            problem = "used other trained bots than the files next to it"
         if problem:
             return Check(name, False, f"{run.path} {problem}")
     return Check(name, True, f"{len(runs)} files, every level, seed and budget present")
+
+
+def check_one_solver(folder: Path, rows: Sequence[Mapping]) -> Check:
+    """The solver that was checked is the one that made every result."""
+    name = "Every result comes from the solver that was checked"
+    checked = {row.get("solver") for row in rows}
+    used = {json.loads(path.read_text()).get("solver") for path in folder.rglob("*.json")}
+    passed = len(checked) == 1 and checked == used and None not in checked
+    return Check(
+        name, passed, f"checked {sorted(map(str, checked))}, used {sorted(map(str, used))}"
+    )
 
 
 def _locked_names(plan: Mapping) -> list[str]:

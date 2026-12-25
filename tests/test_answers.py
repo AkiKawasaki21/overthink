@@ -88,6 +88,42 @@ def test_a_game_that_is_never_trained_well_enough_is_not_a_no():
     assert answer("3", slow) == "not reached"
 
 
+def speeds(family, size, thinking):
+    """Bigger games need more training."""
+    return {"speed": float(size)}
+
+
+@pytest.mark.parametrize("gain", [50.0, 1e-9])
+def test_question_2_is_not_fooled_by_worth_it_cannot_measure(gain):
+    # thinking worse than one pass, or better than all our training, says nothing about size
+    def change(family, size, thinking):
+        return {"gain": gain, "floor": 0.0, **speeds(family, size, thinking)}
+
+    assert answer("2", world(change)) == "not reached"
+
+
+def test_question_1_still_settles_worth_it_cannot_measure_exactly():
+    terrible = world(lambda *game: {"gain": 50.0, "floor": 0.0, **speeds(*game)})
+    superb = world(lambda *game: {"gain": 1e-9, "floor": 0.0, **speeds(*game)})
+    assert answer("1", terrible) == "no"
+    assert answer("1", superb) == "yes"
+
+
+def test_question_4_is_not_fooled_when_thinking_always_hurts():
+    always = world(lambda family, size, thinking: {"gain": 3.0, "floor": 0.0, "speed": 10 / size})
+    assert answer("4", always) == "not reached"
+
+
+def test_question_3_needs_to_see_the_bot_become_strong():
+    head_start = world(lambda *game: {"gain": 5.0, "floor": 0.0, "speed": 1e-4})
+    assert answer("3", head_start) == "not reached"
+
+
+def test_question_4_reports_how_often_the_ratio_crosses():
+    evidence = answers.QUESTIONS["4"].judge(PLAN, world(), "once").evidence
+    assert evidence["leduc-16"]["crossings"] == 1
+
+
 def test_a_clear_no_beats_not_reached():
     def change(family, size, thinking):
         return {"speed": 1e9} if family == "goofspiel" else {"gain": 0.99, "floor": 0.0}
@@ -156,6 +192,14 @@ def test_leaving_a_real_number_out_of_the_prediction_fails():
     missing = guess()
     missing["leduc-20"]["once"]["small_sizes"]["worth"] = None
     assert rule(missing) == "no"
+
+
+@pytest.mark.parametrize("nonsense", [0, -1.0])
+def test_a_prediction_must_be_a_positive_number_or_missing(nonsense):
+    bad = guess()
+    bad["leduc-20"]["once"]["all_sizes"]["worth"] = nonsense
+    with pytest.raises(ValueError):
+        rule(bad)
 
 
 def truth_in(source):
