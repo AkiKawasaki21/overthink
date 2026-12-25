@@ -1,0 +1,25 @@
+[project]
+name = "overthink"
+version = "0.1.0"
+description = "How much training is thinking before each move worth in poker-like games?"
+requires-python = "==3.12.*"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "open-spiel",
+    "scipy",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+cache_dir = ".cache/pytest"
+addopts = "-q"

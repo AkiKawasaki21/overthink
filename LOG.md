@@ -9,3 +9,7 @@ Everything tried, including what failed. Newest entries at the bottom.
   Not found: Python 3.12, Rust, Typst, Tectonic.
 - C++ will need nothing installed. Rust would need a toolchain, so C++ is the
   likely choice for the fast solver.
+- Installed Python 3.12.13, numpy 2.5.5, scipy 1.18.1 and open_spiel 2.0.2 with uv.
+  Checked `~/.local/bin`, `~/.local/share` and `~/.cache` before and after: nothing
+  was written outside this folder. OpenSpiel includes `universal_poker`, a possible
+  second check for Leduc with more ranks.
