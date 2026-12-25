@@ -49,3 +49,7 @@ Everything tried, including what failed. Newest entries at the bottom.
   3-rank value is the known -0.0856064. The values fall inside our own bounds for 3, 5, 8
   and 13 ranks. This was a throwaway test; the real check comes in Stage 2.
 - Wrote `scripts/prove.py`, which defines "done" for STOP 1 and STOP 2 before the work.
+- The same checks took 7 seconds, then 87 seconds an hour later, because other programs on
+  the Mac were busy. Nothing in this project was at fault. One more reason not to measure
+  cost in seconds.
+- Asked a second independent reviewer to attack PLAN.md before any full run.
