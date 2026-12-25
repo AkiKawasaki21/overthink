@@ -13,9 +13,9 @@ Made by `scripts/game_sizes.py`. Leduc counts treat the two suits as one. The pr
 | Leduc, ranks | 13 | 166,335 | 65 | open |
 | Leduc, ranks | 16 | 309,840 | 80 | open |
 | Leduc, ranks | 20 | 604,500 | 100 | **locked** |
-| Liar's Dice, sides | 3 | 1,143 | 63 | open |
-| Liar's Dice, sides | 4 | 8,176 | 255 | open |
-| Liar's Dice, sides | 5 | 51,175 | 1,023 | open |
-| Liar's Dice, sides | 6 | 294,876 | 4,095 | **locked** |
+| Liar's Dice, sides | 3 | 1,143 | 31 | open |
+| Liar's Dice, sides | 4 | 8,176 | 127 | open |
+| Liar's Dice, sides | 5 | 51,175 | 511 | open |
+| Liar's Dice, sides | 6 | 294,876 | 2,047 | **locked** |
 | Goofspiel, cards | 4 | 737 | 12 | open |
 | Goofspiel, cards | 5 | 18,426 | 39 | **locked** |

@@ -48,11 +48,12 @@ def walk(name: str) -> int:
 
 
 def thinking_spots(family: str, size: int) -> int:
-    """Public situations where a bot can stop and think."""
+    """Public situations after the opening where thinking can start, not counting turns that
+    leave only one legal move."""
     if family == "leduc":
         return OUTCOMES * size  # round-one betting that reaches round two, times public card
     if family == "liars_dice":
-        return 2 ** (2 * size) - 1  # every sequence of rising bids except the empty one
+        return 2 ** (2 * size - 1) - 1  # all rows of rising bids without the highest one
     return sum(3**rounds for rounds in range(1, size - 1))  # win, tie or lose each past round
 
 

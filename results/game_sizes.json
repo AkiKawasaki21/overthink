@@ -67,28 +67,28 @@
   "size": 3,
   "locked": false,
   "positions": 1143,
-  "thinking_spots": 63
+  "thinking_spots": 31
  },
  {
   "family": "liars_dice",
   "size": 4,
   "locked": false,
   "positions": 8176,
-  "thinking_spots": 255
+  "thinking_spots": 127
  },
  {
   "family": "liars_dice",
   "size": 5,
   "locked": false,
   "positions": 51175,
-  "thinking_spots": 1023
+  "thinking_spots": 511
  },
  {
   "family": "liars_dice",
   "size": 6,
   "locked": true,
   "positions": 294876,
-  "thinking_spots": 4095
+  "thinking_spots": 2047
  },
  {
   "family": "goofspiel",
