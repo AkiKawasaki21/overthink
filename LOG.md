@@ -31,3 +31,9 @@ Everything tried, including what failed. Newest entries at the bottom.
   - Picking the best budget in hindsight flatters thinking. With a fixed 1,024 steps,
     thinking stops helping for 8 ranks between 96 and 128 passes, not 128 to 192.
   - A curve can cross more than once, so every crossing is now listed.
+- Wrote RELATED.md. Nobody found who maps training against thinking across training
+  levels and game sizes, so I did not stop. But three parts of the quick test are already
+  published, and 2601.17131 is closer to this project than 2608.30635.
+- The drive disconnected once and came back in seconds under a new device name. Nothing
+  was lost: repo, environment and tests all checked. Long runs will save each result as
+  it finishes and carry on from where they stopped.

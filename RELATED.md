@@ -1,0 +1,146 @@
+# Related work
+
+What each paper did, what we add, and what we must not claim as ours.
+
+## Has someone already mapped this?
+
+**No. I found nobody who mapped training against thinking across both training levels
+and game sizes, so work can go on. But three pieces of the quick test are already
+published:**
+
+1. **Simple thinking helps weak bots and hurts strong ones.** Shown at 25 training
+   levels in three games by [2601.17131](https://arxiv.org/abs/2601.17131) (January
+   2026). This paper is closer to our question than 2608.30635, which the brief calls
+   the closest.
+2. **At the same strength, simple thinking can hurt in a small deck and help in a big
+   one.** Shown by the ICML 2023 paper for 3 and 13 ranks, starting from a bot that
+   loses 0.150 a hand.
+3. **Loss against training, with and without thinking, in Leduc.** Shown by Student of
+   Games (2023) and by [2312.15220](https://arxiv.org/abs/2312.15220) (2024), both with
+   neural networks and safe thinking.
+
+Nobody has turned these into an exchange rate, counted the cost of thinking per hand,
+or found a rule that predicts a bigger game.
+
+"Simple" means the first kind in the brief. Papers call it unsafe, or Bayesian. "Safe"
+kinds promise a loss no worse than the trained bot's, if solved fully.
+
+## Who varied what
+
+| Paper | Training levels | Thinking budgets | Game sizes | Exact scoring | Exchange rate |
+|---|---|---|---|---|---|
+| 2608.30635 (2026) | 3 | 3 (2, 5, 10 seconds) | 1 per game | yes, small games | no |
+| 2601.17131 (2026) | 25, plus 20 random bots | 1, plus curves for one bot | 1 per game | yes | no |
+| ICML 2023 (Liu et al.) | 1 | many | 4 Leduc decks and flop hold'em | yes | no |
+| 1705.02955 (2017) | 3 | 1 | 3 poker games | yes | no |
+| 2304.13138 (2023) | 1 for scoring | 1 | 2 games | approximate | no |
+| 2104.03113 (2021) | up to 21 per run | several (1 to 512 nodes) | 7 boards | no, uses ratings | **yes** |
+| Student of Games (2023) | many | several | 1 per game | yes, small games | no |
+| 2312.15220 (2024) | 150 | 3 depths | 1 per game | yes, small games | no |
+| **This project** | many | many | up to 9 per family | yes | **yes** |
+
+## The papers in the brief
+
+**[2608.30635](https://arxiv.org/abs/2608.30635), Test-time RL in imperfect information
+games (Kubíček, Lisý, Sandholm).** Thinks by continuing neural training on the current
+position. Uses three trained bots each in Leduc, 5-card Goofspiel and a tiny Battleship.
+Every kind of thinking helped weak bots. With the strongest bots in Leduc and Goofspiel,
+even the safe kind seemed to add a little loss, which they put down to noise and too few
+steps. In large games they gave thinking and extra training equal time, but scored by
+head-to-head play. *We add: many training levels, many sizes, and an exchange rate.*
+
+**[2601.17131](https://arxiv.org/abs/2601.17131), Equilibrium refinements improve
+subgame solving (same authors, IJCAI 2026).** Takes 25 checkpoints of CFR in Leduc,
+5-card Goofspiel and 4-sided Liar's Dice, and thinks for 5,000 steps. Simple thinking is
+good with weak bots and gets worse as they improve. Their fix is to start the safe
+resolving gadget from the trained strategy's own guess about the opponent. It gave gains
+like simple thinking without the risk. *We add: game size, budget, cost, and the
+exchange rate. We should test their fix as a fifth kind of thinking.*
+
+**[2104.03113](https://arxiv.org/abs/2104.03113), Scaling scaling laws with board games
+(Jones, 2021).** Trains about 200 AlphaZero models on Hex boards from 3x3 to 9x9. Ten
+times more training buys about fifteen times less thinking at the same strength. Fits on
+small boards predict bigger ones. Hex has no hidden cards, so thinking never faced the
+trap we study. *We add: hidden information, where thinking can backfire, and exact
+scoring instead of ratings.*
+
+**[2304.13138](https://arxiv.org/abs/2304.13138), The update-equivalence framework
+(Sokota et al., ICLR 2024).** Thinks by making one careful training-style update at the
+current decision, instead of solving the rest of the game. For games with opponents, the
+loss was scored only on top of a random bot, and only approximately. *We add: exact
+scoring on top of many trained bots.*
+
+**[1705.02955](https://arxiv.org/abs/1705.02955), Safe and nested subgame solving (Brown
+and Sandholm, 2017).** Compares simple and safe thinking in three poker games, each with
+bots at three levels of detail. Simple thinking was often best, but in the large flop
+game with the most detailed bot it raised the loss from 41 to 397 (thousandths of a big
+blind per hand). The safe kinds lowered it to about 20. *We add: a map of where this
+flips.*
+
+**[Opponent-limited online search](https://proceedings.mlr.press/v202/liu23k.html) (Liu
+et al., ICML 2023).** Makes thinking cheaper by limiting what the opponent may do.
+Starting from a loss of 0.150, simple thinking gave 0.195 with 3 ranks but 0.044 with 13.
+(Their table has a second row with the same 3-rank label, at 0.142.) Also shows safe
+thinking needs more steps as games grow. *We add: this comparison at every training
+level, not one.*
+
+## Others that matter
+
+- **[Burch, Johanson and Bowling](https://arxiv.org/abs/1303.4441) (2014)** invented the
+  resolving gadget and first showed the gap between safe and simple thinking in Leduc.
+- **[Student of Games](https://arxiv.org/abs/2112.03178) (Schmid et al., 2023)** plots
+  exact loss in Leduc against training steps, one line per thinking budget. More of
+  either helped. An exchange rate could be read off that plot, but they do not do it.
+- **[Look-ahead search on policy networks](https://arxiv.org/abs/2312.15220) (Kubíček,
+  Burch, Lisý, 2024)** scores ten networks in Leduc and 5-card Goofspiel every 500
+  training steps, with and without thinking. Deeper thinking kept its lead throughout.
+- **[ReBeL](https://arxiv.org/abs/2007.13544) (Brown et al., 2020)** describes its poker
+  bot's strength as equal to about 125 passes of full-game training. That is our
+  "worth X times the training" idea, used once, for a whole bot.
+- **[Subgame solving without common knowledge](https://arxiv.org/abs/2106.06068) (Zhang
+  and Sandholm, 2021)** starts from perfect play in about ten small games and finds safe
+  thinking does not spoil it.
+- **[Monte Carlo continual resolving](https://arxiv.org/abs/1812.07351) (Šustr, Kovařík,
+  Lisý, 2018)** fixes the time before play, varies the time per move, and sees loss fall.
+- **[Scalable decision making for games of imperfect
+  information](https://arxiv.org/abs/2511.07312) (Sokota et al., 2025)** beats the best
+  human at Stratego. Its thinking helps, but plays far worse than no thinking when the
+  pull towards the trained strategy is removed. This is backfiring at full scale.
+
+**Thinking backfires elsewhere too.** Deeper search can give worse moves in chess-like
+games ([Nau, 1982](https://www.cs.umd.edu/~nau/papers/nau1982investigation.pdf);
+[Nguyen and Ramanujan, 2024](https://arxiv.org/abs/2212.05208)), and longer reasoning can
+lower a language model's accuracy ([Gema et al., 2025](https://arxiv.org/abs/2507.14417)).
+Those have different causes from ours.
+
+## How others compare a one-time cost with a repeated one
+
+- **[Sardana et al.](https://arxiv.org/abs/2401.00448) (2024)** add training cost to
+  running cost times expected use, then minimise the total for a language model.
+- **[Villalobos and Atkinson, Epoch AI](https://epoch.ai/publications/trading-off-compute-in-training-and-inference)
+  (2023)** say the best split depends on how often a model is used. They also find that
+  the room to trade shrinks to nothing as Hex bots near perfect play.
+- **[Snell et al.](https://arxiv.org/abs/2408.03314) (2024)** compare thinking with more
+  pre-training at matched arithmetic cost for language models.
+
+Our break-even hands (see PLAN.md) follows the same idea for a game.
+
+## What we add
+
+1. **One unit** for training and thinking, and an exchange rate between them that counts
+   the cost of every hand played.
+2. **The full grid**: training level, thinking budget, kind of thinking and game size,
+   under one set of rules, scored exactly.
+3. **Where thinking starts to hurt**, and how that point moves as the game grows.
+4. **Three kinds of training** under the same test: full passes, sampled passes and small
+   neural networks.
+5. **A rule** fitted on small games and tested on a bigger game nobody has looked at.
+
+## How I searched, and what I could have missed
+
+I read the six papers in the brief and searched the web and arXiv for training against
+thinking, thinking budgets, blueprint strength and game size in hidden-information
+games. I checked who cites 2608.30635 (one paper, not relevant) and 2106.06068 (23
+papers). The same check for 2601.17131 and the ICML 2023 paper failed because the citation
+service limited my requests, so a very recent follow-up could be missing. I will try
+again before the paper is written.
