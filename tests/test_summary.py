@@ -1,0 +1,87 @@
+"""Checks of the answers report and the half-page summary, on made-up results."""
+
+import pytest
+
+from overthink.answers import SIZES_FOR_A_TREND
+from overthink.measures import Curves
+from scripts import answers, summary
+from tests.made_up import PLAN, RANDOM_PLAY
+
+LEVELS = tuple(4**k for k in range(8))
+BUDGETS = (1024, 4096)
+
+
+def curves(gain: float, seed: int, size: int) -> Curves:
+    """A training curve that follows a clean power law. Thinking multiplies the loss by `gain`."""
+    trained = tuple(RANDOM_PLAY * (1 + 0.01 * seed) / (1 + level) for level in LEVELS)
+    return Curves(
+        levels=LEVELS,
+        budgets=BUDGETS,
+        trained=trained,
+        thinking=tuple(tuple(gain * loss for _ in BUDGETS) for loss in trained),
+        positions_per_hand=tuple(tuple(float(b) for b in BUDGETS) for _ in LEVELS),
+        positions_per_level=100.0 * size**3,
+        random_play_loss=RANDOM_PLAY,
+    )
+
+
+def source(family, size, thinking, timing):
+    """Thinking helps everywhere, but in Goofspiel it only makes things worse."""
+    gain = 1.5 if family == "goofspiel" else 0.5
+    return [curves(gain, seed, size) for seed in range(4)]
+
+
+def test_each_game_is_judged_alone_and_trends_by_family():
+    alone = answers.parts_of(PLAN, "1")
+    assert len(alone) == sum(len(setup["scored"]) for setup in PLAN["games"].values())
+    assert alone["Goofspiel, 4 cards"]["games"]["goofspiel"]["scored"] == [4]
+    for key in answers.TRENDS:
+        families = answers.parts_of(PLAN, key)
+        assert set(families) == {"Leduc", "Liar's Dice"}
+        assert all(
+            len(setup["scored"]) >= SIZES_FOR_A_TREND
+            for part in families.values()
+            for setup in part["games"].values()
+        )
+
+
+def test_the_split_names_the_games_that_do_not_say_yes():
+    alone = answers.game_by_game(PLAN, source)
+    assert alone["1"]["once"]["Leduc, 4 ranks"] == "yes"
+    assert alone["1"]["once"]["Goofspiel, 4 cards"] == "no"
+    row = next(line for line in answers.split_table(alone).splitlines() if line.startswith("| 1 "))
+    assert "6 of 7" in row and "Goofspiel, 4 cards (no)" in row and "Leduc" not in row
+
+
+def test_a_range_says_when_thinking_never_pays():
+    assert summary.span([2.0, 1.0]) == "1.00 to 2.00"
+    assert summary.span([None, 2.0, 1.0]) == "never to 2.00"
+    assert summary.span([None]) == "never"
+
+
+def small_reports(stored: float) -> tuple[dict, dict, dict]:
+    judged = answers.game_by_game(PLAN, source)
+    found = {
+        "answers": {
+            key: {timing: {"answer": "no"} for timing in by_timing}
+            for key, by_timing in judged.items()
+        },
+        "game_by_game": judged,
+    }
+    games = [f"{f}-{n}" for f, setup in PLAN["games"].items() for n in setup["scored"]]
+    row = {"weak_worth": [1.5, 1.4, 1.6], "break_even_hands": None, "strong_ratio": [0.9, 0.8, 1]}
+    kinds = {"once": {"simple": dict.fromkeys(games, row)}, "every_move": {}}
+    side = {"stored": {"once": {"leduc-3": {"simple": {"stored": [stored, 0.1, 0.9]}}}}}
+    return found, kinds, side
+
+
+def test_the_summary_counts_the_games_and_shows_the_ranges():
+    text = "\n".join(summary.report(*small_reports(stored=0.4), PLAN))
+    assert "**no** (6 of 7)" in text
+    assert "| Simple | once | 1.50 to 1.50 | never | 0.900 to 0.900 |" in text
+    assert "at most 0.400 of what the plans cost" in text
+
+
+def test_the_summary_refuses_a_sentence_that_is_no_longer_true():
+    with pytest.raises(ValueError, match="no longer true"):
+        summary.report(*small_reports(stored=1.2), PLAN)

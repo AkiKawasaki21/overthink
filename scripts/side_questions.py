@@ -185,7 +185,10 @@ def report(found: Mapping, plan: Mapping) -> list[str]:
             f"**Thinking {words}**",
             by_game(rows, twice, lambda x: [v for k in STORED for v in x[k]["words"]], plan),
         ]
-    parts.append("Why the backfire fades in bigger decks: see [why_fade.md](why_fade.md).")
+    parts.append(
+        "Why the backfire fades in bigger decks: see [why_fade.md](why_fade.md). Why 16 ranks "
+        "breaks the pattern: see [bluffs.md](bluffs.md)."
+    )
     return parts
 
 

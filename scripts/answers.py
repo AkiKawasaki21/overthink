@@ -5,12 +5,20 @@ Reads results/runs. Writes results/answers.json and results/answers.md.
 """
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from overthink.answers import QUESTIONS, Verdict, open_answers
-from overthink.runs import RUNS
-from overthink.tables import WAYS, game_words, show
+from overthink.answers import (
+    QUESTIONS,
+    SIZES_FOR_A_TREND,
+    YES,
+    Source,
+    Verdict,
+    open_answers,
+)
+from overthink.measures import Curves
+from overthink.runs import RUNS, Run
+from overthink.tables import GAMES, WAYS, game_words, load_group, save, show, table
 
 ROOT = Path(__file__).resolve().parent.parent
 MARKS = {
@@ -22,6 +30,47 @@ MARKS = {
     "7": "worth above 1.10 for weak bots and above 1 for strong ones, in every game",
     "8": "at most 1.10 times the loss of thinking once, in every game",
 }
+TRENDS = ("2", "4")  # these compare sizes, so they are about a whole game family
+
+
+def parts_of(plan: Mapping, key: str) -> dict[str, dict]:
+    """The plan cut down to one scored game, or to one family for the questions about trends."""
+    parts = {}
+    for family, setup in plan["games"].items():
+        if key in TRENDS:
+            if len(setup["scored"]) >= SIZES_FOR_A_TREND:
+                parts[GAMES[family][0]] = {**plan, "games": {family: setup}}
+            continue
+        for size in setup["scored"]:
+            only = {**setup, "scored": [size]}
+            parts[game_words(f"{family}-{size}")] = {**plan, "games": {family: only}}
+    return parts
+
+
+def game_by_game(plan: Mapping, source: Source) -> dict[str, dict[str, dict[str, str]]]:
+    """[question][timing][game]: what the frozen code says about each game alone."""
+    return {
+        key: {
+            timing: {
+                name: question.judge(part, source, timing).answer
+                for name, part in parts_of(plan, key).items()
+            }
+            for timing in question.timings
+        }
+        for key, question in QUESTIONS.items()
+    }
+
+
+def split_table(alone: Mapping[str, Mapping[str, Mapping[str, str]]]) -> str:
+    """How many games say yes, and which ones do not."""
+    rows = []
+    for key, by_timing in alone.items():
+        for timing, by_game in by_timing.items():
+            yes = sum(answer == YES for answer in by_game.values())
+            others = [f"{name} ({a})" for name, a in by_game.items() if a != YES]
+            count = f"{yes} of {len(by_game)}"
+            rows.append([key, WAYS[timing], count, "; ".join(others) or "none"])
+    return table(["#", "Thinking", "Say yes", "The others"], rows)
 
 
 def words(value) -> str:
@@ -46,31 +95,30 @@ def flat(evidence: Mapping, before: str = "") -> dict[str, object]:
 
 
 def summary(found: Mapping[str, Mapping[str, Verdict]]) -> str:
-    lines = [
-        "| # | Question | Thinking once | Thinking every move | Yes means |",
-        "|---|---|---|---|---|",
+    rows = [
+        [
+            key,
+            QUESTIONS[key].words,
+            *(f"**{verdicts[way].answer}**" if way in verdicts else "" for way in WAYS),
+            MARKS[key],
+        ]
+        for key, verdicts in found.items()
     ]
-    for key, verdicts in found.items():
-        cells = [f"**{verdicts[way].answer}**" if way in verdicts else "" for way in WAYS]
-        lines.append(f"| {key} | {QUESTIONS[key].words} | {' | '.join(cells)} | {MARKS[key]} |")
-    return "\n".join(lines)
+    return table(["#", "Question", "Thinking once", "Thinking every move", "Yes means"], rows)
 
 
 def evidence_table(verdicts: Mapping[str, Verdict]) -> str:
     """The numbers behind one question, one column per way of thinking."""
     columns = {way: flat(verdict.evidence) for way, verdict in verdicts.items()}
-    names = list(dict.fromkeys(name for column in columns.values() for name in column))
-    lines = [
-        "| | " + " | ".join(f"Thinking {WAYS[way]}" for way in columns) + " |",
-        "|---" * (len(columns) + 1) + "|",
+    names = dict.fromkeys(name for column in columns.values() for name in column)
+    rows = [
+        [name, *(words(column[name]) if name in column else "" for column in columns.values())]
+        for name in names
     ]
-    for name in names:
-        cells = [words(column[name]) if name in column else "" for column in columns.values()]
-        lines.append(f"| {name} | {' | '.join(cells)} |")
-    return "\n".join(lines)
+    return table(["", *(f"Thinking {WAYS[way]}" for way in columns)], rows)
 
 
-def report(found: Mapping[str, Mapping[str, Verdict]]) -> str:
+def report(found: Mapping[str, Mapping[str, Verdict]], alone: Mapping) -> list[str]:
     parts = [
         "# Answers on the open games",
         "Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Full "
@@ -79,23 +127,31 @@ def report(found: Mapping[str, Mapping[str, Verdict]]) -> str:
         "Crossings count how often the raw ratio crosses 1. More than one means that the interval "
         "of that stopping point is too narrow.",
         summary(found),
+        "**One game that says no makes the whole answer no.** Here is the same frozen code on one "
+        "game at a time. Questions 2 and 4 compare sizes, so they look at a whole family.",
+        split_table(alone),
     ]
     for key, verdicts in found.items():
         parts += [f"## {key}. {QUESTIONS[key].words}", evidence_table(verdicts)]
-    return "\n\n".join(parts) + "\n"
+    return parts
 
 
 def main() -> None:
     plan = json.loads((ROOT / "plan.json").read_text())
     found = open_answers(plan, ROOT / RUNS)
+
+    def source(family: str, size: int, thinking: str, timing: str) -> Sequence[Curves]:
+        return load_group(ROOT / RUNS, Run(f"{family}-{size}", "full", thinking), timing).seeds
+
+    alone = game_by_game(plan, source)  # type: ignore[arg-type]
     content = {
-        key: {way: verdict._asdict() for way, verdict in verdicts.items()}
-        for key, verdicts in found.items()
+        "answers": {
+            key: {way: verdict._asdict() for way, verdict in verdicts.items()}
+            for key, verdicts in found.items()
+        },
+        "game_by_game": alone,
     }
-    text = report(found)
-    (ROOT / "results" / "answers.json").write_text(json.dumps(content, indent=1, allow_nan=False))
-    (ROOT / "results" / "answers.md").write_text(text)
-    print(text)
+    print(save("answers", content, report(found, alone)))
 
 
 if __name__ == "__main__":
