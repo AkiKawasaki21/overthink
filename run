@@ -1,0 +1,34 @@
+#!/bin/bash
+# Runs a command with Python, the environment and every cache kept in this folder.
+# Usage: ./run python scripts/quick_test.py
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+CACHE="$ROOT/.cache"
+MAX_CORES=4
+
+export UV_CACHE_DIR="$CACHE/uv"
+export UV_PYTHON_INSTALL_DIR="$CACHE/python"
+export UV_PYTHON_INSTALL_BIN=0
+export UV_PYTHON_BIN_DIR="$CACHE/bin"
+export UV_TOOL_DIR="$CACHE/uv-tools"
+export UV_TOOL_BIN_DIR="$CACHE/bin"
+export UV_PYTHON_PREFERENCE=only-managed
+export UV_PROJECT_ENVIRONMENT="$ROOT/.venv"
+export UV_CONCURRENT_BUILDS="$MAX_CORES"
+export UV_CONCURRENT_INSTALLS="$MAX_CORES"
+
+export PIP_CACHE_DIR="$CACHE/pip"
+export XDG_CACHE_HOME="$CACHE/xdg"
+export MPLCONFIGDIR="$CACHE/matplotlib"
+export TORCH_HOME="$CACHE/torch"
+
+# Another agent shares this machine, so maths libraries get at most 4 cores.
+export OMP_NUM_THREADS="$MAX_CORES"
+export OPENBLAS_NUM_THREADS="$MAX_CORES"
+export VECLIB_MAXIMUM_THREADS="$MAX_CORES"
+
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+export PATH="$ROOT/.venv/bin:$PATH"
+
+exec "$@"

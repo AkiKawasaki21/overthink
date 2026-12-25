@@ -1,0 +1,9 @@
+# Python, the environment and every cache live in this folder, but never in git.
+/.cache/
+/.venv/
+/build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.DS_Store
