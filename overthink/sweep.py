@@ -8,7 +8,7 @@ and kind of thinking, in the layout described in runs.py.
 
 import json
 import os
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -26,7 +26,9 @@ from overthink.runs import ONE_STEP as ONE_STEP_KIND
 from overthink.solver import TINY, start_training
 
 WALKS_PER_PASS = 2  # one for each player
-SAMPLED_LEVELS = [2**k for k in range(13)]  # in full passes, so they compare with full training
+# in full passes, so they compare with full training. In big decks one pass is already enough to be
+# better than a weak bot, so the first levels are an eighth, a quarter and half a pass
+SAMPLED_LEVELS = [2.0**k for k in range(-3, 13)]
 NETWORK_LEVELS = [2**k for k in range(18, 26)]  # in positions
 DIGITS = 10  # that results files keep
 
@@ -78,7 +80,7 @@ def groups(plan: Mapping, status: str) -> list[Group]:
     ]
 
 
-def levels_of(plan: Mapping, training: str) -> list[int]:
+def levels_of(plan: Mapping, training: str) -> Sequence[float]:
     setup = plan["training"][training]
     if "levels" in setup:
         return list(setup["levels"])
@@ -131,7 +133,8 @@ def train(plan: Mapping, group: Group, seed: int) -> Bots:
     positions = np.array(levels, dtype=float) * unit
     arithmetic = np.zeros(len(levels))
     if group.training == "full":
-        strategies, visited = game.train(levels, first_regrets(game, seed)), positions
+        passes = [int(level) for level in levels]
+        strategies, visited = game.train(passes, first_regrets(game, seed)), positions
     elif group.training == "sampled":
         strategies, visited, _ = game.train_sampled(seed, positions, SAMPLED)
     else:
@@ -269,7 +272,7 @@ def join(sweep: Sweep, group: Group, kind: str) -> Path:
         "thinking": kind,
         "solver": built_version(),
         "seeds": seeds,
-        "levels": levels_of(plan, group.training),
+        "levels": list(levels_of(plan, group.training)),
         "budgets": [*plan["budgets"], plan["long_budget"]],
         "random_play_loss": game.loss(game.random_play()),
         "positions_per_level": positions_per_level(game, group.training),

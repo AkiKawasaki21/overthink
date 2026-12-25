@@ -14,6 +14,7 @@ from overthink.intervals import Interval, interval, on_log_scale
 from overthink.locks import ROOT
 from overthink.measures import (
     LONG_BUDGET,
+    STRONG_SHARE,
     WEAK_SHARE,
     Curves,
     NotReachedError,
@@ -21,11 +22,14 @@ from overthink.measures import (
     average,
     bot_at,
     crossings_of,
+    only_a_lower_limit,
     stop,
     stopping_level,
+    strong_ratio,
     weak_hands,
     worth,
     worth_at,
+    worth_or_limit_at,
 )
 from overthink.runs import Run, load_curves
 
@@ -46,6 +50,8 @@ GAMES = {
 }
 SHOWN_DIGITS, MOST_DECIMALS = 3, 6
 NOT_REACHED = "not reached"
+NEVER_THIS_STRONG = "never this strong"
+STRONGER_FROM_THE_START = "stronger from the start"
 NEVER_PAYS = "never pays"
 ALWAYS_HELPED = "always helped"
 HURT_FROM_THE_START = "hurt from the start"
@@ -156,6 +162,33 @@ def best_stored_value(cost_of_all_plans: Callable[[int], float]) -> Read:
         return max(values)
 
     return read
+
+
+def why_missing(group: Group, strength: float) -> str:
+    """Why there is no number for the bot of one strength."""
+    curves = group.typical
+    if bot_at(curves, strength):
+        return UNSURE
+    early = curves.trained[0] < strength * curves.random_play_loss
+    return STRONGER_FROM_THE_START if early else NEVER_THIS_STRONG
+
+
+def show_worth(group: Group, strength: float = WEAK_SHARE, budget: int = BUDGET) -> str:
+    """Worth, or the limit we can prove if it is off the training curve."""
+    found, curves = measure(group, worth_at(strength, budget)), group.typical
+    if found:
+        return show(found)
+    limit = worth_or_limit_at(strength, budget)(curves)
+    if limit is None or worth_at(strength, budget)(curves) is not None:
+        return why_missing(group, strength)
+    side = "over" if only_a_lower_limit(curves, strength, budget) else "under"
+    return f"{side} {number(limit)}"
+
+
+def show_ratio(group: Group, budget: int = BUDGET) -> str:
+    """Loss with thinking divided by loss without it, for the strong bot."""
+    found = measure(group, strong_ratio(budget))
+    return show(found) if found else why_missing(group, STRONG_SHARE)
 
 
 def show_hands(group: Group) -> str:

@@ -8,7 +8,7 @@ Reads results/runs. Writes results/training_kinds.json and results/training_kind
 """
 
 import json
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
 import numpy as np
@@ -16,13 +16,22 @@ import numpy as np
 from overthink.answers import QUESTIONS, Source, Verdict, open_answers
 from overthink.fast import FastGame
 from overthink.intervals import Interval, typical
-from overthink.measures import STRONG_SHARE, WEAK_SHARE, strong_ratio, weak_hands, worth_at
+from overthink.measures import (
+    STRONG_SHARE,
+    WEAK_SHARE,
+    Curves,
+    stopping_level,
+    strong_ratio,
+    weak_hands,
+    worth_at,
+)
 from overthink.remember import arithmetic_per_position
 from overthink.runs import RUNS, Run
 from overthink.tables import (
     BUDGET,
     KINDS,
     NOT_REACHED,
+    SHAKY,
     WAYS,
     Group,
     game_words,
@@ -32,12 +41,17 @@ from overthink.tables import (
     save,
     show,
     show_hands,
+    show_ratio,
+    show_stop,
+    show_worth,
     table,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
 TRAININGS = {"full": "full passes", "sampled": "sampled passes", "network": "neural networks"}
 OTHERS = ("sampled", "network")
+SAFE = ("resolving", "max_margin", "resolving_with_prior")
+LIMITS = ("over ", "under ")  # how the tables write a worth that is off the training curve
 
 
 def games_of(plan: Mapping, training: str) -> dict[str, list[int]]:
@@ -55,13 +69,30 @@ def plan_for(plan: Mapping, training: str) -> dict:
     return {**plan, "games": games}
 
 
+def in_passes(curves: Curves, a_pass: float) -> Curves:
+    """The same curve, with training counted in full passes of `a_pass` positions. Networks count
+    positions, but the questions about trends read the size of the game off the cost of a pass."""
+    levels = tuple(level * curves.positions_per_level / a_pass for level in curves.levels)
+    return curves._replace(levels=levels, positions_per_level=a_pass)
+
+
 def source_of(runs: Path, training: str) -> Source:
     """Where the tests read one kind of training."""
 
-    def source(family: str, size: int, thinking: str, timing: str):
-        return load_group(runs, Run(f"{family}-{size}", training, thinking), timing).seeds
+    def source(family: str, size: int, thinking: str, timing: str) -> list[Curves]:
+        def seeds(name: str) -> Sequence[Curves]:
+            return load_group(runs, Run(f"{family}-{size}", name, thinking), timing).seeds
+
+        a_pass = seeds("full")[0].positions_per_level
+        return [in_passes(curves, a_pass) for curves in seeds(training)]
 
     return source
+
+
+def group_of(runs: Path, training: str, game: str, kind: str, timing: str) -> Group:
+    """One results file, with training counted in passes."""
+    family, size = game.rsplit("-", 1)
+    return Group(source_of(runs, training)(family, int(size), kind, timing))
 
 
 def judge(plan: Mapping, runs: Path, training: str) -> dict[str, dict[str, Verdict]]:
@@ -80,7 +111,8 @@ def folders(plan: Mapping) -> list[str]:
 
 
 def numbers(plan: Mapping, runs: Path) -> dict:
-    """[training][game][timing][kind]: worth for weak bots, and the harm to strong ones."""
+    """[training][game][timing][kind]: worth for weak bots, harm to strong ones, and the passes
+    after which thinking stops helping."""
     return {
         training: {
             game: {
@@ -89,10 +121,16 @@ def numbers(plan: Mapping, runs: Path) -> dict:
                         "weak_worth": measure(group, worth_at(WEAK_SHARE, BUDGET)),
                         "strong_ratio": measure(group, strong_ratio(BUDGET)),
                         "strong_worth": measure(group, worth_at(STRONG_SHARE, BUDGET)),
+                        "stop": measure(group, stopping_level(BUDGET)),
+                        "words": {
+                            "weak_worth": show_worth(group),
+                            "strong_ratio": show_ratio(group),
+                            "stop": show_stop(group),
+                        },
                     }
                     for kind in KINDS
                     if timing in plan["thinking"][kind]
-                    for group in [load_group(runs, Run(game, training, kind), timing)]
+                    for group in [group_of(runs, training, game, kind, timing)]
                 }
                 for timing in WAYS
             }
@@ -153,11 +191,56 @@ def answers_table(verdicts: Mapping[str, Mapping], timing: str) -> str:
 def numbers_table(found: Mapping, name: str, timing: str) -> str:
     kinds = [kind for kind in KINDS if kind in next(iter(found["full"].values()))[timing]]
     rows = [
-        [game_words(game), words, *(show(found[key][game][timing][k][name]) for k in kinds)]
+        [game_words(game), words, *(found[key][game][timing][k]["words"][name] for k in kinds)]
         for game in found["full"]
         for key, words in TRAININGS.items()
     ]
     return table(["Game", "Training", *(KINDS[kind] for kind in kinds)], rows)
+
+
+def span(cells: Sequence[Mapping]) -> str:
+    """Worth from the lowest to the highest game, limits included."""
+    shown = [
+        (cell["weak_worth"].centre, number(cell["weak_worth"].centre))
+        if cell["weak_worth"]
+        else (float(words.split()[-1].replace(",", "")), words)
+        for cell in cells
+        for words in [cell["words"]["weak_worth"]]
+        if cell["weak_worth"] or words.startswith(LIMITS)
+    ]
+    if not shown:
+        return cells[0]["words"]["weak_worth"]
+    ends = f"{min(shown)[1]} to {max(shown)[1]}"
+    return ends if len(shown) == len(cells) else f"{ends} ({len(shown)} of {len(cells)} games)"
+
+
+def check_words(found: Mapping, ends: Mapping) -> None:
+    """Stop if the numbers no longer fit what the report says in words."""
+    for game, full in found["full"].items():
+        for training in OTHERS:
+            if ends[training][game][-1].centre <= ends["full"][game][-1].centre:
+                raise ValueError(f"{training} training no longer ends at a higher loss in {game}")
+            for timing in WAYS:
+                for kind in SAFE:
+                    plain, slow = (
+                        by_game[timing][kind]["weak_worth"]
+                        for by_game in (full, found[training][game])
+                    )
+                    if plain and slow and slow.centre <= plain.centre:
+                        raise ValueError(f"{kind} is not worth more in {game} ({training})")
+
+
+def short_table(found: Mapping) -> str:
+    """Worth for weak bots: from the lowest to the highest game, for each kind of training."""
+    rows = []
+    for kind, words in KINDS.items():
+        for timing, way in WAYS.items():
+            games = [by_game[timing] for by_game in found["full"].values()]
+            if kind not in games[0]:
+                continue
+            cells = [span([g[timing][kind] for g in found[key].values()]) for key in TRAININGS]
+            rows.append([words.capitalize(), way, *cells])
+    return table(["Kind", "Thinking", *(f"After {words}" for words in TRAININGS.values())], rows)
 
 
 def reach_table(ends: Mapping) -> str:
@@ -199,12 +282,20 @@ def both_ways(make: Callable[[str], str]) -> list[str]:
 
 
 def report(verdicts: Mapping, found: Mapping, ends: Mapping, work: Mapping) -> list[str]:
+    check_words(found, ends)
     return [
         "# Do the answers carry over to other kinds of training?",
         "Made by `scripts/training_kinds.py`. The tests are scored on full passes only. Here the "
         "same frozen code judges sampled training (20 seeds) and small neural networks (10 "
         "seeds) on the games they were run on. The second column judges full passes on those "
         "same games.",
+        "**Safe thinking is worth more when training is slow.** Loss falls more slowly with "
+        "sampled passes, and networks get stuck at a much higher loss, so the same gain matches "
+        "more training. That holds in every game and for all three safe kinds. The table shows "
+        'worth for weak bots after 1,024 steps, from the lowest to the highest game. "Over" '
+        "means that thinking beats all the training we ran.",
+        short_table(found),
+        "## The answers",
         *both_ways(lambda way: answers_table(verdicts, way)),
         "## How far each kind of training got",
         "Loss after the least and the most training, as a share of what random play loses. A "
@@ -212,6 +303,11 @@ def report(verdicts: Mapping, found: Mapping, ends: Mapping, work: Mapping) -> l
         reach_table(ends),
         "## Weak bots: how much training is thinking worth? (1,024 steps)",
         *both_ways(lambda way: numbers_table(found, "weak_worth", way)),
+        "## Passes of training after which thinking stops helping (1,024 steps)",
+        "For sampled training and networks, a pass means as many positions as one full pass "
+        f"visits. {SHAKY.strip()} means that the ratio crosses 1 more than once, so the interval "
+        "is too narrow.",
+        *both_ways(lambda way: numbers_table(found, "stop", way)),
         "## Strong bots: loss with thinking divided by loss without it (1,024 steps)",
         *both_ways(lambda way: numbers_table(found, "strong_ratio", way)),
         "## Networks: positions against arithmetic",
