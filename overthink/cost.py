@@ -11,16 +11,20 @@ exactly, so their running time is not the cost of playing one hand.
 
 import numpy as np
 
-from overthink.betting import walk_down
+from overthink.betting import nodes_from, walk_down
 from overthink.leduc import OUTCOMES, ROUND_TREE, End, Fold, Leduc, Strategy
+from overthink.solver import PLAYERS
+from overthink.thinking import CARRIED
+from overthink.values import round_two_start_reach
 
 WALKS_PER_STEP = 2
 
 
-def _positions_per_betting_round() -> int:
-    results = [result for node in ROUND_TREE for result in node.results]
-    leaves = sum(isinstance(result, (Fold, End)) for result in results)
-    return len(ROUND_TREE) + leaves
+def _positions_per_betting_round(root: int = 0) -> int:
+    """Decisions and endings from node `root` down, for one pair of hands."""
+    inside = nodes_from(root)
+    results = [result for index in inside for result in ROUND_TREE[index].results]
+    return len(inside) + sum(isinstance(result, (Fold, End)) for result in results)
 
 
 def positions_in_game(game: Leduc) -> int:
@@ -35,19 +39,48 @@ def positions_per_pass(game: Leduc) -> int:
     return WALKS_PER_STEP * positions_in_game(game)
 
 
-def positions_per_thinking_step(game: Leduc) -> int:
-    """Cost of one CFR+ step on the single round-two position being played."""
+def positions_per_thinking_step(game: Leduc, root: int = 0) -> int:
+    """Cost of one CFR+ step on the single round-two position being played.
+
+    `root` is the decision the bot thinks from; 0 is the start of the round.
+    """
     one_public_card = int(np.count_nonzero(game.deal_with_public[0]))
-    return WALKS_PER_STEP * _positions_per_betting_round() * one_public_card
+    return WALKS_PER_STEP * _positions_per_betting_round(root) * one_public_card
+
+
+def chance_of_decision(game: Leduc, strategy: Strategy, index: int) -> float:
+    """How often a hand reaches round-two node `index` when the strategy plays itself."""
+    reach = []
+    for player in PLAYERS:
+        start = round_two_start_reach(game, walk_down(player, strategy.round1, np.ones(game.ranks)))
+        reach.append(walk_down(player, strategy.round2, start).nodes[index])
+    return float(np.einsum("kij,oki,okj->", game.deal_with_public, *reach))
 
 
 def chance_of_round_two(game: Leduc, strategy: Strategy) -> float:
     """How often a hand reaches round two when the strategy plays itself."""
-    first, second = (walk_down(p, strategy.round1, np.ones(game.ranks)) for p in (0, 1))
-    reached = sum(a @ game.deal @ b for a, b in zip(first.ends, second.ends, strict=True))
-    return float(reached)
+    return chance_of_decision(game, strategy, 0)
 
 
 def thinking_positions_per_hand(game: Leduc, strategy: Strategy, budget: int) -> float:
-    """Average positions visited per hand by a bot that thinks for `budget` steps."""
+    """Average positions visited per hand by a bot that thinks once, for `budget` steps."""
     return chance_of_round_two(game, strategy) * budget * positions_per_thinking_step(game)
+
+
+def thinking_positions_every_move(
+    game: Leduc, strategy: Strategy, budget: int, beliefs: str = CARRIED
+) -> float:
+    """The same for a bot that thinks again before each decision, averaged over both seats.
+
+    `strategy` is the bot as it really plays. Carrying beliefs over means planning at the
+    start of the round, even in the seat that acts second.
+    """
+    steps = 0.0
+    for player in PLAYERS:
+        own = {index for index, node in enumerate(ROUND_TREE) if node.player == player}
+        solves = own | {0} if beliefs == CARRIED else own
+        steps += sum(
+            chance_of_decision(game, strategy, index) * positions_per_thinking_step(game, index)
+            for index in solves
+        )
+    return budget * steps / len(PLAYERS)

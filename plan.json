@@ -1,16 +1,33 @@
 {
   "games": {
-    "leduc": {"open": [3, 4, 5, 6, 8, 10, 13, 16], "locked": [20]},
-    "liars_dice": {"open": [3, 4, 5], "locked": [6]},
-    "goofspiel": {"open": [4], "locked": [5]}
+    "leduc": {"open": [3, 4, 5, 6, 8, 10, 13, 16], "scored": [4, 6, 10, 16], "locked": [20]},
+    "liars_dice": {"open": [3, 4, 5], "scored": [3, 4, 5], "locked": [6]},
+    "goofspiel": {"open": [4], "scored": [4], "locked": [5]}
   },
   "training": {
-    "full": {"seeds": 1, "sizes": {"leduc": [3, 4, 5, 6, 8, 10, 13, 16, 20], "liars_dice": [3, 4, 5, 6], "goofspiel": [4, 5]}},
-    "sampled": {"seeds": 20, "sizes": {"leduc": [3, 5, 8, 13, 20], "liars_dice": [3, 4, 5, 6], "goofspiel": [4, 5]}},
-    "network": {"seeds": 10, "sizes": {"leduc": [3, 5, 8, 13, 20], "liars_dice": [3, 4, 5, 6], "goofspiel": [4, 5]}}
+    "full": {
+      "seeds": 20,
+      "levels": [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024],
+      "sizes": {"leduc": [3, 4, 5, 6, 8, 10, 13, 16, 20], "liars_dice": [3, 4, 5, 6], "goofspiel": [4, 5]}
+    },
+    "sampled": {
+      "seeds": 20,
+      "min_levels": 8,
+      "sizes": {"leduc": [3, 5, 8, 13, 20], "liars_dice": [3, 4, 5], "goofspiel": [4, 5]}
+    },
+    "network": {
+      "seeds": 10,
+      "min_levels": 6,
+      "sizes": {"leduc": [3, 5, 8, 13, 20], "liars_dice": [3, 4, 5], "goofspiel": [4, 5]}
+    }
   },
-  "thinking": ["simple", "resolving", "max_margin", "one_step"],
-  "extra_thinking": ["resolving_with_prior"],
+  "thinking": {
+    "simple": ["once", "every_move"],
+    "resolving": ["once", "every_move"],
+    "max_margin": ["once", "every_move"],
+    "one_step": ["every_move"],
+    "resolving_with_prior": ["once", "every_move"]
+  },
   "budgets": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024],
   "long_budget": 4096
 }

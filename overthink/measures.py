@@ -1,77 +1,237 @@
-"""The measures in PLAN.md, computed from one bot's results.
+"""The measures in PLAN.md.
 
-`Curves` holds one seed of one game: the loss at each training level, and the loss after
-thinking at each level and budget.
+`Curves` holds one seed of one game. The seeds are averaged first, on logs, and every
+measure is then read off that typical curve. Between training levels everything is read off
+straight lines on a log-log plot.
 """
 
 import math
+from collections.abc import Callable, Mapping, Sequence
 from typing import NamedTuple
 
-WEAK_SHARE = 0.25  # a weak bot loses at most this share of what random play loses
+import numpy as np
+
+from overthink.intervals import Interval, interval, on_log_scale
+from overthink.stopping import Stop, stopping_point
+
+WEAK_SHARE = 0.25  # a weak bot loses this share of what random play loses
+STRONG_SHARE = 0.001  # and a strong bot this share
+SMALLEST_LOSS = 1e-12  # keeps logs finite if a loss ever rounds to zero
+
+Read = Callable[["Curves"], float | None]
 
 
 class Curves(NamedTuple):
-    """Results for one trained bot and one kind of thinking."""
+    """Losses and costs for one seed and one way of thinking."""
 
     levels: tuple[float, ...]
     budgets: tuple[int, ...]
     random_play_loss: float
     trained: tuple[float, ...]
-    thinking: tuple[tuple[float, ...], ...]  # [level][budget]
+    thinking: tuple[tuple[float | None, ...], ...]  # [level][budget], None if not run
     positions_per_level: float  # training positions in one unit of `levels`
-    positions_per_hand: tuple[tuple[float, ...], ...]  # [level][budget]
+    positions_per_hand: tuple[tuple[float | None, ...], ...]  # [level][budget]
 
 
-def _column(curves: Curves, budget: int) -> int:
-    if budget not in curves.budgets:
-        raise ValueError(f"budget {budget} was not run; have {curves.budgets}")
-    return curves.budgets.index(budget)
+class Bot(NamedTuple):
+    """One bot at a chosen strength, with its results for each budget that was run."""
+
+    training: float
+    loss: float
+    thinking: Mapping[int, float]
+    cost: Mapping[int, float]  # positions per hand
 
 
-def training_to_match(curves: Curves, target: float) -> float | None:
-    """The least training that alone brings the loss to `target`.
+class NotReachedError(Exception):
+    """A measure does not exist for some choice of seeds."""
 
-    Read off straight lines between levels on a log-log plot. The curve can wobble, so this
-    is the first time it gets there. None means more training than we ran.
-    """
-    levels, losses = curves.levels, curves.trained
+
+def _table(rows: np.ndarray) -> tuple[tuple[float | None, ...], ...]:
+    return tuple(tuple(None if math.isnan(x) else float(x) for x in row) for row in rows)
+
+
+def average(seeds: Sequence[Curves]) -> Curves:
+    """The typical curve: losses averaged on logs, costs averaged plainly."""
+    first = seeds[0]
+    if any((c.levels, c.budgets) != (first.levels, first.budgets) for c in seeds):
+        raise ValueError("every seed needs the same training levels and budgets")
+
+    def typical_loss(values) -> np.ndarray:
+        losses = np.array(values, dtype=float)  # a gap (None) becomes nan and stays a gap
+        return np.exp(np.log(np.maximum(losses, SMALLEST_LOSS)).mean(axis=0))
+
+    return first._replace(
+        trained=tuple(float(x) for x in typical_loss([c.trained for c in seeds])),
+        thinking=_table(typical_loss([c.thinking for c in seeds])),
+        positions_per_hand=_table(
+            np.array([c.positions_per_hand for c in seeds], dtype=float).mean(axis=0)
+        ),
+    )
+
+
+def _between(first: float, second: float, share: float) -> float:
+    """A point part of the way from `first` to `second` on a log scale."""
+    return math.exp((1 - share) * math.log(first) + share * math.log(second))
+
+
+def _where(curves: Curves, target: float) -> tuple[int, float] | None:
+    """The first place the trained loss falls to `target`: a level and a share of the way
+    to it from the level before."""
+    losses = curves.trained
     if losses[0] <= target:
-        return float(levels[0])
-    for index in range(1, len(levels)):
+        return 0, 1.0
+    for index in range(1, len(losses)):
         before, after = losses[index - 1], losses[index]
         if after <= target:
-            share = math.log(before / target) / math.log(before / after)
-            return levels[index - 1] * (levels[index] / levels[index - 1]) ** share
+            return index, math.log(before / target) / math.log(before / after)
     return None
 
 
-def weak_level(curves: Curves) -> int | None:
-    """Position in `levels` of the first bot that counts as weak rather than random."""
-    limit = WEAK_SHARE * curves.random_play_loss
-    return next((i for i, loss in enumerate(curves.trained) if loss <= limit), None)
+def training_to_match(curves: Curves, target: float) -> float | None:
+    """The least training that alone brings the loss to `target`, or None if none did."""
+    place = _where(curves, target)
+    if place is None:
+        return None
+    index, share = place
+    return _between(curves.levels[max(index - 1, 0)], curves.levels[index], share)
 
 
-def worth(curves: Curves, level: int, budget: int) -> float | None:
-    """Training that would match the thinking bot, divided by the training it had."""
-    needed = training_to_match(curves, curves.thinking[level][_column(curves, budget)])
-    return None if needed is None else needed / curves.levels[level]
+def bot_at(curves: Curves, strength: float) -> Bot | None:
+    """The bot whose loss has just fallen to `strength` times random play's loss."""
+    place = _where(curves, strength * curves.random_play_loss)
+    if place is None:
+        return None
+    index, share = place
+    before = max(index - 1, 0)
+
+    def read(rows) -> dict[int, float]:
+        pairs = zip(curves.budgets, rows[before], rows[index], strict=True)
+        return {b: _between(x, y, share) for b, x, y in pairs if None not in (x, y)}
+
+    return Bot(
+        _between(curves.levels[before], curves.levels[index], share),
+        _between(curves.trained[before], curves.trained[index], share),
+        read(curves.thinking),
+        read(curves.positions_per_hand),
+    )
 
 
-def best_break_even_hands(curves: Curves, level: int) -> tuple[float, int | None]:
+def worth(curves: Curves, bot: Bot, budget: int) -> float | None:
+    """Training that would match the thinking bot, divided by the training it had.
+
+    If even our longest training does not match it, this is the least it could be.
+    """
+    if budget not in bot.thinking:
+        return None
+    needed = training_to_match(curves, bot.thinking[budget])
+    return (curves.levels[-1] if needed is None else needed) / bot.training
+
+
+def best_break_even_hands(curves: Curves, bot: Bot) -> tuple[float, int | None]:
     """The most hands over which thinking stays the cheaper choice, and at which budget."""
     best: tuple[float, int | None] = (0.0, None)
-    for column, budget in enumerate(curves.budgets):
-        needed = training_to_match(curves, curves.thinking[level][column])
-        if needed is None:
+    for budget in bot.thinking:
+        times = worth(curves, bot, budget)
+        if times is None or times <= 1:
             continue
-        extra = (needed - curves.levels[level]) * curves.positions_per_level
-        hands = extra / curves.positions_per_hand[level][column]
+        extra = (times - 1) * bot.training * curves.positions_per_level
+        hands = extra / bot.cost[budget]
         if hands > best[0]:
             best = (hands, budget)
     return best
 
 
-def ratios(curves: Curves, budget: int) -> list[float]:
-    """Loss with thinking divided by loss without it, at each training level."""
-    column = _column(curves, budget)
-    return [t[column] / u for t, u in zip(curves.thinking, curves.trained, strict=True)]
+def ratio(bot: Bot, budget: int) -> float | None:
+    """Loss with thinking divided by loss without it."""
+    return bot.thinking[budget] / bot.loss if budget in bot.thinking else None
+
+
+def stop(curves: Curves, budget: int) -> Stop | None:
+    """Where thinking with this budget stops helping, or None if it always helped."""
+    column = curves.budgets.index(budget)
+    thinking = [loss for row in curves.thinking if (loss := row[column]) is not None]
+    if len(thinking) != len(curves.levels):
+        raise ValueError(f"budget {budget} was not run at every training level")
+    return stopping_point(curves.levels, curves.trained, thinking)
+
+
+def weak_worth(budget: int) -> Read:
+    """Worth for the weak bot."""
+
+    def read(curves: Curves) -> float | None:
+        bot = bot_at(curves, WEAK_SHARE)
+        return worth(curves, bot, budget) if bot else None
+
+    return read
+
+
+def weak_hands(curves: Curves) -> float | None:
+    """Break-even hands for the weak bot, at its best-value budget."""
+    bot = bot_at(curves, WEAK_SHARE)
+    return best_break_even_hands(curves, bot)[0] if bot else None
+
+
+def strong_ratio(budget: int) -> Read:
+    """Loss with thinking divided by loss without it, for the strong bot."""
+
+    def read(curves: Curves) -> float | None:
+        bot = bot_at(curves, STRONG_SHARE)
+        return ratio(bot, budget) if bot else None
+
+    return read
+
+
+def stopping_level(budget: int) -> Read:
+    """The training level where thinking stops helping."""
+
+    def read(curves: Curves) -> float | None:
+        found = stop(curves, budget)
+        return found.level if found else None
+
+    return read
+
+
+def stopping_loss(budget: int) -> Read:
+    """How strong a bot is when thinking stops helping: its share of random play's loss."""
+
+    def read(curves: Curves) -> float | None:
+        found = stop(curves, budget)
+        return found.trained_loss / curves.random_play_loss if found else None
+
+    return read
+
+
+def _log(value: float | None) -> float:
+    if value is None or value <= 0:
+        raise NotReachedError
+    return math.log(value)
+
+
+def measured(seeds: Sequence[Curves], read: Read) -> Interval | None:
+    """`read` applied to the typical curve, with a 95% interval over seeds.
+
+    None if the measure does not exist, or exists only thanks to a single seed.
+    """
+    try:
+        return on_log_scale(interval(seeds, lambda chosen: _log(read(average(chosen)))))
+    except NotReachedError:
+        return None
+
+
+def growth(
+    sizes: Sequence[Sequence[Curves]], positions: Sequence[float], read: Read
+) -> Interval | None:
+    """How many times a measure grows when the game gets ten times bigger."""
+    counts = {len(seeds) for seeds in sizes}
+    if len(counts) != 1:
+        raise ValueError("every size needs the same number of seeds")
+    places = np.log10(np.array(positions, dtype=float))
+
+    def slope(chosen: Sequence[int]) -> float:
+        logs = [_log(read(average([seeds[i] for i in chosen]))) for seeds in sizes]
+        return float(np.polyfit(places, logs, 1)[0])
+
+    try:
+        return on_log_scale(interval(range(counts.pop()), slope))
+    except NotReachedError:
+        return None

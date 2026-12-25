@@ -1,0 +1,158 @@
+"""The results files the plan promises: what must exist, what must be inside, how to read it.
+
+One file per game, kind of training and kind of thinking. Losses are nested lists,
+[seed][level] without thinking and [seed][level][budget] with it, once per timing.
+Seed 0 is the even start of the quick test. It is kept, but never averaged.
+"""
+
+import json
+import math
+from collections.abc import Iterable, Mapping, Sequence
+from pathlib import Path
+from typing import NamedTuple
+
+from overthink.measures import STRONG_SHARE, Curves, average, bot_at
+
+RUNS = Path("results/runs")
+EVEN_START = 0
+SMALLEST_LOSS = -1e-9  # a loss can only be negative by rounding
+
+
+class Run(NamedTuple):
+    """One results file the plan promises."""
+
+    folder: str
+    training: str
+    thinking: str
+
+    @property
+    def path(self) -> Path:
+        return Path(self.folder) / f"{self.training}-{self.thinking}.json"
+
+
+def expected_runs(plan: Mapping, status: str) -> list[Run]:
+    """Every results file promised for `open` or `locked` games."""
+    return [
+        Run(f"{family}-{size}", training, thinking)
+        for training, setup in plan["training"].items()
+        for family, sizes in setup["sizes"].items()
+        for size in sizes
+        if size in plan["games"][family][status]
+        for thinking in plan["thinking"]
+    ]
+
+
+def read_curves(content: Mapping, timing: str) -> list[Curves]:
+    """One `Curves` per seed that counts, for `once` or `every_move`."""
+    table = content["timings"][timing]
+    rows = zip(content["seeds"], content["loss_trained"], table["loss"], strict=True)
+    costs = table["positions_per_hand"]
+    return [
+        Curves(
+            levels=tuple(content["levels"]),
+            budgets=tuple(content["budgets"]),
+            random_play_loss=content["random_play_loss"],
+            trained=tuple(trained),
+            thinking=tuple(tuple(row) for row in thinking),
+            positions_per_level=content["positions_per_level"],
+            positions_per_hand=tuple(tuple(row) for row in cost),
+        )
+        for (seed, trained, thinking), cost in zip(rows, costs, strict=True)
+        if seed != EVEN_START
+    ]
+
+
+def load_curves(runs: Path, run: Run, timing: str) -> list[Curves]:
+    """Read one results file."""
+    return read_curves(json.loads((runs / run.path).read_text()), timing)
+
+
+def _numbers(value) -> Iterable:
+    if isinstance(value, list):
+        for item in value:
+            yield from _numbers(item)
+    else:
+        yield value
+
+
+def _has_shape(value, shape: Sequence[int]) -> bool:
+    """Whether nested lists have exactly these lengths."""
+    if not shape:
+        return not isinstance(value, list)
+    if not isinstance(value, list) or len(value) != shape[0]:
+        return False
+    return all(_has_shape(item, shape[1:]) for item in value)
+
+
+def _rising(values: Sequence[float]) -> bool:
+    return bool(values) and all(b > a for a, b in zip(values, values[1:], strict=False))
+
+
+def _setup_problem(content: Mapping, run: Run, plan: Mapping) -> str | None:
+    """Whether the file is about the right run and covers what the plan promised."""
+    setup = plan["training"][run.training]
+    named = Run(content["game"], content["training"], content["thinking"])
+    if named != run:
+        return f"holds results for {named.path}"
+    seeds, levels = content["seeds"], content["levels"]
+    if len(set(seeds)) != len(seeds) or len(set(seeds) - {EVEN_START}) < setup["seeds"]:
+        return f"needs {setup['seeds']} different seeds besides {EVEN_START}"
+    if content["budgets"] != [*plan["budgets"], plan["long_budget"]]:
+        return "does not use the planned budgets"
+    if not _rising(levels) or len(levels) < setup.get("min_levels", 1):
+        return "has too few training levels, or they do not rise"
+    if "levels" in setup and levels != setup["levels"]:
+        return "does not use the planned training levels"
+    if set(content["timings"]) != set(plan["thinking"][run.thinking]):
+        return "does not cover the planned timings"
+    return None
+
+
+def _bad_number(values, may_be_missing: bool = False) -> bool:
+    return any(
+        not may_be_missing if number is None else not _possible(number)
+        for number in _numbers(values)
+    )
+
+
+def _possible(number) -> bool:
+    return isinstance(number, (int, float)) and math.isfinite(number) and number >= SMALLEST_LOSS
+
+
+def _table_problem(table, shape: Sequence[int]) -> str | None:
+    """Whether every number is there. Only the long budget, which comes last, may have gaps."""
+    if not _has_shape(table, shape):
+        return "has rows or columns missing"
+    if _bad_number([[row[:-1] for row in seed] for seed in table]):
+        return "has a gap or an impossible number"
+    if _bad_number([[row[-1] for row in seed] for seed in table], may_be_missing=True):
+        return "has an impossible number for the long budget"
+    return None
+
+
+def run_problem(content: Mapping, run: Run, plan: Mapping) -> str | None:
+    """What is wrong with one results file, or None."""
+    problem = _setup_problem(content, run, plan)
+    if problem:
+        return problem
+    seeds, levels = len(content["seeds"]), len(content["levels"])
+    if not _has_shape(content["loss_trained"], (seeds, levels)):
+        return "has rows or columns missing without thinking"
+    if _bad_number(content["loss_trained"]):
+        return "has an impossible loss without thinking"
+    for timing, table in content["timings"].items():
+        for field in ("loss", "positions_per_hand"):
+            problem = _table_problem(table[field], (seeds, levels, len(content["budgets"])))
+            if problem:
+                return f"{problem} ({timing}, {field})"
+        if _misses_long_budget(read_curves(content, timing), plan["long_budget"]):
+            return f"misses the long budget for the strong bot ({timing})"
+    return None
+
+
+def _misses_long_budget(seeds: Sequence[Curves], budget: int) -> bool:
+    """Whether a strong bot lacks its long run. Intervals leave out one seed at a time, and
+    that can shift which training levels the strong bot sits between."""
+    choices = [seeds, *([*seeds[:i], *seeds[i + 1 :]] for i in range(len(seeds)))]
+    bots = [bot_at(average(chosen), STRONG_SHARE) for chosen in choices]
+    return any(bot is not None and budget not in bot.thinking for bot in bots)

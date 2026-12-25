@@ -10,7 +10,9 @@ import sys
 from pathlib import Path
 
 from overthink import proof
+from overthink.locks import PREDICTION
 from overthink.proof import Check
+from overthink.runs import RUNS
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCUMENTS = ["README.md", "RELATED.md", "PLAN.md", "DECISIONS.md", "EXPLAIN.md", "LOG.md"]
@@ -19,6 +21,11 @@ DOCUMENTS = ["README.md", "RELATED.md", "PLAN.md", "DECISIONS.md", "EXPLAIN.md",
 def read(name: str, empty):
     path = ROOT / name
     return json.loads(path.read_text()) if path.exists() else empty
+
+
+def prediction() -> str:
+    path = ROOT / PREDICTION
+    return path.read_text() if path.exists() else ""
 
 
 def check_quality() -> Check:
@@ -51,7 +58,7 @@ def check_documents(stop: int) -> Check:
 
 def checks_for(stop: int) -> list[Check]:
     plan = read("plan.json", {})
-    runs = ROOT / proof.RUNS
+    runs = ROOT / RUNS
     ending = [proof.check_no_co_authors(ROOT), proof.check_pushed(ROOT)]
     if stop == 1:
         untouched = proof.check_locked_untouched(ROOT / "results", plan)
@@ -64,7 +71,7 @@ def checks_for(stop: int) -> list[Check]:
         proof.check_runs(runs, plan, "open"),
         proof.check_prediction_first(ROOT, plan),
         proof.check_runs(runs, plan, "locked"),
-        proof.check_answers(read("results/answers.json", {})),
+        proof.check_answers(plan, runs, prediction()),
         check_documents(2),
         *ending,
     ]

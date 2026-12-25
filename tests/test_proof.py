@@ -1,45 +1,14 @@
 """Checks of the script that proves a stage is done."""
 
 import json
-import subprocess
+from pathlib import Path
 
 import pytest
 
 from overthink import proof
-
-PLAN = {
-    "games": {"leduc": {"open": [3, 5], "locked": [20]}, "goofspiel": {"open": [4], "locked": [5]}},
-    "training": {
-        "full": {
-            "seeds": 1,
-            "levels": [1, 4, 16],
-            "sizes": {"leduc": [3, 5, 20], "goofspiel": [4, 5]},
-        },
-        "sampled": {"seeds": 2, "min_levels": 2, "sizes": {"leduc": [3, 20]}},
-    },
-    "thinking": ["simple", "resolving"],
-    "extra_thinking": ["resolving_with_prior"],
-    "budgets": [1, 2],
-    "long_budget": 4,
-}
-
-
-def good_run(run):
-    """A complete results file for one promised run."""
-    levels = PLAN["training"][run.training].get("levels", [10, 20])
-    return {
-        "game": run.folder,
-        "training": run.training,
-        "thinking": run.thinking,
-        "seeds": list(range(run.seeds)),
-        "levels": levels,
-        "budgets": [1, 2],
-        "loss_trained": [[1.0 / n for n in levels]] * run.seeds,
-        "loss_thinking": [[[0.9 / n, 0.8 / n] for n in levels]] * run.seeds,
-        "long_budget": 4,
-        "long_levels": levels[-1:],
-        "loss_long": [[0.7]] * run.seeds,
-    }
+from overthink.runs import expected_runs
+from tests.made_up import PLAN, results
+from tests.repos import commit, git
 
 
 def save(path, content):
@@ -47,37 +16,10 @@ def save(path, content):
     path.write_text(json.dumps(content))
 
 
-def git(folder, *words):
-    who = ["-c", "user.name=t", "-c", "user.email=t@example.com"]
-    subprocess.run(["git", *who, *words], cwd=folder, check=True, capture_output=True)
-
-
-@pytest.fixture
-def repo(tmp_path):
-    git(tmp_path, "init", "-b", "main")
-    return tmp_path
-
-
-def commit(folder, name, content="x", message="m"):
-    path = folder / name
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content)
-    git(folder, "add", "-A")
-    git(folder, "commit", "-m", message)
-
-
-def test_expected_runs_cover_every_kind_and_respect_the_lock():
-    open_runs = proof.expected_runs(PLAN, "open")
-    locked_runs = proof.expected_runs(PLAN, "locked")
-    assert len(open_runs) == 3 * (2 + 1) + 3 * 1  # three kinds of thinking each
-    assert {run.folder for run in open_runs} == {"leduc-3", "leduc-5", "goofspiel-4"}
-    assert {run.folder for run in locked_runs} == {"leduc-20", "goofspiel-5"}
-
-
 def save_all(folder, status="open"):
-    runs = proof.expected_runs(PLAN, status)
+    runs = expected_runs(PLAN, status)
     for run in runs:
-        save(folder / run.path, good_run(run))
+        save(folder / run.path, results(run))
     return runs
 
 
@@ -87,37 +29,9 @@ def test_complete_runs_pass(tmp_path):
     assert check.passed, check.detail
 
 
-SPOILED = {
-    "no seeds": {"seeds": []},
-    "a repeated seed": {"seeds": [0, 0]},
-    "a missing budget": {"budgets": [1]},
-    "no levels": {"levels": [], "loss_trained": [[], []], "loss_thinking": [[], []]},
-    "levels that do not rise": {"levels": [20, 10]},
-    "a gap in the thinking losses": {"loss_thinking": [[[0.9, 0.8]]] * 2},
-    "a loss that is missing": {"loss_trained": [[None, 0.5]] * 2},
-    "a loss that is negative": {"loss_trained": [[-0.5, 0.5]] * 2},
-    "no long thinking for the strongest bot": {"long_levels": [10]},
-    "the wrong long budget": {"long_budget": 3},
-    "another game's results": {"game": "leduc-5"},
-    "another kind of training": {"training": "full"},
-    "another kind of thinking": {"thinking": "resolving"},
-}
-
-
-@pytest.mark.parametrize("fault", SPOILED)
-def test_broken_runs_are_caught(tmp_path, fault):
-    runs = save_all(tmp_path)
-    target = next(r for r in runs if r.training == "sampled" and r.thinking == "simple")
-    save(tmp_path / target.path, {**good_run(target), **SPOILED[fault]})
-    assert not proof.check_runs(tmp_path, PLAN, "open").passed
-
-
-def test_full_training_must_use_the_planned_levels(tmp_path):
-    runs = save_all(tmp_path)
-    short = good_run(runs[0])
-    short.update(levels=[1, 4], long_levels=[4])
-    short.update(loss_trained=[[1.0, 0.5]], loss_thinking=[[[0.9, 0.8], [0.4, 0.3]]])
-    save(tmp_path / runs[0].path, short)
+def test_a_file_with_another_runs_results_is_caught(tmp_path):
+    first, second, *_ = save_all(tmp_path)
+    save(tmp_path / first.path, results(second))
     assert not proof.check_runs(tmp_path, PLAN, "open").passed
 
 
@@ -132,7 +46,7 @@ def test_unreadable_files_fail_without_crashing(tmp_path):
 def test_missing_runs_are_counted(tmp_path):
     check = proof.check_runs(tmp_path, PLAN, "open")
     assert not check.passed
-    assert "12 of 12" in check.detail
+    assert "36 of 36" in check.detail
 
 
 @pytest.mark.parametrize("hiding_place", ["runs/leduc-20/a.json", "tmp/leduc-20.json"])
@@ -168,15 +82,25 @@ def test_editing_the_prediction_after_unlocking_fails(repo):
     assert not proof.check_prediction_first(repo, PLAN).passed
 
 
-@pytest.mark.parametrize("edited", proof.FROZEN)
-def test_a_changed_plan_or_proof_is_noticed(repo, edited):
+def test_a_changed_plan_or_proof_is_noticed(repo):
     for name in proof.FROZEN:
-        commit(repo, name)
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).write_text("as approved")
+    commit(repo, "other file")
     assert not proof.check_plan_frozen(repo).passed  # nobody has approved it yet
     git(repo, "tag", proof.APPROVED_TAG)
+    commit(repo, "other file", "may change")
     assert proof.check_plan_frozen(repo).passed
-    commit(repo, edited, "easier pass marks")
-    assert not proof.check_plan_frozen(repo).passed
+    for name in proof.FROZEN:
+        (repo / name).write_text("easier pass marks")
+        assert not proof.check_plan_frozen(repo).passed, name
+        (repo / name).write_text("as approved")
+    assert proof.check_plan_frozen(repo).passed
+
+
+def test_every_frozen_file_exists():
+    root = Path(__file__).resolve().parent.parent
+    assert [name for name in proof.FROZEN if not (root / name).exists()] == []
 
 
 def test_an_empty_prediction_fails(repo):
@@ -197,17 +121,24 @@ def test_uncommitted_or_unpushed_work_is_noticed(repo):
     assert not proof.check_pushed(repo).passed
 
 
-@pytest.mark.parametrize(
-    ("answers", "passed"),
-    [
-        ({str(n): {"answer": "no", "evidence": "x"} for n in range(1, 7)}, True),
-        ({str(n): {"answer": "yes", "evidence": "x"} for n in range(1, 6)}, False),
-        ({str(n): {"answer": "maybe", "evidence": "x"} for n in range(1, 7)}, False),
-        ({str(n): {"answer": "yes", "evidence": ""} for n in range(1, 7)}, False),
-    ],
-)
-def test_every_question_needs_an_answer_with_evidence(answers, passed):
-    assert proof.check_answers(answers).passed is passed
+def test_answers_are_worked_out_from_the_results(tmp_path):
+    save_all(tmp_path, "open")
+    save_all(tmp_path, "locked")
+    numbers = {"stopping_point": 10.0, "worth": 2.0, "break_even_hands": 1.0}
+    both = {"all_sizes": numbers, "small_sizes": numbers}
+    prediction = {"leduc-20": {"once": both, "every_move": both}}
+    text = "```json\n" + json.dumps(prediction) + "\n```"
+    check = proof.check_answers(PLAN, tmp_path, text)
+    assert check.passed, check.detail
+    assert "once: 1 yes" in check.detail and "every move: 1 yes" in check.detail
+
+
+def test_answers_without_results_or_prediction_fail(tmp_path):
+    assert not proof.check_answers(PLAN, tmp_path, "```json\n{}\n```").passed
+    save_all(tmp_path, "open")
+    save_all(tmp_path, "locked")
+    assert not proof.check_answers(PLAN, tmp_path, "").passed
+    assert not proof.check_answers(PLAN, tmp_path, "```json\n{}\n```").passed
 
 
 def test_solver_checks_must_cover_the_list_and_agree():
@@ -247,10 +178,8 @@ def test_summary_says_ready_only_when_everything_passes():
     assert proof.summary([good, bad], 2).endswith("NOT READY FOR STOP 2: 1 check failed")
 
 
-def test_a_tag_must_be_the_same_on_github(repo, tmp_path_factory):
-    remote = tmp_path_factory.mktemp("remote")
-    git(remote, "init", "--bare")
-    git(repo, "remote", "add", "origin", str(remote))
+def test_a_tag_must_be_the_same_on_github(pushed_repo):
+    repo = pushed_repo
     commit(repo, "a")
     git(repo, "tag", "ok")
     assert not proof.check_tag_on_github(repo, "ok").passed

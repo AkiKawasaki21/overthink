@@ -11,19 +11,49 @@ import numpy as np
 
 from overthink.leduc import OUTCOMES, ROUND_TREE, End, Fold, Move
 
+PARENT = {
+    result.node: index
+    for index, node in enumerate(ROUND_TREE)
+    for result in node.results
+    if isinstance(result, Move)
+}
+
+
+def nodes_from(root: int) -> tuple[int, ...]:
+    """The node `root` and every decision that can follow it, parents first."""
+    found = [root]
+    for index in range(root + 1, len(ROUND_TREE)):
+        if PARENT[index] in found:
+            found.append(index)
+    return tuple(found)
+
+
+def last_own_node(index: int) -> int:
+    """Where the player who acts at `index` last made a decision, or the round's start."""
+    above = index
+    while above != 0:
+        above = PARENT[above]
+        if ROUND_TREE[above].player == ROUND_TREE[index].player:
+            break
+    return above
+
 
 class Reach(NamedTuple):
-    """How likely each player's own choices lead to each node and round ending."""
+    """How likely each player's own choices lead to each node and round ending.
+
+    Nodes and endings that cannot follow the walk's first node hold None.
+    """
 
     nodes: tuple
     ends: tuple
 
 
-def walk_down(player: int, strategy: Sequence, start: np.ndarray) -> Reach:
-    """Reach of one player's hands at every node, given their strategy."""
-    nodes: dict[int, np.ndarray] = {0: start}
+def walk_down(player: int, strategy: Sequence, start: np.ndarray, root: int = 0) -> Reach:
+    """Reach of one player's hands at `root` and below it, given their strategy."""
+    nodes: dict[int, np.ndarray] = {root: start}
     ends: dict[int, np.ndarray] = {}
-    for index, node in enumerate(ROUND_TREE):
+    for index in nodes_from(root):
+        node = ROUND_TREE[index]
         for action, result in enumerate(node.results):
             here = nodes[index]
             after = here * strategy[index][action] if node.player == player else here
@@ -32,8 +62,8 @@ def walk_down(player: int, strategy: Sequence, start: np.ndarray) -> Reach:
             elif isinstance(result, End):
                 ends[result.outcome] = after
     return Reach(
-        tuple(nodes[index] for index in range(len(ROUND_TREE))),
-        tuple(ends[outcome] for outcome in range(OUTCOMES)),
+        tuple(nodes.get(index) for index in range(len(ROUND_TREE))),
+        tuple(ends.get(outcome) for outcome in range(OUTCOMES)),
     )
 
 
@@ -54,17 +84,17 @@ def walk_up(
     decide: Callable[[int, np.ndarray], np.ndarray],
     fold_value: Callable[[Fold, int, int], np.ndarray],
     end_value: Callable[[End, int, int], np.ndarray],
+    root: int = 0,
 ) -> tuple[list, list]:
-    """Values for `player` at every node, from the last decision to the first.
+    """Values for `player` at `root` and below it, from the last decision to the first.
 
     `decide(index, action_values)` turns the player's own action values into a node
     value. At the opponent's nodes the branches simply add up, because the opponent's
     probabilities are already inside the reach used by the leaf values.
     """
-    order = range(len(ROUND_TREE))
     values: dict[int, np.ndarray] = {}
     action_values: dict[int, np.ndarray] = {}
-    for index in reversed(order):
+    for index in reversed(nodes_from(root)):
         node = ROUND_TREE[index]
         branches: list[np.ndarray] = []
         for action, result in enumerate(node.results):
@@ -78,4 +108,5 @@ def walk_up(
         action_values[index] = stacked
         own = node.player == player
         values[index] = decide(index, stacked) if own else stacked.sum(axis=0)
-    return [values[index] for index in order], [action_values[index] for index in order]
+    order = range(len(ROUND_TREE))
+    return [values.get(index) for index in order], [action_values.get(index) for index in order]

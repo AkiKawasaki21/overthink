@@ -1,0 +1,62 @@
+[
+ {
+  "ranks": 3,
+  "ratios": {
+   "nothing": 13.053299588538911,
+   "the first reply": 59.25932703050271,
+   "the reply to a check-raise": 21.015636315162244,
+   "the last decision (fold or call)": 79.3764072754381,
+   "every decision": 104.9658331985062
+  },
+  "mixed": {
+   "trained": 0.20589302587765357,
+   "once": 0.1980511341397434,
+   "every move": 0.0
+  }
+ },
+ {
+  "ranks": 5,
+  "ratios": {
+   "nothing": 6.281676146354028,
+   "the first reply": 37.497914040308224,
+   "the reply to a check-raise": 47.387879075755535,
+   "the last decision (fold or call)": 107.47481143592145,
+   "every decision": 187.09806007611112
+  },
+  "mixed": {
+   "trained": 0.21074259517820995,
+   "once": 0.24243945440071415,
+   "every move": 0.0
+  }
+ },
+ {
+  "ranks": 8,
+  "ratios": {
+   "nothing": 2.1075619203857014,
+   "the first reply": 38.75208765184301,
+   "the reply to a check-raise": 35.40267969086793,
+   "the last decision (fold or call)": 126.88280398788226,
+   "every decision": 221.28981241007784
+  },
+  "mixed": {
+   "trained": 0.2736328258961836,
+   "once": 0.291547022376121,
+   "every move": 0.0
+  }
+ },
+ {
+  "ranks": 13,
+  "ratios": {
+   "nothing": 1.3965455373278053,
+   "the first reply": 86.80547406926692,
+   "the reply to a check-raise": 45.32647199231862,
+   "the last decision (fold or call)": 312.1468891239464,
+   "every decision": 476.34122784366684
+  },
+  "mixed": {
+   "trained": 0.3330934403242258,
+   "once": 0.3825692224382236,
+   "every move": 0.0
+  }
+ }
+]

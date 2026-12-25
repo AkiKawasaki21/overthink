@@ -9,7 +9,14 @@ from overthink.leduc import ANTE, RAISE_SIZES, RAISES_AT_END, Leduc
 
 
 def _apply(matrix: np.ndarray, reach: np.ndarray) -> np.ndarray:
-    return np.matmul(matrix, reach[..., None])[..., 0]
+    """`matrix` times `reach` for every situation. Three axes of reach mean one bot."""
+    if reach.ndim <= 3:
+        return np.matmul(matrix, reach[..., None])[..., 0]
+    # with many bots it is several times faster to do each public card in one go
+    by_card = np.moveaxis(reach, -2, 0)
+    flat = by_card.reshape(len(matrix), -1, matrix.shape[-1])
+    out = np.matmul(flat, matrix.transpose(0, 2, 1)).reshape(by_card.shape)
+    return np.moveaxis(out, 0, -2)
 
 
 def _sign(player: int, loser: int) -> int:
@@ -17,9 +24,14 @@ def _sign(player: int, loser: int) -> int:
 
 
 def round_two_values(
-    game: Leduc, player: int, opponent_plan: Sequence, opponent: Reach, decide: Callable
+    game: Leduc,
+    player: int,
+    opponent_plan: Sequence,
+    opponent: Reach,
+    decide: Callable,
+    root: int = 0,
 ) -> tuple[list, list]:
-    """Values in every round-two position. Arrays are [outcome, public, hand]."""
+    """Values in every round-two position. Arrays end in [outcome, public, hand]."""
     stakes = game.stakes[:, None, None]
 
     def reach(index, action):
@@ -34,7 +46,7 @@ def round_two_values(
         paid = stakes + RAISE_SIZES[1] * RAISES_AT_END[end.outcome]
         return paid * _apply(game.showdown, reach(index, action))
 
-    return walk_up(player, decide, fold_value, end_value)
+    return walk_up(player, decide, fold_value, end_value, root)
 
 
 def round_one_values(

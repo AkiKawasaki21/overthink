@@ -127,3 +127,27 @@ def test_training_matches_openspiel_for_a_bigger_deck():
     assert loss_per_hand(game, average_strategy(state)) == pytest.approx(expected[3], abs=1e-9)
     state = train(game, state, 9)
     assert loss_per_hand(game, average_strategy(state)) == pytest.approx(expected[12], abs=1e-9)
+
+
+def test_random_starts_are_repeatable_and_differ():
+    game = make_leduc(3)
+
+    def loss(seed):
+        return loss_per_hand(game, average_strategy(train(game, start_training(game, seed), 5)))
+
+    assert loss(1) == loss(1)
+    assert loss(1) != loss(2)
+    assert loss(1) != loss(None)
+
+
+def test_a_random_start_plays_its_own_random_strategy_first():
+    game = make_leduc(3)
+    after_one = average_strategy(train(game, start_training(game, 5), 1))
+    even = uniform_strategy(game)
+    assert not np.allclose(after_one.round1[0], even.round1[0])
+
+
+def test_random_starts_reach_the_same_game_value():
+    game = make_leduc(3)
+    state = train(game, start_training(game, 11), 2000)
+    assert loss_per_hand(game, average_strategy(state)) < 1e-3

@@ -9,20 +9,42 @@ import json
 import math
 import re
 import subprocess
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import NamedTuple
 
+from overthink.answers import TIMINGS, all_answers
+from overthink.runs import expected_runs, run_problem
+
 APPROVED_TAG = "stop-1-approved"
-FROZEN = ("PLAN.md", "plan.json", "overthink/proof.py", "scripts/prove.py")
-RUNS = Path("results/runs")
-QUESTIONS = [str(number) for number in range(1, 7)]
-ALLOWED_ANSWERS = {"yes", "no", "not reached"}
-SMALLEST_LOSS = -1e-9  # a loss can only be negative by rounding
+# The plan, everything that judges it, and the tests that say the judge is right.
+FROZEN = (
+    "PLAN.md",
+    "plan.json",
+    "scripts/prove.py",
+    *(
+        f"overthink/{name}.py"
+        for name in ("answers", "intervals", "locks", "measures", "proof", "runs", "stopping")
+    ),
+    *(
+        f"tests/{name}.py"
+        for name in (
+            "made_up",
+            "test_answers",
+            "test_intervals",
+            "test_locks",
+            "test_measures",
+            "test_proof",
+            "test_runs",
+            "test_stopping",
+        )
+    ),
+)
 
 OPENSPIEL, LINEAR, PYTHON = "openspiel", "linear programming", "python reference"
 SAFE = "safe kinds never hurt"
 # The most two methods may disagree, in chips per hand. Set here, never in a results file.
+# Python and C++ are compared on short runs, because rounding errors grow in long ones.
 LIMITS = {OPENSPIEL: 1e-6, LINEAR: 1e-5, PYTHON: 1e-9, SAFE: 1e-6}
 REQUIRED_SOLVER_CHECKS = (
     *((f"leduc-{ranks}", OPENSPIEL) for ranks in (3, 4, 5, 6, 8, 10, 13)),
@@ -40,96 +62,6 @@ class Check(NamedTuple):
     name: str
     passed: bool
     detail: str
-
-
-class Run(NamedTuple):
-    """One results file the plan promises."""
-
-    folder: str
-    training: str
-    thinking: str
-    seeds: int
-
-    @property
-    def path(self) -> Path:
-        return Path(self.folder) / f"{self.training}-{self.thinking}.json"
-
-
-def expected_runs(plan: Mapping, status: str) -> list[Run]:
-    """Every results file promised for `open` or `locked` games."""
-    kinds = [*plan["thinking"], *plan["extra_thinking"]]
-    runs = []
-    for training, setup in plan["training"].items():
-        for family, sizes in setup["sizes"].items():
-            for size in sizes:
-                if size not in plan["games"][family][status]:
-                    continue
-                folder = f"{family}-{size}"
-                runs += [Run(folder, training, kind, setup["seeds"]) for kind in kinds]
-    return runs
-
-
-def _numbers(value) -> Iterable:
-    if isinstance(value, list):
-        for item in value:
-            yield from _numbers(item)
-    else:
-        yield value
-
-
-def _has_shape(value, shape: Sequence[int]) -> bool:
-    """Whether nested lists have exactly these lengths."""
-    if not shape:
-        return not isinstance(value, list)
-    if not isinstance(value, list) or len(value) != shape[0]:
-        return False
-    return all(_has_shape(item, shape[1:]) for item in value)
-
-
-def _rising(values: Sequence[float]) -> bool:
-    return bool(values) and all(b > a for a, b in zip(values, values[1:], strict=False))
-
-
-def _setup_problem(content: Mapping, run: Run, plan: Mapping) -> str | None:
-    """Whether the file is about the right run and covers what the plan promised."""
-    setup = plan["training"][run.training]
-    named = (content["game"], content["training"], content["thinking"])
-    if named != (run.folder, run.training, run.thinking):
-        return f"holds results for {named}"
-    if len(set(content["seeds"])) < run.seeds or len(set(content["seeds"])) != len(
-        content["seeds"]
-    ):
-        return f"needs {run.seeds} different seeds"
-    if not set(plan["budgets"]) <= set(content["budgets"]):
-        return "misses some budgets"
-    levels = content["levels"]
-    if not _rising(levels) or len(levels) < setup.get("min_levels", 1):
-        return "has too few training levels, or they do not rise"
-    if not set(setup.get("levels", [])) <= set(levels):
-        return "misses some planned training levels"
-    if content["long_budget"] != plan["long_budget"] or levels[-1] not in content["long_levels"]:
-        return "misses long thinking for the strongest bot"
-    return None
-
-
-def run_problem(content: Mapping, run: Run, plan: Mapping) -> str | None:
-    """What is wrong with one results file, or None."""
-    problem = _setup_problem(content, run, plan)
-    if problem:
-        return problem
-    seeds, levels = len(content["seeds"]), len(content["levels"])
-    shapes = {
-        "loss_trained": (seeds, levels),
-        "loss_thinking": (seeds, levels, len(content["budgets"])),
-        "loss_long": (seeds, len(content["long_levels"])),
-    }
-    for field, shape in shapes.items():
-        if not _has_shape(content[field], shape):
-            return f"has gaps in {field}"
-        for number in _numbers(content[field]):
-            if number is None or not math.isfinite(number) or number < SMALLEST_LOSS:
-                return f"has an impossible loss: {number}"
-    return None
 
 
 def check_runs(folder: Path, plan: Mapping, status: str) -> Check:
@@ -257,15 +189,19 @@ def check_solver(rows: Sequence[Mapping]) -> Check:
     return Check(name, True, f"{len(rows)} comparisons, all within their limits")
 
 
-def check_answers(answers: Mapping) -> Check:
-    """Each of the six questions has a clear answer with evidence."""
+def check_answers(plan: Mapping, runs: Path, prediction: str) -> Check:
+    """All six questions have an answer, worked out here from the results files."""
     name = "Every question in the plan has an answer"
-    for question in QUESTIONS:
-        entry = answers.get(question, {})
-        if entry.get("answer") not in ALLOWED_ANSWERS or not entry.get("evidence"):
-            return Check(name, False, f"question {question} has no clear answer with evidence")
-    given = ", ".join(f"{q}: {answers[q]['answer']}" for q in QUESTIONS)
-    return Check(name, True, given)
+    try:
+        found = all_answers(plan, runs, prediction)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return Check(name, False, f"cannot be worked out ({type(error).__name__}: {error})")
+    given = [
+        f"{timing.replace('_', ' ')}: "
+        + ", ".join(f"{key} {by_timing[timing].answer}" for key, by_timing in found.items())
+        for timing in TIMINGS
+    ]
+    return Check(name, True, "; ".join(given))
 
 
 def summary(checks: Sequence[Check], stop: int) -> str:

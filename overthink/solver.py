@@ -7,9 +7,11 @@ import numpy as np
 
 from overthink.betting import Reach, mix, walk_down
 from overthink.leduc import ROUND_TREE, Leduc, Strategy, round_shapes
+from overthink.locks import require_open
 from overthink.values import round_one_values, round_two_start_reach, round_two_values
 
 PLAYERS = (0, 1)
+TINY = 1e-9  # random starting regrets are this small, so they only decide the first pass
 
 
 class SolverState(NamedTuple):
@@ -36,17 +38,26 @@ def uniform_strategy(game: Leduc) -> Strategy:
     )
 
 
-def start_training(game: Leduc) -> SolverState:
-    """An untrained solver."""
+def start_training(game: Leduc, seed: int | None = None) -> SolverState:
+    """An untrained solver. Its first strategy is even, or random if a seed is given.
+
+    CFR+ has to begin somewhere, and that arbitrary choice moves the results. The seed lets
+    us measure by how much.
+    """
+    require_open("leduc", game.ranks)
     shapes = round_shapes(game)
-
-    def zeros():
-        return Strategy(
-            tuple(np.zeros(shape) for shape in shapes.round1),
-            tuple(np.zeros(shape) for shape in shapes.round2),
-        )
-
-    return SolverState(0, zeros(), zeros())
+    zeros = Strategy(
+        tuple(np.zeros(shape) for shape in shapes.round1),
+        tuple(np.zeros(shape) for shape in shapes.round2),
+    )
+    if seed is None:
+        return SolverState(0, zeros, zeros)
+    rng = np.random.default_rng(seed)
+    regrets = Strategy(
+        tuple(TINY * rng.exponential(size=shape) for shape in shapes.round1),
+        tuple(TINY * rng.exponential(size=shape) for shape in shapes.round2),
+    )
+    return SolverState(0, regrets, zeros)
 
 
 def average_strategy(state: SolverState) -> Strategy:
@@ -67,10 +78,10 @@ def improve_round(
     action_values: Sequence,
     weight: float,
 ) -> tuple[tuple, tuple]:
-    """One CFR+ update of `player`'s nodes in one betting round."""
+    """One CFR+ update of `player`'s nodes in one betting round, where the walk went."""
     new_regrets, new_totals = [], []
     for index, node in enumerate(ROUND_TREE):
-        if node.player != player:
+        if node.player != player or own.nodes[index] is None:
             new_regrets.append(regrets[index])
             new_totals.append(totals[index])
             continue
