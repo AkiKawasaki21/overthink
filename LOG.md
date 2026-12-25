@@ -152,3 +152,7 @@ Everything tried, including what failed. Newest entries at the bottom.
   - No test pinned the pass marks. I added tests and then moved every mark by 2% in a copy of
     the code to see if they notice. My first version missed five things, such as whether a trend
     must show in both games. Now all 32 changes tried make a test fail.
+- A last reviewer with fresh eyes read the judging code before the freeze and found nothing that
+  must change. It tried the approval steps in a scratch repository, and they work. Its advice
+  for later: never commit a results file whose name holds a locked game before they open, not
+  even an allowed one. The proof looks at all history, so STOP 2 could then never pass.

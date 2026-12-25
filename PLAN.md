@@ -137,14 +137,15 @@ start, but anywhere from 68 to 187 passes from ten random ones (`results/pilot.m
 2. **Resolving gadget**: let the opponent walk away for what they were already promised.
 3. **Max-margin**: let the opponent pick the hand where our improvement is smallest.
 4. **One-step update** (2304.13138): one careful training-style update at this decision.
-   Its budget is the number of sampled playouts, plus an exact version. Its two settings
-   are chosen once on 3-rank Leduc, then fixed.
+   Its budget is the number of sampled playouts for each legal move, plus an exact version.
+   Its two settings are chosen once on 3-rank Leduc, then fixed.
 5. **Extra: resolving with a prior** (2601.17131): the gadget, starting from the trained
    strategy's guess about the opponent. Reported, but not part of any test below.
 
 Budgets are 1 to 1,024 steps, doubling. Bots close to "strong" also get 4,096. Tests use a
-fixed 1,024 steps per plan, never the best budget picked afterwards. The one exception is
-break-even hands, which ask how long thinking can ever pay (section 2).
+fixed 1,024 steps per plan (tests 3, 7 and 8 also use 4,096 for strong bots, as written
+there), never the best budget picked afterwards. The one exception is break-even hands, which
+ask how long thinking can ever pay (section 2).
 
 ### When the bot thinks: both ways, everywhere
 
@@ -214,7 +215,7 @@ that can only rise, so there is one crossing.
 | 2 | Does that worth shrink as the game grows? | The trend is down in **both** Leduc and Liar's Dice. | yes | no |
 | 3 | Does simple thinking backfire for strong bots? | The ratio is above 1.10 in **every** scored game, after 1,024 **and** 4,096 steps, so "it needed longer" is ruled out. | not sure | yes |
 | 4 | In bigger games, can a bot get stronger before thinking starts to hurt? | The trained loss at the stopping point, as a share of random play's, has a downward trend in **both** Leduc and Liar's Dice. | yes | no |
-| 5 | Do the safer kinds fix it? | For the same strong bots, resolving **and** max-margin keep the ratio below 1.05 in **every** scored game. | yes | yes |
+| 5 | Do the safer kinds fix it? | For the same strong bots after 1,024 steps, resolving **and** max-margin keep the ratio below 1.05 in **every** scored game. | yes | yes |
 | 6 | Does a simple rule predict the locked game? | See section 7. | not sure | not sure |
 | 7 | Is safe thinking worth extra training? | With resolving, worth is above 1.10 for weak bots after 1,024 steps **and** above 1 for strong bots after 4,096 steps, in **every** scored game. | not sure | not sure |
 | 8 | Is planning again harmless once it is safe? | With resolving, thinking every move loses at most 1.10 times what thinking once loses, for the same weak and strong bots and steps as test 7, in **every** scored game. | | yes |
