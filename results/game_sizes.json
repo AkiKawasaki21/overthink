@@ -1,0 +1,107 @@
+[
+ {
+  "family": "leduc",
+  "size": 3,
+  "locked": false,
+  "positions": 1935,
+  "thinking_spots": 15
+ },
+ {
+  "family": "leduc",
+  "size": 4,
+  "locked": false,
+  "positions": 4740,
+  "thinking_spots": 20
+ },
+ {
+  "family": "leduc",
+  "size": 5,
+  "locked": false,
+  "positions": 9375,
+  "thinking_spots": 25
+ },
+ {
+  "family": "leduc",
+  "size": 6,
+  "locked": false,
+  "positions": 16290,
+  "thinking_spots": 30
+ },
+ {
+  "family": "leduc",
+  "size": 8,
+  "locked": false,
+  "positions": 38760,
+  "thinking_spots": 40
+ },
+ {
+  "family": "leduc",
+  "size": 10,
+  "locked": false,
+  "positions": 75750,
+  "thinking_spots": 50
+ },
+ {
+  "family": "leduc",
+  "size": 13,
+  "locked": false,
+  "positions": 166335,
+  "thinking_spots": 65
+ },
+ {
+  "family": "leduc",
+  "size": 16,
+  "locked": false,
+  "positions": 309840,
+  "thinking_spots": 80
+ },
+ {
+  "family": "leduc",
+  "size": 20,
+  "locked": true,
+  "positions": 604500,
+  "thinking_spots": 100
+ },
+ {
+  "family": "liars_dice",
+  "size": 3,
+  "locked": false,
+  "positions": 1147,
+  "thinking_spots": 63
+ },
+ {
+  "family": "liars_dice",
+  "size": 4,
+  "locked": false,
+  "positions": 8181,
+  "thinking_spots": 255
+ },
+ {
+  "family": "liars_dice",
+  "size": 5,
+  "locked": false,
+  "positions": 51181,
+  "thinking_spots": 1023
+ },
+ {
+  "family": "liars_dice",
+  "size": 6,
+  "locked": true,
+  "positions": 294883,
+  "thinking_spots": 4095
+ },
+ {
+  "family": "goofspiel",
+  "size": 4,
+  "locked": false,
+  "positions": 737,
+  "thinking_spots": 12
+ },
+ {
+  "family": "goofspiel",
+  "size": 5,
+  "locked": true,
+  "positions": 18426,
+  "thinking_spots": 39
+ }
+]

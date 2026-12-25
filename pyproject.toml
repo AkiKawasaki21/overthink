@@ -24,7 +24,7 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 cache_dir = ".cache/pytest"
-addopts = "-q"
+addopts = "-q --basetemp=.cache/pytest-tmp"
 
 [tool.ruff]
 line-length = 100

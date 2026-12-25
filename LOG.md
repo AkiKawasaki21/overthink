@@ -37,3 +37,15 @@ Everything tried, including what failed. Newest entries at the bottom.
 - The drive disconnected once and came back in seconds under a new device name. Nothing
   was lost: repo, environment and tests all checked. Long runs will save each result as
   it finishes and carry on from where they stopped.
+- Tested units on the four known decks (`scripts/unit_options.py`). Findings:
+  - 1,024 steps gives the lowest loss but pays for itself for only about 0.3 to 2 hands.
+    Short thinking (8 to 128 steps) pays for up to 38 hands with 13 ranks.
+  - If the bot could remember all its thinking, extra training would have been cheaper in
+    every case tried.
+  - Time is a poor unit: 86 times more positions took only 1.4 times longer.
+- OpenSpiel's `universal_poker` plays Leduc with up to 13 ranks. It agrees with our code
+  on random play (3, 5 and 8 ranks) and on CFR+ training (5 ranks).
+- Linear programming works as a second check: 13 ranks solved in about 7 seconds, and the
+  3-rank value is the known -0.0856064. The values fall inside our own bounds for 3, 5, 8
+  and 13 ranks. This was a throwaway test; the real check comes in Stage 2.
+- Wrote `scripts/prove.py`, which defines "done" for STOP 1 and STOP 2 before the work.

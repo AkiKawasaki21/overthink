@@ -1,4 +1,8 @@
-"""Second opinions from OpenSpiel for standard three-rank Leduc."""
+"""Second opinions from OpenSpiel.
+
+Its `leduc_poker` has three ranks. Its general poker engine, `universal_poker`, plays
+the same rules with up to 13 ranks.
+"""
 
 from collections.abc import Iterable
 
@@ -7,8 +11,10 @@ from open_spiel.python import policy as policy_lib
 
 from overthink.leduc import ROUND_TREE, SUITS, End, Fold, Move, Strategy
 
-FOLD, CALL, RAISE = 0, 1, 2
+FOLD, CALL = 0, 1
 PRIVATE_DEALS = 2
+STANDARD_RANKS = 3
+MAX_OPENSPIEL_RANKS = 13
 
 
 def _action_ids(node) -> list[int]:
@@ -58,10 +64,29 @@ def openspiel_loss(strategy: Strategy) -> float:
     return pyspiel.nash_conv(game, pairs) / game.num_players()
 
 
-def openspiel_cfr_plus_losses(passes: Iterable[int]) -> dict[int, float]:
+def load_leduc(ranks: int) -> pyspiel.Game:
+    """OpenSpiel's version of Leduc with this many ranks."""
+    if ranks == STANDARD_RANKS:
+        return pyspiel.load_game("leduc_poker")
+    if ranks > MAX_OPENSPIEL_RANKS:
+        raise ValueError(f"OpenSpiel stops at {MAX_OPENSPIEL_RANKS} ranks, got {ranks}")
+    return pyspiel.load_game(
+        "universal_poker(betting=limit,numPlayers=2,numRounds=2,blind=1 1,raiseSize=2 4,"
+        "firstPlayer=1 1,maxRaises=2 2,numSuits=2,numHoleCards=1,numBoardCards=0 1,"
+        f"stack=100 100,numRanks={ranks})"
+    )
+
+
+def openspiel_random_play_loss(ranks: int) -> float:
+    """OpenSpiel's exact loss per hand when every action is equally likely."""
+    game = load_leduc(ranks)
+    return pyspiel.nash_conv(game, pyspiel.UniformRandomPolicy(game)) / game.num_players()
+
+
+def openspiel_cfr_plus_losses(passes: Iterable[int], ranks: int = 3) -> dict[int, float]:
     """Loss per hand of OpenSpiel's own CFR+ after each number of passes."""
     wanted = set(passes)
-    game = pyspiel.load_game("leduc_poker")
+    game = load_leduc(ranks)
     solver = pyspiel.CFRPlusSolver(game)
     losses = {}
     for count in range(1, max(wanted) + 1):

@@ -4,7 +4,11 @@ import numpy as np
 import pytest
 
 from overthink.leduc import make_leduc
-from overthink.openspiel_bridge import openspiel_cfr_plus_losses, openspiel_loss
+from overthink.openspiel_bridge import (
+    openspiel_cfr_plus_losses,
+    openspiel_loss,
+    openspiel_random_play_loss,
+)
 from overthink.score import best_response_values, loss_per_hand
 from overthink.solver import average_strategy, start_training, train, uniform_strategy
 from overthink.thinking import think_simple
@@ -107,3 +111,19 @@ def test_one_pass_of_training_is_still_random_play(ranks):
 def test_too_few_ranks_is_rejected():
     with pytest.raises(ValueError):
         make_leduc(1)
+
+
+@pytest.mark.parametrize("ranks", [3, 5, 8])
+def test_random_play_matches_openspiel_for_bigger_decks(ranks):
+    game = make_leduc(ranks)
+    ours = loss_per_hand(game, uniform_strategy(game))
+    assert ours == pytest.approx(openspiel_random_play_loss(ranks), abs=1e-9)
+
+
+def test_training_matches_openspiel_for_a_bigger_deck():
+    game = make_leduc(5)
+    expected = openspiel_cfr_plus_losses([3, 12], ranks=5)
+    state = train(game, start_training(game), 3)
+    assert loss_per_hand(game, average_strategy(state)) == pytest.approx(expected[3], abs=1e-9)
+    state = train(game, state, 9)
+    assert loss_per_hand(game, average_strategy(state)) == pytest.approx(expected[12], abs=1e-9)

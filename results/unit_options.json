@@ -1,0 +1,3562 @@
+{
+ "decks": [
+  {
+   "ranks": 3,
+   "thinking_spots": 15,
+   "positions_per_pass": 3870,
+   "positions_per_thinking_step": 240,
+   "rows": [
+    {
+     "passes": 2,
+     "budget": 1,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 2.4097246650183104,
+     "worth_times_training": 0.5,
+     "positions_per_hand": 204.41309168769598,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 2,
+     "budget": 2,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 1.8736272316724676,
+     "worth_times_training": 1.3485411233008697,
+     "positions_per_hand": 408.82618337539196,
+     "break_even_hands": 6.598668099180049,
+     "extra_training_over_stored_thinking": 0.37468170754843494
+    },
+    {
+     "passes": 2,
+     "budget": 4,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 1.6444564778409019,
+     "worth_times_training": 1.9053739058071915,
+     "positions_per_hand": 817.6523667507839,
+     "break_even_hands": 8.570383106447412,
+     "extra_training_over_stored_thinking": 0.4866384743713654
+    },
+    {
+     "passes": 2,
+     "budget": 8,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 1.0815507168409215,
+     "worth_times_training": 3.3086622050842487,
+     "positions_per_hand": 1635.3047335015679,
+     "break_even_hands": 10.927043199520558,
+     "extra_training_over_stored_thinking": 0.6204529676163918
+    },
+    {
+     "passes": 2,
+     "budget": 16,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 0.7049127079593176,
+     "worth_times_training": 4.5707730910671165,
+     "positions_per_hand": 3270.6094670031357,
+     "break_even_hands": 8.450346641411768,
+     "extra_training_over_stored_thinking": 0.47982263411214376
+    },
+    {
+     "passes": 2,
+     "budget": 32,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 0.6017839034405048,
+     "worth_times_training": 5.057294724979831,
+     "positions_per_hand": 6541.218934006271,
+     "break_even_hands": 4.800857682363239,
+     "extra_training_over_stored_thinking": 0.2725994893345824
+    },
+    {
+     "passes": 2,
+     "budget": 64,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 0.56753198755054,
+     "worth_times_training": 5.284037015036814,
+     "positions_per_hand": 13082.437868012543,
+     "break_even_hands": 2.5345770284496907,
+     "extra_training_over_stored_thinking": 0.14391686847389296
+    },
+    {
+     "passes": 2,
+     "budget": 128,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 0.558842682426951,
+     "worth_times_training": 5.3415588467806465,
+     "positions_per_hand": 26164.875736025086,
+     "break_even_hands": 1.2843044168489983,
+     "extra_training_over_stored_thinking": 0.07292462125451868
+    },
+    {
+     "passes": 2,
+     "budget": 256,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 0.5543376957984626,
+     "worth_times_training": 5.37138114892868,
+     "positions_per_hand": 52329.75147205017,
+     "break_even_hands": 0.6465631718273936,
+     "extra_training_over_stored_thinking": 0.036712771367955706
+    },
+    {
+     "passes": 2,
+     "budget": 512,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 0.5524314291244092,
+     "worth_times_training": 5.38400033415974,
+     "positions_per_hand": 104659.50294410034,
+     "break_even_hands": 0.32421482647896666,
+     "extra_training_over_stored_thinking": 0.01840937640320985
+    },
+    {
+     "passes": 2,
+     "budget": 1024,
+     "loss_trained": 2.0579166666666664,
+     "loss_thinking": 0.5519926532886246,
+     "worth_times_training": 5.386904961105196,
+     "positions_per_hand": 209319.00588820069,
+     "break_even_hands": 0.16221481778434263,
+     "extra_training_over_stored_thinking": 0.00921078678357048
+    },
+    {
+     "passes": 4,
+     "budget": 1,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 2.301688188930282,
+     "worth_times_training": 0.3069561196328605,
+     "positions_per_hand": 151.62711442414886,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 4,
+     "budget": 2,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 1.6336999893854094,
+     "worth_times_training": 0.9673105688354575,
+     "positions_per_hand": 303.2542288482977,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 4,
+     "budget": 4,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 1.434925131171801,
+     "worth_times_training": 1.1832144573274104,
+     "positions_per_hand": 606.5084576965954,
+     "break_even_hands": 4.676208160722955,
+     "extra_training_over_stored_thinking": 0.19695554162696613
+    },
+    {
+     "passes": 4,
+     "budget": 8,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 0.7674061948058759,
+     "worth_times_training": 2.165833413334399,
+     "positions_per_hand": 1213.0169153931909,
+     "break_even_hands": 14.877864446405228,
+     "extra_training_over_stored_thinking": 0.6266354596672393
+    },
+    {
+     "passes": 4,
+     "budget": 16,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 0.4643673861943396,
+     "worth_times_training": 3.0389218003324965,
+     "positions_per_hand": 2426.0338307863817,
+     "break_even_hands": 13.009921406955929,
+     "extra_training_over_stored_thinking": 0.5479602338393584
+    },
+    {
+     "passes": 4,
+     "budget": 32,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 0.3820193924358984,
+     "worth_times_training": 3.3833658177904478,
+     "positions_per_hand": 4852.067661572763,
+     "break_even_hands": 7.603872293783521,
+     "extra_training_over_stored_thinking": 0.3202647817655914
+    },
+    {
+     "passes": 4,
+     "budget": 64,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 0.3383989778947762,
+     "worth_times_training": 3.604466166689073,
+     "positions_per_hand": 9704.135323145527,
+     "break_even_hands": 4.154634588017919,
+     "extra_training_over_stored_thinking": 0.1749875705744221
+    },
+    {
+     "passes": 4,
+     "budget": 128,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 0.32708517664071446,
+     "worth_times_training": 3.6659733867481696,
+     "positions_per_hand": 19408.270646291054,
+     "break_even_hands": 2.1263753365242914,
+     "extra_training_over_stored_thinking": 0.08956004346107133
+    },
+    {
+     "passes": 4,
+     "budget": 256,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 0.32594804438811814,
+     "worth_times_training": 3.672155380061127,
+     "positions_per_hand": 38816.54129258211,
+     "break_even_hands": 1.0656530413556229,
+     "extra_training_over_stored_thinking": 0.044883859899464244
+    },
+    {
+     "passes": 4,
+     "budget": 512,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 0.325686976650584,
+     "worth_times_training": 3.673574668806108,
+     "positions_per_hand": 77633.08258516421,
+     "break_even_hands": 0.5331095261832055,
+     "extra_training_over_stored_thinking": 0.0224538497575513
+    },
+    {
+     "passes": 4,
+     "budget": 1024,
+     "loss_trained": 1.609655082121953,
+     "loss_thinking": 0.32607810099499657,
+     "worth_times_training": 3.671448330311907,
+     "positions_per_hand": 155266.16517032843,
+     "break_even_hands": 0.26634276764588455,
+     "extra_training_over_stored_thinking": 0.011217995918301952
+    },
+    {
+     "passes": 8,
+     "budget": 1,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 1.9808060321263499,
+     "worth_times_training": 0.28645926200540306,
+     "positions_per_hand": 168.88504265988715,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 2,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 1.6659244671740956,
+     "worth_times_training": 0.4617504411811829,
+     "positions_per_hand": 337.7700853197743,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 4,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 1.0614424808521097,
+     "worth_times_training": 0.8408290773211622,
+     "positions_per_hand": 675.5401706395486,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 8,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 0.5744696558354301,
+     "worth_times_training": 1.3095276858403082,
+     "positions_per_hand": 1351.0803412790972,
+     "break_even_hands": 7.092825541776094,
+     "extra_training_over_stored_thinking": 0.3327422622783313
+    },
+    {
+     "passes": 8,
+     "budget": 16,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 0.29231157502980715,
+     "worth_times_training": 1.943144004034422,
+     "positions_per_hand": 2702.1606825581944,
+     "break_even_hands": 10.806070324900766,
+     "extra_training_over_stored_thinking": 0.5069399021685017
+    },
+    {
+     "passes": 8,
+     "budget": 32,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 0.22230012939944227,
+     "worth_times_training": 2.2209141588207055,
+     "positions_per_hand": 5404.321365116389,
+     "break_even_hands": 6.994310627246532,
+     "extra_training_over_stored_thinking": 0.3281206801830646
+    },
+    {
+     "passes": 8,
+     "budget": 64,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 0.19232576138640692,
+     "worth_times_training": 2.384796392508519,
+     "positions_per_hand": 10808.642730232777,
+     "break_even_hands": 3.9665753954604455,
+     "extra_training_over_stored_thinking": 0.18608201524333226
+    },
+    {
+     "passes": 8,
+     "budget": 128,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 0.18669750249228384,
+     "worth_times_training": 2.4195249546802664,
+     "positions_per_hand": 21617.285460465555,
+     "break_even_hands": 2.0330255006936735,
+     "extra_training_over_stored_thinking": 0.0953743328925804
+    },
+    {
+     "passes": 8,
+     "budget": 256,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 0.184953440432585,
+     "worth_times_training": 2.430286500801551,
+     "positions_per_hand": 43234.57092093111,
+     "break_even_hands": 1.0242190247660807,
+     "extra_training_over_stored_thinking": 0.0480486871363021
+    },
+    {
+     "passes": 8,
+     "budget": 512,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 0.18460615655633697,
+     "worth_times_training": 2.4324293783618067,
+     "positions_per_hand": 86469.14184186222,
+     "break_even_hands": 0.5128767628477999,
+     "extra_training_over_stored_thinking": 0.024060337214670973
+    },
+    {
+     "passes": 8,
+     "budget": 1024,
+     "loss_trained": 0.8598451188439125,
+     "loss_thinking": 0.1845283578134607,
+     "worth_times_training": 2.4329094270819684,
+     "positions_per_hand": 172938.28368372444,
+     "break_even_hands": 0.2565243213792391,
+     "extra_training_over_stored_thinking": 0.01203420026650872
+    },
+    {
+     "passes": 16,
+     "budget": 1,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 2.0937698621657184,
+     "worth_times_training": 0.1179019190609004,
+     "positions_per_hand": 154.8760783504586,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 2,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 1.865430070668379,
+     "worth_times_training": 0.17050552124143448,
+     "positions_per_hand": 309.7521567009172,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 4,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 1.0330443338306112,
+     "worth_times_training": 0.4300627947736162,
+     "positions_per_hand": 619.5043134018345,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 8,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 0.4887866368921289,
+     "worth_times_training": 0.7351448013319019,
+     "positions_per_hand": 1239.008626803669,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 16,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 0.18898136239936908,
+     "worth_times_training": 1.2027163221910169,
+     "positions_per_hand": 2478.017253607338,
+     "break_even_hands": 5.065418592947684,
+     "extra_training_over_stored_thinking": 0.21792004635534315
+    },
+    {
+     "passes": 16,
+     "budget": 32,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 0.11074841944206495,
+     "worth_times_training": 1.6271831464603785,
+     "positions_per_hand": 4956.034507214676,
+     "break_even_hands": 7.835938263200727,
+     "extra_training_over_stored_thinking": 0.33711094122245344
+    },
+    {
+     "passes": 16,
+     "budget": 64,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 0.07660208508355679,
+     "worth_times_training": 1.9290150613052797,
+     "positions_per_hand": 9912.069014429351,
+     "break_even_hands": 5.803491936172185,
+     "extra_training_over_stored_thinking": 0.24967279772579393
+    },
+    {
+     "passes": 16,
+     "budget": 128,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 0.07175582023226468,
+     "worth_times_training": 1.9975943268801397,
+     "positions_per_hand": 19824.138028858702,
+     "break_even_hands": 3.1159508993781193,
+     "extra_training_over_stored_thinking": 0.13405173767451878
+    },
+    {
+     "passes": 16,
+     "budget": 256,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 0.0701505344585879,
+     "worth_times_training": 2.021611300020392,
+     "positions_per_hand": 39648.276057717405,
+     "break_even_hands": 1.5954835364134248,
+     "extra_training_over_stored_thinking": 0.0686395092201201
+    },
+    {
+     "passes": 16,
+     "budget": 512,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 0.06977770661531085,
+     "worth_times_training": 2.027192013577435,
+     "positions_per_hand": 79296.55211543481,
+     "break_even_hands": 0.8020995589836563,
+     "extra_training_over_stored_thinking": 0.034507231706116956
+    },
+    {
+     "passes": 16,
+     "budget": 1024,
+     "loss_trained": 0.27619398626555525,
+     "loss_thinking": 0.0697357181291482,
+     "worth_times_training": 2.0278205227357318,
+     "positions_per_hand": 158593.10423086962,
+     "break_even_hands": 0.4012951702814875,
+     "extra_training_over_stored_thinking": 0.017264172842826744
+    },
+    {
+     "passes": 24,
+     "budget": 1,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 2.0982211736296406,
+     "worth_times_training": 0.07801377676100942,
+     "positions_per_hand": 151.2591343397797,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 2,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 1.8909471515946892,
+     "worth_times_training": 0.10964870618782369,
+     "positions_per_hand": 302.5182686795594,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 4,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 1.087999589006858,
+     "worth_times_training": 0.27426118304868635,
+     "positions_per_hand": 605.0365373591188,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 8,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 0.5057749003564209,
+     "worth_times_training": 0.47839703403896755,
+     "positions_per_hand": 1210.0730747182376,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 16,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 0.22115254612107682,
+     "worth_times_training": 0.7420203264836736,
+     "positions_per_hand": 2420.1461494364753,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 32,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 0.1578645282484145,
+     "worth_times_training": 0.8822799742010466,
+     "positions_per_hand": 4840.292298872951,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 64,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 0.1422061159926652,
+     "worth_times_training": 0.950721940079065,
+     "positions_per_hand": 9680.584597745901,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 128,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 0.1387821775929225,
+     "worth_times_training": 0.9654113082317964,
+     "positions_per_hand": 19361.169195491802,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 256,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 0.13875389607638328,
+     "worth_times_training": 0.9655337157553014,
+     "positions_per_hand": 38722.338390983605,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 512,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 0.13875976463774442,
+     "worth_times_training": 0.9655083155593198,
+     "positions_per_hand": 77444.67678196721,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 1024,
+     "loss_trained": 0.13079066996085645,
+     "loss_thinking": 0.13903085696261513,
+     "worth_times_training": 0.9643349789002825,
+     "positions_per_hand": 154889.35356393442,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 1,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 2.0947978226835833,
+     "worth_times_training": 0.058849203649887244,
+     "positions_per_hand": 148.56622302577074,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 2,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 1.894003220596353,
+     "worth_times_training": 0.08187528886940193,
+     "positions_per_hand": 297.1324460515415,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 4,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 1.104806138398229,
+     "worth_times_training": 0.20284087895126024,
+     "positions_per_hand": 594.264892103083,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 8,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 0.5173664701952756,
+     "worth_times_training": 0.3528106020729208,
+     "positions_per_hand": 1188.529784206166,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 16,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 0.22519338562887659,
+     "worth_times_training": 0.551984533119517,
+     "positions_per_hand": 2377.059568412332,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 32,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 0.14893077131990212,
+     "worth_times_training": 0.6915790424918015,
+     "positions_per_hand": 4754.119136824664,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 64,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 0.13119608388218723,
+     "worth_times_training": 0.7486839713660052,
+     "positions_per_hand": 9508.238273649327,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 128,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 0.12535756289205544,
+     "worth_times_training": 0.7648415690161849,
+     "positions_per_hand": 19016.476547298655,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 256,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 0.12311704382058783,
+     "worth_times_training": 0.7709619745245202,
+     "positions_per_hand": 38032.95309459731,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 512,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 0.12214108636647923,
+     "worth_times_training": 0.7736279885987117,
+     "positions_per_hand": 76065.90618919462,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 1024,
+     "loss_trained": 0.07159430939787823,
+     "loss_thinking": 0.12192309734828519,
+     "worth_times_training": 0.7742234672111019,
+     "positions_per_hand": 152131.81237838924,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 1,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 2.1471712541068837,
+     "worth_times_training": 0.026832428030345603,
+     "positions_per_hand": 141.92958384337106,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 2,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 1.9861078679768556,
+     "worth_times_training": 0.03549405761496524,
+     "positions_per_hand": 283.8591676867421,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 4,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 1.238477046709472,
+     "worth_times_training": 0.08990282754179275,
+     "positions_per_hand": 567.7183353734843,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 8,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 0.6707926738013117,
+     "worth_times_training": 0.14768100344284593,
+     "positions_per_hand": 1135.4366707469685,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 16,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 0.29016755868792365,
+     "worth_times_training": 0.24383839769016027,
+     "positions_per_hand": 2270.873341493937,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 32,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 0.1666596698525783,
+     "worth_times_training": 0.3202139997073137,
+     "positions_per_hand": 4541.746682987874,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 64,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 0.13163898072100372,
+     "worth_times_training": 0.3736231340462914,
+     "positions_per_hand": 9083.493365975748,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 128,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 0.11916480332237878,
+     "worth_times_training": 0.3909741620387483,
+     "positions_per_hand": 18166.986731951496,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 256,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 0.11805656790606846,
+     "worth_times_training": 0.3930538244434344,
+     "positions_per_hand": 36333.97346390299,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 512,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 0.11865255465592096,
+     "worth_times_training": 0.39193542376870605,
+     "positions_per_hand": 72667.94692780598,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 1024,
+     "loss_trained": 0.02277900743402622,
+     "loss_thinking": 0.11895344048766071,
+     "worth_times_training": 0.3913707955830673,
+     "positions_per_hand": 145335.89385561197,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 1,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 2.168604275678626,
+     "worth_times_training": 0.017181080506277917,
+     "positions_per_hand": 142.38339412779345,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 2,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 2.0213501066904995,
+     "worth_times_training": 0.02227410930277318,
+     "positions_per_hand": 284.7667882555869,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 4,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 1.2471442976726257,
+     "worth_times_training": 0.05942258914103221,
+     "positions_per_hand": 569.5335765111738,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 8,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 0.7205635199393838,
+     "worth_times_training": 0.09374450626065385,
+     "positions_per_hand": 1139.0671530223476,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 16,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 0.33715033743231393,
+     "worth_times_training": 0.1504689321590792,
+     "positions_per_hand": 2278.134306044695,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 32,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 0.17882963494412674,
+     "worth_times_training": 0.20567273163200708,
+     "positions_per_hand": 4556.26861208939,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 64,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 0.14197466124043728,
+     "worth_times_training": 0.23792672204562057,
+     "positions_per_hand": 9112.53722417878,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 128,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 0.12715861860367852,
+     "worth_times_training": 0.2533072138529737,
+     "positions_per_hand": 18225.07444835756,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 256,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 0.12365455981911384,
+     "worth_times_training": 0.2564978823249501,
+     "positions_per_hand": 36450.14889671512,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 512,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 0.12436218464831675,
+     "worth_times_training": 0.25585354489474743,
+     "positions_per_hand": 72900.29779343025,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 1024,
+     "loss_trained": 0.014320753565922911,
+     "loss_thinking": 0.12360460156545897,
+     "worth_times_training": 0.2565433724935379,
+     "positions_per_hand": 145800.5955868605,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    }
+   ]
+  },
+  {
+   "ranks": 5,
+   "thinking_spots": 25,
+   "positions_per_pass": 18750,
+   "positions_per_thinking_step": 720,
+   "rows": [
+    {
+     "passes": 2,
+     "budget": 1,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 2.441783324507111,
+     "worth_times_training": 0.5,
+     "positions_per_hand": 612.9383378016088,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 2,
+     "budget": 2,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 2.005596356007933,
+     "worth_times_training": 1.2643231396509083,
+     "positions_per_hand": 1225.8766756032176,
+     "break_even_hands": 8.085738095988816,
+     "extra_training_over_stored_thinking": 0.27533660380302943
+    },
+    {
+     "passes": 2,
+     "budget": 4,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 1.718488579081899,
+     "worth_times_training": 1.63717685058915,
+     "positions_per_hand": 2451.753351206435,
+     "break_even_hands": 9.745732328798706,
+     "extra_training_over_stored_thinking": 0.33186294301518227
+    },
+    {
+     "passes": 2,
+     "budget": 8,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 1.191680065368757,
+     "worth_times_training": 2.7209886941940087,
+     "positions_per_hand": 4903.50670241287,
+     "break_even_hands": 13.161412831457648,
+     "extra_training_over_stored_thinking": 0.4481741391130231
+    },
+    {
+     "passes": 2,
+     "budget": 16,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 0.9097641945242951,
+     "worth_times_training": 3.5757127264855253,
+     "positions_per_hand": 9807.01340482574,
+     "break_even_hands": 9.84899512788251,
+     "extra_training_over_stored_thinking": 0.3353792612611361
+    },
+    {
+     "passes": 2,
+     "budget": 32,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 0.8415822136958497,
+     "worth_times_training": 3.8370486403217643,
+     "positions_per_hand": 19614.02680965148,
+     "break_even_hands": 5.424144926717196,
+     "extra_training_over_stored_thinking": 0.1847036875209482
+    },
+    {
+     "passes": 2,
+     "budget": 64,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 0.8170821054392737,
+     "worth_times_training": 3.930955536286392,
+     "positions_per_hand": 39228.05361930296,
+     "break_even_hands": 2.8018426220529036,
+     "extra_training_over_stored_thinking": 0.09540870886348932
+    },
+    {
+     "passes": 2,
+     "budget": 128,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 0.8098996239474425,
+     "worth_times_training": 3.9584853959571236,
+     "positions_per_hand": 78456.10723860592,
+     "break_even_hands": 1.414079875400704,
+     "extra_training_over_stored_thinking": 0.048152431574822976
+    },
+    {
+     "passes": 2,
+     "budget": 256,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 0.8067287481637851,
+     "worth_times_training": 3.97063910153321,
+     "positions_per_hand": 156912.21447721185,
+     "break_even_hands": 0.7099445169303483,
+     "extra_training_over_stored_thinking": 0.024175122896591877
+    },
+    {
+     "passes": 2,
+     "budget": 512,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 0.8048556005683543,
+     "worth_times_training": 3.9778187219058387,
+     "positions_per_hand": 313824.4289544237,
+     "break_even_hands": 0.3558301769034251,
+     "extra_training_over_stored_thinking": 0.012116775398379877
+    },
+    {
+     "passes": 2,
+     "budget": 1024,
+     "loss_trained": 2.225084939644631,
+     "loss_thinking": 0.8041763716206337,
+     "worth_times_training": 3.980422150489165,
+     "positions_per_hand": 627648.8579088474,
+     "break_even_hands": 0.17807063493386505,
+     "extra_training_over_stored_thinking": 0.00606368438820224
+    },
+    {
+     "passes": 4,
+     "budget": 1,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 2.122048545188911,
+     "worth_times_training": 0.5620417308945898,
+     "positions_per_hand": 423.136472543611,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 4,
+     "budget": 2,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 1.5164442935100628,
+     "worth_times_training": 0.9701958259365626,
+     "positions_per_hand": 846.272945087222,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 4,
+     "budget": 4,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 1.2660890667487086,
+     "worth_times_training": 1.2695925294122994,
+     "positions_per_hand": 1692.545890174444,
+     "break_even_hands": 11.94616927275072,
+     "extra_training_over_stored_thinking": 0.2808255514711452
+    },
+    {
+     "passes": 4,
+     "budget": 8,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 0.7473324609831814,
+     "worth_times_training": 2.114256785123804,
+     "positions_per_hand": 3385.091780348888,
+     "break_even_hands": 24.68744255899382,
+     "extra_training_over_stored_thinking": 0.5803420755853145
+    },
+    {
+     "passes": 4,
+     "budget": 16,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 0.6571065565352526,
+     "worth_times_training": 2.3222444548834438,
+     "positions_per_hand": 6770.183560697776,
+     "break_even_hands": 14.647805813117037,
+     "extra_training_over_stored_thinking": 0.3443344934592301
+    },
+    {
+     "passes": 4,
+     "budget": 32,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 0.5773900886651284,
+     "worth_times_training": 2.525216435646579,
+     "positions_per_hand": 13540.367121395551,
+     "break_even_hands": 8.448163306646267,
+     "extra_training_over_stored_thinking": 0.19859589005814832
+    },
+    {
+     "passes": 4,
+     "budget": 64,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 0.5618450610482177,
+     "worth_times_training": 2.569005995362533,
+     "positions_per_hand": 27080.734242791103,
+     "break_even_hands": 4.345356687790518,
+     "extra_training_over_stored_thinking": 0.10214882782308159
+    },
+    {
+     "passes": 4,
+     "budget": 128,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 0.5556166544894902,
+     "worth_times_training": 2.5865511028824413,
+     "positions_per_hand": 54161.468485582205,
+     "break_even_hands": 2.196973901249716,
+     "extra_training_over_stored_thinking": 0.051645543713621136
+    },
+    {
+     "passes": 4,
+     "budget": 256,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 0.5511296382188985,
+     "worth_times_training": 2.5991908016832195,
+     "positions_per_hand": 108322.93697116441,
+     "break_even_hands": 1.1072383511736699,
+     "extra_training_over_stored_thinking": 0.02602849612114615
+    },
+    {
+     "passes": 4,
+     "budget": 512,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 0.5478597303229447,
+     "worth_times_training": 2.6084019675044865,
+     "positions_per_hand": 216645.87394232882,
+     "break_even_hands": 0.5568079620798514,
+     "extra_training_over_stored_thinking": 0.013089208719925834
+    },
+    {
+     "passes": 4,
+     "budget": 1024,
+     "loss_trained": 1.476724840302591,
+     "loss_thinking": 0.5456071239422406,
+     "worth_times_training": 2.6147474462038662,
+     "positions_per_hand": 433291.74788465764,
+     "break_even_hands": 0.27950234237446964,
+     "extra_training_over_stored_thinking": 0.00657042417888943
+    },
+    {
+     "passes": 8,
+     "budget": 1,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 1.9928854469684407,
+     "worth_times_training": 0.3199076210623203,
+     "positions_per_hand": 402.02362616470424,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 2,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 1.3998299352783645,
+     "worth_times_training": 0.5493934260473834,
+     "positions_per_hand": 804.0472523294085,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 4,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.9157874635616038,
+     "worth_times_training": 0.8881565081564111,
+     "positions_per_hand": 1608.094504658817,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 8,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.5613239701245767,
+     "worth_times_training": 1.2852369411222353,
+     "positions_per_hand": 3216.189009317634,
+     "break_even_hands": 13.303179957515287,
+     "extra_training_over_stored_thinking": 0.2971218136689951
+    },
+    {
+     "passes": 8,
+     "budget": 16,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.4724627001186005,
+     "worth_times_training": 1.4234464071476287,
+     "positions_per_hand": 6432.378018635268,
+     "break_even_hands": 9.874569076650824,
+     "extra_training_over_stored_thinking": 0.2205450037227233
+    },
+    {
+     "passes": 8,
+     "budget": 32,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.4153910241658791,
+     "worth_times_training": 1.5420534278268052,
+     "positions_per_hand": 12864.756037270536,
+     "break_even_hands": 6.320214230138761,
+     "extra_training_over_stored_thinking": 0.14115974682989718
+    },
+    {
+     "passes": 8,
+     "budget": 64,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.3964323432613769,
+     "worth_times_training": 1.5879767598911536,
+     "positions_per_hand": 25729.51207454107,
+     "break_even_hands": 3.4278346875820485,
+     "extra_training_over_stored_thinking": 0.07655947394416063
+    },
+    {
+     "passes": 8,
+     "budget": 128,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.39001899632249487,
+     "worth_times_training": 1.6035117152291176,
+     "positions_per_hand": 51459.02414908214,
+     "break_even_hands": 1.7592008162086832,
+     "extra_training_over_stored_thinking": 0.03929112729356234
+    },
+    {
+     "passes": 8,
+     "budget": 256,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.389363581477029,
+     "worth_times_training": 1.6050993169056185,
+     "positions_per_hand": 102918.04829816429,
+     "break_even_hands": 0.8819142904156851,
+     "extra_training_over_stored_thinking": 0.019697243388854768
+    },
+    {
+     "passes": 8,
+     "budget": 512,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.38967525886369636,
+     "worth_times_training": 1.6043443453863988,
+     "positions_per_hand": 205836.09659632857,
+     "break_even_hands": 0.4404069709198748,
+     "extra_training_over_stored_thinking": 0.009836333746523417
+    },
+    {
+     "passes": 8,
+     "budget": 1024,
+     "loss_trained": 0.7990685525673121,
+     "loss_thinking": 0.3903294736200272,
+     "worth_times_training": 1.602759650668042,
+     "positions_per_hand": 411672.19319265714,
+     "break_even_hands": 0.21962607408340004,
+     "extra_training_over_stored_thinking": 0.0049052705946292475
+    },
+    {
+     "passes": 16,
+     "budget": 1,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 1.9040126938990989,
+     "worth_times_training": 0.17333214024396615,
+     "positions_per_hand": 371.9920717512933,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 2,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 1.4679163413741976,
+     "worth_times_training": 0.25282906871574246,
+     "positions_per_hand": 743.9841435025866,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 4,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.7939174782399443,
+     "worth_times_training": 0.502843977842923,
+     "positions_per_hand": 1487.9682870051731,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 8,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.33572268673755995,
+     "worth_times_training": 0.8813737599476879,
+     "positions_per_hand": 2975.9365740103462,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 16,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.18758431073461349,
+     "worth_times_training": 1.2975535023757805,
+     "positions_per_hand": 5951.8731480206925,
+     "break_even_hands": 14.997976014058658,
+     "extra_training_over_stored_thinking": 0.30995156497477133
+    },
+    {
+     "passes": 16,
+     "budget": 32,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.1338758333819037,
+     "worth_times_training": 1.6304105963534847,
+     "positions_per_hand": 11903.746296041385,
+     "break_even_hands": 15.887702425994975,
+     "extra_training_over_stored_thinking": 0.32833885226744
+    },
+    {
+     "passes": 16,
+     "budget": 64,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.11964188629371544,
+     "worth_times_training": 1.7628755765898372,
+     "positions_per_hand": 23807.49259208277,
+     "break_even_hands": 9.613052365416252,
+     "extra_training_over_stored_thinking": 0.19866551473693675
+    },
+    {
+     "passes": 16,
+     "budget": 128,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.11584355250481866,
+     "worth_times_training": 1.802421086086001,
+     "positions_per_hand": 47614.98518416554,
+     "break_even_hands": 5.055684148482196,
+     "extra_training_over_stored_thinking": 0.10448191225078138
+    },
+    {
+     "passes": 16,
+     "budget": 256,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.11488208332702618,
+     "worth_times_training": 1.8124312091067336,
+     "positions_per_hand": 95229.97036833108,
+     "break_even_hands": 2.5593766520069483,
+     "extra_training_over_stored_thinking": 0.052892656842886306
+    },
+    {
+     "passes": 16,
+     "budget": 512,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.11446819646668277,
+     "worth_times_training": 1.8170488439121413,
+     "positions_per_hand": 190459.94073666216,
+     "break_even_hands": 1.286961721323583,
+     "extra_training_over_stored_thinking": 0.02659664205443168
+    },
+    {
+     "passes": 16,
+     "budget": 1024,
+     "loss_trained": 0.27816448082902767,
+     "loss_thinking": 0.11430905813565705,
+     "worth_times_training": 1.818826236093059,
+     "positions_per_hand": 380919.8814733243,
+     "break_even_hands": 0.6448806764241323,
+     "extra_training_over_stored_thinking": 0.013327249936410464
+    },
+    {
+     "passes": 24,
+     "budget": 1,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 1.8741417755743295,
+     "worth_times_training": 0.1185524767883555,
+     "positions_per_hand": 384.86397681075977,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 2,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 1.499819022461474,
+     "worth_times_training": 0.16377848061284236,
+     "positions_per_hand": 769.7279536215195,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 4,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.7901900370736632,
+     "worth_times_training": 0.3366012990348868,
+     "positions_per_hand": 1539.455907243039,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 8,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.32798334609000956,
+     "worth_times_training": 0.597592033818082,
+     "positions_per_hand": 3078.911814486078,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 16,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.14827502508875717,
+     "worth_times_training": 1.008589394742942,
+     "positions_per_hand": 6157.823628972156,
+     "break_even_hands": 0.6276937871585487,
+     "extra_training_over_stored_thinking": 0.013420929285846983
+    },
+    {
+     "passes": 24,
+     "budget": 32,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.1115250850813378,
+     "worth_times_training": 1.2332800094055452,
+     "positions_per_hand": 12315.647257944313,
+     "break_even_hands": 8.52379107925324,
+     "extra_training_over_stored_thinking": 0.18225000734808222
+    },
+    {
+     "passes": 24,
+     "budget": 64,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.09820343471309906,
+     "worth_times_training": 1.3462495239919965,
+     "positions_per_hand": 24631.294515888625,
+     "break_even_hands": 6.3257855041232345,
+     "extra_training_over_stored_thinking": 0.1352537203093736
+    },
+    {
+     "passes": 24,
+     "budget": 128,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.09634549968305446,
+     "worth_times_training": 1.364424313509305,
+     "positions_per_hand": 49262.58903177725,
+     "break_even_hands": 3.328914381122021,
+     "extra_training_over_stored_thinking": 0.07117662373228613
+    },
+    {
+     "passes": 24,
+     "budget": 256,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.09648276485263221,
+     "worth_times_training": 1.3630815509665946,
+     "positions_per_hand": 98525.1780635545,
+     "break_even_hands": 1.658324310051727,
+     "extra_training_over_stored_thinking": 0.035457182711581506
+    },
+    {
+     "passes": 24,
+     "budget": 512,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.09704633329612193,
+     "worth_times_training": 1.3575685821741514,
+     "positions_per_hand": 197050.356127109,
+     "break_even_hands": 0.8165722972587499,
+     "extra_training_over_stored_thinking": 0.017459403426472245
+    },
+    {
+     "passes": 24,
+     "budget": 1024,
+     "loss_trained": 0.1499254102649032,
+     "loss_thinking": 0.09721732107953777,
+     "worth_times_training": 1.3558959365092813,
+     "positions_per_hand": 394100.712254218,
+     "break_even_hands": 0.40637625472208855,
+     "extra_training_over_stored_thinking": 0.008688865637433627
+    },
+    {
+     "passes": 32,
+     "budget": 1,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 1.8697076792635454,
+     "worth_times_training": 0.0892480976880639,
+     "positions_per_hand": 393.80992979997563,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 2,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 1.5279679581770225,
+     "worth_times_training": 0.12019360577326788,
+     "positions_per_hand": 787.6198595999513,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 4,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.7787667738920419,
+     "worth_times_training": 0.2556044433699619,
+     "positions_per_hand": 1575.2397191999025,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 8,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.3252976961177335,
+     "worth_times_training": 0.4507991006181504,
+     "positions_per_hand": 3150.479438399805,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 16,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.1393992347135228,
+     "worth_times_training": 0.7918707568020413,
+     "positions_per_hand": 6300.95887679961,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 32,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.07518659257028054,
+     "worth_times_training": 1.2109686943858267,
+     "positions_per_hand": 12601.91775359922,
+     "break_even_hands": 10.04459948925974,
+     "extra_training_over_stored_thinking": 0.21975905665190276
+    },
+    {
+     "passes": 32,
+     "budget": 64,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.06566190313845821,
+     "worth_times_training": 1.3055440221408592,
+     "positions_per_hand": 25203.83550719844,
+     "break_even_hands": 7.2737505857850815,
+     "extra_training_over_stored_thinking": 0.15913751153169747
+    },
+    {
+     "passes": 32,
+     "budget": 128,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.05559952627296619,
+     "worth_times_training": 1.424423130966164,
+     "positions_per_hand": 50407.67101439688,
+     "break_even_hands": 5.051887410290528,
+     "extra_training_over_stored_thinking": 0.11052685702243853
+    },
+    {
+     "passes": 32,
+     "budget": 256,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.051665020948626086,
+     "worth_times_training": 1.482335758989226,
+     "positions_per_hand": 100815.34202879376,
+     "break_even_hands": 2.8706092700739934,
+     "extra_training_over_stored_thinking": 0.06280413528505549
+    },
+    {
+     "passes": 32,
+     "budget": 512,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.05201242764614973,
+     "worth_times_training": 1.4760233120902944,
+     "positions_per_hand": 201630.68405758752,
+     "break_even_hands": 1.4165204496980366,
+     "extra_training_over_stored_thinking": 0.030991101047545207
+    },
+    {
+     "passes": 32,
+     "budget": 1024,
+     "loss_trained": 0.09952380450646649,
+     "loss_thinking": 0.05256331599374864,
+     "worth_times_training": 1.4665663555107424,
+     "positions_per_hand": 403261.36811517505,
+     "break_even_hands": 0.6941895143957657,
+     "extra_training_over_stored_thinking": 0.015187706885115315
+    },
+    {
+     "passes": 64,
+     "budget": 1,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 1.846965084769252,
+     "worth_times_training": 0.04547992963190377,
+     "positions_per_hand": 417.5468229831179,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 2,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 1.5076365570054855,
+     "worth_times_training": 0.06105030389580076,
+     "positions_per_hand": 835.0936459662358,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 4,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.7501150774439496,
+     "worth_times_training": 0.13175696901931847,
+     "positions_per_hand": 1670.1872919324717,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 8,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.2732191459984745,
+     "worth_times_training": 0.2533604620957712,
+     "positions_per_hand": 3340.3745838649434,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 16,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.11656125861768138,
+     "worth_times_training": 0.44873721203284805,
+     "positions_per_hand": 6680.749167729887,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 32,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.053286352929153,
+     "worth_times_training": 0.7280413020790317,
+     "positions_per_hand": 13361.498335459773,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 64,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.028610911283247012,
+     "worth_times_training": 1.0663417311448653,
+     "positions_per_hand": 26722.996670919547,
+     "break_even_hands": 2.9790849564589252,
+     "extra_training_over_stored_thinking": 0.06910596994256801
+    },
+    {
+     "passes": 64,
+     "budget": 128,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.023837010971720682,
+     "worth_times_training": 1.1932870442589973,
+     "positions_per_hand": 53445.993341839094,
+     "break_even_hands": 4.339791228638721,
+     "extra_training_over_stored_thinking": 0.10067033555156112
+    },
+    {
+     "passes": 64,
+     "budget": 256,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.02525319136485704,
+     "worth_times_training": 1.14787518444498,
+     "positions_per_hand": 106891.98668367819,
+     "break_even_hands": 1.660089094041243,
+     "extra_training_over_stored_thinking": 0.038509162615880194
+    },
+    {
+     "passes": 64,
+     "budget": 512,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.025865916484796983,
+     "worth_times_training": 1.124227440655772,
+     "positions_per_hand": 213783.97336735638,
+     "break_even_hands": 0.6973063810109208,
+     "extra_training_over_stored_thinking": 0.01617544800205364
+    },
+    {
+     "passes": 64,
+     "budget": 1024,
+     "loss_trained": 0.03248933677838875,
+     "loss_thinking": 0.02581436974698459,
+     "worth_times_training": 1.1259366825104848,
+     "positions_per_hand": 427567.94673471275,
+     "break_even_hands": 0.3534502999270609,
+     "extra_training_over_stored_thinking": 0.008199002767609691
+    },
+    {
+     "passes": 96,
+     "budget": 1,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 1.842698615345281,
+     "worth_times_training": 0.03042699420888727,
+     "positions_per_hand": 421.89786894392864,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 2,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 1.5095833314363085,
+     "worth_times_training": 0.040639336112274105,
+     "positions_per_hand": 843.7957378878573,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 4,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.7453229706968314,
+     "worth_times_training": 0.08827894384357023,
+     "positions_per_hand": 1687.5914757757146,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 8,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.26313402233155797,
+     "worth_times_training": 0.17347568132977279,
+     "positions_per_hand": 3375.182951551429,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 16,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.11836839021528966,
+     "worth_times_training": 0.29602238307603873,
+     "positions_per_hand": 6750.365903102858,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 32,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.054702806305559126,
+     "worth_times_training": 0.47859681475566723,
+     "positions_per_hand": 13500.731806205717,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 64,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.02757352494621819,
+     "worth_times_training": 0.723448972506704,
+     "positions_per_hand": 27001.463612411433,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 128,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.019508201045461873,
+     "worth_times_training": 0.8929370211628628,
+     "positions_per_hand": 54002.927224822866,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 256,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.016915203661252667,
+     "worth_times_training": 0.9534899916475901,
+     "positions_per_hand": 108005.85444964573,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 512,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.016174672464962958,
+     "worth_times_training": 0.980229482067514,
+     "positions_per_hand": 216011.70889929147,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 1024,
+     "loss_trained": 0.01564491118278044,
+     "loss_thinking": 0.017564825189599342,
+     "worth_times_training": 0.9371370623458799,
+     "positions_per_hand": 432023.41779858293,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    }
+   ]
+  },
+  {
+   "ranks": 8,
+   "thinking_spots": 40,
+   "positions_per_pass": 77520,
+   "positions_per_thinking_step": 1890,
+   "rows": [
+    {
+     "passes": 2,
+     "budget": 1,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 2.7314706848323747,
+     "worth_times_training": 0.5,
+     "positions_per_hand": 1537.4141880741338,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 2,
+     "budget": 2,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 2.4328459351122707,
+     "worth_times_training": 1.154161168013673,
+     "positions_per_hand": 3074.8283761482676,
+     "break_even_hands": 7.773164731483325,
+     "extra_training_over_stored_thinking": 0.15807637228068688
+    },
+    {
+     "passes": 2,
+     "budget": 4,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.9221295006578645,
+     "worth_times_training": 1.4974777036870686,
+     "positions_per_hand": 6149.656752296535,
+     "break_even_hands": 12.541991575520047,
+     "extra_training_over_stored_thinking": 0.25505602903321134
+    },
+    {
+     "passes": 2,
+     "budget": 8,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.4269064655342163,
+     "worth_times_training": 2.0504935460174867,
+     "positions_per_hand": 12299.31350459307,
+     "break_even_hands": 13.242082114073222,
+     "extra_training_over_stored_thinking": 0.2692931867965462
+    },
+    {
+     "passes": 2,
+     "budget": 16,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.1820392943995968,
+     "worth_times_training": 2.418715980553576,
+     "positions_per_hand": 24598.62700918614,
+     "break_even_hands": 8.941870029692515,
+     "extra_training_over_stored_thinking": 0.1818433578249226
+    },
+    {
+     "passes": 2,
+     "budget": 32,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.1153303986897427,
+     "worth_times_training": 2.527931069502697,
+     "positions_per_hand": 49197.25401837228,
+     "break_even_hands": 4.815114943757502,
+     "extra_training_over_stored_thinking": 0.09792097925582761
+    },
+    {
+     "passes": 2,
+     "budget": 64,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.074198974941512,
+     "worth_times_training": 2.6187115990527863,
+     "positions_per_hand": 98394.50803674456,
+     "break_even_hands": 2.5506001434899526,
+     "extra_training_over_stored_thinking": 0.05186942921567956
+    },
+    {
+     "passes": 2,
+     "budget": 128,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.0636540820619769,
+     "worth_times_training": 2.641985069125515,
+     "positions_per_hand": 196789.01607348913,
+     "break_even_hands": 1.29363604837656,
+     "extra_training_over_stored_thinking": 0.026307598081723282
+    },
+    {
+     "passes": 2,
+     "budget": 256,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.0602802967657445,
+     "worth_times_training": 2.6494312985012596,
+     "positions_per_hand": 393578.03214697825,
+     "break_even_hands": 0.6497512758134224,
+     "extra_training_over_stored_thinking": 0.013213450134323085
+    },
+    {
+     "passes": 2,
+     "budget": 512,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.0599568716594163,
+     "worth_times_training": 2.65014512505397,
+     "positions_per_hand": 787156.0642939565,
+     "break_even_hands": 0.32501623476386876,
+     "extra_training_over_stored_thinking": 0.00660958426825933
+    },
+    {
+     "passes": 2,
+     "budget": 1024,
+     "loss_trained": 2.6621755300437826,
+     "loss_thinking": 1.0597965627165622,
+     "worth_times_training": 2.6504989404437067,
+     "positions_per_hand": 1574312.128587913,
+     "break_even_hands": 0.16254296151292252,
+     "extra_training_over_stored_thinking": 0.003305500730179299
+    },
+    {
+     "passes": 4,
+     "budget": 1,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 2.1156384636660346,
+     "worth_times_training": 0.6836980363147684,
+     "positions_per_hand": 1209.2826183268353,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 4,
+     "budget": 2,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 1.6428806733303305,
+     "worth_times_training": 0.9004154935891321,
+     "positions_per_hand": 2418.5652366536706,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 4,
+     "budget": 4,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 1.178456697582791,
+     "worth_times_training": 1.2120516803205224,
+     "positions_per_hand": 4837.130473307341,
+     "break_even_hands": 13.593386698297927,
+     "extra_training_over_stored_thinking": 0.21743711982072608
+    },
+    {
+     "passes": 4,
+     "budget": 8,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 0.7498883268132737,
+     "worth_times_training": 1.7925691068623062,
+     "positions_per_hand": 9674.260946614682,
+     "break_even_hands": 25.403473196767834,
+     "extra_training_over_stored_thinking": 0.406348923042103
+    },
+    {
+     "passes": 4,
+     "budget": 16,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 0.6216732612184112,
+     "worth_times_training": 2.053353087101918,
+     "positions_per_hand": 19348.521893229365,
+     "break_even_hands": 16.881068592782704,
+     "extra_training_over_stored_thinking": 0.2700262278840631
+    },
+    {
+     "passes": 4,
+     "budget": 32,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 0.5756964230984087,
+     "worth_times_training": 2.162802464305569,
+     "positions_per_hand": 38697.04378645873,
+     "break_even_hands": 9.317553819396469,
+     "extra_training_over_stored_thinking": 0.149041744432817
+    },
+    {
+     "passes": 4,
+     "budget": 64,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 0.5580759373266628,
+     "worth_times_training": 2.2047486109437906,
+     "positions_per_hand": 77394.08757291746,
+     "break_even_hands": 4.826834464964653,
+     "extra_training_over_stored_thinking": 0.07720908756643738
+    },
+    {
+     "passes": 4,
+     "budget": 128,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 0.5467245036227907,
+     "worth_times_training": 2.231771072688867,
+     "positions_per_hand": 154788.17514583492,
+     "break_even_hands": 2.467550081648737,
+     "extra_training_over_stored_thinking": 0.039470442110962706
+    },
+    {
+     "passes": 4,
+     "budget": 256,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 0.5441944320995289,
+     "worth_times_training": 2.237793991267542,
+     "positions_per_hand": 309576.35029166983,
+     "break_even_hands": 1.2398077580881905,
+     "extra_training_over_stored_thinking": 0.019831719205328183
+    },
+    {
+     "passes": 4,
+     "budget": 512,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 0.5434218098686807,
+     "worth_times_training": 2.239633243931227,
+     "positions_per_hand": 619152.7005833397,
+     "break_even_hands": 0.6208250015158507,
+     "extra_training_over_stored_thinking": 0.009930593695183194
+    },
+    {
+     "passes": 4,
+     "budget": 1024,
+     "loss_trained": 1.4604845710872767,
+     "loss_thinking": 0.543146057486994,
+     "worth_times_training": 2.2402896815566087,
+     "positions_per_hand": 1238305.4011666793,
+     "break_even_hands": 0.3105768771538343,
+     "extra_training_over_stored_thinking": 0.004967926179846039
+    },
+    {
+     "passes": 8,
+     "budget": 1,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 1.9486292562159981,
+     "worth_times_training": 0.3699159740350419,
+     "positions_per_hand": 1127.666175657399,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 2,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 1.4132604587077875,
+     "worth_times_training": 0.5177534799260836,
+     "positions_per_hand": 2255.332351314798,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 4,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.8430209620373557,
+     "worth_times_training": 0.8062431771713006,
+     "positions_per_hand": 4510.664702629596,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 8,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.4980877564662803,
+     "worth_times_training": 1.1892692085303738,
+     "positions_per_hand": 9021.329405259192,
+     "break_even_hands": 13.011074874814886,
+     "extra_training_over_stored_thinking": 0.194076045572415
+    },
+    {
+     "passes": 8,
+     "budget": 16,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.3716251014416193,
+     "worth_times_training": 1.4469942986899484,
+     "positions_per_hand": 18042.658810518384,
+     "break_even_hands": 15.364031830716305,
+     "extra_training_over_stored_thinking": 0.22917326742357674
+    },
+    {
+     "passes": 8,
+     "budget": 32,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.3294689149543168,
+     "worth_times_training": 1.5726983889238761,
+     "positions_per_hand": 36085.31762103677,
+     "break_even_hands": 9.84235850727221,
+     "extra_training_over_stored_thinking": 0.14681077747810475
+    },
+    {
+     "passes": 8,
+     "budget": 64,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.31915832790782966,
+     "worth_times_training": 1.6065194447083078,
+     "positions_per_hand": 72170.63524207353,
+     "break_even_hands": 5.211802522849698,
+     "extra_training_over_stored_thinking": 0.07774038914316803
+    },
+    {
+     "passes": 8,
+     "budget": 128,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.31615206963535303,
+     "worth_times_training": 1.6163806512795167,
+     "positions_per_hand": 144341.27048414707,
+     "break_even_hands": 2.6482697804678663,
+     "extra_training_over_stored_thinking": 0.03950217269112776
+    },
+    {
+     "passes": 8,
+     "budget": 256,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.3162892880264991,
+     "worth_times_training": 1.6159305439441463,
+     "positions_per_hand": 288682.54096829414,
+     "break_even_hands": 1.3231679506879286,
+     "extra_training_over_stored_thinking": 0.019736663263289607
+    },
+    {
+     "passes": 8,
+     "budget": 512,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.3158389572590604,
+     "worth_times_training": 1.6174077306395611,
+     "positions_per_hand": 577365.0819365883,
+     "break_even_hands": 0.6631706526988811,
+     "extra_training_over_stored_thinking": 0.009891998858957253
+    },
+    {
+     "passes": 8,
+     "budget": 1024,
+     "loss_trained": 0.6440855061444193,
+     "loss_thinking": 0.3154941673440091,
+     "worth_times_training": 1.6185387194861016,
+     "positions_per_hand": 1154730.1638731766,
+     "break_even_hands": 0.3321927358248438,
+     "extra_training_over_stored_thinking": 0.004955059682391141
+    },
+    {
+     "passes": 16,
+     "budget": 1,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 1.977028815712347,
+     "worth_times_training": 0.18257162402742233,
+     "positions_per_hand": 993.1551426330768,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 2,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 1.398123846674318,
+     "worth_times_training": 0.2617219764782953,
+     "positions_per_hand": 1986.3102852661536,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 4,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.8459984106057494,
+     "worth_times_training": 0.40168837144444064,
+     "positions_per_hand": 3972.6205705323073,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 8,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.3655452637494717,
+     "worth_times_training": 0.7315563916544112,
+     "positions_per_hand": 7945.241141064615,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 16,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.1779772870624417,
+     "worth_times_training": 1.3343361229813302,
+     "positions_per_hand": 15890.48228212923,
+     "break_even_hands": 26.09636213008875,
+     "extra_training_over_stored_thinking": 0.3428271991205386
+    },
+    {
+     "passes": 16,
+     "budget": 32,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.1323206782978308,
+     "worth_times_training": 1.685624386953221,
+     "positions_per_hand": 31780.96456425846,
+     "break_even_hands": 26.757955628011043,
+     "extra_training_over_stored_thinking": 0.35151853489823875
+    },
+    {
+     "passes": 16,
+     "budget": 64,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.12386263143656395,
+     "worth_times_training": 1.7725278873141612,
+     "positions_per_hand": 63561.92912851692,
+     "break_even_hands": 15.074775141832728,
+     "extra_training_over_stored_thinking": 0.19803691079561433
+    },
+    {
+     "passes": 16,
+     "budget": 128,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.12219826739642967,
+     "worth_times_training": 1.7912694039058885,
+     "positions_per_hand": 127123.85825703383,
+     "break_even_hands": 7.720244496262752,
+     "extra_training_over_stored_thinking": 0.10142064184984206
+    },
+    {
+     "passes": 16,
+     "budget": 256,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.12179132259818645,
+     "worth_times_training": 1.7958517924364512,
+     "positions_per_hand": 254247.71651406767,
+     "break_even_hands": 3.8824769352064634,
+     "extra_training_over_stored_thinking": 0.05100399384066939
+    },
+    {
+     "passes": 16,
+     "budget": 512,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.12134747326492781,
+     "worth_times_training": 1.800849743271067,
+     "positions_per_hand": 508495.43302813533,
+     "break_even_hands": 1.9534294490291115,
+     "extra_training_over_stored_thinking": 0.02566214951156296
+    },
+    {
+     "passes": 16,
+     "budget": 1024,
+     "loss_trained": 0.24152214309166914,
+     "loss_thinking": 0.12135115940855254,
+     "worth_times_training": 1.8008082355718882,
+     "positions_per_hand": 1016990.8660562707,
+     "break_even_hands": 0.9766641018087244,
+     "extra_training_over_stored_thinking": 0.012830409726672614
+    },
+    {
+     "passes": 24,
+     "budget": 1,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 1.9674538734808917,
+     "worth_times_training": 0.12225079259544676,
+     "positions_per_hand": 1019.1760339325303,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 2,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 1.4315430364066706,
+     "worth_times_training": 0.17029343647480502,
+     "positions_per_hand": 2038.3520678650607,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 4,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.859887081725084,
+     "worth_times_training": 0.2633353038046009,
+     "positions_per_hand": 4076.7041357301214,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 8,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.3776290997270808,
+     "worth_times_training": 0.47702562491754574,
+     "positions_per_hand": 8153.408271460243,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 16,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.16330711227327732,
+     "worth_times_training": 0.9499782545187921,
+     "positions_per_hand": 16306.816542920486,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 32,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.1004546016954975,
+     "worth_times_training": 1.4016166424710514,
+     "positions_per_hand": 32613.63308584097,
+     "break_even_hands": 22.91065607495703,
+     "extra_training_over_stored_thinking": 0.30886232266226105
+    },
+    {
+     "passes": 24,
+     "budget": 64,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.07899816085309527,
+     "worth_times_training": 1.6535227910886956,
+     "positions_per_hand": 65227.26617168194,
+     "break_even_hands": 18.640457491572104,
+     "extra_training_over_stored_thinking": 0.25129507324005795
+    },
+    {
+     "passes": 24,
+     "budget": 128,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.07717339809743626,
+     "worth_times_training": 1.680851008195339,
+     "positions_per_hand": 130454.53234336388,
+     "break_even_hands": 9.70997067693448,
+     "extra_training_over_stored_thinking": 0.13090171169469908
+    },
+    {
+     "passes": 24,
+     "budget": 256,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.07861870060425699,
+     "worth_times_training": 1.6596418006550857,
+     "positions_per_hand": 260909.06468672777,
+     "break_even_hands": 4.703747563375489,
+     "extra_training_over_stored_thinking": 0.06341199452725972
+    },
+    {
+     "passes": 24,
+     "budget": 512,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.07888049902115074,
+     "worth_times_training": 1.6554201541918712,
+     "positions_per_hand": 521818.12937345554,
+     "break_even_hands": 2.3368220071905426,
+     "extra_training_over_stored_thinking": 0.03150308181606762
+    },
+    {
+     "passes": 24,
+     "budget": 1024,
+     "loss_trained": 0.15341907343882147,
+     "loss_thinking": 0.07807616566657874,
+     "worth_times_training": 1.6681684478731755,
+     "positions_per_hand": 1043636.2587469111,
+     "break_even_hands": 1.1911372602094972,
+     "extra_training_over_stored_thinking": 0.016057917311237777
+    },
+    {
+     "passes": 32,
+     "budget": 1,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 1.940779489969204,
+     "worth_times_training": 0.0928087942518791,
+     "positions_per_hand": 1058.7543954783337,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 2,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 1.4283313181172008,
+     "worth_times_training": 0.12802193150066732,
+     "positions_per_hand": 2117.5087909566673,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 4,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.8444245212636543,
+     "worth_times_training": 0.20122298742637112,
+     "positions_per_hand": 4235.017581913335,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 8,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.38113351022408054,
+     "worth_times_training": 0.3554465503228893,
+     "positions_per_hand": 8470.03516382667,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 16,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.15498306458532715,
+     "worth_times_training": 0.7438413600453808,
+     "positions_per_hand": 16940.07032765334,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 32,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.09351971251044941,
+     "worth_times_training": 1.1094760807393662,
+     "positions_per_hand": 33880.14065530668,
+     "break_even_hands": 8.015632157145872,
+     "extra_training_over_stored_thinking": 0.11225642564703266
+    },
+    {
+     "passes": 32,
+     "budget": 64,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.07275278381858202,
+     "worth_times_training": 1.3095076915938857,
+     "positions_per_hand": 67760.28131061335,
+     "break_even_hands": 11.330784719679123,
+     "extra_training_over_stored_thinking": 0.15868410219813506
+    },
+    {
+     "passes": 32,
+     "budget": 128,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.06952063219565188,
+     "worth_times_training": 1.3469826172946169,
+     "positions_per_hand": 135520.5626212267,
+     "break_even_hands": 6.3513532051327255,
+     "extra_training_over_stored_thinking": 0.08894871856044544
+    },
+    {
+     "passes": 32,
+     "budget": 256,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.06900565238732964,
+     "worth_times_training": 1.3528227416067553,
+     "positions_per_hand": 271041.1252424534,
+     "break_even_hands": 3.2291269635058835,
+     "extra_training_over_stored_thinking": 0.04522291489642141
+    },
+    {
+     "passes": 32,
+     "budget": 512,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.06894113674048752,
+     "worth_times_training": 1.353554380773082,
+     "positions_per_hand": 542082.2504849068,
+     "break_even_hands": 1.6179115592447493,
+     "extra_training_over_stored_thinking": 0.022658346228116175
+    },
+    {
+     "passes": 32,
+     "budget": 1024,
+     "loss_trained": 0.1064958539725088,
+     "loss_thinking": 0.06890343113125194,
+     "worth_times_training": 1.353981980926801,
+     "positions_per_hand": 1084164.5009698137,
+     "break_even_hands": 0.8099341570220888,
+     "extra_training_over_stored_thinking": 0.011342874984063167
+    },
+    {
+     "passes": 64,
+     "budget": 1,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 1.877676253754494,
+     "worth_times_training": 0.048263872114653265,
+     "positions_per_hand": 1204.0892790385853,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 2,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 1.441064766699501,
+     "worth_times_training": 0.0634125875797207,
+     "positions_per_hand": 2408.1785580771707,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 4,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.8041882390703574,
+     "worth_times_training": 0.10545350256853,
+     "positions_per_hand": 4816.357116154341,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 8,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.3525555978451687,
+     "worth_times_training": 0.18719377142390958,
+     "positions_per_hand": 9632.714232308683,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 16,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.12822313596354143,
+     "worth_times_training": 0.4315929055422501,
+     "positions_per_hand": 19265.428464617366,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 32,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.057631999862700456,
+     "worth_times_training": 0.7553257116634265,
+     "positions_per_hand": 38530.85692923473,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 64,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.03279410216598391,
+     "worth_times_training": 1.103712936148051,
+     "positions_per_hand": 77061.71385846946,
+     "break_even_hands": 6.677101897806436,
+     "extra_training_over_stored_thinking": 0.10634691547879525
+    },
+    {
+     "passes": 64,
+     "budget": 128,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.026689439735086112,
+     "worth_times_training": 1.2439049000664908,
+     "positions_per_hand": 154123.42771693892,
+     "break_even_hands": 7.851372893317021,
+     "extra_training_over_stored_thinking": 0.1250496551134548
+    },
+    {
+     "passes": 64,
+     "budget": 256,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.02611141611256343,
+     "worth_times_training": 1.258232950638245,
+     "positions_per_hand": 308246.85543387785,
+     "break_even_hands": 4.156298598858977,
+     "extra_training_over_stored_thinking": 0.06619781194932789
+    },
+    {
+     "passes": 64,
+     "budget": 512,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.027482037565873807,
+     "worth_times_training": 1.223144587802835,
+     "positions_per_hand": 616493.7108677557,
+     "break_even_hands": 1.7957730323252727,
+     "extra_training_over_stored_thinking": 0.02860146899218878
+    },
+    {
+     "passes": 64,
+     "budget": 1024,
+     "loss_trained": 0.03819116926529725,
+     "loss_thinking": 0.028873212057288933,
+     "worth_times_training": 1.186981053780669,
+     "positions_per_hand": 1232987.4217355114,
+     "break_even_hands": 0.7523721216841024,
+     "extra_training_over_stored_thinking": 0.011983111184753197
+    },
+    {
+     "passes": 96,
+     "budget": 1,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 1.85973044717174,
+     "worth_times_training": 0.03258416640635753,
+     "positions_per_hand": 1261.8470424668928,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 2,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 1.4510672113757048,
+     "worth_times_training": 0.041961697633849576,
+     "positions_per_hand": 2523.6940849337857,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 4,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.798231015948155,
+     "worth_times_training": 0.07078026069783637,
+     "positions_per_hand": 5047.388169867571,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 8,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.3520161035252019,
+     "worth_times_training": 0.12491503707650688,
+     "positions_per_hand": 10094.776339735143,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 16,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.12759815425416918,
+     "worth_times_training": 0.2887715423060689,
+     "positions_per_hand": 20189.552679470286,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 32,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.050549909129850246,
+     "worth_times_training": 0.5506350647731254,
+     "positions_per_hand": 40379.10535894057,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 64,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.023818942634975276,
+     "worth_times_training": 0.8893731238431917,
+     "positions_per_hand": 80758.21071788114,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 128,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.018044227126866708,
+     "worth_times_training": 1.096448313110672,
+     "positions_per_hand": 161516.42143576228,
+     "break_even_hands": 4.443886410584178,
+     "extra_training_over_stored_thinking": 0.07417334555892144
+    },
+    {
+     "passes": 96,
+     "budget": 256,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.018327116940841742,
+     "worth_times_training": 1.08720677086397,
+     "positions_per_hand": 323032.84287152457,
+     "break_even_hands": 2.0090397201070624,
+     "extra_training_over_stored_thinking": 0.03353307974888374
+    },
+    {
+     "passes": 96,
+     "budget": 512,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.0191688908178497,
+     "worth_times_training": 1.0582238534155854,
+     "positions_per_hand": 646065.6857430491,
+     "break_even_hands": 0.6706705970805011,
+     "extra_training_over_stored_thinking": 0.011194228960258406
+    },
+    {
+     "passes": 96,
+     "budget": 1024,
+     "loss_trained": 0.020314753159943216,
+     "loss_thinking": 0.019709127276964472,
+     "worth_times_training": 1.0351785556457351,
+     "positions_per_hand": 1292131.3714860983,
+     "break_even_hands": 0.2026078792050482,
+     "extra_training_over_stored_thinking": 0.0033817480576108405
+    }
+   ]
+  },
+  {
+   "ranks": 13,
+   "thinking_spots": 65,
+   "positions_per_pass": 332670,
+   "positions_per_thinking_step": 5040,
+   "rows": [
+    {
+     "passes": 2,
+     "budget": 1,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 2.681328152540494,
+     "worth_times_training": 0.5,
+     "positions_per_hand": 4234.465976640443,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 2,
+     "budget": 2,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 2.320326602665851,
+     "worth_times_training": 1.1674555783639693,
+     "positions_per_hand": 8468.931953280886,
+     "break_even_hands": 13.1557196495741,
+     "extra_training_over_stored_thinking": 0.17004715279103072
+    },
+    {
+     "passes": 2,
+     "budget": 4,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.9306916171602895,
+     "worth_times_training": 1.4543709434921492,
+     "positions_per_hand": 16937.86390656177,
+     "break_even_hands": 17.848246107701367,
+     "extra_training_over_stored_thinking": 0.23070143738024007
+    },
+    {
+     "passes": 2,
+     "budget": 8,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.4385663427006818,
+     "worth_times_training": 2.136059497634499,
+     "positions_per_hand": 33875.72781312354,
+     "break_even_hands": 22.312902923470567,
+     "extra_training_over_stored_thinking": 0.28841034270304394
+    },
+    {
+     "passes": 2,
+     "budget": 16,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.2172105839365215,
+     "worth_times_training": 2.376418368072404,
+     "positions_per_hand": 67751.45562624709,
+     "break_even_hands": 13.516849026318415,
+     "extra_training_over_stored_thinking": 0.17471501011395246
+    },
+    {
+     "passes": 2,
+     "budget": 32,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.13864731412008,
+     "worth_times_training": 2.461726195148668,
+     "positions_per_hand": 135502.91125249417,
+     "break_even_hands": 7.177298979709658,
+     "extra_training_over_stored_thinking": 0.09277175926055163
+    },
+    {
+     "passes": 2,
+     "budget": 64,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.0939238591534772,
+     "worth_times_training": 2.5227958254487386,
+     "positions_per_hand": 271005.82250498835,
+     "break_even_hands": 3.7385800981652872,
+     "extra_training_over_stored_thinking": 0.048323840740616596
+    },
+    {
+     "passes": 2,
+     "budget": 128,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.0820866058869327,
+     "worth_times_training": 2.5512730798369923,
+     "positions_per_hand": 542011.6450099767,
+     "break_even_hands": 1.904246966722913,
+     "extra_training_over_stored_thinking": 0.024613763710955253
+    },
+    {
+     "passes": 2,
+     "budget": 256,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.0806952669881569,
+     "worth_times_training": 2.55462026780945,
+     "positions_per_hand": 1084023.2900199534,
+     "break_even_hands": 0.9541778839136384,
+     "extra_training_over_stored_thinking": 0.012333436462439182
+    },
+    {
+     "passes": 2,
+     "budget": 512,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.0806771511388824,
+     "worth_times_training": 2.5546638496807366,
+     "positions_per_hand": 2168046.580039907,
+     "break_even_hands": 0.47710231655979535,
+     "extra_training_over_stored_thinking": 0.006166891107597044
+    },
+    {
+     "passes": 2,
+     "budget": 1024,
+     "loss_trained": 2.5477335657593807,
+     "loss_thinking": 1.080571740437201,
+     "worth_times_training": 2.5549174395380647,
+     "positions_per_hand": 4336093.160079814,
+     "break_even_hands": 0.238590069684576,
+     "extra_training_over_stored_thinking": 0.0030839485117326293
+    },
+    {
+     "passes": 4,
+     "budget": 1,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 2.1449057182126907,
+     "worth_times_training": 0.648315093949652,
+     "positions_per_hand": 3275.855009612765,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 4,
+     "budget": 2,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 1.6227230381991748,
+     "worth_times_training": 0.9517363302174637,
+     "positions_per_hand": 6551.71001922553,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 4,
+     "budget": 4,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 1.202694263217932,
+     "worth_times_training": 1.1960904482741743,
+     "positions_per_hand": 13103.42003845106,
+     "break_even_hands": 19.913399474624715,
+     "extra_training_over_stored_thinking": 0.19912518140222701
+    },
+    {
+     "passes": 4,
+     "budget": 8,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 0.7511889299826484,
+     "worth_times_training": 1.7466794538512107,
+     "positions_per_hand": 26206.84007690212,
+     "break_even_hands": 37.91343835178546,
+     "extra_training_over_stored_thinking": 0.37911760365183494
+    },
+    {
+     "passes": 4,
+     "budget": 16,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 0.6295724332195823,
+     "worth_times_training": 2.0035263092643514,
+     "positions_per_hand": 52413.68015380424,
+     "break_even_hands": 25.477554434134966,
+     "extra_training_over_stored_thinking": 0.2547642683935987
+    },
+    {
+     "passes": 4,
+     "budget": 32,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 0.5869248542296348,
+     "worth_times_training": 2.1080469396265222,
+     "positions_per_hand": 104827.36030760848,
+     "break_even_hands": 14.06556358278539,
+     "extra_training_over_stored_thinking": 0.1406494106400928
+    },
+    {
+     "passes": 4,
+     "budget": 64,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 0.5712653506644535,
+     "worth_times_training": 2.1464252303186435,
+     "positions_per_hand": 209654.72061521697,
+     "break_even_hands": 7.276369074847763,
+     "extra_training_over_stored_thinking": 0.07276047034686034
+    },
+    {
+     "passes": 4,
+     "budget": 128,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 0.5629957645524063,
+     "worth_times_training": 2.16669232105946,
+     "positions_per_hand": 419309.44123043393,
+     "break_even_hands": 3.702502221823859,
+     "extra_training_over_stored_thinking": 0.03702338355147766
+    },
+    {
+     "passes": 4,
+     "budget": 256,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 0.5609285295428038,
+     "worth_times_training": 2.17175869789556,
+     "positions_per_hand": 838618.8824608679,
+     "break_even_hands": 1.859290193347658,
+     "extra_training_over_stored_thinking": 0.01859207904213007
+    },
+    {
+     "passes": 4,
+     "budget": 512,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 0.5604801288019198,
+     "worth_times_training": 2.1728576378401487,
+     "positions_per_hand": 1677237.7649217357,
+     "break_even_hands": 0.930516969127484,
+     "extra_training_over_stored_thinking": 0.009304757859725139
+    },
+    {
+     "passes": 4,
+     "budget": 1024,
+     "loss_trained": 1.563868784341735,
+     "loss_thinking": 0.5603158292669912,
+     "worth_times_training": 2.1732603029237403,
+     "positions_per_hand": 3354475.5298434715,
+     "break_even_hands": 0.46541821694773666,
+     "extra_training_over_stored_thinking": 0.004653976183007582
+    },
+    {
+     "passes": 8,
+     "budget": 1,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 1.9588870192813075,
+     "worth_times_training": 0.35840217650630646,
+     "positions_per_hand": 2959.231633987674,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 2,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 1.3454385898814176,
+     "worth_times_training": 0.5592955375355184,
+     "positions_per_hand": 5918.463267975348,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 4,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.8334334190687863,
+     "worth_times_training": 0.8030774739230859,
+     "positions_per_hand": 11836.926535950695,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 8,
+     "budget": 8,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.47018957886207213,
+     "worth_times_training": 1.2163571286270305,
+     "positions_per_hand": 23673.85307190139,
+     "break_even_hands": 24.32236975088177,
+     "extra_training_over_stored_thinking": 0.21970551276054404
+    },
+    {
+     "passes": 8,
+     "budget": 16,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.35314419283287246,
+     "worth_times_training": 1.459370489566395,
+     "positions_per_hand": 47347.70614380278,
+     "break_even_hands": 25.820685851165308,
+     "extra_training_over_stored_thinking": 0.23323989738103273
+    },
+    {
+     "passes": 8,
+     "budget": 32,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.3194136610601038,
+     "worth_times_training": 1.563034440790943,
+     "positions_per_hand": 94695.41228760556,
+     "break_even_hands": 15.823758544842518,
+     "extra_training_over_stored_thinking": 0.1429370172603197
+    },
+    {
+     "passes": 8,
+     "budget": 64,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.31055366931684614,
+     "worth_times_training": 1.5938670808899873,
+     "positions_per_hand": 189390.82457521113,
+     "break_even_hands": 8.345146064717241,
+     "extra_training_over_stored_thinking": 0.07538223511892249
+    },
+    {
+     "passes": 8,
+     "budget": 128,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.3086743929464737,
+     "worth_times_training": 1.6004069348371905,
+     "positions_per_hand": 378781.64915042225,
+     "break_even_hands": 4.218522739109111,
+     "extra_training_over_stored_thinking": 0.03810618418274729
+    },
+    {
+     "passes": 8,
+     "budget": 256,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.3094962821732633,
+     "worth_times_training": 1.597546772495598,
+     "positions_per_hand": 757563.2983008445,
+     "break_even_hands": 2.099213467727086,
+     "extra_training_over_stored_thinking": 0.01896232875516165
+    },
+    {
+     "passes": 8,
+     "budget": 512,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.3098920972823663,
+     "worth_times_training": 1.5961693417757532,
+     "positions_per_hand": 1515126.596601689,
+     "break_even_hands": 1.0471872403183908,
+     "extra_training_over_stored_thinking": 0.00945930893851781
+    },
+    {
+     "passes": 8,
+     "budget": 1024,
+     "loss_trained": 0.6310112740720848,
+     "loss_thinking": 0.3098763162906425,
+     "worth_times_training": 1.5962242593933227,
+     "positions_per_hand": 3030253.193203378,
+     "break_even_hands": 0.5236418522841619,
+     "extra_training_over_stored_thinking": 0.004730090153111089
+    },
+    {
+     "passes": 16,
+     "budget": 1,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 1.9471378698876785,
+     "worth_times_training": 0.18028255283334377,
+     "positions_per_hand": 2770.2457875054106,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 2,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 1.2739573781769198,
+     "worth_times_training": 0.28934999167284026,
+     "positions_per_hand": 5540.491575010821,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 4,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.8093299937209174,
+     "worth_times_training": 0.4118346302720696,
+     "positions_per_hand": 11080.983150021642,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 8,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.33123343587629106,
+     "worth_times_training": 0.7609508997080635,
+     "positions_per_hand": 22161.966300043285,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 16,
+     "budget": 16,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.17780850075417165,
+     "worth_times_training": 1.1985918000784963,
+     "positions_per_hand": 44323.93260008657,
+     "break_even_hands": 23.84825723049108,
+     "extra_training_over_stored_thinking": 0.20166524460352064
+    },
+    {
+     "passes": 16,
+     "budget": 32,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.14284994652444924,
+     "worth_times_training": 1.4671980408679575,
+     "positions_per_hand": 88647.86520017314,
+     "break_even_hands": 28.05216290853034,
+     "extra_training_over_stored_thinking": 0.2372142433692665
+    },
+    {
+     "passes": 16,
+     "budget": 64,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.13042249147536192,
+     "worth_times_training": 1.5919463400039944,
+     "positions_per_hand": 177295.73040034628,
+     "break_even_hands": 17.77123800867292,
+     "extra_training_over_stored_thinking": 0.15027685357839501
+    },
+    {
+     "passes": 16,
+     "budget": 128,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.1279076041715702,
+     "worth_times_training": 1.6170633415834412,
+     "positions_per_hand": 354591.46080069256,
+     "break_even_hands": 9.262646602082526,
+     "extra_training_over_stored_thinking": 0.07832664142420764
+    },
+    {
+     "passes": 16,
+     "budget": 256,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.1271576431203411,
+     "worth_times_training": 1.6245534477523516,
+     "positions_per_hand": 709182.9216013851,
+     "break_even_hands": 4.687539739273247,
+     "extra_training_over_stored_thinking": 0.03963869724202052
+    },
+    {
+     "passes": 16,
+     "budget": 512,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.12699664915400113,
+     "worth_times_training": 1.626250698832587,
+     "positions_per_hand": 1418365.8432027702,
+     "break_even_hands": 2.350139165903229,
+     "extra_training_over_stored_thinking": 0.01987320856042399
+    },
+    {
+     "passes": 16,
+     "budget": 1024,
+     "loss_trained": 0.22348902777931953,
+     "loss_thinking": 0.12686369118058446,
+     "worth_times_training": 1.627680759126082,
+     "positions_per_hand": 2836731.6864055404,
+     "break_even_hands": 1.1777528859096873,
+     "extra_training_over_stored_thinking": 0.009959294783008705
+    },
+    {
+     "passes": 24,
+     "budget": 1,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 1.9409761791062377,
+     "worth_times_training": 0.12056647537907028,
+     "positions_per_hand": 2879.394725761461,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 2,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 1.3035736490880165,
+     "worth_times_training": 0.19022009525878333,
+     "positions_per_hand": 5758.789451522922,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 4,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.8149023048877406,
+     "worth_times_training": 0.2729695939540239,
+     "positions_per_hand": 11517.578903045844,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 8,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.3503960239456224,
+     "worth_times_training": 0.488840044139988,
+     "positions_per_hand": 23035.157806091687,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 16,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.1681774605255298,
+     "worth_times_training": 0.8385481710477166,
+     "positions_per_hand": 46070.315612183374,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 24,
+     "budget": 32,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.12844509507078944,
+     "worth_times_training": 1.0744634961838342,
+     "positions_per_hand": 92140.63122436675,
+     "break_even_hands": 6.452338156483178,
+     "extra_training_over_stored_thinking": 0.05671193057572372
+    },
+    {
+     "passes": 24,
+     "budget": 64,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.11620150085707961,
+     "worth_times_training": 1.1722450844826258,
+     "positions_per_hand": 184281.2624487335,
+     "break_even_hands": 7.462606430204068,
+     "extra_training_over_stored_thinking": 0.06559154333199987
+    },
+    {
+     "passes": 24,
+     "budget": 128,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.11136078318710435,
+     "worth_times_training": 1.2216870431462798,
+     "positions_per_hand": 368562.524897467,
+     "break_even_hands": 4.802352295409714,
+     "extra_training_over_stored_thinking": 0.0422096088847716
+    },
+    {
+     "passes": 24,
+     "budget": 256,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.10953761523930981,
+     "worth_times_training": 1.2417949058553792,
+     "positions_per_hand": 737125.049794934,
+     "break_even_hands": 2.6189720081808074,
+     "extra_training_over_stored_thinking": 0.0230190909257409
+    },
+    {
+     "passes": 24,
+     "budget": 512,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.10873463396675404,
+     "worth_times_training": 1.25066615284727,
+     "positions_per_hand": 1474250.099589868,
+     "break_even_hands": 1.3575299185542524,
+     "extra_training_over_stored_thinking": 0.011931820780062576
+    },
+    {
+     "passes": 24,
+     "budget": 1024,
+     "loss_trained": 0.13954094796991712,
+     "loss_thinking": 0.10865141895859848,
+     "worth_times_training": 1.2516052289532382,
+     "positions_per_hand": 2948500.199179736,
+     "break_even_hands": 0.6813078313305939,
+     "extra_training_over_stored_thinking": 0.005988260610968532
+    },
+    {
+     "passes": 32,
+     "budget": 1,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 1.9254121729029325,
+     "worth_times_training": 0.09114116036493865,
+     "positions_per_hand": 3091.3466794034634,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 2,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 1.310448049345264,
+     "worth_times_training": 0.14219853651802689,
+     "positions_per_hand": 6182.693358806927,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 4,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.7997510874461826,
+     "worth_times_training": 0.20796315292906292,
+     "positions_per_hand": 12365.386717613854,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 8,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.3460593623739132,
+     "worth_times_training": 0.36945060042514055,
+     "positions_per_hand": 24730.773435227708,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 16,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.1480815151010546,
+     "worth_times_training": 0.7088582396833174,
+     "positions_per_hand": 49461.546870455415,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 32,
+     "budget": 32,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.09859761083552755,
+     "worth_times_training": 1.0278176827408234,
+     "positions_per_hand": 98923.09374091083,
+     "break_even_hands": 2.993552479586498,
+     "extra_training_over_stored_thinking": 0.028248194497526632
+    },
+    {
+     "passes": 32,
+     "budget": 64,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.0813131456772286,
+     "worth_times_training": 1.1795156782233722,
+     "positions_per_hand": 197846.18748182166,
+     "break_even_hands": 9.659136756232934,
+     "extra_training_over_stored_thinking": 0.09114694852650983
+    },
+    {
+     "passes": 32,
+     "budget": 128,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.07468785063958655,
+     "worth_times_training": 1.2465616998584315,
+     "positions_per_hand": 395692.3749636433,
+     "break_even_hands": 6.633329192613596,
+     "extra_training_over_stored_thinking": 0.06259438392239346
+    },
+    {
+     "passes": 32,
+     "budget": 256,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.07258964378245032,
+     "worth_times_training": 1.2681364098333758,
+     "positions_per_hand": 791384.7499272866,
+     "break_even_hands": 3.6068802980584107,
+     "extra_training_over_stored_thinking": 0.034035767498194876
+    },
+    {
+     "passes": 32,
+     "budget": 512,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.07196297469402528,
+     "worth_times_training": 1.274487418132757,
+     "positions_per_hand": 1582769.4998545733,
+     "break_even_hands": 1.84615595685642,
+     "extra_training_over_stored_thinking": 0.017420964856193582
+    },
+    {
+     "passes": 32,
+     "budget": 1024,
+     "loss_trained": 0.10172505070738698,
+     "loss_thinking": 0.07178020801835569,
+     "worth_times_training": 1.2763396758800556,
+     "positions_per_hand": 3165538.9997091466,
+     "break_even_hands": 0.9293069646183071,
+     "extra_training_over_stored_thinking": 0.008769261291878253
+    },
+    {
+     "passes": 64,
+     "budget": 1,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 1.8604017209524113,
+     "worth_times_training": 0.04730168510112052,
+     "positions_per_hand": 3571.581612908951,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 2,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 1.324787560721271,
+     "worth_times_training": 0.07061268887541575,
+     "positions_per_hand": 7143.163225817902,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 4,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.7439699008800114,
+     "worth_times_training": 0.11007218852937431,
+     "positions_per_hand": 14286.326451635803,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 8,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.2945020628427674,
+     "worth_times_training": 0.2066667319227085,
+     "positions_per_hand": 28572.652903271606,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 16,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.10635168728965186,
+     "worth_times_training": 0.4790840832908757,
+     "positions_per_hand": 57145.30580654321,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 32,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.0522509963835822,
+     "worth_times_training": 0.7805270977913298,
+     "positions_per_hand": 114290.61161308642,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 64,
+     "budget": 64,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.029225399986489903,
+     "worth_times_training": 1.13008113204651,
+     "positions_per_hand": 228581.22322617285,
+     "break_even_hands": 12.116226055567298,
+     "extra_training_over_stored_thinking": 0.13209429242342036
+    },
+    {
+     "passes": 64,
+     "budget": 128,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.022513669968339964,
+     "worth_times_training": 1.3233452747107528,
+     "positions_per_hand": 457162.4464523457,
+     "break_even_hands": 15.058772862594015,
+     "extra_training_over_stored_thinking": 0.1641747138858763
+    },
+    {
+     "passes": 64,
+     "budget": 256,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.021510218345969986,
+     "worth_times_training": 1.3617329119163715,
+     "positions_per_hand": 914324.8929046914,
+     "break_even_hands": 8.423277195478091,
+     "extra_training_over_stored_thinking": 0.09183278984067406
+    },
+    {
+     "passes": 64,
+     "budget": 512,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.021373323680314235,
+     "worth_times_training": 1.367045447382985,
+     "positions_per_hand": 1828649.7858093828,
+     "break_even_hands": 4.273492188291568,
+     "extra_training_over_stored_thinking": 0.04659073908001282
+    },
+    {
+     "passes": 64,
+     "budget": 1024,
+     "loss_trained": 0.03509094840833711,
+     "loss_thinking": 0.021500860750074374,
+     "worth_times_training": 1.3620960565271534,
+     "positions_per_hand": 3657299.5716187656,
+     "break_even_hands": 2.1079333363388084,
+     "extra_training_over_stored_thinking": 0.022981245254290315
+    },
+    {
+     "passes": 96,
+     "budget": 1,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 1.8527817378057898,
+     "worth_times_training": 0.031794823322044585,
+     "positions_per_hand": 3670.7215925034025,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 2,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 1.3659996723568923,
+     "worth_times_training": 0.046142831765927726,
+     "positions_per_hand": 7341.443185006805,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 4,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.7486264729246018,
+     "worth_times_training": 0.07297120598242895,
+     "positions_per_hand": 14682.88637001361,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 8,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.2999003847418621,
+     "worth_times_training": 0.13598391761728618,
+     "positions_per_hand": 29365.77274002722,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 16,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.1111483063873573,
+     "worth_times_training": 0.30600761662110115,
+     "positions_per_hand": 58731.54548005444,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 32,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.05305107252896642,
+     "worth_times_training": 0.5156065182193674,
+     "positions_per_hand": 117463.09096010888,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 64,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.030451524402800814,
+     "worth_times_training": 0.7328056084536407,
+     "positions_per_hand": 234926.18192021776,
+     "break_even_hands": 0.0,
+     "extra_training_over_stored_thinking": 0.0
+    },
+    {
+     "passes": 96,
+     "budget": 128,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.01847291045347535,
+     "worth_times_training": 1.0073109426152218,
+     "positions_per_hand": 469852.3638404355,
+     "break_even_hands": 0.49693184674633906,
+     "extra_training_over_stored_thinking": 0.005568066116771607
+    },
+    {
+     "passes": 96,
+     "budget": 256,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.016684149446159008,
+     "worth_times_training": 1.072052571638746,
+     "positions_per_hand": 939704.727680871,
+     "break_even_hands": 2.448741521559502,
+     "extra_training_over_stored_thinking": 0.027437876610647435
+    },
+    {
+     "passes": 96,
+     "budget": 512,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.016926558946117803,
+     "worth_times_training": 1.0623509860082085,
+     "positions_per_hand": 1879409.455361742,
+     "break_even_hands": 1.0595142191036797,
+     "extra_training_over_stored_thinking": 0.011871739077009336
+    },
+    {
+     "passes": 96,
+     "budget": 1024,
+     "loss_trained": 0.018674279473180955,
+     "loss_thinking": 0.01700248103408919,
+     "worth_times_training": 1.0594782459240635,
+     "positions_per_hand": 3758818.910723484,
+     "break_even_hands": 0.5053492440006846,
+     "extra_training_over_stored_thinking": 0.0056623821175475686
+    }
+   ]
+  }
+ ],
+ "milliseconds_per_pass": {
+  "3": 0.2742499993473757,
+  "5": 0.28186460040160455,
+  "8": 0.308740625041537,
+  "13": 0.3797947756538633
+ }
+}

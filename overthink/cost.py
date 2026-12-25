@@ -11,7 +11,8 @@ exactly, so their running time is not the cost of playing one hand.
 
 import numpy as np
 
-from overthink.leduc import OUTCOMES, ROUND_TREE, End, Fold, Leduc
+from overthink.betting import walk_down
+from overthink.leduc import OUTCOMES, ROUND_TREE, End, Fold, Leduc, Strategy
 
 WALKS_PER_STEP = 2
 
@@ -38,3 +39,15 @@ def positions_per_thinking_step(game: Leduc) -> int:
     """Cost of one CFR+ step on the single round-two position being played."""
     one_public_card = int(np.count_nonzero(game.deal_with_public[0]))
     return WALKS_PER_STEP * _positions_per_betting_round() * one_public_card
+
+
+def chance_of_round_two(game: Leduc, strategy: Strategy) -> float:
+    """How often a hand reaches round two when the strategy plays itself."""
+    first, second = (walk_down(p, strategy.round1, np.ones(game.ranks)) for p in (0, 1))
+    reached = sum(a @ game.deal @ b for a, b in zip(first.ends, second.ends, strict=True))
+    return float(reached)
+
+
+def thinking_positions_per_hand(game: Leduc, strategy: Strategy, budget: int) -> float:
+    """Average positions visited per hand by a bot that thinks for `budget` steps."""
+    return chance_of_round_two(game, strategy) * budget * positions_per_thinking_step(game)
