@@ -200,6 +200,44 @@
   "new_drawn_again": 0.614,
   "20_of_all": 0.531
  },
+ "coverage": {
+  "leduc-10": {
+   "holds": 0.905,
+   "several": 0.0
+  },
+  "leduc-13": {
+   "holds": 0.93,
+   "several": 0.0
+  },
+  "leduc-14": {
+   "holds": 0.925,
+   "several": 0.01
+  },
+  "leduc-15": {
+   "holds": 0.98,
+   "several": 0.0
+  },
+  "leduc-16": {
+   "holds": 0.88,
+   "several": 0.0
+  },
+  "leduc-17": {
+   "holds": 0.975,
+   "several": 0.025
+  },
+  "leduc-18": {
+   "holds": 0.98,
+   "several": 0.0
+  },
+  "leduc-19": {
+   "holds": 0.91,
+   "several": 0.0
+  },
+  "leduc-20": {
+   "holds": 0.68,
+   "several": 0.065
+  }
+ },
  "ratios": {
   "leduc-10": {
    "32": 0.6983632501464286,

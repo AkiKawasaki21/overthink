@@ -96,7 +96,7 @@ def question_rows(facts: Mapping[str, Fact]) -> list[list[str]]:
     return rows
 
 
-def strength_rows(found: Mapping) -> list[list[str]]:
+def strength_rows(found: Mapping, kept: Mapping) -> list[list[str]]:
     """Table 1: one column for each strength of the blueprint."""
     counts = [found["counts"][str(share)] for share in SHARES]
     passes = [found["training"][str(share)] for share in SHARES]
@@ -104,11 +104,19 @@ def strength_rows(found: Mapping) -> list[list[str]]:
         ["Training iterations", *(f"{min(some):.0f} to {max(some):.0f}" for some in passes)],
         [f"Decks where {FEW} iterations help", *(str(one["few_help"]) for one in counts)],
         [f"Decks where {MANY_STEPS:,} hurt", *(str(one["many_hurt"]) for one in counts)],
+        [
+            "The same, if the last fold or call is the blueprint's",
+            *map(str, patterns.still_hurt(kept)),
+        ],
     ]
 
 
 def tables(
-    facts: Mapping[str, Fact], locked: Mapping, summary: Mapping, strong: Mapping
+    facts: Mapping[str, Fact],
+    locked: Mapping,
+    summary: Mapping,
+    strong: Mapping,
+    kept: Mapping,
 ) -> dict[str, Table]:
     """The rows of the tables that are too long to name every number."""
     truth = [
@@ -131,7 +139,9 @@ def tables(
         "questions": Table(question_rows(facts), "results/answers.json, results/locked_games.json"),
         "truth": Table(truth, "results/locked_games.json"),
         "kinds": Table(kinds, "results/summary.json"),
-        "strengths": Table(strength_rows(strong), "results/strengths.json"),
+        "strengths": Table(
+            strength_rows(strong, kept), "results/strengths.json, results/last_call_strengths.json"
+        ),
         "shares": Table([[percent(share) for share in SHARES]], "scripts/strengths.py"),
     }
 
@@ -140,24 +150,31 @@ def collect() -> Facts:
     """Every number of the paper."""
     old, new, side = read("patterns"), read("new_decks"), read("side_questions")
     locked, starts, other = read("locked_games"), read("more_starts"), read("other_training")
-    kinds = read("thinking_kinds")
+    kinds, usual = read("thinking_kinds"), read("usual_start")
+    strong, kept = read("strengths"), read("last_call_strengths")
     runs = [*read("bluffs")["decks"], *read(why_early.NAME)["decks"]]
     decks = why_early.collect(runs, starts["stops"])
     if len(new["c"]) != len(NEW_DECKS):
         raise ValueError("the new decks are not complete")
+    rates = patterns.rates(old, new)
     return {
         **advance.setup(),
-        **advance.worth_of_solving_once(kinds),
-        **patterns.rates(old, new),
-        **patterns.usual_start(other, old, new),
-        **patterns.powers(read("speeds")),
+        **advance.worth_of_solving_once(kinds, usual),
+        **rates,
+        **patterns.usual_rates(other, new, int(rates["known-decks-near"].text)),
+        **patterns.starts(usual),
+        **patterns.powers(read("speeds"), read("locked_checks")["longer"]),
         **patterns.worths(old, new, side),
-        **patterns.strengths(read("strengths")),
+        **patterns.strengths(strong),
+        **patterns.kept_by_strength(kept, strong),
         **patterns.other_blueprints(other),
         **patterns.last_calls(read("last_call"), read("last_call_control")),
         **patterns.hand(read("one_hand")),
-        **advance.questions(read("answers"), locked),
+        **advance.questions(read("answers"), locked, side),
         **advance.costs_and_kinds(kinds, read("summary")),
+        **advance.long_price(read("price")),
+        **advance.unsafe_once(kinds),
+        **advance.usual_stops(new, usual["stops"]),
         **advance.networks(read("training_kinds")),
         **advance.predictions(locked, starts, new),
         **advance.other_guesses(locked),
@@ -168,7 +185,8 @@ def collect() -> Facts:
 def content() -> dict[str, dict]:
     """Every number and table of the paper, as paper/numbers.json holds them."""
     facts = collect()
-    rows = tables(facts, read("locked_games"), read("summary"), read("strengths"))
+    names = ("locked_games", "summary", "strengths", "last_call_strengths")
+    rows = tables(facts, *map(read, names))
     return {
         "facts": {key: fact._asdict() for key, fact in facts.items()},
         "tables": {key: found._asdict() for key, found in rows.items()},

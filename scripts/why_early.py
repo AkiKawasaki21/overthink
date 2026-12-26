@@ -38,6 +38,8 @@ class Deck(NamedTuple):
     kept: Interval  # the same, but with the old plan after a raise and a re-raise
     bluffed: Interval  # %, perfect opponent
     itself: Interval  # %, trained bot
+    folds: Interval  # %, how often the thinking bot folds when such a hand raises again
+    folds_itself: Interval  # %, the same without thinking
 
     @property
     def early(self) -> bool:
@@ -60,7 +62,14 @@ def collect(decks: Sequence[Mapping], stops: Mapping) -> list[Deck]:
     for deck in sorted(decks, key=lambda deck: deck["ranks"]):
         name = f"leduc-{deck['ranks']}"
         if deck["ranks"] >= NEXT_TO_IT and name in stops:
-            names = ("thinks", "old_after_reraise", "bluffed", "bluffs_itself")
+            names = (
+                "thinks",
+                "old_after_reraise",
+                "bluffed",
+                "bluffs_itself",
+                "folds_thinking",
+                "folds_without",
+            )
             values = [read(deck, BOT, name) for name in names]
             found.append(Deck(deck["ranks"], Interval(**stops[name]["new"]), *values))
     return found
@@ -91,6 +100,8 @@ def report(decks: Sequence[Deck]) -> list[str]:
             show(deck.kept),
             f"{show(deck.bluffed)}",
             f"{show(deck.itself)}",
+            f"{show(deck.folds)}",
+            f"{show(deck.folds_itself)}",
         ]
         for deck in decks
     ]
@@ -101,6 +112,8 @@ def report(decks: Sequence[Deck]) -> list[str]:
         "The same, with the old plan at that spot",
         "Bluffs of a perfect opponent, %",
         "Bluffs of the trained bot, %",
+        "Folds of the thinking bot, %",
+        "Folds of the trained bot, %",
     ]
     return [
         "# Do the new decks stop early for the same reason as 16 ranks?",
@@ -115,7 +128,7 @@ def report(decks: Sequence[Deck]) -> list[str]:
         verdict(decks),
         table(heads, rows),
         "Bluffs: how often the weakest quarter of the hands raises in round one and then calls a "
-        "re-raise.",
+        "re-raise. Folds: how often the bot gives up when such a hand raises again in round two.",
     ]
 
 

@@ -159,7 +159,7 @@
  "brown2017": {
   "title": "Safe and Nested Subgame Solving for Imperfect-Information Games",
   "url": "https://papers.nips.cc/paper_files/paper/2017/hash/7fe1f8abaad094e0b5cb1b01d712f708-Abstract.html",
-  "opened": "2026-12-26T11:55:52+00:00",
+  "opened": "2026-12-26T13:05:56+00:00",
   "link": {
    "status": 200,
    "address": "https://papers.nips.cc/paper_files/paper/2017/hash/7fe1f8abaad094e0b5cb1b01d712f708-Abstract.html",
@@ -179,10 +179,13 @@
   "title_in_the_pdf": true,
   "words_found": {
    "Unsafe subgame solving": true,
-   "nested": true,
+   "in response to subsequent opponent off-tree actions": true,
+   "expensive method": true,
    "Coin Toss": true,
    "396.8": true,
-   "41.41": true
+   "41.41": true,
+   "0.5514": true,
+   "79.34": true
   }
  },
  "moravcik2017": {
@@ -214,7 +217,7 @@
  "lisy2015": {
   "title": "Online Monte Carlo Counterfactual Regret Minimization for Search in Imperfect Information Games",
   "url": "https://mlanctot.info/files/papers/aamas15-iioos.pdf",
-  "opened": "2026-12-26T11:55:54+00:00",
+  "opened": "2026-12-26T13:06:09+00:00",
   "link": {
    "status": 200,
    "address": "https://mlanctot.info/files/papers/aamas15-iioos.pdf",
@@ -318,7 +321,7 @@
  "schmid2021": {
   "title": "Search in Imperfect Information Games",
   "url": "https://arxiv.org/abs/2111.05884",
-  "opened": "2026-12-26T11:56:06+00:00",
+  "opened": "2026-12-26T13:06:17+00:00",
   "link": {
    "status": 200,
    "address": "https://arxiv.org/abs/2111.05884",
@@ -473,7 +476,7 @@
  "kubicek2026a": {
   "title": "Equilibrium Refinements Improve Subgame Solving in Imperfect-Information Games",
   "url": "https://arxiv.org/abs/2601.17131",
-  "opened": "2026-12-26T11:56:12+00:00",
+  "opened": "2026-12-26T13:24:39+00:00",
   "link": {
    "status": 200,
    "address": "https://arxiv.org/abs/2601.17131",
@@ -499,7 +502,7 @@
  "kubicek2026b": {
   "title": "Test-time Reinforcement Learning in Imperfect Information Games",
   "url": "https://arxiv.org/abs/2608.30635",
-  "opened": "2026-12-26T11:56:17+00:00",
+  "opened": "2026-12-26T13:06:08+00:00",
   "link": {
    "status": 200,
    "address": "https://arxiv.org/abs/2608.30635",
@@ -520,13 +523,15 @@
   "words_found": {
    "three distinct blueprints": true,
    "at every decision point": true,
-   "computation time was insufficient": true
+   "computation time was insufficient": true,
+   "equal additional computation time": true,
+   "significantly improve upon the blueprint": true
   }
  },
  "burch2017": {
   "title": "Time and Space: Why Imperfect Information Games are Hard",
   "url": "https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf",
-  "opened": "2026-12-26T12:34:15+00:00",
+  "opened": "2026-12-26T13:05:55+00:00",
   "link": {
    "status": 200,
    "address": "https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf",
@@ -546,6 +551,7 @@
   "title_in_the_pdf": true,
   "words_found": {
    "Theorem 12": true,
+   "at least T iterations of CFR-D": true,
    "to solve each re-solving game": true
   }
  },

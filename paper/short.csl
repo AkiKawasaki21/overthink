@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A short style for the reference list: numbers, up to three names, title, place, year, link. -->
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info>
+    <title>Short numbered references</title>
+    <id>overthink-short</id>
+    <updated>2026-12-26T00:00:00+00:00</updated>
+  </info>
+  <macro name="who">
+    <names variable="author">
+      <name initialize-with=". " delimiter=", " delimiter-precedes-last="never" and="text"
+        et-al-min="4" et-al-use-first="1"/>
+    </names>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography second-field-align="flush" entry-spacing="0">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". ">
+        <text macro="who"/>
+        <text variable="title"/>
+        <group delimiter=", ">
+          <text variable="container-title" font-style="italic"/>
+          <date variable="issued"><date-part name="year"/></date>
+        </group>
+        <text variable="URL"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

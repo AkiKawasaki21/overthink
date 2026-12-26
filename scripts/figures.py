@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "paper" / "figures"
 
 WIDTH = 6.5  # inches, the width of the text
+PANELS = 2.25  # inches, the height of the two figures with four panels
 FONT = "Libertinus Serif"  # comes with Typst, which draws the words
 INK, SOFT_INK, HAIRLINE, WASH = "#191919", "#666666", "#d9d9d9", "#f1f1f1"
 # The map: blue where solving helps, red where it hurts, nearly white where it changes nothing.
@@ -190,7 +191,7 @@ def four_panels(height: float, words: str) -> tuple[Figure, Sequence[Axes]]:
     figure, panels = plt.subplots(
         1, 4, figsize=(WIDTH, height), sharey=True, width_ratios=[1, 1, 1, 1]
     )
-    figure.subplots_adjust(left=0.08, right=0.955, top=0.86, bottom=0.165, wspace=0.16)
+    figure.subplots_adjust(left=0.08, right=0.955, top=0.845, bottom=0.185, wspace=0.16)
     panels[0].set_ylabel(words, fontsize=7.5, color=INK, labelpad=3)
     # The games of the last two panels have their names beside the lines, so they need more room.
     for panel, shift in zip(panels, (0, -0.012, -0.012, 0.012), strict=True):
@@ -277,8 +278,8 @@ def write_on(axes: Axes, place: tuple[float, float], words: str, ink: str, paper
 
 def map_figure(load: Load, game: str = MAP_DECK) -> Figure:
     """Figure 1: where nested solving helps and where it hurts, for one deck."""
-    figure, panels = plt.subplots(1, 2, figsize=(WIDTH, 2.45), sharey=True)
-    figure.subplots_adjust(left=0.085, right=0.875, top=0.9, bottom=0.175, wspace=0.07)
+    figure, panels = plt.subplots(1, 2, figsize=(WIDTH, 2.2), sharey=True)
+    figure.subplots_adjust(left=0.085, right=0.875, top=0.89, bottom=0.19, wspace=0.07)
     words = {"simple": ("Unsafe", (0.68, 0.5)), "resolving": ("Resolving", (0.7, 0.23))}
     for axes, (kind, (name, place)) in zip(panels, words.items(), strict=True):
         shades = one_map(axes, load, game, kind)
@@ -297,7 +298,7 @@ def map_figure(load: Load, game: str = MAP_DECK) -> Figure:
 
 def rate_figure(load: Load, names: Sequence[str]) -> Figure:
     """Figure 2: training after which resolving stops helping, for each step of thinking."""
-    figure, panels = four_panels(2.6, "Break-even training, per solve iteration")
+    figure, panels = four_panels(PANELS, "Break-even training, per solve iteration")
     leduc = [game for game in names if family_of(game) == "leduc"]
     others = [game for game in names if family_of(game) != "leduc"]
     parts = [
@@ -325,7 +326,7 @@ def rate_figure(load: Load, names: Sequence[str]) -> Figure:
 
 def worth_figure(load: Load, names: Sequence[str]) -> Figure:
     """Figure 3: what nested solving is worth to a weak bot, by the number of steps."""
-    figure, panels = four_panels(2.6, "Worth, times the training")
+    figure, panels = four_panels(PANELS, "Worth, times the training")
     leduc = [game for game in names if family_of(game) == "leduc"]
     others = [game for game in names if family_of(game) != "leduc"]
     parts = [
@@ -352,8 +353,8 @@ def worth_figure(load: Load, names: Sequence[str]) -> Figure:
 
 def last_call_figure(ratios: Mapping[str, Mapping]) -> Figure:
     """Figure 4: long nested solving, everywhere and everywhere but at the last fold or call."""
-    figure, axes = plt.subplots(figsize=(WIDTH * 0.5, 2.3))
-    figure.subplots_adjust(left=0.14, right=0.985, top=0.88, bottom=0.165)
+    figure, axes = plt.subplots(figsize=(WIDTH * 0.5, 2.2))
+    figure.subplots_adjust(left=0.14, right=0.985, top=0.88, bottom=0.145)
     axes.set_ylabel("Ratio of exploitability", fontsize=7.5, color=INK, labelpad=2)
     for left, words, filled in ((0, "solves everywhere", False), (0.4, KEEPS, True)):
         axes.plot(
@@ -414,10 +415,13 @@ def stops_found(starts: Mapping, kinds: Mapping) -> dict[int, tuple[float, float
     return dict(sorted({**few, **many}.items()))
 
 
-def stops_figure(starts: Mapping, kinds: Mapping, curve: Callable[[float], float]) -> Figure:
-    """Figure 5: the curve that was fitted on small decks, and what was measured."""
-    figure, axes = plt.subplots(figsize=(WIDTH * 0.5, 2.3))
-    figure.subplots_adjust(left=0.14, right=0.985, top=0.95, bottom=0.165)
+def stops_figure(
+    starts: Mapping, kinds: Mapping, usual: Mapping, curve: Callable[[float], float]
+) -> Figure:
+    """Figure 5: the curve that was fitted on small decks, and what was measured. The usual start
+    of CFR+ is one run for each deck, so it is only a cross."""
+    figure, axes = plt.subplots(figsize=(WIDTH * 0.5, 2.2))
+    figure.subplots_adjust(left=0.14, right=0.985, top=0.95, bottom=0.145)
     tidy(axes)
     found = stops_found(starts, kinds)
     places = np.linspace(min(found), max(found), 100)
@@ -426,10 +430,12 @@ def stops_figure(starts: Mapping, kinds: Mapping, curve: Callable[[float], float
         look = look_of(f"leduc-{ranks}")
         axes.plot([ranks] * 2, [low, high], color=look.colour, linewidth=1)
         axes.plot(ranks, middle, marker="o", markersize=4.5, color=look.colour, zorder=3)
-    axes.text(8.6, 104, "predicted", fontsize=7, color=SOFT_INK, ha="right", va="bottom")
+        cross = usual["stops"][f"leduc-{ranks}"]["usual"]
+        axes.plot(ranks, cross, marker="x", markersize=4, color=SOFT_INK, zorder=2)
+    axes.text(11.6, 101, "predicted", fontsize=7, color=SOFT_INK, ha="center", va="top")
     axes.set_yscale("log")
-    axes.set(ylim=(24, 190), xlim=(2.4, 20.6), xticks=list(found))
-    axes.yaxis.set_major_locator(FixedLocator((30, 50, 80, 120)))
+    axes.set(ylim=(20, 225), xlim=(2.4, 20.6), xticks=list(found))
+    axes.yaxis.set_major_locator(FixedLocator((30, 50, 80, 120, 200)))
     axes.yaxis.set_major_formatter(FuncFormatter(plain))
     axes.yaxis.set_minor_locator(NullLocator())
     axes.set_xlabel("Ranks in the deck", fontsize=7.5, color=INK)
@@ -471,9 +477,9 @@ def draw_all(folder: Path = FOLDER) -> list[Path]:
     set_style()
     names = games()
     ratios = json.loads((RESULTS / "last_call.json").read_text())["ratios"]
-    starts, kinds = (
+    starts, kinds, usual = (
         json.loads((RESULTS / f"{name}.json").read_text())
-        for name in ("more_starts", "thinking_kinds")
+        for name in ("more_starts", "thinking_kinds", "usual_start")
     )
     curve = curves_in((ROOT / PREDICTION).read_text())["stopping_point", "once"]
     drawn = {
@@ -481,7 +487,7 @@ def draw_all(folder: Path = FOLDER) -> list[Path]:
         "rate": (rate_figure(load, names), "Where safe solving stops helping"),
         "worth": (worth_figure(load, names), "What nested solving is worth"),
         "last_call": (last_call_figure(ratios), "One decision turns the loss into a gain"),
-        "stops": (stops_figure(starts, kinds, curve), "Where a predicted curve fails"),
+        "stops": (stops_figure(starts, kinds, usual, curve), "Where a predicted curve fails"),
     }
     if wrong := [name for name, (figure, _) in drawn.items() if cut_off(figure)]:
         raise ValueError(f"numbers lie outside the figure: {', '.join(wrong)}")

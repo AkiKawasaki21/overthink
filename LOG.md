@@ -477,3 +477,72 @@ Everything tried, including what failed. Newest entries at the bottom.
   not switch the check off. The script now asks `curl`, which checks the certificate with the Mac's own
   list.
 - The app's preview tool cannot start a program from this drive, so I opened the page as a file.
+- **A second helper attacked the paper**, again without knowing the first review. It worked out about
+  60 numbers from the raw runs with its own code, and all matched. But it found nine serious mistakes
+  in what the text said about them. I checked each one with my own code first. It was right nine times:
+  - **Our random starts are not just "luck".** With 4 or more ranks they train better bots than the
+    usual start of CFR+: in 173 of 195 cases the usual start is worse than all 20 of ours. I do not
+    know why. The paper says so now, and gives the usual start next to our averages
+    ([results/usual_start.md](results/usual_start.md)).
+  - **The price stood next to the wrong number of steps.** What thinking is worth was measured with
+    1,024 steps, but the break-even hands with the best number of steps, mostly 8 to 64. With 1,024
+    steps no kind that solves something pays for even one hand
+    ([results/price.md](results/price.md)).
+  - **The abstract mixed up what I had predicted.** The stored guess was 0.8 passes per step from our
+    random starts, and "about one" came later, from the usual start. It also hid that the first
+    pattern fails in the other games.
+  - **"Weak bot" hid how little training that is:** 5 to 13 passes.
+  - **I had tested my formula for the steady rate wrongly.** Its number q is the speed of the plan's own
+    error, and I had measured the speed of the whole loss. Now three numbers are fitted together, for
+    each deck, and the formula misses a loss by 7% to 11% on average
+    ([results/speeds.md](results/speeds.md)). My reason for the failure in Goofspiel with 5 cards was
+    wrong too, and so was the next one that I wrote, see below.
+  - **The rule of thumb was only the break-even point.** As many steps as passes gain nothing. Twice as
+    many helped in all 280 cases, and four times as many give nearly all there is to gain.
+  - **Two earlier works got too little credit.** Planning again from the *latest* decision is my
+    version. The paper from 2017 starts an unsafe plan earlier, and the poker bot Pluribus does so for
+    exactly the reason that I had found. A study from 2026 gave thinking and training the same extra
+    time in large games. That is the closest experiment to ours, and the paper had left it out.
+  - **An interval from 20 starts can be too narrow.** For the shaky number with 20 ranks, such intervals
+    hold the value from all 200 starts in 68% of the draws, not in 95%. In the other decks it is 88%
+    to 98% ([results/more_starts.md](results/more_starts.md)).
+- **The repair at the last fold or call is for weak bots only.** The second reviewer saw it in half of
+  the strengths, and I ran the rest in all 14 decks. It works everywhere down to 20% of random play's
+  loss, in 13 decks at 15%, in 3 at 10%, and nowhere for better bots
+  ([results/last_call_strengths.md](results/last_call_strengths.md)).
+- **Proofreading found one more wrong sentence, my own new one.** I had written that this repair is no
+  better than a short plan without it. In every deck it is a little better.
+- The new text made the paper ten pages long. I shortened every section, and it has eight again.
+- **A helper reviewed the code of all this** and found no wrong number, but one false sentence and a
+  hole in the proof:
+  - I had written that in Goofspiel with 5 cards no length of a safe plan helps a better bot. But with
+    more steps the loss was still falling at 1,024. The true reason was already in our files: even
+    65,536 steps leave 1.000 to 1.01 of the loss there ([results/locked_checks.md](results/locked_checks.md)).
+    So there is almost nothing to gain, and small errors decide where thinking stops helping.
+  - A value of the repair at the last fold or call could have been edited by hand, and the proof would
+    not have noticed. Now it compares these runs with the control runs, which share some bots, and the
+    solver repeats one random start of every deck in each of the five sets: 65 instead of 34. All 65
+    came out the same.
+  - Three more sentences of the paper have a check now, and the price of long thinking covers the five
+    new decks too.
+- **The second helper read the corrected paper once more.** All 19 of its points were fixed or nearly
+  fixed, and its verdict went from "major" to "minor revision". It found seven more sentences to
+  correct. I checked every one, and it was right again:
+  - "Long thinking does not pay for even one hand" is true for weak bots only. For a strong bot 1,024
+    steps pay for up to 6.25 hands ([results/price.md](results/price.md)). The demo page said it too
+    broadly as well. There it is three hands at most.
+  - I had promised to report the usual start wherever it changes the picture, and had missed three
+    places. The four new decks where simple thinking once stops helping early (after 54.3 to 90.6
+    passes) stop later from the usual start (89.3 to 194). All rates of a deck lie in the band in only
+    2 of 5 new decks, not in 4. And the repair at the last fold or call had never been run from there.
+    I ran it: it works in all 14 decks ([results/usual_start.md](results/usual_start.md)).
+  - "Twice as many steps always help" is true in Leduc. In the other games it is 65 of 120 cases.
+  - "Simple thinking once helped every weak bot" is true on average only. In Liar's Dice with 4 sides
+    it helped 10 of 20 bots.
+- The abstract says now what random starts change, and it got shorter. About 400 words of introduction
+  fit before the paper needs a ninth page.
+- **The code reviewer looked at the newest code too.** Its own code gave the same numbers. It found
+  three older result files that the proof did not protect (game sizes, training recipes and the checks
+  of the locked games). Nobody had changed them since STOP 2, and now the proof makes sure of that. A
+  new test asks, for every results file behind the paper and the page, that the proof makes it again or
+  protects it. Four checks of single sentences became stricter.

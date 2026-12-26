@@ -53,6 +53,14 @@ def test_a_missing_rate_says_why():
     assert "1 of 4 rates" in words and "In 2 cases it always helps" in words
 
 
+def test_a_deck_counts_only_if_all_its_rates_are_close():
+    close, far = dict.fromkeys(STEPS, 0.8), {**dict.fromkeys(STEPS, 0.8), 16: 0.1}
+    some = {"a": {"once": close, "every_move": close}, "b": {"once": close, "every_move": far}}
+    assert other.decks_wholly_near(some) == 1
+    missing = {**close, 1024: other.ALWAYS}
+    assert other.decks_wholly_near({"c": {"once": missing, "every_move": close}}) == 0
+
+
 def test_a_turn_needs_a_few_steps_that_help():
     def turn(few, many):
         return other.turn_of_run(made_up(lambda _, steps: few if steps <= 32 else many)).turns
@@ -76,4 +84,11 @@ def test_the_report_shows_every_kind(monkeypatch):
     assert "## After small neural networks" in text
     saved = json.loads(json.dumps(other.content_of(found), allow_nan=False))
     assert saved["other_turns"]["sampled"].keys() == {GAME, "leduc-20"}
-    assert saved["near"].keys() == {"usual", "sampled", "network"}
+    counts = {"usual", "usual_new", "usual_decks", "usual_new_decks", "sampled", "network"}
+    assert saved["near"].keys() == counts
+    assert saved["near"]["usual_new"] == 0 and "In the new decks alone" not in text
+
+
+def test_the_new_decks_are_counted_alone_too():
+    rates = {"leduc-14": {"once": {16: 0.8, 32: 5.0}}, GAME: {"once": {16: 0.8}}}
+    assert "1 of 2 rates are that close" in other.new_decks_words(rates)[0]

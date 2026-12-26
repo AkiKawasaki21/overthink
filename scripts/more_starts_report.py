@@ -29,7 +29,7 @@ from overthink.answers import (
 from overthink.guesses import NEW_DECKS, curves_in
 from overthink.intervals import Interval
 from overthink.locks import PREDICTION
-from overthink.measures import Curves, stopping_level
+from overthink.measures import Curves, crossings_of, stopping_level
 from overthink.more_starts import FOLDER, KIND, SEEDS, TIMING, deck_path, load_deck
 from overthink.new_decks import RUNS as NEW_RUNS
 from overthink.runs import RUNS, Run, load_curves
@@ -39,6 +39,8 @@ from scripts.locked_games import off
 ROOT = Path(__file__).resolve().parent.parent
 STOP = "stopping_point"
 DRAWS, FEW = 1000, 20  # draws, and how many starts the plan used
+COVER_DRAWS = 200  # draws to see how often an interval holds the truth. Each needs many averages
+PROMISED = 0.95  # how often it should
 SHOWN_LEVELS = (32, 48, 64, 96, 128, 192, 256, 384)
 GRID = np.arange(40, 240, 0.1)  # passes at which the frozen rule is asked
 COIN_TOSS = (0.3, 0.7)  # a share of yes that may be called one
@@ -46,6 +48,13 @@ COIN_TOSS = (0.3, 0.7)  # a share of yes that may be called one
 SECOND_SOLVER, SECOND_STARTS = Interval(102.0, 88.9, 117.0), 105
 
 Rule = Callable[[float], str]  # what question 6 says if this were the real stopping point
+
+
+class Coverage(NamedTuple):
+    """How good the interval from FEW starts is, if the value from all new starts is the truth."""
+
+    holds: float  # share of the draws whose interval holds the truth
+    several: float  # share of the draws where the ratio crosses 1 more than once
 
 
 class Truth(NamedTuple):
@@ -175,6 +184,37 @@ def share_of_yes(group: Group, rule: Rule, size: int, repeats: bool) -> float:
     return yes / DRAWS
 
 
+def coverage(group: Group) -> Coverage:
+    """Draws FEW of these starts again and again, and asks each draw for its own interval."""
+    rng, truth, read = np.random.default_rng(1), stop_of(group).centre, stopping_level(BUDGET)
+    holds = several = 0
+    for _ in range(COVER_DRAWS):
+        chosen = sorted(int(i) for i in rng.choice(len(group.seeds), FEW, replace=False))
+        few = Group([group.seeds[i] for i in chosen])
+        found = measure(few, read)
+        holds += found is not None and found.low <= truth <= found.high
+        several += crossings_of(few.typical, BUDGET) > 1
+    return Coverage(holds / COVER_DRAWS, several / COVER_DRAWS)
+
+
+def coverage_part(found: Mapping[int, Coverage]) -> list[str]:
+    worst = min(found, key=lambda ranks: found[ranks].holds)
+    rows = [
+        [game_words(f"leduc-{ranks}"), f"{one.holds:.0%}", f"{one.several:.0%}"]
+        for ranks, one in found.items()
+    ]
+    return [
+        f"## Can we trust an interval from {FEW} starts?",
+        f"I drew {FEW} of the {len(SEEDS)} new starts {COVER_DRAWS} times, and made an interval "
+        f"from each draw. It should hold the value from all {len(SEEDS)} starts in about "
+        f"{PROMISED:.0%} of the draws. **With {worst} ranks it does so in only "
+        f"{found[worst].holds:.0%}.** So for this number the intervals from {FEW} starts are too "
+        "narrow in some decks. A ratio that crosses 1 more than once is not the main reason: the "
+        "last column shows how often that happens.",
+        table(["Game", "The interval holds the value", "Crosses 1 more than once"], rows),
+    ]
+
+
 def ratios(curves: Curves) -> dict[int, float]:
     """Loss with thinking divided by loss without it, at some training levels."""
     found = {}
@@ -225,6 +265,7 @@ def report() -> tuple[dict, list[str]]:
     fresh = truths[1].found
     again = share_of_yes(new(target), rule, len(SEEDS), repeats=True)
     few = share_of_yes(pooled(target), rule, FEW, repeats=False)
+    covers = {ranks: coverage(new(ranks)) for ranks in decks}
     parts = [
         "# One number, measured again with 200 new random starts",
         "Made by `scripts/more_starts_report.py`. After how many passes of training does simple "
@@ -241,6 +282,7 @@ def report() -> tuple[dict, list[str]]:
         f"With only {FEW} starts, drawn from all {len(SEEDS) + FEW}, the rule says yes in "
         f"{few:.1%} of the draws. In all draws only this number changes. The other two numbers of "
         "question 6 stay as they were.",
+        *coverage_part(covers),
         "## Why this number is so hard to measure",
         "Loss with thinking divided by loss without it, for all starts together. The number is "
         "where this crosses 1. It crosses slowly, so a small change in the curve moves it far.",
@@ -260,6 +302,7 @@ def report() -> tuple[dict, list[str]]:
         ],
         "yes_range": limits,
         "share_of_yes": {"new_drawn_again": again, f"{FEW}_of_all": few},
+        "coverage": {f"leduc-{n}": one._asdict() for n, one in covers.items()},
         "ratios": {f"leduc-{n}": ratios(pooled(n).typical) for n in decks},
     }
     return content, parts

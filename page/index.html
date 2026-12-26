@@ -340,6 +340,9 @@ input[type=range]:active::-webkit-slider-thumb { scale: 1.12; }
     the opponent can win with each card. The new plan must not let any card win more. The more the bot
     has learned, the longer it takes to find such a plan: 16 steps after 8 rounds,
     and 128 after 64. With fewer steps, safe thinking hurts too.</li>
+    <li><b>Thinking is not free.</b> A bot practises once, but it thinks again in every hand. If it
+    thinks for 1,024 steps, then after 3 hands at most, more practice would have been the
+    cheaper way to the same result. This page shows who plays better, not who is cheaper.</li>
     <li><b>This is a tiny poker game.</b> It has 6 kinds of cards, and we show it because long
     thinking hurts most here. We tried 14 sizes, from 3 to 20 kinds of cards. In all
     of them, long simple thinking hurt a bot with a similar amount of practice. The picture is mixed

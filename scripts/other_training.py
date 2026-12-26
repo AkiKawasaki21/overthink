@@ -159,6 +159,11 @@ def flat(found: Mapping[str, Mapping[str, Rates]]) -> list[float | str]:
     return [rate for row in found.values() for some in row.values() for rate in some.values()]
 
 
+def new_decks_of(found: Mapping[str, Mapping[str, Rates]]) -> dict[str, Mapping[str, Rates]]:
+    """Only the five decks that the guesses were tested on."""
+    return {game: row for game, row in found.items() if is_new(game)}
+
+
 def rates_table(found: Mapping[str, Mapping[str, Rates]]) -> str:
     rows = [
         [
@@ -191,6 +196,12 @@ def near_count(some: Sequence[float | str]) -> int:
     return sum(isinstance(rate, float) and near_the_rate(rate) for rate in some)
 
 
+def decks_wholly_near(found: Mapping[str, Mapping[str, Rates]]) -> int:
+    """Decks where every rate is close, and none is missing."""
+    decks = [flat({game: row}) for game, row in found.items()]
+    return sum(near_count(rates) == len(rates) for rates in decks)
+
+
 def count_words(some: Sequence[float | str]) -> str:
     real = [rate for rate in some if isinstance(rate, float)]
     without = [
@@ -204,6 +215,19 @@ def count_words(some: Sequence[float | str]) -> str:
         *without,
     ]
     return " ".join(filter(None, parts))
+
+
+def new_decks_words(found: Mapping[str, Mapping[str, Rates]]) -> list[str]:
+    new = new_decks_of(found)
+    some = flat(new)
+    if not some:
+        return []
+    return [
+        f"In the new decks alone, {near_count(some)} of {len(some)} rates are that close. Guess "
+        "(b) was made and counted with the random starts, so this is not its test. All rates of a "
+        f"deck are that close in {decks_wholly_near(new)} of {len(new)} new decks, and in "
+        f"{decks_wholly_near(found)} of all {len(found)}."
+    ]
 
 
 class Found(NamedTuple):
@@ -266,6 +290,7 @@ def report(found: Found) -> list[str]:
         f"**The rate is higher: {number(both.usual)} passes per step on average, against "
         f"{number(both.random)} from the random starts.** It is higher in {both.higher} of "
         f"{both.cells} cases. {count_words(flat(found.usual_rates))}",
+        *new_decks_words(found.usual_rates),
         rates_table(found.usual_rates),
         f"**Pattern (c) shows in {sum(one.turns for one in turns)} of {len(turns)} decks.** The "
         "loss of a weak bot with thinking, divided by its loss without:",
@@ -300,6 +325,9 @@ def content_of(found: Found) -> dict:
         "compared": compare(found.usual_rates, found.random_rates)._asdict(),
         "near": {
             "usual": near_count(flat(found.usual_rates)),
+            "usual_new": near_count(flat(new_decks_of(found.usual_rates))),
+            "usual_decks": decks_wholly_near(found.usual_rates),
+            "usual_new_decks": decks_wholly_near(new_decks_of(found.usual_rates)),
             **{training: near_count(flat(some)) for training, some in found.other_rates.items()},
         },
     }

@@ -10,18 +10,22 @@ We ask how much studying a bit of exam-time thinking is worth, and when it does 
 Liar's Dice and Goofspiel. For any bot we can compute how much it loses per hand to a perfect
 opponent. There is no luck in that number. But every training run starts in a different random way,
 so we repeat everything 20 times. "1.84 (1.74 to 1.95)" means a middle value and its 95% interval.
+In poker these random starts even train better bots than the usual start. We do not know why.
 
 **What we found.**
 
 - **The right amount of thinking helps a weak poker bot, too much hurts it.** This is about simple
-  thinking before every move. With 16 steps it is worth 1.16 to 1.32 times the training. With 1,024
-  steps the bot is worse off than without thinking. We saw this in nine decks, wrote it down as a
-  guess, and then ran five new ones: right in 5 of 5.
-- **One decision turns that harm into help.** It is the last fold or call. If the bot does not plan
-  again there, long thinking helps, in all 14 decks. Planning only once per hand is better still.
-- **Safe thinking must keep up with training.** In poker, a safe plan needs about as many steps as
-  the bot had passes of training. With fewer steps it does harm. This was a guess for the new decks
-  too: 69 of 70 parts were right.
+  thinking before every move, and a weak bot has had only 6 to 9 passes of training. With 16 steps
+  thinking is worth 1.16 to 1.32 times that training. With 1,024 steps the bot is worse off than
+  without thinking. We saw this in nine decks, wrote it down as a guess, and then ran five new ones:
+  right in 5 of 5.
+- **One decision turns that harm into help.** It is the last fold or call. If a weak bot does not
+  plan again there, long thinking helps, in all 14 decks. Planning only once per hand is better
+  still.
+- **Safe thinking must keep up with training.** In poker, a safe plan with as many steps as the bot
+  had passes of training gains nothing, and a shorter one does harm. Twice as many steps helped
+  every time. We had guessed how much training each number of steps can keep up with. In the new
+  decks 69 of 70 parts of that guess were right.
 - **We could predict a bigger deck, with some luck.** We fitted simple curves on 3 to 16 ranks,
   wrote down what they say about 20, and only then ran that deck. All eight numbers were right by
   our rule. But simply copying 16 ranks gets 6 of the 8 right as well. And one number is shaky:
@@ -34,9 +38,10 @@ so we repeat everything 20 times. "1.84 (1.74 to 1.95)" means a middle value and
   our nine answers are "no".
 - **Strong bots should not think the simple way.** If a strong poker bot does so before every move,
   it loses 189 to 336 times as much. Safe thinking helps it, if it thinks long enough.
-- **Thinking is expensive.** You train once, but you think again every hand. In poker, simple
-  thinking is the cheaper way for a weak bot for 30.0 (26.0 to 34.7) hands at most, in the other
-  games for about one.
+- **Thinking is expensive.** You train once, but you think again every hand. If a weak bot thinks
+  for 1,024 steps, more training would have been cheaper already in the first hand. With the best
+  number of steps, simple thinking is the cheaper way for a weak poker bot for 30.0 (26.0 to 34.7)
+  hands at most, and in the other games for about one.
 
 **Why would thinking ever hurt?** Take one real hand from our runs. The bot holds a king, and an ace
 lies on the table. Only the other ace beats it. The bot raises, and the opponent raises back.

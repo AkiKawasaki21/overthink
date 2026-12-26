@@ -29,6 +29,22 @@ Below 107, copying 8 ranks is good enough (within 1.25), and the curve from smal
 
 With only 20 starts, drawn from all 220, the rule says yes in 53.1% of the draws. In all draws only this number changes. The other two numbers of question 6 stay as they were.
 
+## Can we trust an interval from 20 starts?
+
+I drew 20 of the 200 new starts 200 times, and made an interval from each draw. It should hold the value from all 200 starts in about 95% of the draws. **With 20 ranks it does so in only 68%.** So for this number the intervals from 20 starts are too narrow in some decks. A ratio that crosses 1 more than once is not the main reason: the last column shows how often that happens.
+
+| Game | The interval holds the value | Crosses 1 more than once |
+|---|---|---|
+| Leduc, 10 ranks | 90% | 0% |
+| Leduc, 13 ranks | 93% | 0% |
+| Leduc, 14 ranks | 92% | 1% |
+| Leduc, 15 ranks | 98% | 0% |
+| Leduc, 16 ranks | 88% | 0% |
+| Leduc, 17 ranks | 98% | 2% |
+| Leduc, 18 ranks | 98% | 0% |
+| Leduc, 19 ranks | 91% | 0% |
+| Leduc, 20 ranks | 68% | 6% |
+
 ## Why this number is so hard to measure
 
 Loss with thinking divided by loss without it, for all starts together. The number is where this crosses 1. It crosses slowly, so a small change in the curve moves it far.

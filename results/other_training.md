@@ -8,6 +8,8 @@ CFR+ usually begins with every move equally likely. Our 20 random starts begin w
 
 **The rate is higher: 0.994 passes per step on average, against 0.789 from the random starts.** It is higher in 174 of 185 cases. 170 of 196 rates are within a factor of 1.5 of 0.8. They run from 0.485 to 1.72. In 11 cases it always helps, for all the training that we ran.
 
+In the new decks alone, 64 of 70 rates are that close. Guess (b) was made and counted with the random starts, so this is not its test. All rates of a deck are that close in 2 of 5 new decks, and in 3 of all 14.
+
 | Game | Thinking | 16 steps | 32 steps | 64 steps | 128 steps | 256 steps | 512 steps | 1,024 steps |
 |---|---|---|---|---|---|---|---|---|
 | Leduc, 3 ranks | once | 1.14 | 1.04 | 1.01 | 1.10 | 0.888 | 0.764 | 0.513 |

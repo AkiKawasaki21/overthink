@@ -25,7 +25,7 @@ from scripts.paper_facts import Fact, from_file, true
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "page"
 # results files, in the order that `build` wants them
-READS = ("two_sliders", "one_hand", "last_call", "other_training", "patterns")
+READS = ("two_sliders", "one_hand", "last_call", "other_training", "patterns", "price")
 HANDS = 100  # losses are shown for this many hands
 STRONG = 64  # rounds of practice in the second thing to try
 CARD_NAMES = {"J": "jack", "Q": "queen", "K": "king", "A": "ace"}
@@ -132,8 +132,9 @@ def check_the_rest(hand: Mapping, calls: Mapping, other: Mapping, old: Mapping) 
 def facts(sliders: Mapping, hand: Mapping, *rest: Mapping) -> dict[str, Fact]:
     """Every number in the words of the page. Stops if a sentence is no longer true."""
     check_sliders(sliders)
-    check_the_rest(hand, *rest)
-    calls = rest[0]
+    *some, price = rest
+    check_the_rest(hand, *some)
+    calls = some[0]
     begin = sliders["begin"]["training"]
     helping = helping_steps(sliders, begin, "simple")
     sizes = [int(deck.removeprefix("leduc-")) for deck in calls["ratios"]]
@@ -170,6 +171,7 @@ def facts(sliders: Mapping, hand: Mapping, *rest: Mapping) -> dict[str, Fact]:
                 "bots": str(hand["bots"]),
             },
         ),
+        **from_file("results/price.json", {"price": str(math.ceil(price["on_the_page"]))}),
         **from_file(
             "results/last_call.json",
             {"decks": str(len(sizes)), "low": str(min(sizes)), "high": str(max(sizes))},

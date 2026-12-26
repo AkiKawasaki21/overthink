@@ -25,10 +25,12 @@
   placement: place,
 )
 
-// A table with a line above, below and under its head, and nothing else.
-#let listing(columns, head, body, caption, align: left) = figure(
+// A table with a line above, below and under its head, and nothing else. With the place `auto` it
+// moves like a drawing.
+#let listing(columns, head, body, caption, align: left, place: none) = figure(
   kind: table,
   caption: caption,
+  placement: place,
   text(size: small-size, table(
     columns: columns,
     align: align,
@@ -54,24 +56,31 @@
   set document(title: title + " " + subtitle, author: author, date: none)
   set page(
     paper: "us-letter",
-    margin: (x: 1in, top: 0.85in, bottom: 0.85in),
+    margin: (x: 1in, top: 0.75in, bottom: 0.75in),
     numbering: "1",
     number-align: center,
   )
   set text(font: "Libertinus Serif", size: body-size, fill: ink, lang: "en")
-  set par(justify: true, leading: 0.58em, spacing: 0.85em)
+  set par(justify: true, leading: 0.52em, spacing: 0.75em)
   set heading(numbering: "1.1")
-  show heading.where(level: 1): it => block(above: 1.35em, below: 0.7em, text(size: 12pt, it))
-  show heading.where(level: 2): it => block(above: 1.1em, below: 0.6em, text(size: 10.4pt, it))
+  show heading.where(level: 1): it => block(above: 1.2em, below: 0.65em, text(size: 12pt, it))
+  show heading.where(level: 2): it => block(above: 1em, below: 0.6em, text(size: 10.4pt, it))
   set figure(gap: 0.7em)
   set figure.caption(separator: [. ])
   show figure.caption: it => block(width: 100%, align(left, text(size: small-size, it)))
   show figure.where(kind: table): set figure.caption(position: top)
   set list(indent: 0.4em, spacing: 0.62em, marker: text(fill: soft, [•]))
   show link: it => it
-  set bibliography(style: "ieee", title: "References")
-  show bibliography: set text(size: 8.2pt)
-  show bibliography: set par(leading: 0.48em, spacing: 0.55em)
+  set bibliography(style: "short.csl", title: "References")
+  show bibliography: set text(size: 8pt)
+  show bibliography: set par(leading: 0.46em, spacing: 0.5em, justify: false)
+  show bibliography: it => {
+    // The words of a link without what every link begins with. arXiv numbers stay on one line. The
+    // rule that is written last works first.
+    show "https://": none
+    show regex("https://arxiv\\.org/abs/[0-9.]+"): found => box(found.text.slice(8))
+    it
+  }
 
   align(center, {
     block(below: 0.9em, text(size: 17pt, weight: "bold", title))

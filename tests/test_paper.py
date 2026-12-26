@@ -102,12 +102,128 @@ def slow_solves(found):
 
 
 def faster_solves(found):
-    row = found["leduc-5"]["once"]
-    row["solving"]["centre"] = 2 * row["training"]["centre"]
+    found["leduc-5"]["once"]["expected"]["centre"] = 1.5
+
+
+def a_model_that_misses(found):
+    found["leduc-5"]["once"]["losses_off"] = 1.3
 
 
 def a_share_that_grows(found):
-    found["leduc-5"]["once"]["left_better"]["0.01"]["centre"] = 0.95
+    found["leduc-5"]["once"]["left"]["0.01"]["centre"] = 0.95
+
+
+def a_share_that_stays(found):
+    found["goofspiel-5"]["once"]["left"]["0.05"]["centre"] = 0.98
+
+
+def a_better_usual_start(found):
+    found["poker"]["lowest"] = 0.9
+
+
+def as_long_as_the_training_helps(found):
+    found["solves"]["usual"]["as many"]["average"] = 0.92
+
+
+def more_to_gain_with_longer_solves(found):
+    one = next(one for one in found["longer"] if one["kind"] == "resolving")
+    one["ratios"]["65536"] = 0.9
+
+
+def dice_like_poker(found):
+    for name, row in found["passes_per_step"].items():
+        if name.startswith("liars_dice"):
+            for rate in row.values():
+                rate["middle"] = 0.8
+
+
+def a_repair_that_fails_from_the_usual_start(found):
+    found["repairs"]["leduc-13"]["kept"] = 1.05
+
+
+def a_repair_that_does_nothing(found):
+    one = found["repairs"]["leduc-3"]
+    one["kept"] = one["everywhere"]
+
+
+def rates_that_fit_after_sampling(found):
+    found["near"]["sampled"] = 40
+
+
+def many_hands_in_a_new_deck(found):
+    found["prices"]["simple"]["every_move"]["leduc-19"]["best"] = 35.0
+
+
+def usual_decks_as_before(found):
+    found["near"]["usual_decks"] = 9
+
+
+def an_early_usual_start(found):
+    found["stops"]["leduc-17"]["usual"] = 60.0
+
+
+def twice_is_enough_elsewhere(found):
+    for row in found["elsewhere"].values():
+        row["twice as many"]["helps"] = row["twice as many"]["cases"]
+
+
+def every_usual_deck_in_the_band(found):
+    found["near"]["usual_new_decks"] = 5
+
+
+def long_solves_never_pay(found):
+    for by_timing in found["strong"].values():
+        for row in by_timing.values():
+            for hands in filter(None, row.values()):
+                hands["centre"] = 0.3
+
+
+def unsafe_solving_once_is_sure(found):
+    found["once"]["simple"]["liars_dice-4"]["weak_worth"][1] = 1.01
+
+
+def twice_is_not_enough(found):
+    found["solves"]["usual"]["twice as many"]["helps"] -= 1
+
+
+def the_usual_start_helps_in_dice(found):
+    found["worths"]["liars_dice-3"]["simple"]["once"]["usual"] = 1.1
+
+
+def a_new_deck_outside_the_span(found):
+    found["worths"]["leduc-17"]["resolving"]["once"]["ours"] = 1.5
+
+
+def a_turn_in_dice(found):
+    found["nested"]["liars_dice-6"]["turns"] = True
+
+
+def a_fix_that_fails(found):
+    found["counts"]["0.25"]["last fold or call"] = 13
+
+
+def long_solves_pay(found):
+    found["prices"]["simple"]["once"]["leduc-20"]["long"] = 1.2
+
+
+def honest_intervals(found):
+    found["coverage"]["leduc-20"]["holds"] = 0.95
+
+
+def another_exception(found):
+    found["again"]["leduc-13"]["Strong bots, 1,024 steps"][0] = 1.2
+
+
+def one_answer_is_all(found):
+    found["saved_by_the_trained_answer"] = 0.2
+
+
+def no_sure_network(found):
+    found["other_turns"]["network"]["leduc-13"]["many"]["low"] = 0.9
+
+
+def a_better_short_solve(found):
+    found["ratios"]["leduc-5"]["nowhere"]["16"]["centre"] = 0.6
 
 
 def only_the_ace_raises(found):
@@ -161,8 +277,39 @@ def unsafe(found):
         ("new_decks", another_miss, "every miss is about where unsafe solving once stops"),
         ("more_starts", late_stop, "the early decks are the missed ones and the copied one"),
         ("speeds", slow_solves, "break-even training grows nearly in proportion"),
-        ("speeds", faster_solves, "both powers are close"),
+        ("speeds", faster_solves, "training and solving improve about equally fast"),
+        ("speeds", a_model_that_misses, "the model describes the losses"),
         ("speeds", a_share_that_grows, "what is left of the loss hardly depends on training"),
+        ("speeds", a_share_that_stays, "the share rises above one"),
+        ("locked_checks", more_to_gain_with_longer_solves, "almost nothing to gain"),
+        ("patterns", dice_like_poker, "in Liar's Dice the rate is often lower"),
+        ("usual_start", a_better_usual_start, "the usual start trains worse poker blueprints"),
+        ("usual_start", as_long_as_the_training_helps, "as long as the training is no gain"),
+        ("usual_start", twice_is_not_enough, "twice as many iterations always help"),
+        ("usual_start", twice_is_enough_elsewhere, "in the other games twice as many often fail"),
+        (
+            "usual_start",
+            a_repair_that_fails_from_the_usual_start,
+            "the repair works from the usual",
+        ),
+        ("usual_start", a_repair_that_does_nothing, "the repair works from the usual"),
+        ("usual_start", an_early_usual_start, "from the usual start it stops later there"),
+        ("other_training", rates_that_fit_after_sampling, "hardly any rate fits"),
+        ("other_training", usual_decks_as_before, "fewer decks keep to it"),
+        ("price", many_hands_in_a_new_deck, "the most hands are those of the plan's games"),
+        ("other_training", every_usual_deck_in_the_band, "fewer decks keep to it"),
+        ("price", long_solves_never_pay, "for a strong blueprint they can pay"),
+        ("thinking_kinds", unsafe_solving_once_is_sure, "one game leaves unsafe solving once open"),
+        ("usual_start", the_usual_start_helps_in_dice, "hurts in two sizes of Liar's Dice"),
+        ("usual_start", a_new_deck_outside_the_span, "the new decks lie inside this span"),
+        ("usual_start", a_turn_in_dice, "the turn shows in no other game"),
+        ("last_call_strengths", a_fix_that_fails, "the fix works for every weak blueprint"),
+        ("last_call", a_better_short_solve, "the fix gains little over a short solve"),
+        ("price", long_solves_pay, "long solves do not pay for one hand"),
+        ("more_starts", honest_intervals, "too narrow in the largest deck"),
+        ("side_questions", another_exception, "only strong blueprints in one do worse"),
+        ("one_hand", one_answer_is_all, "a part of the harm, and not most of it"),
+        ("other_training", no_sure_network, "one deck turns with both whole intervals"),
         ("one_hand", only_the_ace_raises, "the best response raises with every card"),
         ("one_hand", calling_never_pays, "after a few iterations calling pays"),
         ("other_training", short_resolving_is_not_enough, "long resolving always helped"),

@@ -154,7 +154,7 @@
   },
   "pass-cost": {
    "text": "20 to 142",
-   "source": "results/runs"
+   "source": "results/runs, results/new_decks/runs"
   },
   "unsafe-once": {
    "text": "1.04 to 2.19",
@@ -164,12 +164,20 @@
    "text": "1.02 to 1.24",
    "source": "results/thinking_kinds.json"
   },
+  "usual-unsafe-once": {
+   "text": "0.860 to 2.33",
+   "source": "results/usual_start.json"
+  },
   "rate": {
    "text": "0.8",
    "source": "results/patterns.json"
   },
   "rate-within": {
    "text": "1.5",
+   "source": "results/patterns.json"
+  },
+  "rate-steps": {
+   "text": "16 to 1,024",
    "source": "results/patterns.json"
   },
   "known-rates-near": {
@@ -232,17 +240,109 @@
    "text": "0.789",
    "source": "results/other_training.json"
   },
+  "usual-asked": {
+   "text": "196",
+   "source": "results/other_training.json"
+  },
+  "usual-missing": {
+   "text": "11",
+   "source": "results/other_training.json"
+  },
+  "usual-new-near": {
+   "text": "64",
+   "source": "results/other_training.json"
+  },
+  "usual-decks-new": {
+   "text": "2",
+   "source": "results/other_training.json"
+  },
+  "usual-decks-known": {
+   "text": "1",
+   "source": "results/other_training.json"
+  },
   "usual-turns": {
    "text": "13",
    "source": "results/other_training.json"
   },
-  "rate-lowest": {
-   "text": "0.5",
-   "source": "results/other_training.json, results/patterns.json, results/new_decks.json"
+  "start-worse": {
+   "text": "1.08 to 2.28",
+   "source": "results/usual_start.json"
   },
-  "rate-highest": {
-   "text": "1.7",
-   "source": "results/other_training.json, results/patterns.json, results/new_decks.json"
+  "start-worse-cases": {
+   "text": "173",
+   "source": "results/usual_start.json"
+  },
+  "start-cases": {
+   "text": "195",
+   "source": "results/usual_start.json"
+  },
+  "start-from": {
+   "text": "8",
+   "source": "results/usual_start.json"
+  },
+  "start-ranks": {
+   "text": "4",
+   "source": "results/usual_start.json"
+  },
+  "solve-passes": {
+   "text": "16 to 256",
+   "source": "results/usual_start.json"
+  },
+  "solve-twice-cases": {
+   "text": "280",
+   "source": "results/usual_start.json"
+  },
+  "solve-twice-elsewhere": {
+   "text": "65",
+   "source": "results/usual_start.json"
+  },
+  "solve-twice-elsewhere-cases": {
+   "text": "120",
+   "source": "results/usual_start.json"
+  },
+  "solve-levels": {
+   "text": "5",
+   "source": "results/usual_start.json"
+  },
+  "usual-repair": {
+   "text": "0.608 to 0.734",
+   "source": "results/usual_start.json"
+  },
+  "solve-same-usual": {
+   "text": "0.993",
+   "source": "results/usual_start.json"
+  },
+  "solve-same-ours": {
+   "text": "1.15",
+   "source": "results/usual_start.json"
+  },
+  "solve-four-usual": {
+   "text": "0.781",
+   "source": "results/usual_start.json"
+  },
+  "solve-four-ours": {
+   "text": "0.761",
+   "source": "results/usual_start.json"
+  },
+  "solve-longest-usual": {
+   "text": "0.779",
+   "source": "results/usual_start.json"
+  },
+  "solve-longest-ours": {
+   "text": "0.756",
+   "source": "results/usual_start.json"
+  },
+  "goofspiel-longest": {
+   "text": "65,536",
+   "source": "results/locked_checks.json"
+  },
+  "goofspiel-limit": {
+   "text": "1.000 to 1.01",
+   "source": "results/locked_checks.json"
+  },
+  "goofspiel-limit-cases": {
+   "text": "3",
+   "source": "results/locked_checks.json"
   },
   "growth": {
    "text": "0.839 to 1.10",
@@ -253,7 +353,23 @@
    "source": "results/speeds.json"
   },
   "power-solving": {
-   "text": "1.34 to 1.63",
+   "text": "1.60 to 1.78",
+   "source": "results/speeds.json"
+  },
+  "power-expected": {
+   "text": "0.974 to 1.11",
+   "source": "results/speeds.json"
+  },
+  "model-off": {
+   "text": "7% to 11%",
+   "source": "results/speeds.json"
+  },
+  "model-differs": {
+   "text": "24",
+   "source": "results/speeds.json"
+  },
+  "model-cases": {
+   "text": "28",
    "source": "results/speeds.json"
   },
   "share-left": {
@@ -264,12 +380,16 @@
    "text": "25%, 5% and 1%",
    "source": "results/speeds.json"
   },
-  "goofspiel-left": {
-   "text": "0.972",
+  "goofspiel-shares": {
+   "text": "0.972, 1.01 and 1.08",
    "source": "results/speeds.json"
   },
   "goofspiel-growth": {
    "text": "0.399",
+   "source": "results/speeds.json"
+  },
+  "goofspiel-low-growth": {
+   "text": "1.27 to 1.30",
    "source": "results/speeds.json"
   },
   "liars-growth": {
@@ -328,6 +448,14 @@
    "text": "5% and 1%",
    "source": "results/strengths.json"
   },
+  "fix-fails-at": {
+   "text": "10%",
+   "source": "results/last_call_strengths.json"
+  },
+  "fix-still-works": {
+   "text": "3",
+   "source": "results/last_call_strengths.json"
+  },
   "sampled-decks": {
    "text": "5",
    "source": "results/other_training.json"
@@ -342,6 +470,10 @@
   },
   "network-turns": {
    "text": "4",
+   "source": "results/other_training.json"
+  },
+  "network-surely": {
+   "text": "13",
    "source": "results/other_training.json"
   },
   "sampled-rates-near": {
@@ -362,6 +494,10 @@
   },
   "harm-kept-others": {
    "text": "1.28 to 2.62",
+   "source": "results/last_call.json"
+  },
+  "harm-short": {
+   "text": "0.671 to 0.820",
    "source": "results/last_call.json"
   },
   "new-last-calls": {
@@ -410,6 +546,10 @@
   },
   "hand-bots": {
    "text": "20",
+   "source": "results/one_hand.json"
+  },
+  "hand-part": {
+   "text": "28%",
    "source": "results/one_hand.json"
   },
   "hand-before-calls": {
@@ -564,6 +704,10 @@
    "text": "1.04 (1.02 to 1.05)",
    "source": "results/answers.json, results/locked_games.json"
   },
+  "again-worst": {
+   "text": "1.14 (1.09 to 1.19)",
+   "source": "results/side_questions.json"
+  },
   "most-hands": {
    "text": "30.0",
    "source": "results/thinking_kinds.json"
@@ -571,6 +715,46 @@
   "update-hands": {
    "text": "51.1 to 53,796",
    "source": "results/thinking_kinds.json"
+  },
+  "long-hands": {
+   "text": "0.442",
+   "source": "results/price.json"
+  },
+  "long-hands-strong": {
+   "text": "6.25",
+   "source": "results/price.json"
+  },
+  "hands-lengths": {
+   "text": "8 to 64",
+   "source": "results/price.json"
+  },
+  "hands-odd-length": {
+   "text": "256",
+   "source": "results/price.json"
+  },
+  "hands-length-largest": {
+   "text": "8",
+   "source": "results/price.json"
+  },
+  "weak-anywhere": {
+   "text": "5 to 13",
+   "source": "results/price.json"
+  },
+  "unsure-worth": {
+   "text": "1.04 (0.929 to 1.17)",
+   "source": "results/thinking_kinds.json"
+  },
+  "unsure-sides": {
+   "text": "4",
+   "source": "results/thinking_kinds.json"
+  },
+  "update-step": {
+   "text": "0.5",
+   "source": "results/recipes.json"
+  },
+  "usual-stops": {
+   "text": "89.3 to 194",
+   "source": "results/usual_start.json"
   },
   "network-nested": {
    "text": "1.08 (1.02 to 1.14)",
@@ -618,6 +802,22 @@
   },
   "stop-luck": {
    "text": "61%",
+   "source": "results/more_starts.json"
+  },
+  "again-ranks": {
+   "text": "10 and 13 to 20",
+   "source": "results/more_starts.json"
+  },
+  "again-smaller": {
+   "text": "10 and 13 to 19",
+   "source": "results/more_starts.json"
+  },
+  "covers-largest": {
+   "text": "68%",
+   "source": "results/more_starts.json"
+  },
+  "covers-others": {
+   "text": "88% to 98%",
    "source": "results/more_starts.json"
   },
   "stop-second-solver": {
@@ -686,6 +886,26 @@
   },
   "early-passes": {
    "text": "96",
+   "source": "results/why_early.json, results/bluffs.json"
+  },
+  "early-bluffs": {
+   "text": "87% to 99%",
+   "source": "results/why_early.json, results/bluffs.json"
+  },
+  "late-bluffs": {
+   "text": "18% to 68%",
+   "source": "results/why_early.json, results/bluffs.json"
+  },
+  "late-ranks": {
+   "text": "10, 13, 14 and 20",
+   "source": "results/why_early.json, results/bluffs.json"
+  },
+  "early-folds": {
+   "text": "45% to 49%",
+   "source": "results/why_early.json, results/bluffs.json"
+  },
+  "early-folds-before": {
+   "text": "39% to 40%",
    "source": "results/why_early.json, results/bluffs.json"
   }
  },
@@ -933,9 +1153,21 @@
      "14",
      "14",
      "14"
+    ],
+    [
+     "The same, if the last fold or call is the blueprint's",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "1",
+     "11",
+     "14",
+     "14"
     ]
    ],
-   "source": "results/strengths.json"
+   "source": "results/strengths.json, results/last_call_strengths.json"
   },
   "shares": {
    "rows": [

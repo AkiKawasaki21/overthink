@@ -4,20 +4,29 @@ Each function reads some results files, checks the sentences of the paper that r
 gives back the numbers. See scripts/paper_numbers.py.
 """
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 
 from overthink.guesses import NEW_DECKS
 from overthink.last_call import FEW, KEPT, LAST_CALL
 from overthink.measures import WEAK_SHARE
-from overthink.patterns import FEW_STEPS, MANY_STEPS, RATE, RATE_WITHIN, near_the_rate
+from overthink.patterns import (
+    FEW_STEPS,
+    MANY_STEPS,
+    RATE,
+    RATE_STEPS,
+    RATE_WITHIN,
+    near_the_rate,
+)
 from overthink.tables import WAYS, number
 from scripts import last_call_control as control
+from scripts import usual_start as start
 from scripts.other_training import ALWAYS
 from scripts.paper_facts import Facts, centres, from_file, listed, percent, read, span, true
-from scripts.speeds import BETTER
+from scripts.speeds import STRENGTHS, left_in_the_end
 from scripts.strengths import SHARES
 
-EVERYWHERE, FIRST_ANSWER, OPENING = "nowhere", "first answer to a raise", "check or raise"
+NOWHERE_KEPT = "nowhere"  # the bot keeps no trained answer, so it solves everywhere
+FIRST_ANSWER, OPENING = "first answer to a raise", "check or raise"
 DECKS = 9 + len(NEW_DECKS)
 RATES_PER_DECK = 14  # seven lengths of a solve, once and nested
 NEARLY = 0.1  # what the paper calls "almost" and "about" in Section 4.1
@@ -45,12 +54,14 @@ def rates(old: Mapping, new: Mapping) -> Facts:
     fresh = {f"leduc-{ranks}" for ranks in NEW_DECKS}
     known = [near_the_rate(rate) for deck in every if deck not in fresh for rate in every[deck]]
     whole = {deck for deck, found in every.items() if all(map(near_the_rate, found))}
-    others = [
-        near_the_rate(rate["middle"])
+    elsewhere = {
+        name: [rate["middle"] for rate in row.values()]
         for name, row in old["passes_per_step"].items()
         if not name.startswith("leduc")
-        for rate in row.values()
-    ]
+    }
+    others = [near_the_rate(rate) for found in elsewhere.values() for rate in found]
+    dice = [rate for name, found in elsewhere.items() if name.startswith("liars") for rate in found]
+    outside = [rate for rate in dice if not near_the_rate(rate)]
     counted, wholly = new["counts"]["b"]["right"], new["counts"]["b"]["wholly"]
     copied = new["copied_rates"]
     true(
@@ -59,6 +70,8 @@ def rates(old: Mapping, new: Mapping) -> Facts:
             == {RATES_PER_DECK},
             "most known poker rates are close": sum(known) > 0.9 * len(known),
             "fewer than half of the others are": sum(others) < 0.5 * len(others),
+            "in Liar's Dice the rate is often lower": len(outside) > 0.4 * len(dice)
+            and all(rate is not None and rate < RATE for rate in outside),
             "guess (b) holds": new["counts"]["b"]["holds"],
             "a copy of the nearest deck is close everywhere": copied["near"] == copied["asked"],
         }
@@ -69,6 +82,7 @@ def rates(old: Mapping, new: Mapping) -> Facts:
             {
                 "rate": str(RATE),
                 "rate-within": str(RATE_WITHIN),
+                "rate-steps": f"{RATE_STEPS[0]} to {RATE_STEPS[-1]:,}",
                 "known-rates-near": str(sum(known)),
                 "known-rates": str(len(known)),
                 "other-rates-near": str(sum(others)),
@@ -92,56 +106,126 @@ def rates(old: Mapping, new: Mapping) -> Facts:
     }
 
 
-def usual_start(found: Mapping, old: Mapping, new: Mapping) -> Facts:
-    """Sections 4.1 and 4.2 for the usual start of CFR+, where all regrets are zero."""
-    compared = found["compared"]
-    usual = [
+def usual_rates(found: Mapping, new: Mapping, known_decks: int) -> Facts:
+    """Sections 4.1 and 4.2: the two patterns from the usual start of CFR+. From our starts, all
+    rates lie in the band in so many of the known decks."""
+    compared, near = found["compared"], found["near"]
+    every = [
         rate
         for row in found["usual_rates"].values()
         for by_steps in row.values()
         for rate in by_steps.values()
-        if isinstance(rate, float)
     ]
-    ours = [rate for row in rates_by_deck(old, new).values() for rate in row if rate is not None]
     turns = [one["turns"] for one in found["usual_turns"].values()]
     true(
         {
             "the usual start gives about one pass per step": abs(compared["usual"] - 1) < NEARLY,
             "and a higher rate than random starts": compared["higher"] > 0.9 * compared["cells"],
             "every deck was looked at": len(turns) == DECKS,
-            "no rate from our starts is missing": len(ours) == DECKS * RATES_PER_DECK,
+            "every rate was asked for": len(every) == DECKS * RATES_PER_DECK,
+            "a rate is missing only where resolving always helped": {
+                rate for rate in every if isinstance(rate, str)
+            }
+            == {ALWAYS},
             "the turn shows in nearly all decks": sum(turns) >= DECKS - 1,
+            "fewer decks keep to it": near["usual_new_decks"] < new["whole_decks"]["right"]
+            and near["usual_decks"] - near["usual_new_decks"] < known_decks,
         }
     )
-    every = [*usual, *ours]
-    return {
-        **from_file(
-            "results/other_training.json",
-            {
-                "usual-rate": number(compared["usual"]),
-                "random-rate": number(compared["random"]),
-                "usual-turns": str(sum(turns)),
-            },
-        ),
-        **from_file(
-            "results/other_training.json, results/patterns.json, results/new_decks.json",
-            {"rate-lowest": f"{min(every):.1f}", "rate-highest": f"{max(every):.1f}"},
-        ),
+    return from_file(
+        "results/other_training.json",
+        {
+            "usual-rate": number(compared["usual"]),
+            "random-rate": number(compared["random"]),
+            "usual-asked": str(len(every)),
+            "usual-missing": str(every.count(ALWAYS)),
+            "usual-new-near": str(near["usual_new"]),
+            "usual-decks-new": str(near["usual_new_decks"]),
+            "usual-decks-known": str(near["usual_decks"] - near["usual_new_decks"]),
+            "usual-turns": str(sum(turns)),
+        },
+    )
+
+
+def starts(found: Mapping) -> Facts:
+    """Sections 3, 4.1 and 4.2: what the usual start of CFR+ changes, and how long a solve has to
+    be."""
+    poker, solves = found["poker"], found["solves"]
+    others = [one["turns"] for game, one in found["nested"].items() if not start.is_poker(game)]
+    better = {
+        int(game.removeprefix("leduc-")): one["lowest"] <= 1
+        for game, one in found["blueprints"].items()
+        if start.is_poker(game)
     }
+    smallest = min(ranks for ranks, usual_is_better in better.items() if not usual_is_better)
+    twice = [solves[one][start.TWICE] for one in solves]
+    elsewhere = [row[start.TWICE] for row in found["elsewhere"].values()]
+    repairs = found["repairs"].values()
+    repaired = [one["kept"] for one in repairs]
+    true(
+        {
+            "the usual start trains worse poker blueprints": poker["lowest"] > 1
+            and not any(found for ranks, found in better.items() if ranks >= smallest),
+            "mostly worse than all of ours": poker["worse"] > 0.8 * poker["levels"],
+            "a solve as long as the training is no gain": min(
+                row[start.SAME]["average"] for row in solves.values()
+            )
+            > 0.97,
+            "twice as many iterations always help": all(
+                one["helps"] == one["cases"] for one in twice
+            ),
+            "four times as many do nearly as well as the longest solves": all(
+                row[start.LONGEST]["average"]
+                < row[start.FOUR]["average"]
+                < start.NEARLY * row[start.LONGEST]["average"]
+                for row in solves.values()
+            ),
+            "from the usual start the turn shows in no other game": not any(others),
+            "in the other games twice as many often fail": all(
+                one["helps"] < 0.8 * one["cases"] for one in elsewhere
+            ),
+            "the repair works from the usual start in every deck": len(repaired) == DECKS
+            and all(one["kept"] < min(1, one["everywhere"]) for one in repairs),
+        }
+    )
+    lengths = {"same": start.SAME, "four": start.FOUR, "longest": start.LONGEST}
+    return from_file(
+        "results/usual_start.json",
+        {
+            "start-worse": f"{number(poker['lowest'])} to {number(poker['highest'])}",
+            "start-worse-cases": str(poker["worse"]),
+            "start-cases": str(poker["levels"]),
+            "start-from": str(start.SETTLED),
+            "start-ranks": str(smallest),
+            "solve-passes": f"{start.SOLVED[0]} to {start.SOLVED[-1]}",
+            "solve-twice-cases": str(sum(one["cases"] for one in twice)),
+            "solve-twice-elsewhere": str(sum(one["helps"] for one in elsewhere)),
+            "solve-twice-elsewhere-cases": str(sum(one["cases"] for one in elsewhere)),
+            "solve-levels": str(len(start.SOLVED)),
+            "usual-repair": span(repaired),
+            **{
+                f"solve-{key}-{whose}": number(solves[whose][length]["average"])
+                for key, length in lengths.items()
+                for whose in ("usual", "ours")
+            },
+        },
+    )
 
 
 def shares_left(one: Mapping) -> list[float]:
     """The share of the loss that is left after the longest solves, from weak to good bots."""
-    return centres([one["left"], *(one["left_better"][str(share)] for share in BETTER)])
+    return centres(one["left"][str(share)] for share in STRENGTHS)
 
 
-def powers(found: Mapping) -> Facts:
+def powers(found: Mapping, longer: Sequence[Mapping]) -> Facts:
     """Section 4.1: why resolving has to keep up with training."""
+    longest, end = left_in_the_end(longer)
     poker = [one for row in of_poker(found) for one in row.values()]
     dice = [one for name, row in found.items() if name.startswith("liars") for one in row.values()]
-    slow = found["goofspiel-5"]["once"]
+    small, large = found["goofspiel-4"], found["goofspiel-5"]["once"]
+    agrees = [one["agreement"]["low"] <= 1 <= one["agreement"]["high"] for one in poker]
 
-    def of(some: Sequence[Mapping], key: str) -> list[float]:
+    def of(some: Iterable[Mapping], key: str) -> list[float]:
         return centres(one[key] for one in some)
 
     true(
@@ -151,29 +235,47 @@ def powers(found: Mapping) -> Facts:
             < min(of(poker, "growth"))
             < max(of(poker, "growth"))
             < 1 + 1.2 * NEARLY,
-            "both powers are close": all(
-                abs(one["solving"]["centre"] / one["training"]["centre"] - 1) < 0.15
-                for one in poker
+            "in poker the model describes the losses": max(one["losses_off"] for one in poker)
+            < 1 + 1.2 * NEARLY,
+            "training and solving improve about equally fast": all(
+                abs(power - 1) < 0.15 for power in of(poker, "expected")
+            ),
+            "the measured power is close to the expected one": all(
+                abs(ratio - 1) < 0.25 for ratio in of(poker, "agreement")
             ),
             "what is left of the loss hardly depends on training": all(
                 max(shares) < 1.15 * min(shares) for shares in map(shares_left, poker)
             ),
-            "in Goofspiel with 5 cards there is little to gain": slow["left"]["centre"]
-            > 1 - NEARLY
-            > max(share for one in poker for share in shares_left(one)),
-            "and break-even training grows slowly": slow["growth"]["centre"] < 0.5,
+            "in the smaller Goofspiel solving improves faster": min(of(small.values(), "expected"))
+            > 1.2
+            and min(of(small.values(), "growth")) > 1.2,
+            "in the larger one the share rises above one": sorted(shares_left(large))
+            == shares_left(large)
+            and shares_left(large)[0] < 1 < shares_left(large)[1],
+            "and break-even training grows slowly": large["growth"]["centre"] < 0.5,
         }
     )
-    return from_file(
+    off = sorted(one["losses_off"] - 1 for one in poker)
+    in_the_end = {
+        "goofspiel-longest": f"{longest:,}",
+        "goofspiel-limit": span(end),
+        "goofspiel-limit-cases": str(len(end)),
+    }
+    return from_file("results/locked_checks.json", in_the_end) | from_file(
         "results/speeds.json",
         {
             "growth": span(of(poker, "growth")),
             "power-training": span(of(poker, "training")),
             "power-solving": span(of(poker, "solving")),
+            "power-expected": span(of(poker, "expected")),
+            "model-off": f"{percent(off[0])} to {percent(off[-1])}",
+            "model-differs": str(agrees.count(False)),
+            "model-cases": str(len(agrees)),
             "share-left": span([share for one in poker for share in shares_left(one)]),
-            "share-left-at": listed([percent(WEAK_SHARE), *(percent(share) for share in BETTER)]),
-            "goofspiel-left": number(slow["left"]["centre"]),
-            "goofspiel-growth": number(slow["growth"]["centre"]),
+            "share-left-at": listed([percent(share) for share in STRENGTHS]),
+            "goofspiel-shares": listed([number(share) for share in shares_left(large)]),
+            "goofspiel-growth": number(large["growth"]["centre"]),
+            "goofspiel-low-growth": span(of(small.values(), "growth")),
             "liars-growth": span(of(dice, "growth")),
         },
     )
@@ -285,6 +387,38 @@ def strengths(found: Mapping) -> Facts:
     )
 
 
+def still_hurt(kept: Mapping) -> list[int]:
+    """Table 1: for each strength, the decks where many steps hurt although the bot keeps its
+    trained answer at the last fold or call."""
+    decks = len(kept["ratios"])
+    return [decks - kept["counts"][str(share)][LAST_CALL] for share in SHARES]
+
+
+def kept_by_strength(kept: Mapping, found: Mapping) -> Facts:
+    """Section 4.3: for which blueprints one kept answer turns the loss into a gain."""
+    hurt = dict(zip(SHARES, still_hurt(kept), strict=True))
+    everywhere = {share: kept["counts"][str(share)][NOWHERE_KEPT] for share in SHARES}
+    limit = 0.1  # the first strength where the fix fails in most decks
+    true(
+        {
+            "every deck was looked at": len(kept["ratios"]) == DECKS,
+            "both reports count the same without the fix": all(
+                DECKS - everywhere[share] == found["counts"][str(share)]["many_hurt"]
+                for share in SHARES
+            ),
+            "the fix works for every weak blueprint": hurt[WEAK_SHARE] == 0,
+            "and fails in most decks for better ones": all(
+                count > DECKS / 2 for share, count in hurt.items() if share <= limit
+            )
+            and all(count < DECKS / 2 for share, count in hurt.items() if share > limit),
+        }
+    )
+    return from_file(
+        "results/last_call_strengths.json",
+        {"fix-fails-at": percent(limit), "fix-still-works": str(DECKS - hurt[limit])},
+    )
+
+
 def other_blueprints(found: Mapping) -> Facts:
     """Section 4.2: the same two questions after sampled training and with neural networks."""
     sampled, network = found["other_turns"]["sampled"], found["other_turns"]["network"]
@@ -292,6 +426,10 @@ def other_blueprints(found: Mapping) -> Facts:
     helped = [ratio for ratio in many.values() if ratio < 1]
     every = [*sampled.values(), *network.values()]
     smallest = sampled["leduc-3"]
+    turning = [deck for deck, one in network.items() if one["turns"]]
+    surely = [
+        deck for deck in turning if network[deck]["few"]["high"] < 1 < network[deck]["many"]["low"]
+    ]
     asked = len(sampled) * RATES_PER_DECK
 
     def rates_after(training: str, from_steps: int = 0) -> list[float | str]:
@@ -316,9 +454,11 @@ def other_blueprints(found: Mapping) -> Facts:
                 one["turns"] for one in sampled.values()
             ),
             "both kinds were run in the same decks": sampled.keys() == network.keys(),
+            "one deck turns with both whole intervals": len(surely) == 1,
             "the rates were asked as often as in the new decks": asked
             == len(NEW_DECKS) * RATES_PER_DECK,
             "with networks resolving always helped": set(rates_after("network")) == {ALWAYS},
+            "after sampled training hardly any rate fits": found["near"]["sampled"] < 0.2 * asked,
             "after sampled training long resolving always helped": set(rates_after("sampled", LONG))
             == {ALWAYS},
         }
@@ -329,7 +469,8 @@ def other_blueprints(found: Mapping) -> Facts:
             "sampled-decks": str(len(sampled)),
             "sampled-still-help": str(len(helped)),
             "sampled-many": span(helped),
-            "network-turns": str(sum(one["turns"] for one in network.values())),
+            "network-turns": str(len(turning)),
+            "network-surely": listed([deck.removeprefix("leduc-") for deck in surely]),
             "sampled-rates-near": str(found["near"]["sampled"]),
             "network-rates-near": str(found["near"]["network"]),
         },
@@ -345,21 +486,22 @@ def last_calls(calls: Mapping, checks: Mapping) -> Facts:
     """Section 4.3: the decision that turns the loss into a gain."""
     rows = list(calls["ratios"].values())
     many = {kept: centres(row[kept][str(MANY_STEPS)] for row in rows) for kept in KEPT}
+    short = centres(row[NOWHERE_KEPT][str(FEW)] for row in rows)
     new = [calls["ratios"][f"leduc-{ranks}"][LAST_CALL][str(MANY_STEPS)] for ranks in NEW_DECKS]
     right = calls["guess_d_right"]
     weak, strong = (
         {way: centres(row[way] for row in decks.values()) for way in control.WAYS_TO_PLAY}
         for decks in (checks["ratios"]["weak"], checks["ratios"]["strong"])
     )
-    others = [*zip(many[FIRST_ANSWER], many[EVERYWHERE], strict=True)]
-    others += zip(many[OPENING], many[EVERYWHERE], strict=True)
+    others = [*zip(many[FIRST_ANSWER], many[NOWHERE_KEPT], strict=True)]
+    others += zip(many[OPENING], many[NOWHERE_KEPT], strict=True)
     kept, planned, once = (
         weak[way] for way in (control.TRAINED_LAST, control.PLANNED_LAST, control.ONCE)
     )
     true(
         {
             "all decks were tried": len(rows) == len(kept) == len(strong[control.ONCE]) == DECKS,
-            "both runs give the same losses": alike(weak[control.NESTED], many[EVERYWHERE], 1e-6)
+            "both runs give the same losses": alike(weak[control.NESTED], many[NOWHERE_KEPT], 1e-6)
             and alike(kept, many[LAST_CALL], 1e-6),
             "the first solve answers as well as the blueprint": alike(kept, planned, NEARLY),
             "solving once is better still": all(
@@ -367,8 +509,11 @@ def last_calls(calls: Mapping, checks: Mapping) -> Facts:
             ),
             "strong blueprints are hurt far beyond that decision": min(strong[control.TRAINED_LAST])
             > 20,
-            "long solves hurt in every deck": min(many[EVERYWHERE]) > 1,
+            "long solves hurt in every deck": min(many[NOWHERE_KEPT]) > 1,
             "keeping the last answer undoes it": max(many[LAST_CALL]) < 1,
+            "the fix gains little over a short solve without it": all(
+                0.8 < fixed / one < 1 for one, fixed in zip(short, many[LAST_CALL], strict=True)
+            ),
             "keeping another answer makes it worse": all(kept > none for kept, none in others),
             "guess (d) holds": sum(right.values()) == len(right) == len(NEW_DECKS),
             "with the whole interval": all(cell["high"] < 1 for cell in new),
@@ -378,9 +523,10 @@ def last_calls(calls: Mapping, checks: Mapping) -> Facts:
         **from_file(
             "results/last_call.json",
             {
-                "harm": span(many[EVERYWHERE]),
+                "harm": span(many[NOWHERE_KEPT]),
                 "harm-kept-last": span(many[LAST_CALL]),
                 "harm-kept-others": span([*many[FIRST_ANSWER], *many[OPENING]]),
+                "harm-short": span(short),
                 "new-last-calls": str(sum(right.values())),
             },
         ),
@@ -403,6 +549,7 @@ def hand(found: Mapping) -> Facts:
     cards, spot, views = found["cards"], found["spot"], found["views"]
     before, few, many = (views[key] for key in ("0", str(FEW), str(MANY_STEPS)))
     bots, called = found["bots"], found["bots_that_fold_there_and_called_before"]
+    part = found["saved_by_the_trained_answer"] / (many["loss"] - before["loss"])
     true(
         {
             "the bot folds a hand that it called": many["calls"] < 0.05 < 0.5 < before["calls"],
@@ -413,6 +560,7 @@ def hand(found: Mapping) -> Facts:
             "folding and calling nearly tie": abs(many["calling_is_worth"] + found["fold_costs"])
             < 0.1,
             "the same happens in every bot": called == bots,
+            "this one answer is a part of the harm, and not most of it": 0.2 < part < 0.5,
             "the bot holds a king and an ace is on the table": (
                 cards[spot["hand"]],
                 cards[spot["table"]],
@@ -428,6 +576,7 @@ def hand(found: Mapping) -> Facts:
         "hand-share": percent(before["loss"] / random_play),
         "hand-fold": str(found["fold_costs"]),
         "hand-bots": str(bots),
+        "hand-part": percent(part),
     }
     for name, view in (("before", before), ("few", few), ("many", many)):
         raises = [

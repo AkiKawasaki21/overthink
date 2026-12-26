@@ -21,8 +21,17 @@ from overthink.new_decks import STARTED
 from overthink.proof import Check
 
 BEFORE = "stop-2-approved"
-# What STOP 2 rests on: the prediction, the solver, every raw result and the checks of the solver.
-UNTOUCHED = ("PREDICTION.md", "solver", "results/runs", "results/solver_checks.json")
+# What STOP 2 rests on: the prediction, the solver, every raw result, the checks of the solver, and
+# the reports that nobody makes again because they ran the solver for a long time.
+UNTOUCHED = (
+    "PREDICTION.md",
+    "solver",
+    "results/runs",
+    "results/solver_checks.json",
+    "results/locked_checks.json",
+    "results/recipes.json",
+    "results/game_sizes.json",
+)
 LAST_CALLS = "results/last_call.json"  # known and new decks together
 # Raw values that a run wrote once: whole folders, and a part of some reports' files.
 RAW_FOLDERS = ("results/new_decks/runs", "results/more_starts")
@@ -31,6 +40,7 @@ RAW_PARTS = {
     "results/why_early.json": "decks",
     "results/last_call.json": "runs",
     "results/last_call_control.json": "runs",
+    "results/last_call_strengths.json": "runs",
 }
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 # Words in a page, in small letters, that would load something, send something or leave the page.

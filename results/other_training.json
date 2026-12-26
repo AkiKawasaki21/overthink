@@ -1009,6 +1009,9 @@
  },
  "near": {
   "usual": 170,
+  "usual_new": 64,
+  "usual_decks": 3,
+  "usual_new_decks": 2,
   "sampled": 5,
   "network": 0
  }

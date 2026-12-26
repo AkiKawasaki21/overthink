@@ -201,7 +201,8 @@ I found nobody who shows the turn from gain to loss for one weak bot, or where t
 
 So I will not call either shape a discovery. What I add is the measured rate in (b) over many
 decks. For (c) I add where the gain turns into a loss, measured against not thinking at all, and
-the one decision that carries the harm ([results/last_call.md](results/last_call.md)).
+the one decision that turns the harm into a gain for weak bots
+([results/last_call.md](results/last_call.md)).
 
 ## How others compare a one-time cost with a repeated one
 

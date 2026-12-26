@@ -139,11 +139,14 @@ def setup() -> Facts:
                 "guarantees": str(len(promises)),
             },
         ),
-        **from_file("results/runs", {"pass-cost": f"{min(costs):.0f} to {max(costs):.0f}"}),
+        **from_file(
+            "results/runs, results/new_decks/runs",
+            {"pass-cost": f"{min(costs):.0f} to {max(costs):.0f}"},
+        ),
     }
 
 
-def questions(answers: Mapping, locked: Mapping) -> Facts:
+def questions(answers: Mapping, locked: Mapping, side: Mapping) -> Facts:
     """Table 3: the answer to each question, and how many games say yes on their own."""
     facts = {}
     for key, by_timing in answers["answers"].items():
@@ -172,11 +175,19 @@ def questions(answers: Mapping, locked: Mapping) -> Facts:
         for key, timing in open_ones
     ]
     again = [Interval(*one) for one in answers["answers"]["8"]["every_move"]["evidence"].values()]
+    not_scored = [
+        Interval(*found)
+        for name in ("leduc-3", "leduc-5", "leduc-8", "leduc-13", "goofspiel-5")
+        for found in side["again"][name].values()
+    ]
+    worst = Interval(*side["again"]["goofspiel-5"]["Strong bots, 1,024 steps"])
     true(
         {
             "questions 6, 8 and 9 are the only yeses": clear == ["6", "8", "9"],
             "poker alone would mostly say yes": sum(poker_alone) > len(poker_alone) / 2,
             "nested resolving stays below the mark": max(one.high for one in again) < MAX_AGAIN,
+            "of the other games, only strong blueprints in one do worse": worst.low > 1.05
+            and all(one.centre < 1.05 for one in not_scored if one != worst),
         }
     )
     return from_file(
@@ -190,31 +201,118 @@ def questions(answers: Mapping, locked: Mapping) -> Facts:
             "poker-alone": str(sum(poker_alone)),
             "again-most": show(max(again, key=lambda one: one.centre)),
         },
-    )
+    ) | from_file("results/side_questions.json", {"again-worst": show(worst)})
 
 
-def worth_of_solving_once(kinds: Mapping) -> Facts:
-    """The abstract: what solving once is worth to a weak blueprint, in all games of the plan."""
+def worth_of_solving_once(kinds: Mapping, usual: Mapping) -> Facts:
+    """The abstract: what solving once is worth to a weak blueprint, in all games. And Section 5:
+    the same from the usual start of CFR+."""
 
     def worths(kind: str) -> list[float]:
         return [row["weak_worth"][0] for row in kinds["once"][kind].values()]
 
     unsafe, safe = worths("simple"), worths("resolving")
-    new = [
-        one["real"]
-        for one in read("new_decks")["a"]
-        if (one["name"], one["timing"]) == ("worth", "once")
-    ]
+    from_usual = {game: row["simple"]["once"]["usual"] for game, row in usual["worths"].items()}
+    new = {
+        kind: [usual["worths"][f"leduc-{ranks}"][kind]["once"]["ours"] for ranks in NEW_DECKS]
+        for kind in ("simple", "resolving")
+    }
     true(
         {
             "both help in every game": min(*unsafe, *safe) > 1,
-            "the new decks lie inside this span": min(unsafe) < min(new) < max(new) < max(unsafe),
+            "every game was run from the usual start": len(from_usual) == len(games()),
+            "the new decks lie inside this span": all(
+                min(known) < min(new[kind]) and max(new[kind]) < max(known)
+                for kind, known in (("simple", unsafe), ("resolving", safe))
+            ),
+            "from the usual start it hurts in two sizes of Liar's Dice": [
+                game for game, worth in from_usual.items() if worth < 1
+            ]
+            == ["liars_dice-3", "liars_dice-4"],
+        }
+    )
+    return {
+        **from_file(
+            "results/thinking_kinds.json",
+            {"unsafe-once": span(unsafe), "resolving-once": span(safe)},
+        ),
+        **from_file("results/usual_start.json", {"usual-unsafe-once": span(from_usual.values())}),
+    }
+
+
+def long_price(found: Mapping) -> Facts:
+    """Section 5 and the abstract: solves as long as in the tables of worth cost more than they
+    save. And how little training makes a weak blueprint."""
+    price, training = found["prices"], sorted(found["training_of_weak_bots"].values())
+    solving = [
+        one
+        for kind, by_timing in price.items()
+        if kind != "one_step"
+        for by_game in by_timing.values()
+        for one in by_game.values()
+    ]
+    dear, most = (max(one[key] for one in solving) for key in ("long", "best"))
+    planned = max(
+        one["best"]
+        for kind, by_timing in price.items()
+        if kind != "one_step"
+        for by_game in by_timing.values()
+        for game, one in by_game.items()
+        if game not in {f"leduc-{ranks}" for ranks in NEW_DECKS}
+    )
+    strong = max(
+        hands["centre"]
+        for by_timing in found["strong"].values()
+        for by_game in by_timing.values()
+        for hands in by_game.values()
+        if hands
+    )
+    best = sorted(one["best_steps"] for one in solving if one["best_steps"])
+    single = {one["best_steps"] for one in price["one_step"]["every_move"].values()}
+    largest = {price["simple"][timing]["leduc-20"]["best_steps"] for timing in WAYS}
+    true(
+        {
+            "long solves do not pay for one hand": dear < 0.5,
+            "for a strong blueprint they can pay for some": strong > 1,
+            "the most hands are those of the plan's games": most == planned,
+            "one case needs far longer solves than all others": best[-1] > 2 * best[-2],
+            "the update pays best with one playout": single == {1},
+            "in the largest deck both timings pay best at one length": len(largest) == 1,
+            "a weak blueprint has had little training, in every game": len(training) == len(games())
+            and training[-1] < 20,
         }
     )
     return from_file(
-        "results/thinking_kinds.json",
-        {"unsafe-once": span(unsafe), "resolving-once": span(safe)},
+        "results/price.json",
+        {
+            "long-hands": number(dear),
+            "long-hands-strong": number(strong),
+            "hands-lengths": f"{best[0]} to {best[-2]}",
+            "hands-odd-length": str(best[-1]),
+            "hands-length-largest": str(largest.pop()),
+            "weak-anywhere": f"{training[0]:.0f} to {training[-1]:.0f}",
+        },
     )
+
+
+def unsafe_once(kinds: Mapping) -> Facts:
+    """Section 5: the one game in which the interval leaves open whether unsafe solving once
+    helps weak blueprints."""
+    unsure = {
+        game: row["weak_worth"]
+        for game, row in kinds["once"]["simple"].items()
+        if row["weak_worth"][1] <= 1
+    }
+    true({"one game leaves unsafe solving once open": list(unsure) == ["liars_dice-4"]})
+    (middle, low, high), step = unsure["liars_dice-4"], read("recipes")["chosen"]["one_step"]
+    true({"the update runs without regularization": step["pull_to_even"] == 0})
+    return {
+        **from_file(
+            "results/thinking_kinds.json",
+            {"unsure-worth": show(Interval(middle, low, high)), "unsure-sides": "4"},
+        ),
+        **from_file("results/recipes.json", {"update-step": str(step["step_size"])}),
+    }
 
 
 def costs_and_kinds(kinds: Mapping, summary: Mapping) -> Facts:
@@ -357,11 +455,29 @@ def curves_in_new_decks(new: Mapping) -> Facts:
     )
 
 
+def usual_stops(new: Mapping, stops: Mapping) -> Facts:
+    """Section 5: where the usual start puts the points that the curve missed."""
+    missed = [stops[one["game"]] for one in missed_stops(new)[0]]
+    true(
+        {
+            "from the usual start it stops later there": all(
+                one["usual"] > 1.2 * one["ours"] for one in missed
+            )
+        }
+    )
+    return from_file(
+        "results/usual_start.json", {"usual-stops": span([one["usual"] for one in missed])}
+    )
+
+
 def early_decks(decks: Sequence[Deck], new: Mapping, copy_from: int) -> Facts:
     """Section 5: why unsafe solving once stops helping so early in some decks."""
     missed = [int(one["game"].removeprefix("leduc-")) for one in missed_stops(new)[0]]
-    early = [deck for deck in decks if deck.early]
+    early, late = ([deck for deck in decks if deck.early is side] for side in (True, False))
     right = [deck for deck in early if deck.as_expected]
+    bluffs, fewer = (sorted(deck.bluffed.centre / 100 for deck in some) for some in (early, late))
+    folds = sorted(deck.folds.centre / 100 for deck in early)
+    before = sorted(deck.folds_itself.centre / 100 for deck in early)
     true(
         {
             "the early decks are the missed ones and the copied one": sorted(
@@ -373,6 +489,10 @@ def early_decks(decks: Sequence[Deck], new: Mapping, copy_from: int) -> Facts:
             "a perfect opponent bluffs there far more than the blueprint": all(
                 deck.bluffed.low > 10 * deck.itself.high for deck in early
             ),
+            "and more than in the other decks": bluffs[0] > 1.2 * fewer[-1],
+            "the solving agent folds there more often than the blueprint": all(
+                deck.folds.low > deck.folds_itself.high for deck in early
+            ),
         }
     )
     return from_file(
@@ -383,8 +503,21 @@ def early_decks(decks: Sequence[Deck], new: Mapping, copy_from: int) -> Facts:
             "early-surely": str(sum(deck.thinks.low > 1 for deck in early)),
             "early-explained": str(len(right)),
             "early-passes": str(PASSES),
+            "early-bluffs": f"{percent(bluffs[0])} to {percent(bluffs[-1])}",
+            "late-bluffs": f"{percent(fewer[0])} to {percent(fewer[-1])}",
+            "late-ranks": listed([deck.ranks for deck in late]),
+            "early-folds": f"{percent(folds[0])} to {percent(folds[-1])}",
+            "early-folds-before": f"{percent(before[0])} to {percent(before[-1])}",
         },
     )
+
+
+def stretch(ranks: Sequence[int]) -> str:
+    """`10 and 13 to 20`: one deck, and a stretch of decks without a gap."""
+    first, *rest = sorted(ranks)
+    if rest != list(range(rest[0], rest[-1] + 1)):
+        raise ValueError("these decks are no stretch")
+    return f"{first} and {rest[0]} to {rest[-1]}"
 
 
 def predictions(locked: Mapping, starts: Mapping, new: Mapping) -> Facts:
@@ -396,6 +529,9 @@ def predictions(locked: Mapping, starts: Mapping, new: Mapping) -> Facts:
     other = starts["question_6_once"][-1]
     luck = starts["share_of_yes"]["new_drawn_again"]
     stop = next(one for one in rows if (one["name"], one["timing"]) == ("stopping_point", "once"))
+    holds = {game: one["holds"] for game, one in starts["coverage"].items()}
+    largest, others = holds["leduc-20"], sorted(v for k, v in holds.items() if k != "leduc-20")
+    again = sorted(int(game.removeprefix("leduc-")) for game in holds)
     true(
         {
             "all eight predicted numbers count as right": right == len(rows) == 8,
@@ -403,6 +539,8 @@ def predictions(locked: Mapping, starts: Mapping, new: Mapping) -> Facts:
             "the new starts lie just above the limit": 1 < stops["new"]["centre"] / low < 1.05,
             "the yes is close to a coin toss": 0.3 < luck < 0.7,
             "copying does almost as well": locked["copies_right"] >= right - 2,
+            "intervals from few starts are too narrow in the largest deck": largest < 0.75,
+            "and nearly right in the others": others[0] > 0.85,
             "the limit is where the curve from small decks is no longer close": abs(
                 stop["small"] / CLOSE / low - 1
             )
@@ -427,6 +565,10 @@ def predictions(locked: Mapping, starts: Mapping, new: Mapping) -> Facts:
                 "stop-again": show(Interval(**stops["new"])),
                 "stop-limit": number(low),
                 "stop-luck": percent(luck),
+                "again-ranks": stretch(again),
+                "again-smaller": stretch(again[:-1]),
+                "covers-largest": percent(largest),
+                "covers-others": f"{percent(others[0])} to {percent(others[-1])}",
                 "stop-second-solver": show(Interval(**other["found"])),
             },
         ),

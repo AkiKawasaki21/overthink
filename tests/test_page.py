@@ -93,6 +93,13 @@ def test_the_words_about_safe_thinking_are_checked(results):
         page.facts(sliders, hand, *rest)
 
 
+def test_the_price_is_the_most_hands_of_any_setting(results):
+    sliders, hand, *rest = deepcopy(results)
+    assert page.facts(sliders, hand, *rest)["price"].text == "3"
+    rest[-1]["on_the_page"] = 6.2
+    assert page.facts(sliders, hand, *rest)["price"].text == "7"
+
+
 def test_the_words_about_too_few_steps_are_checked(results):
     sliders, hand, *rest = deepcopy(results)
     begin = sliders["begin"]["training"]
@@ -104,13 +111,13 @@ def test_the_words_about_too_few_steps_are_checked(results):
 
 
 def test_the_words_about_other_practice_are_checked(results):
-    sliders, hand, calls, other, old = deepcopy(results)
+    sliders, hand, calls, other, old, price = deepcopy(results)
     for turn in other["other_turns"]["sampled"].values():
         turn["many"]["centre"] = 0.9  # long thinking always helps
     for row in old["worth_every_move"].values():
         row["1024"]["centre"] = 0.9  # and always hurts in the other games
     with pytest.raises(ValueError, match="random hands the picture is mixed; in the two other"):
-        page.facts(sliders, hand, calls, other, old)
+        page.facts(sliders, hand, calls, other, old, price)
 
 
 def test_every_place_must_be_filled_and_every_part_used():

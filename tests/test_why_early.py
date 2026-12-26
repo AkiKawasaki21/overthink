@@ -8,7 +8,8 @@ from scripts import bluffs, why_early
 
 def deck(ranks, stop, thinks, kept):
     """A made-up deck. Every interval is 1% wide."""
-    values = [Interval(one, one * 0.99, one * 1.01) for one in (stop, thinks, kept, 50, 5)]
+    numbers = (stop, thinks, kept, 50, 5, 45, 40)
+    values = [Interval(one, one * 0.99, one * 1.01) for one in numbers]
     return why_early.Deck(ranks, *values)
 
 
@@ -33,11 +34,14 @@ def test_a_late_deck_that_changes_as_much_speaks_against_the_reason():
 
 def test_only_big_decks_with_new_starts_are_compared():
     numbers = {name: 0.5 for name in bluffs.RATIOS | bluffs.SHARES}
+    numbers["folds_thinking"] = 0.7
     decks = [{"ranks": n, "bots": {"same": [numbers, numbers]}} for n in (16, 8, 13, 10)]
     stop = {"new": {"centre": 50.0, "low": 45.0, "high": 55.0}}
     found = why_early.collect(decks, {f"leduc-{n}": stop for n in (8, 10, 16)})
     assert [one.ranks for one in found] == [10, 16]  # 8 is small, 13 has no new starts
     assert found[0].bluffed.centre == pytest.approx(50)  # in percent
+    assert found[0].folds.centre == pytest.approx(70)
+    assert found[0].folds_itself.centre == pytest.approx(50)
 
 
 def test_the_report_names_every_early_deck():

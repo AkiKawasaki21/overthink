@@ -1,13 +1,16 @@
 """Checks of the script that works results out again: it must notice every change."""
 
 import json
+import re
 import shutil
 
 import pytest
 
+from overthink import stop_3
 from overthink.tables import RESULTS
 from scripts import last_call_control as control
-from scripts import made_again
+from scripts import last_call_strengths as by_strength
+from scripts import made_again, page
 
 
 @pytest.mark.parametrize(
@@ -86,6 +89,22 @@ def test_the_trained_last_answer_is_the_same_in_both_sets(monkeypatch):
     assert made_again.controls_that_disagree() == ["last_call_control leduc-4"]
 
 
+def test_better_bots_are_the_bots_of_the_main_runs(monkeypatch):
+    saved = by_strength.read_saved()
+    monkeypatch.setattr(by_strength, "read_saved", lambda: {4: saved[4]})
+    assert made_again.strengths_that_disagree() == []
+    saved[4][7][by_strength.EVERYWHERE][3] *= 1.001
+    assert made_again.strengths_that_disagree() == ["last_call_strengths leduc-4"]
+
+
+def test_a_better_bot_that_keeps_its_last_answer_is_in_two_sets(monkeypatch):
+    saved = by_strength.read_saved()
+    monkeypatch.setattr(by_strength, "read_saved", lambda: {4: saved[4]})
+    place = by_strength.MORE_LEVELS.index(128)
+    saved[4][7][by_strength.LAST_CALL][place] *= 1.001
+    assert made_again.strengths_that_disagree() == ["last_call_strengths leduc-4"]
+
+
 def test_the_looks_at_single_bots_use_the_main_runs(monkeypatch):
     decks = {name: made_again.saved_looks(name)[:1] for name in made_again.LOOKS}
     monkeypatch.setattr(made_again, "saved_looks", decks.get)
@@ -103,12 +122,34 @@ def test_a_start_that_comes_out_different_is_named(monkeypatch):
     assert made_again.start_differs(task) == "bluffs or why_early leduc-3"
 
 
-def test_every_deck_is_repeated_and_every_new_one_in_all_four_sets():
+def test_every_set_of_runs_repeats_a_start_of_every_deck_it_has():
     tasks = made_again.repeats()
-    assert {which for which, _, _ in tasks} == set(made_again.AGAIN)
-    assert {ranks for _, ranks, _ in tasks} == {*range(3, 7), 8, 10, *range(13, 21)}
-    assert all(sum(ranks == new for _, ranks, _ in tasks) == 4 for new in made_again.NEW_DECKS)
-    assert len(set(tasks)) == len(tasks) == 29
+    every = {*range(3, 7), 8, 10, *range(13, 21)}
+    for which in made_again.AGAIN:
+        decks = [ranks for name, ranks, _ in tasks if name == which]
+        assert set(decks) == ({10, *range(13, 21)} if which == "more_starts" else every)
+        assert len(decks) == len(set(decks))
+    assert len(set(tasks)) == len(tasks) == 65
+
+
+def test_the_control_runs_of_weak_and_of_strong_bots_are_repeated():
+    starts = [seed for which, _, seed in made_again.repeats() if which == control.NAME]
+    assert {seed % 2 for seed in starts} == {0, 1}  # the start decides between the two
+    assert all(1 <= seed <= 20 for seed in starts)
+
+
+def test_every_source_of_the_paper_and_the_page_is_made_again_or_protected():
+    numbers = json.loads((made_again.ROOT / "paper/numbers.json").read_text())
+    named = {one["source"] for part in ("facts", "tables") for one in numbers[part].values()}
+    sources = {name.strip() for some in named for name in some.split(",")}
+    sources |= {f"results/{name}.json" for name in page.READS}
+    again = {script for script, _ in made_again.REPORTS}
+    protected = (*stop_3.UNTOUCHED, *stop_3.RAW_FOLDERS)
+    for name in sorted(name for name in sources if name.startswith("results/")):
+        if any(name == one or name.startswith(f"{one}/") for one in protected):
+            continue
+        words = (made_again.ROOT / name).with_suffix(".md").read_text()
+        assert re.search(r"`scripts/(\w+)\.py`", words)[1] in again, name
 
 
 def test_a_missing_number_is_a_difference():

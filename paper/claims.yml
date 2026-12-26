@@ -38,10 +38,20 @@ brown2017:
   pdf: https://arxiv.org/pdf/1705.02955
   we_say: >-
     It names unsafe solving, says that it has no guarantee, shows why with the game Coin Toss, and
-    introduces nested subgame solving. In large flop hold'em, unsafe solving made two coarse
-    blueprints less exploitable and the finest one about ten times more exploitable.
-  where: sections 2, 4.1 and 7, table 2
-  look_for: [Unsafe subgame solving, nested, Coin Toss, "396.8", "41.41"]
+    introduces nested subgame solving. That solves again after a move that the blueprint's
+    abstraction does not have. An unsafe solve then starts before that move. In large flop hold'em,
+    unsafe solving made two coarse blueprints less exploitable and the finest one about ten times
+    more exploitable. In the other two games it made every blueprint less exploitable.
+  where: sections 2, 4.1 and 7, tables 1 to 3
+  look_for:
+    - Unsafe subgame solving
+    - in response to subsequent opponent off-tree actions
+    - expensive method
+    - Coin Toss
+    - "396.8"
+    - "41.41"
+    - "0.5514"
+    - "79.34"
 moravcik2017:
   pdf: https://arxiv.org/pdf/1701.01724
   title_at_the_link: "DeepStack: Expert-Level Artificial Intelligence in No-Limit Poker"
@@ -55,7 +65,7 @@ lisy2015:
   we_say: >-
     Tree search from the start of a game first finds less exploitable strategies and then more
     exploitable ones, in all three games. With more time for each move it becomes more exploitable
-    in Goofspiel, but not in Liar's Dice.
+    in Goofspiel, but not in Liar's Dice. It has no trained blueprint to compare with.
   where: sections 4.4.1 and 4.4.2, figure 3
   look_for:
     - always start to become more exploitable
@@ -85,7 +95,7 @@ schmid2021:
   we_say: >-
     Its figure 20.12 varies both the iterations behind the value function and the search iterations
     in Leduc poker. With the weakest values, longer search is best at about twenty iterations and
-    then gets slightly worse.
+    then gets slightly worse. The figure shows no strategy without search.
   where: figure 20.12
   look_for: [search iterations]
 schmid2023:
@@ -123,10 +133,12 @@ kubicek2026a:
   pdf: https://arxiv.org/pdf/2601.17131
   we_say: >-
     It solves once, from 25 CFR checkpoints in each of three games. Unsafe solving is good for poor
-    blueprints and gets worse as they improve. In two of its games, unsafe solving is best after
-    about ten iterations and then slightly worse. A resolving gadget with a prior from the blueprint
-    does as well and is safe.
-  where: section 8, figures 2 and 3
+    blueprints and gets worse as they improve. In figure 2 it makes the best blueprints of all three
+    games more exploitable, and the poor ones less. In two of its games, unsafe solving is best after
+    about ten iterations and then slightly worse, but stays better than the blueprint. A resolving
+    gadget with a prior does as well and is safe. There the opponent always enters the subgame with
+    a small probability that follows how the blueprint would reach it.
+  where: sections 5, 7 and 8, figures 2 and 3
   look_for: [25 blueprints, performance degrades]
 kubicek2026b:
   pdf: https://arxiv.org/pdf/2608.30635
@@ -134,19 +146,22 @@ kubicek2026b:
     It thinks at every decision for 2, 5 and 10 seconds, from three blueprints in each of three
     games. In one of them longer unsafe search makes the two better blueprints worse. With the
     strongest blueprints of the other two, resolving seems to raise exploitability slightly, and
-    too little time is one of the two reasons that it suspects.
-  where: section 5.2, figure 3
+    too little time is one of the two reasons that it suspects. In three large games it gives search
+    and further training of the blueprint the same extra time, and search wins head to head.
+  where: sections 5.2 and 5.3, figures 3 and 4, appendix C.2
   look_for:
     - three distinct blueprints
     - at every decision point
     - computation time was insufficient
+    - equal additional computation time
+    - significantly improve upon the blueprint
 burch2017:
   pdf: https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf
   we_say: >-
-    Its bound for continual re-solving gives the starting strategy and every re-solve the same
-    number of iterations.
+    Its bound for continual re-solving holds if the starting strategy and every re-solve have at
+    least T iterations, and it shrinks as T grows.
   where: theorem 12
-  look_for: [Theorem 12, to solve each re-solving game]
+  look_for: [Theorem 12, at least T iterations of CFR-D, to solve each re-solving game]
 brown2019:
   pdf: https://noambrown.com/papers/19-Science-Superhuman_Supp.pdf
   we_say: >-

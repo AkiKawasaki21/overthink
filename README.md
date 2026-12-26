@@ -15,7 +15,8 @@ needs its introduction, which the author writes. Nothing is published.
 
 ## What we found in poker
 
-A weak bot here loses 25% of what random play loses.
+A weak bot here loses 25% of what random play loses. It takes little to get there: 6 to 9 passes of
+training in poker, and 5 to 13 in all our games ([results/price.md](results/price.md)).
 
 - **The right amount of simple thinking helps a weak bot, too much hurts it.** The bot thinks before
   every move. In our 14 decks, 16 steps are worth 1.16 to 1.32 times the training. 1,024 steps are
@@ -25,16 +26,19 @@ A weak bot here loses 25% of what random play loses.
   answer there and thinks everywhere else, 1,024 steps help it in all 14 decks
   ([results/last_call.md](results/last_call.md)). What hurts there is thinking *again*: with the
   answer from the first plan of the round, the harm is gone too. Thinking only once is better still.
-  Its loss is 0.324 to 0.600 times the loss without thinking. For strong bots that one decision is
-  not enough. They lose 189 to 336 times as much, and still 85.5 to 203 times if they keep it
+  Its loss is 0.324 to 0.600 times the loss without thinking
   ([results/last_call_control.md](results/last_call_control.md)).
-- **Safe thinking has to keep up with training.** As a rule of thumb, the resolving gadget needs
-  about as many steps as the bot had passes of training. It stops helping after 0.994 passes for
-  each step on average if training starts the usual way, and after 0.789 from our random starts
-  ([results/other_training.md](results/other_training.md)). A simple model explains why, but not the
-  exact number ([results/speeds.md](results/speeds.md)).
+- **That repair is for weak bots only.** For bots that lose 10% of what random play loses, it works
+  in 3 of 14 decks ([results/last_call_strengths.md](results/last_call_strengths.md)). Strong bots
+  lose 189 to 336 times as much with long thinking, and still 85.5 to 203 times with the repair.
+- **Safe thinking has to keep up with training.** The resolving gadget stops helping after 0.994
+  passes of training for each step on average if training starts the usual way, and after 0.789 from
+  our random starts ([results/other_training.md](results/other_training.md)). So a plan with as many
+  steps as the bot had passes gains nothing. Twice as many steps helped every time, and four times
+  as many give nearly all there is to gain ([results/usual_start.md](results/usual_start.md)). A
+  simple formula describes this well in poker ([results/speeds.md](results/speeds.md)).
 
-Three limits belong to these patterns:
+Four limits belong to these patterns:
 
 - **They need full training passes.** After sampled passes, 1,024 steps still help weak bots in 4 of
   5 decks, and with small neural networks the resolving gadget never stopped helping
@@ -43,6 +47,12 @@ Three limits belong to these patterns:
   ([results/patterns.md](results/patterns.md)).
 - **The first one needs weak bots.** Much weaker ones gain with 16 and with 1,024 steps, much
   stronger ones lose with both ([results/strengths.md](results/strengths.md)).
+- **Our random starts are not quite normal.** We begin the training in 20 random ways, to see how
+  much the results vary. In Leduc with 4 or more ranks this trains better bots than the usual start,
+  and we do not know why. From the usual start long thinking hurts in 13 of 14 decks, and the repair
+  works in all of them. But fewer decks keep to one rate of passes per step, and simple thinking
+  once per hand hurts weak bots in two sizes of Liar's Dice
+  ([results/usual_start.md](results/usual_start.md)).
 
 ## Were these patterns luck?
 
@@ -107,9 +117,11 @@ answer stays as the plan scored it ([results/more_starts.md](results/more_starts
   nothing of the harm was left ([results/locked_checks.md](results/locked_checks.md)).
 - **Max-margin and resolving with a prior are the most reliable kinds.** They made weak bots better
   in all 15 games of the plan, and strong ones too once these had 4,096 steps.
-- **Thinking is expensive.** After full training passes it pays only if the bot plays few hands. The
-  one-step update is the exception: it gains little, but it is so cheap that it pays for a long
-  time.
+- **Thinking is expensive.** For a weak bot, 1,024 steps do not pay for even one hand: more full
+  passes of training would have been cheaper. For a strong bot they pay for 6.25 hands at most. With
+  the best number of steps, mostly 8 to 64, thinking pays for 30.0 hands of a weak bot at most
+  ([results/price.md](results/price.md)). The one-step update is the exception: it gains little, but
+  it is so cheap that it pays for a long time.
 - **Safe thinking is worth more when training is slow.** Thinking once with the resolving gadget is
   worth 1.09 to 2.06 times the training after sampled passes and 1.60 to 3.68 times with small
   neural networks. After full passes it is 1.02 to 1.24 times in the same games
@@ -122,7 +134,8 @@ answer stays as the plan scored it ([results/more_starts.md](results/more_starts
 
 **Yes, for poker, but most of it was easy.** We fitted a rule on Leduc with 3 to 16 ranks, pushed
 what it says about 20 ranks ([PREDICTION.md](PREDICTION.md)), and only then ran that deck. All eight
-numbers count as right:
+numbers count as right. Worth is for 1,024 steps, break-even hands are for the best number of steps,
+here 8:
 
 | Number | Thinking | Predicted | The truth | Off by a factor of | Right? |
 |---|---|---|---|---|---|
@@ -139,12 +152,14 @@ numbers count as right:
   guess from a neighbouring deck.
 - **The first number is shaky.** With 200 new random starts it is 109 (94.7 to 126), not 117. The
   author's second reviewer, with its own solver and 105 other starts, found 102 (88.9 to 117), and
-  then the answer to question 6 for thinking once would be a no.
+  then the answer to question 6 for thinking once would be a no. The interval of the first 20 starts
+  is also too narrow: such intervals hold the value from all 200 in only 68% of the draws.
 - **The curve for that number does not hold in between.** It fits 20 ranks, but not 16 ranks, and
   not most of the new decks above. One line of play seems to be behind it: a raise, a re-raise and a
   call in round one, then a raise in round two. There the thinking bot folds too often, and a
   perfect opponent bluffs. With the old plan in that one line, thinking helps again in 4 of the 5
-  decks that stop early ([results/why_early.md](results/why_early.md)).
+  decks that stop early ([results/why_early.md](results/why_early.md)). From the usual start the
+  four new ones stop later, after 89.3 to 194 passes, but that is one run for each deck.
 - **For the other two games we only guessed, and many guesses were wrong.** They have too few sizes
   to fit a rule. Within a factor of 1.25 were 5 of 8 guesses for Liar's Dice with 6 sides, and 3 of
   8 for Goofspiel with 5 cards, where we had simply copied the numbers for 4 cards. The worst one:
@@ -156,12 +171,13 @@ Every number, and the other questions repeated on the three locked games, are in
 
 ## What each kind of thinking does
 
-From the lowest to the highest of the 15 games of the plan, with 1,024 steps per plan. Worth 1.5
-means "as good as 1.5 times the training", so anything above 1 makes the bot better. Break-even
-hands: play fewer hands than this and thinking is the cheaper way to get there, play more and
-training is. The last column gives strong bots 4,096 steps, and counts the games where thinking then
-clearly helps. If the bot could remember every plan, training would be cheaper in every game, both
-with simple thinking and with resolving ([results/side_questions.md](results/side_questions.md)).
+From the lowest to the highest of the 15 games of the plan. Worth and loss are for 1,024 steps per
+plan. Worth 1.5 means "as good as 1.5 times the training", so anything above 1 makes the bot better.
+Break-even hands are for the best number of steps, which is much smaller: play fewer hands than this
+and thinking is the cheaper way to get there, play more and training is. The last column gives
+strong bots 4,096 steps, and counts the games where thinking then clearly helps. If the bot could
+remember every plan, training would be cheaper in every game, both with simple thinking and with
+resolving ([results/side_questions.md](results/side_questions.md)).
 
 | Kind | Thinking | Weak bots: worth, times the training | Weak bots: break-even hands | Strong bots: loss with thinking ÷ loss without | Strong bots: thinking for longer helps in |
 |---|---|---|---|---|---|
@@ -201,6 +217,7 @@ Results, all written by scripts:
 | [results/patterns.md](results/patterns.md) | The two patterns in all games of the plan |
 | [results/last_call.md](results/last_call.md) | Which decision makes long thinking harmful? |
 | [results/last_call_control.md](results/last_call_control.md) | Is it that decision, or thinking again there? And for strong bots? |
+| [results/last_call_strengths.md](results/last_call_strengths.md) | For which bots does that decision turn harm into help? |
 | [results/strengths.md](results/strengths.md) | For which bots do a few steps help and many hurt? |
 | [results/one_hand.md](results/one_hand.md) | One real hand, before and after thinking |
 | [results/two_sliders.md](results/two_sliders.md) | Who wins at every setting of the demo page |
@@ -211,6 +228,8 @@ Results, all written by scripts:
 | [results/bluffs.md](results/bluffs.md) | Why thinking once stops helping so early with 16 ranks |
 | [results/why_early.md](results/why_early.md) | The same check on the new decks |
 | [results/speeds.md](results/speeds.md) | Why does safe thinking have to keep up with training? |
+| [results/usual_start.md](results/usual_start.md) | What changes if training begins in the usual way, and how long a safe plan has to be |
+| [results/price.md](results/price.md) | What long thinking costs |
 | [results/other_training.md](results/other_training.md) | Do the patterns hold for bots that start or train in another way? |
 | [results/solver_checks.md](results/solver_checks.md) | The solver against OpenSpiel, linear programming and other code |
 | [results/locked_checks.md](results/locked_checks.md) | The same for the locked games, once they were open |
@@ -232,7 +251,7 @@ all stay inside this folder.
 ./run uv python install 3.12 && ./run uv sync
 ```
 
-All checks and tests (about a minute):
+All checks and tests (about three minutes):
 
 ```bash
 ./check
@@ -259,7 +278,7 @@ guesses are on GitHub:
 ./run python scripts/new_decks.py
 ```
 
-The runs around the last fold or call (about 40 minutes for both):
+The runs around the last fold or call (about 45 minutes for all three):
 
 ```bash
 ./run python scripts/last_call.py all
@@ -267,6 +286,10 @@ The runs around the last fold or call (about 40 minutes for both):
 
 ```bash
 ./run python scripts/last_call_control.py
+```
+
+```bash
+./run python scripts/last_call_strengths.py
 ```
 
 The answers, from the results files:

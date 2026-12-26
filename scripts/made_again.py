@@ -29,11 +29,14 @@ from overthink.runs import RUNS, Run, load_curves
 from overthink.sweep import Group, levels_of, train
 from overthink.tables import RESULTS
 from scripts import last_call_control as control
+from scripts import last_call_strengths as by_strength
 from scripts.bluffs import look_at
 
 ROOT = Path(__file__).resolve().parent.parent
 CORES = 4
 CLOSE = 1e-7  # files keep ten digits
+STARTS = 20  # random starts of the plan
+SHIFT = 5  # how far the first repeated start moves from one set of runs to the next
 # Every report that the paper, the page, README.md or EXPLAIN.md takes a number from. With the
 # words for the command line that make a script read its saved runs instead of running anything.
 REPORTS: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -50,9 +53,12 @@ REPORTS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("thinking_kinds", ()),
     ("last_call", ("report",)),
     ("last_call_control", ("report",)),
+    ("last_call_strengths", ("report",)),
     ("bluffs", ("report",)),
     ("why_early", ("report",)),
     ("other_training", ()),
+    ("usual_start", ()),
+    ("price", ()),
     ("one_hand", ()),
     ("summary", ()),
 )
@@ -166,6 +172,36 @@ def controls_that_disagree() -> list[str]:
     return wrong
 
 
+def strengths_that_disagree() -> list[str]:
+    """Decks where the runs with better bots differ from the main runs, for a bot that keeps no
+    trained answer, or from the control runs with strong bots, for one that keeps its last fold or
+    call. The control runs share only the levels with much training."""
+    wrong, levels, controls = [], by_strength.MORE_LEVELS, control.read_saved()
+    known = control.KINDS["strong"].levels
+    shared = [level for level in levels if level in known]
+    for ranks, starts in by_strength.read_saved().items():
+        curves = main_curves(ranks, "every_move")
+        pairs: Pairs = list(
+            zip(
+                [start[by_strength.EVERYWHERE] for start in starts],
+                losses(curves, levels, [MANY_STEPS]),
+                strict=True,
+            )
+        )
+        for start, one, other in zip(starts, curves, controls[ranks]["strong"], strict=True):
+            pairs.append((start["trained"], [one.trained[one.levels.index(n)] for n in levels]))
+            kept, again = start[by_strength.LAST_CALL], other[control.TRAINED_LAST]
+            pairs.append(
+                (
+                    [kept[levels.index(level)] for level in shared],
+                    [again[known.index(level)] for level in shared],
+                )
+            )
+        if any(differ(*pair) for pair in pairs):
+            wrong.append(f"{by_strength.NAME} leduc-{ranks}")
+    return wrong
+
+
 def saved_looks(name: str) -> list[dict]:
     """The bots that results/bluffs.md or results/why_early.md looked at."""
     decks: list[dict] = json.loads((RESULTS / f"{name}.json").read_text())["decks"]
@@ -202,6 +238,11 @@ def control_again(ranks: int, seed: int) -> Pairs:
     return [(again[way], kept[way]) for way in again]
 
 
+def strength_again(ranks: int, seed: int) -> Pairs:
+    again, kept = by_strength.run_start(ranks, seed), by_strength.read_saved()[ranks][seed - 1]
+    return [(again[name], kept[name]) for name in again]
+
+
 def more_starts_again(ranks: int, seed: int) -> Pairs:
     path = more_starts.deck_path(ROOT / more_starts.FOLDER, ranks)
     content, place = json.loads(path.read_text()), seed - more_starts.SEEDS[0]
@@ -229,6 +270,7 @@ def look_again(ranks: int, seed: int) -> Pairs:
 AGAIN: dict[str, Callable[[int, int], Pairs]] = {
     "last_call": last_call_again,
     control.NAME: control_again,
+    by_strength.NAME: strength_again,
     "more_starts": more_starts_again,
     "bluffs or why_early": look_again,
 }
@@ -243,16 +285,23 @@ def start_differs(task: Task) -> str | None:
 
 
 def repeats() -> list[Task]:
-    """One random start of every deck in four sets of runs, another start for each deck. The known
-    decks come only from the set that is quick to repeat."""
-    first, new = more_starts.SEEDS[0], len(NEW_DECKS)
-    looked = [deck["ranks"] for name in LOOKS for deck in saved_looks(name)]
-    return [
-        *(("last_call", ranks, 1 + place) for place, ranks in enumerate(NEW_DECKS)),
-        *((control.NAME, ranks, 1 + new + place) for place, ranks in enumerate(NEW_DECKS)),
-        *(("more_starts", ranks, first + place) for place, ranks in enumerate(NEW_DECKS)),
-        *(("bluffs or why_early", ranks, 1 + place) for place, ranks in enumerate(looked)),
+    """One random start of every deck in each of five sets of runs. The start is another one for
+    each deck, and for each set."""
+    decks = {
+        "last_call": sorted(saved_calls()),
+        control.NAME: sorted(control.read_saved()),
+        by_strength.NAME: sorted(by_strength.read_saved()),
+        "bluffs or why_early": [deck["ranks"] for name in LOOKS for deck in saved_looks(name)],
+    }
+    tasks = [
+        (which, ranks, 1 + (SHIFT * set_place + place) % STARTS)
+        for set_place, (which, sizes) in enumerate(decks.items())
+        for place, ranks in enumerate(sizes)
     ]
+    folder = ROOT / more_starts.FOLDER
+    sizes = sorted(int(path.stem.removeprefix("leduc-")) for path in folder.glob("leduc-*.json"))
+    first = more_starts.SEEDS[0]
+    return [*tasks, *(("more_starts", ranks, first + place) for place, ranks in enumerate(sizes))]
 
 
 def all_reports() -> list[str]:
@@ -267,7 +316,12 @@ def all_repeats() -> list[str]:
 
 def all_that_disagree() -> list[str]:
     """Sets of runs that share some bots must give the same numbers for them."""
-    return [*runs_that_disagree(), *controls_that_disagree(), *looks_that_disagree()]
+    return [
+        *runs_that_disagree(),
+        *controls_that_disagree(),
+        *strengths_that_disagree(),
+        *looks_that_disagree(),
+    ]
 
 
 def main() -> int:

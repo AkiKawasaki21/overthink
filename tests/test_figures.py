@@ -74,6 +74,18 @@ def test_a_line_that_leaves_its_panel_is_noticed():
     assert figures.cut_off(figure)
 
 
+def test_the_fifth_figure_shows_the_usual_start_too():
+    starts, kinds, usual = (
+        json.loads((figures.ROOT / f"results/{name}.json").read_text())
+        for name in ("more_starts", "thinking_kinds", "usual_start")
+    )
+    figure = figures.stops_figure(starts, kinds, usual, lambda ranks: 100.0)
+    crosses = [line for line in figure.axes[0].lines if line.get_marker() == "x"]
+    shown = {line.get_xdata()[0]: line.get_ydata()[0] for line in crosses}
+    assert shown == {int(k.split("-")[1]): one["usual"] for k, one in usual["stops"].items()}
+    assert not figures.cut_off(figure)
+
+
 def test_the_map_shows_the_numbers_of_the_raw_results():
     levels, budgets, found = figures.change(figures.load, "leduc-6", "simple")
     curves = figures.load("leduc-6", "simple", "every_move").typical
