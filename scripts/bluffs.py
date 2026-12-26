@@ -1,7 +1,8 @@
 """Why does simple thinking stop helping so early with 16 ranks? A side question.
 
 Looked at after the scored results were in, because 16 ranks breaks the pattern of the smaller
-decks. In every open Leduc deck the bot thinks once with the simple kind. Two things are measured:
+decks. 20 ranks was added once the locked games were open. In every Leduc deck the bot thinks once
+with the simple kind. Two things are measured:
 - Where the harm is. The bot keeps its old plan in one part of round two and uses the new plan
   everywhere else.
 - Whether a perfect opponent lies. The thinking bot believes that a player who raises is strong
@@ -35,10 +36,11 @@ from overthink.tables import BUDGET, RESULTS, number, save, show, table
 
 ROOT = Path(__file__).resolve().parent.parent
 CORES = min(4, int(os.environ.get("CORES", 4)))
+ODD = 16  # ranks: the deck that breaks the pattern
 PASSES = 96  # chosen after seeing the results: between the stopping points of 16 and 13 ranks
 FEW = 4  # the weakest and the strongest quarter of the hands
-NEXT_TO_IT = 10  # ranks: the decks from here up are compared with the biggest one
-SMALL_CHANGE = 0.05  # a change of a ratio that hardly matters
+NEXT_TO_IT = 10  # ranks: the other decks from here up are compared with the odd one
+FAR_LESS = 4  # one spot matters this many times less in those decks, at least
 CHECKED, RERAISED = 0, 3  # ways to end round one: two checks; a raise, a re-raise and a call
 AFTER_RAISE, FOLD = 2, 0  # a place in either round, and a move there, see ROUND_TREE
 BOTS = {"same": f"Bots with {PASSES} passes of training", "strong": "Strong bots"}
@@ -139,39 +141,46 @@ def deck_table(decks: Sequence[Mapping], bot: str) -> str:
 
 
 def split(decks: Sequence[Mapping]) -> tuple[list, list, Mapping]:
-    """The small decks, the ones next to the biggest, and the biggest."""
-    *smaller, biggest = decks
-    small = [deck for deck in smaller if deck["ranks"] < NEXT_TO_IT]
-    return small, [deck for deck in smaller if deck["ranks"] >= NEXT_TO_IT], biggest
+    """The small decks, the big ones that follow the pattern, and the odd one."""
+    small = [deck for deck in decks if deck["ranks"] < NEXT_TO_IT]
+    near = [deck for deck in decks if deck["ranks"] >= NEXT_TO_IT and deck["ranks"] != ODD]
+    return small, near, next(deck for deck in decks if deck["ranks"] == ODD)
+
+
+def in_a_row(words: Sequence[str]) -> str:
+    """`10, 13 and 20`"""
+    return " and ".join([", ".join(words[:-1]), words[-1]] if len(words) > 1 else words)
 
 
 def check_words(decks: Sequence[Mapping]) -> None:
     """Stop if the numbers no longer fit what the report says in words."""
-    small, near, biggest = split(decks)
+    small, near, odd = split(decks)
 
     def change(deck: Mapping) -> float:
         with_all, without = (read(deck, "same", n).centre for n in ("thinks", "old_after_reraise"))
         return abs(with_all - without)
 
-    bluffs = [read(deck, "same", "bluffed") for deck in (*near, biggest)]
-    trap = read(biggest, "strong", "trapped")
+    bluffed = {deck["ranks"]: read(deck, "same", "bluffed") for deck in (*near, odd)}
+    trap = read(odd, "strong", "trapped")
     claims = {
-        "thinking hurts these bots in the biggest deck": read(biggest, "same", "thinks").low > 1,
+        "thinking hurts these bots in the odd deck": read(odd, "same", "thinks").low > 1,
         "it still helps in the decks next to it": all(
             read(deck, "same", "thinks").centre < 1 for deck in near
         ),
-        "one spot decides that": read(biggest, "same", "old_after_reraise").high < 1,
-        "that spot hardly matters in the decks next to it": max(map(change, near)) < SMALL_CHANGE,
-        "bluffing pays more and more": bluffs == sorted(bluffs) and bluffs[-1].low > 50,
-        "the thinking bot folds more often": read(biggest, "same", "folds_thinking").low
-        > read(biggest, "same", "folds_without").high,
+        "one spot decides that": read(odd, "same", "old_after_reraise").high < 1,
+        "that spot matters far less in the decks next to it": max(map(change, near))
+        < change(odd) / FAR_LESS,
+        "bluffing pays most in the odd deck": bluffed.pop(ODD).low
+        > max(found.high for found in bluffed.values()),
+        "the thinking bot folds more often": read(odd, "same", "folds_thinking").low
+        > read(odd, "same", "folds_without").high,
         "it hardly ever pays in small decks": all(
             read(deck, "same", "bluffed").centre < read(near[0], "same", "bluffed").centre
             for deck in small
         ),
-        "strong bots are hurt after two checks": read(biggest, "strong", "old_after_checks").low
+        "strong bots are hurt after two checks": read(odd, "strong", "old_after_checks").low
         <= 1
-        < read(biggest, "strong", "thinks").low,
+        < read(odd, "strong", "thinks").low,
         "a perfect opponent sets traps there": trap.low
         > max(read(deck, "strong", "trapped").centre for deck in (*small, *near)),
     }
@@ -182,11 +191,13 @@ def check_words(decks: Sequence[Mapping]) -> None:
 
 def report(decks: Sequence[Mapping]) -> list[str]:
     check_words(decks)
-    small, near, biggest = split(decks)
-    ranks, others = biggest["ranks"], " and ".join(str(deck["ranks"]) for deck in near)
+    small, near, odd = split(decks)
+    ranks, others = ODD, in_a_row([str(deck["ranks"]) for deck in near])
+    before = [deck for deck in (*small, *near) if deck["ranks"] < ODD]
+    after = [deck for deck in near if deck["ranks"] > ODD]
 
     def here(bot: str, name: str, unit: str = "") -> str:
-        found = read(biggest, bot, name)
+        found = read(odd, bot, name)
         return f"{number(found.centre)}{unit} ({number(found.low)} to {number(found.high)})"
 
     def most(some: Sequence[Mapping], bot: str, name: str) -> str:
@@ -196,19 +207,24 @@ def report(decks: Sequence[Mapping]) -> list[str]:
         f"{number(read(deck, 'same', 'bluffed').centre)}% with {deck['ranks']} ranks"
         for deck in near
     )
+    later = ", ".join(
+        f"with {deck['ranks']} ranks {number(read(deck, 'strong', 'trapped').centre)}%"
+        for deck in after
+    )
     parts = [
         f"# Why does {ranks} ranks break the pattern?",
         "Made by `scripts/bluffs.py`. Leduc, simple thinking, once per hand, "
         f"{BUDGET:,} steps, 20 random starts, 95% intervals in brackets. A side question: "
         "reported, not scored, and looked at only after the scored results were in. "
         f"{PASSES} passes were also chosen afterwards, because they lie between the stopping "
-        f"points of {ranks} and {near[-1]['ranks']} ranks. Weakest and strongest mean a quarter of "
-        "the hands, at least one.",
+        f"points of {ranks} and {before[-1]['ranks']} ranks. "
+        + "".join(f"{deck['ranks']} ranks was a locked game and came last. " for deck in after)
+        + "Weakest and strongest mean a quarter of the hands, at least one.",
         f"**The puzzle.** In bigger decks, thinking once keeps helping for longer. Not with "
         f"{ranks} ranks: there it stops much earlier than with {others}. After {PASSES} passes of "
         f"training, thinking multiplies the loss by {here('same', 'thinks')}. With {others} ranks "
         "the middle value is still below 1.",
-        f"**After {PASSES} passes, bluffing pays more and more from {near[0]['ranks']} ranks up.** "
+        f"**After {PASSES} passes, bluffing pays most with {ranks} ranks.** "
         "The thinking bot trusts what the opponent's moves say about its cards. It believes that a "
         "player who raises and then calls "
         f"a re-raise is strong. With {ranks} ranks the trained bot does that with its weakest "
@@ -220,17 +236,17 @@ def report(decks: Sequence[Mapping]) -> list[str]:
         f"**With {ranks} ranks that one spot decides the answer.** If the bot keeps its old plan "
         "after a raise and a re-raise, thinking multiplies the loss by "
         f"{here('same', 'old_after_reraise')}, so it would still help. With {others} ranks this "
-        "makes little difference.",
+        "makes far less difference.",
         f"**Strong bots with {ranks} ranks are hurt somewhere else: after two checks.** There the "
         "bot believes that the opponent is weak. A perfect opponent sets a trap: it checks its "
         f"strongest hands {here('strong', 'trapped', '%')} of the time, against "
         f"{here('strong', 'traps_itself', '%')} for the trained bot. In smaller decks that is "
-        f"{most([*small, *near], 'strong', 'trapped')} at most. Keeping the old plan there takes "
+        f"{most(before, 'strong', 'trapped')} at most, {later}. Keeping the old plan there takes "
         f"the loss from {here('strong', 'thinks')} times to "
         f"{here('strong', 'old_after_checks')} times what it is without thinking.",
-        f"**What we do not know:** why such lies pay so much more with {ranks} ranks than in "
-        "smaller decks, and how much they pay in an even bigger one. A smooth rule does not see "
-        "this coming.",
+        f"**What we do not know:** why such lies pay most with {ranks} ranks. With "
+        f"{in_a_row([str(deck['ranks']) for deck in after])} they pay less again, so this is not a "
+        "lasting change in bigger decks. A smooth rule cannot tell which deck will be the odd one.",
     ]
     for name, words in BOTS.items():
         parts += [f"## {words}", deck_table(decks, name)]
@@ -243,7 +259,7 @@ def main() -> None:
         decks = json.loads(saved.read_text())["decks"]
     else:
         plan = json.loads((ROOT / "plan.json").read_text())
-        sizes = plan["games"]["leduc"]["open"]
+        sizes = [*plan["games"]["leduc"]["open"], *plan["games"]["leduc"]["locked"]]
         with ProcessPoolExecutor(CORES) as pool:  # the slowest deck first
             found = pool.map(run_deck, [plan] * len(sizes), sorted(sizes, reverse=True))
             decks = sorted(found, key=lambda deck: deck["ranks"])

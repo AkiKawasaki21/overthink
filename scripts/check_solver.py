@@ -16,7 +16,7 @@ import hashlib
 import json
 import os
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import NamedTuple
@@ -148,7 +148,7 @@ class Gaps:
         self.worst[method] = largest(self.worst.get(method, 0.0), abs(gap))
         self.chances[method] = largest(self.chances.get(method, 0.0), chances)
 
-    def found(self, family: str, size: int, kinds: Iterable[str]) -> list[Found]:
+    def found(self, family: str, size: int, kinds: Iterable[str], bots: int) -> list[Found]:
         names = ", ".join(kind.replace("_", " ") for kind in kinds)
         words = {
             method: "cost per hand" if method == proof.COST else f"loss, chances to {most:.0e}"
@@ -160,7 +160,7 @@ class Gaps:
                 size,
                 method,
                 gap,
-                f"{len(SHORT_RUNS)} bots, {words[method]}"
+                f"{bots} bots, {words[method]}"
                 + ("" if method == "python training" else f" ({names})"),
             )
             for method, gap in self.worst.items()
@@ -190,10 +190,15 @@ def with_python_leduc(ranks: int) -> list[Found]:
                 gaps.add(python_method(timing), gap, apart)
                 charged = leduc_cost(game, bot, played, kind, timing, steps)
                 gaps.add(proof.COST, found.positions_per_hand[0] / charged - 1)
-    return gaps.found("leduc", ranks, LEDUC_KINDS)
+    return gaps.found("leduc", ranks, LEDUC_KINDS, len(SHORT_RUNS))
 
 
-def with_plain_python(family: str, size: int) -> list[Found]:
+def with_plain_python(
+    family: str,
+    size: int,
+    runs: Sequence[tuple[int, int]] = SHORT_RUNS,
+    kinds: Sequence[str] = KINDS,
+) -> list[Found]:
     """The plain solver, which knows the rules only from OpenSpiel.
 
     OpenSpiel tells the two suits in Leduc apart, so random starts, nudges and positions would not
@@ -205,7 +210,7 @@ def with_plain_python(family: str, size: int) -> list[Found]:
     game = load_game(family, size)
     root, fast, gaps = first_spot(game, family), FastGame(family, size), Gaps()
     matching, over = Matching(fast, root), opening_is_over(family)
-    for seed, (passes, steps) in enumerate(SHORT_RUNS, start=1):
+    for seed, (passes, steps) in enumerate(runs, start=1):
         start = random_start(fast, seed)
         ours = fast.train([passes], start)[0]
         bot = matching.to_openspiel(ours)
@@ -213,7 +218,7 @@ def with_plain_python(family: str, size: int) -> list[Found]:
             bot = plain_train(root, passes, matching.to_openspiel(start))
             apart = np.abs(matching.to_flat(bot) - _seen(matching, ours)).max()
             gaps.add("python training", fast.loss(ours) - openspiel_loss(game, root, bot), apart)
-        for kind in KINDS:
+        for kind in kinds:
             for timing in TIMINGS:
                 every_move = timing == "every_move"
                 plain = Thinking(root, bot, kind, every_move, steps, over, nudge)
@@ -225,7 +230,7 @@ def with_plain_python(family: str, size: int) -> list[Found]:
                 if not suits:
                     cost = plain.positions_per_hand()
                     gaps.add(proof.COST, found.positions_per_hand[0] / cost - 1)
-    return gaps.found(family, size, KINDS)
+    return gaps.found(family, size, kinds, len(runs))
 
 
 def _seen(matching: Matching, flat: np.ndarray) -> np.ndarray:

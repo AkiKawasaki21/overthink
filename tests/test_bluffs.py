@@ -46,6 +46,7 @@ def made_up_decks(**changes):
     calm |= {"bluffs_itself": 0.04, "bluffed": 0.0, "traps_itself": 0.3, "trapped": 0.3}
     calm |= {"folds_without": 0.4, "folds_thinking": 0.4}
     near = {**calm, "bluffed": 0.4}
+    later = {**near, "bluffed": 0.6}
     storm = {**calm, "thinks": 1.2, "old_after_reraise": 0.9, "bluffed": 0.9}
     storm |= {"folds_thinking": 0.5}
     hurt = {**storm, "thinks": 2.0, "old_after_checks": 1.0, "trapped": 0.9} | changes
@@ -58,7 +59,12 @@ def made_up_decks(**changes):
         bots = {"same": seeds(same), "strong": seeds(strong)}
         return {"ranks": ranks, "passes": {"same": 96, "strong": 256}, "bots": bots}
 
-    return [deck(8, calm, calm), deck(13, near, near), deck(16, storm, hurt)]
+    return [
+        deck(8, calm, calm),
+        deck(13, near, near),
+        deck(16, storm, hurt),
+        deck(20, later, {**later, "trapped": 0.7}),
+    ]
 
 
 def test_a_share_stays_between_nothing_and_everything():
@@ -70,8 +76,17 @@ def test_a_share_stays_between_nothing_and_everything():
 def test_the_report_has_a_row_for_every_number():
     text = "\n".join(bluffs.report(made_up_decks()))
     assert "Why does 16 ranks break the pattern?" in text
+    assert "much earlier than with 13 and 20" in text
+    assert "with 20 ranks 70.0%" in text  # the trap in the deck that was run later
     for words in (bluffs.RATIOS | bluffs.SHARES).values():
         assert text.count(f"| {words} |") == len(bluffs.BOTS)
+
+
+def test_the_odd_deck_is_compared_with_smaller_and_bigger_ones():
+    small, near, odd = bluffs.split(made_up_decks())
+    assert [deck["ranks"] for deck in small] == [8]
+    assert [deck["ranks"] for deck in near] == [13, 20]
+    assert odd["ranks"] == bluffs.ODD == 16
 
 
 def test_the_report_refuses_a_sentence_that_is_no_longer_true():
