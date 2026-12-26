@@ -56,6 +56,19 @@ def test_right_does_not_mean_inside_the_interval():
     assert text.startswith("Right does not mean exact: 1 of 2 predictions lie outside")
 
 
+def test_the_stricter_reading_wants_the_whole_interval_within_the_factor():
+    rows = by_name(world())
+    stop = rows["stopping_point", "once"]
+    sure = stop._replace(rule=1.0, low=0.9, high=1.2)
+    shaky = stop._replace(rule=1.0, low=0.75, high=1.2)  # 1 / 0.75 is more than 1.25
+    assert locked_games.surely_right([sure, shaky]) == [True, False]
+    safe = sure._replace(name="safe_worth")  # test 9 allows less: a factor of 1.10
+    assert locked_games.surely_right([safe]) == [False]
+    text = locked_games.stricter_words([sure, shaky, sure._replace(timing="every_move")])
+    assert "2 of 3" in text and "test 6 would be a no for thinking once" in text
+    assert "every move" not in text
+
+
 def test_a_surprise_in_the_locked_game_makes_a_number_wrong():
     rows = by_name(only_locked(0.1))
     stop = rows["stopping_point", "once"]

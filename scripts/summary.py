@@ -9,8 +9,8 @@ import json
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
-from overthink.answers import LOCKED_QUESTIONS, YES
-from overthink.tables import KINDS, RESULTS, WAYS, number, open_games, save, table
+from overthink.answers import BUDGET, LOCKED_QUESTIONS, LONG_BUDGET, YES
+from overthink.tables import KINDS, RESULTS, WAYS, every_game, number, save, table
 from scripts.answers import WORDS
 from scripts.locked_games import Row, numbers_of
 
@@ -20,6 +20,7 @@ COLUMNS = {
     "break_even_hands": "Weak bots: break-even hands",
     "strong_ratio": "Strong bots: loss with thinking ÷ loss without",
 }
+BEATS = "Strong bots: thinking for longer beats training in"
 NEVER = "never"
 
 
@@ -35,15 +36,22 @@ def span(centres: Iterable[float | None]) -> str:
     return f"{low} to {number(real[-1])}" if real else NEVER
 
 
+def beats_training(found: Iterable[Mapping]) -> str:
+    """In how many games the whole interval of a strong bot's worth is above 1."""
+    worths = [game["strong_worth"] for game in found]
+    return f"{sum(worth is not None and worth[1] > 1 for worth in worths)} of {len(worths)}"
+
+
 def spans(kinds: Mapping, games: list[str]) -> list[list[str]]:
-    """For each kind and way of thinking, the range over the scored games."""
+    """For each kind and way of thinking, the range over these games."""
     rows = []
     for kind, words in KINDS.items():
         for timing, way in WAYS.items():
             if kind in kinds[timing]:
                 found = [kinds[timing][kind][game] for game in games]
                 centres = ([x[name] and x[name][0] for x in found] for name in COLUMNS)
-                rows.append([words.capitalize(), way, *map(span, centres)])
+                row = [words.capitalize(), way, *map(span, centres), beats_training(found)]
+                rows.append(row)
     return rows
 
 
@@ -102,7 +110,7 @@ def report(
     best = best_stored(side)
     if best >= 1:
         raise ValueError("the last sentence of this report is no longer true")
-    games = open_games(plan, scored=True)
+    games = every_game(plan)
     return [
         "# The results in short",
         "Made by `scripts/summary.py` from [answers.md](answers.md), "
@@ -113,9 +121,11 @@ def report(
         "asks for all of them.",
         answers_table(answers, locked),
         luck_of_question_6(locked),
-        f"**What each kind of thinking does**, from the lowest to the highest of the {len(games)} "
-        "scored games. 1,024 steps per plan, and the best budget for break-even hands.",
-        table(["Kind", "Thinking", *COLUMNS.values()], spans(kinds, games)),
+        f"**What each kind of thinking does**, from the lowest to the highest of all {len(games)} "
+        f"games, the locked ones too. {BUDGET:,} steps per plan, the best budget for break-even "
+        f"hands, and {LONG_BUDGET:,} steps in the last column. It counts the games where the whole "
+        "95% interval says that thinking is worth more than 1 times the training.",
+        table(["Kind", "Thinking", *COLUMNS.values(), BEATS], spans(kinds, games)),
         "A bot in such a small game could also remember every plan. With simple thinking or "
         f"resolving, the matching extra training then costs at most {number(best)} of what the "
         "plans cost, so training is the cheaper way in every game.",
@@ -126,7 +136,7 @@ def main() -> None:
     plan = json.loads((ROOT / "plan.json").read_text())
     answers, kinds, side = read("answers"), read("thinking_kinds"), read("side_questions")
     parts = report(answers, kinds, side, read("locked_games"), plan)
-    content = {"spans": spans(kinds, open_games(plan, scored=True)), "stored": best_stored(side)}
+    content = {"spans": spans(kinds, every_game(plan)), "stored": best_stored(side)}
     print(save("summary", content, parts))
 
 

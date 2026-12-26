@@ -4,6 +4,7 @@ import pytest
 
 from overthink.answers import LOCKED_QUESTIONS, RULE_NUMBERS, SIZES_FOR_A_TREND, Verdict
 from overthink.measures import Curves
+from overthink.tables import every_game
 from scripts import answers, summary
 from scripts.predict import SAFE
 from tests.made_up import PLAN, RANDOM_PLAY
@@ -95,9 +96,12 @@ def small_reports(stored: float) -> tuple[dict, dict, dict, dict]:
             for test in LOCKED_QUESTIONS
         ],
     }
-    games = [f"{f}-{n}" for f, setup in PLAN["games"].items() for n in setup["scored"]]
     row = {"weak_worth": [1.5, 1.4, 1.6], "break_even_hands": None, "strong_ratio": [0.9, 0.8, 1]}
-    kinds = {"once": {"simple": dict.fromkeys(games, row)}, "every_move": {}}
+    row |= {"strong_worth": [1.2, 1.1, 1.3]}
+    games = dict.fromkeys(every_game(PLAN), row)
+    games["leduc-3"] = {**row, "strong_worth": None}
+    games["goofspiel-5"] = {**row, "strong_ratio": [2.0, 1.8, 2.2], "strong_worth": [1.1, 0.9, 1.3]}
+    kinds = {"once": {"simple": games}, "every_move": {}}
     side = {"stored": {"once": {"leduc-3": {"simple": {"stored": [stored, 0.1, 0.9]}}}}}
     return found, kinds, side, locked
 
@@ -108,7 +112,8 @@ def test_the_summary_counts_the_games_and_shows_the_ranges():
     six = next(line for line in text.splitlines() if line.startswith("| 6 "))
     assert six.count("**no** (1 of 3)") == 2  # of the three numbers, one was right
     assert "question 6 is a yes in 70.1% of the draws for thinking once" in text
-    assert "| Simple | once | 1.50 to 1.50 | never | 0.900 to 0.900 |" in text
+    assert "highest of all 11 games" in text  # the locked ones too, and one of them is worse
+    assert "| Simple | once | 1.50 to 1.50 | never | 0.900 to 2.00 | 9 of 11 |" in text
     assert "costs at most 0.400 of what the plans cost" in text
 
 

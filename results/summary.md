@@ -18,18 +18,18 @@ Made by `scripts/summary.py` from [answers.md](answers.md), [locked_games.md](lo
 
 If the random starts are drawn again, question 6 is a yes in 70.1% of the draws for thinking once and 99.9% of the draws for thinking every move ([locked_games.md](locked_games.md)).
 
-**What each kind of thinking does**, from the lowest to the highest of the 8 scored games. 1,024 steps per plan, and the best budget for break-even hands.
+**What each kind of thinking does**, from the lowest to the highest of all 15 games, the locked ones too. 1,024 steps per plan, the best budget for break-even hands, and 4,096 steps in the last column. It counts the games where the whole 95% interval says that thinking is worth more than 1 times the training.
 
-| Kind | Thinking | Weak bots: worth, times the training | Weak bots: break-even hands | Strong bots: loss with thinking ÷ loss without |
-|---|---|---|---|---|
-| Simple | once | 1.04 to 1.84 | 0.223 to 18.7 | 0.254 to 48.5 |
-| Simple | every move | 0.685 to 1.32 | never to 26.9 | 1.21 to 266 |
-| Resolving | once | 1.10 to 1.23 | 0.116 to 3.51 | 0.706 to 1.01 |
-| Resolving | every move | 1.16 to 1.26 | 0.0733 to 6.20 | 0.682 to 1.01 |
-| Max-margin | once | 1.16 to 1.66 | 0.145 to 10.7 | 0.439 to 0.821 |
-| Max-margin | every move | 1.17 to 1.68 | 0.0965 to 12.1 | 0.438 to 0.866 |
-| Resolving with prior | once | 1.36 to 1.64 | 0.201 to 4.89 | 0.445 to 0.843 |
-| Resolving with prior | every move | 1.30 to 1.54 | 0.137 to 6.75 | 0.443 to 0.846 |
-| One-step | every move | 1.02 to 1.09 | 51.1 to 26,744 | 0.967 to 1.41 |
+| Kind | Thinking | Weak bots: worth, times the training | Weak bots: break-even hands | Strong bots: loss with thinking ÷ loss without | Strong bots: thinking for longer beats training in |
+|---|---|---|---|---|---|
+| Simple | once | 1.04 to 2.19 | 0.223 to 23.6 | 0.254 to 102 | 1 of 15 |
+| Simple | every move | 0.685 to 1.32 | never to 30.0 | 1.21 to 336 | 0 of 15 |
+| Resolving | once | 1.02 to 1.24 | 0.00203 to 3.63 | 0.706 to 1.96 | 14 of 15 |
+| Resolving | every move | 1.11 to 1.27 | 0.0297 to 6.61 | 0.682 to 2.24 | 14 of 15 |
+| Max-margin | once | 1.16 to 1.66 | 0.145 to 12.4 | 0.439 to 0.911 | 15 of 15 |
+| Max-margin | every move | 1.17 to 1.68 | 0.0965 to 13.7 | 0.438 to 1.35 | 15 of 15 |
+| Resolving with prior | once | 1.36 to 1.78 | 0.137 to 5.40 | 0.445 to 1.67 | 15 of 15 |
+| Resolving with prior | every move | 1.30 to 1.80 | 0.111 to 7.26 | 0.443 to 1.70 | 15 of 15 |
+| One-step | every move | 1.02 to 1.09 | 51.1 to 53,796 | 0.967 to 1.54 | 5 of 15 |
 
 A bot in such a small game could also remember every plan. With simple thinking or resolving, the matching extra training then costs at most 0.382 of what the plans cost, so training is the cheaper way in every game.

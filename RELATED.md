@@ -142,7 +142,8 @@ training level, not one.*
 - **Bots for games too big to score exactly.** Simple or unsafe search clearly helped in a
   collectible card game ([2609.06816](https://arxiv.org/abs/2609.06816), 2026), and thinking
   gave most of the strength in competitive Pokémon
-  ([2608.29197](https://arxiv.org/abs/2608.29197), 2026). Both report win rates in one game.
+  ([2608.29197](https://arxiv.org/abs/2608.29197), 2026). Both report win rates and losses to
+  approximate attackers, in one game each. Neither says how much training the thinking is worth.
 - **[Safe subgame resolving in multiplayer games](https://arxiv.org/abs/2611.25981) (Li and
   Huang, November 2026)** shows that thinking can raise the loss with three or more players,
   and gives a check for it. We only study two players.
@@ -189,3 +190,6 @@ The same check failed twice for 2601.17131 and the ICML 2023 paper, because the 
 service limits how often I may ask. The author's second reviewer ran it instead. The only
 papers found citing 2601.17131 are 2608.30635 and 2611.25981, and both are above. No list was
 available for the ICML 2023 paper, so a follow-up to that one could still be missing.
+
+I searched again on 26 December 2026, after the locked games had been run, and found no newer
+paper that maps this.

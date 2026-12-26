@@ -1,6 +1,6 @@
 # The locked games: was the prediction right?
 
-Made by `scripts/locked_games.py`. [PREDICTION.md](../PREDICTION.md) was on GitHub before anyone trained or thought on these games. Full training passes, 20 random starts, 95% intervals in brackets. The frozen code of tests 6 and 9 compares middle values, not whole intervals. In brackets after an answer: how many of its numbers were right.
+Made by `scripts/locked_games.py`. [PREDICTION.md](../PREDICTION.md) was on GitHub before anyone trained or thought on these games. Full training passes, 20 random starts, 95% intervals in brackets. In brackets after an answer: how many of its numbers were right.
 
 | # | Question | Thinking once | Thinking every move |
 |---|---|---|---|
@@ -23,6 +23,8 @@ Made by `scripts/locked_games.py`. [PREDICTION.md](../PREDICTION.md) was on GitH
 | Worth of resolving for a weak bot | every move | 1.19 | 1.19 (1.17 to 1.21) | 1.00 | **yes** |
 
 Right does not mean exact: 3 of 8 predictions lie outside the 95% interval of the truth.
+
+**A stricter reading.** The plan does not say whether the middle value or the whole 95% interval must be within the factor. The frozen code takes the middle value. With the whole interval, 6 of 8 numbers would be right, and test 6 would be a no for thinking once.
 
 **How much of this was luck?** The truth is also measured, with 20 random starts. So I drew the starts again 1,000 times, with repeats, and asked the same frozen code. Thinking once, test 6 then says yes in 70.1% of the draws and test 9 in 100.0%. The number that fails most often: passes after which simple thinking stops helping. Thinking every move, test 6 then says yes in 99.9% of the draws and test 9 in 100.0%. The number that fails most often: break-even hands for a weak bot, simple thinking. This check was not in the plan.
 

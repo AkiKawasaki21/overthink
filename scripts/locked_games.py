@@ -391,6 +391,34 @@ def inside_words(rows: Sequence[Row]) -> str:
     )
 
 
+def surely_right(rows: Sequence[Row]) -> list[bool]:
+    """For each number: is it right, and is its whole 95% interval within the factor too?"""
+    return [
+        row.right
+        and all(
+            is_close(row.rule, end, SAFE_CLOSE if row.name == SAFE else CLOSE)
+            for end in (row.low, row.high)
+        )
+        for row in rows
+    ]
+
+
+def stricter_words(rows: Sequence[Row]) -> str:
+    """What the answers would be if the whole interval had to be within the factor."""
+    sure = surely_right(rows)
+    lost = {
+        f"test {'9' if row.name == SAFE else '6'} would be a no for thinking {WAYS[row.timing]}"
+        for row, fine in zip(rows, sure, strict=True)
+        if not fine
+    }
+    end = " and ".join(sorted(lost)) or "no answer would change"
+    return (
+        "**A stricter reading.** The plan does not say whether the middle value or the whole 95% "
+        "interval must be within the factor. The frozen code takes the middle value. With the "
+        f"whole interval, {sum(sure)} of {len(rows)} numbers would be right, and {end}."
+    )
+
+
 def report(
     verdicts: Verdicts,
     rows: Sequence[Row],
@@ -406,8 +434,7 @@ def report(
         "# The locked games: was the prediction right?",
         f"Made by `scripts/locked_games.py`. [{PREDICTION}](../{PREDICTION}) was on GitHub before "
         "anyone trained or thought on these games. Full training passes, 20 random starts, 95% "
-        "intervals in brackets. The frozen code of tests 6 and 9 compares middle values, not whole "
-        "intervals. In brackets after an answer: how many of its numbers were right.",
+        "intervals in brackets. In brackets after an answer: how many of its numbers were right.",
         verdict_table(rows, verdicts),
         f"## {game_words(MAIN_GAME)}: every predicted number",
         f'"Right" is what the plan asks for. For test 6, the first three numbers: within a factor '
@@ -417,6 +444,7 @@ def report(
         "ratio crosses 1 more than once, so the interval is too narrow.",
         truth_table(rows),
         inside_words(rows),
+        stricter_words(rows),
         "**How much of this was luck?** The truth is also measured, with 20 random starts. So I "
         f"drew the starts again {DRAWS:,} times, with repeats, and asked the same frozen code. "
         f"{luck_words(lucks)} This check was not in the plan.",
