@@ -1,6 +1,6 @@
 # Two patterns that nobody predicted
 
-Made by `scripts/patterns.py`. A second reviewer saw both in the poker results after the locked games had opened, so these tables only look back. The real test is on five new decks. Full training passes, 20 random starts, 95% intervals in brackets.
+Made by `scripts/patterns.py`. The author's second Claude saw both in the poker results after the locked games had opened, so these tables only look back. The real test is on five new decks. Full training passes, 20 random starts, 95% intervals in brackets.
 
 ## (b) Safe thinking needs about as many steps as the bot had training
 

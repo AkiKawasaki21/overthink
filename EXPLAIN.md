@@ -12,7 +12,7 @@ opponent. There is no luck in that number. But every training run starts in a di
 so we repeat everything 20 times. "1.84 (1.74 to 1.95)" means a middle value and its 95% interval.
 In poker these random starts even train better bots than the usual start. One reason: from the usual
 start, all hands begin with the same plan. If all hands share one random plan instead, 40% to 71% of
-the advantage is gone. The rest is still open.
+the advantage is gone. A second test of this idea failed, so the rest is still open.
 
 **What we found.**
 
@@ -34,14 +34,14 @@ the advantage is gone. The rest is still open.
   thinking once should stop helping after 124 passes, and we measured 117 (88.0 to 155). With 200
   new random starts it is 109 (94.7 to 126), and our rule needs at least 107. So that yes is close
   to a coin toss. And in 4 of the five new decks the curve for this number was wrong.
-- **A second solver agrees.** Another copy of the AI wrote it, without using our code. With other
-  random starts it finds the same on five of the eight numbers, on the repair at the last fold or
-  call, and on the curve that fails. For the shaky number it finds 102 (88.9 to 117), which would be
-  a no.
-- **Much of this does not carry over.** The patterns fail in Liar's Dice and Goofspiel. They also
-  change if the bot trains in another way: after training on random hands, long thinking still helps
-  weak bots in 4 of 5 decks. And we had promised to say yes only if every game agrees, so most of
-  our nine answers are "no".
+- **A second solver agrees where it looked, at 1,024 steps.** Another copy of the AI wrote it,
+  without using our code. With other random starts it finds the same on five of the eight numbers,
+  on the repair at the last fold or call, and on the curve that fails. For the shaky number it finds
+  102 (88.9 to 117), which would be a no.
+- **Much of this does not carry over.** The patterns mostly fail in Liar's Dice and Goofspiel. They
+  also change if the bot trains in another way: after training on random hands, long thinking still
+  helps weak bots in 4 of 5 decks. And we had promised to say yes only if every game agrees, so most
+  of our nine answers are "no".
 - **Strong bots should not think the simple way.** If a strong poker bot does so before every move,
   it loses 189 to 336 times as much. Safe thinking helps it, if it thinks long enough.
 - **Thinking is expensive.** You train once, but you think again every hand. If a weak bot thinks
@@ -83,7 +83,7 @@ the steps to publish both, and says what they show about the author.
 **1. Isn't this already known?**
 Partly, and we say so. Papers from 2014, 2017 and 2026 show that simple thinking can backfire. Two
 more, from 2021 and 2023, explain why planning again is risky. Even the falling part of our curve
-has been seen. What I found nobody doing is pricing it: how much training thinking is worth, where
+has been seen. What we found nobody doing is pricing it: how much training thinking is worth, where
 the gain turns into a loss, and which decision tips it.
 
 **2. Most of your answers are "no". Did the project fail?**

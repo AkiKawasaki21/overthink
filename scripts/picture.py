@@ -23,10 +23,10 @@ from scripts.paper_facts import read, true
 PICTURE = RESULTS / "finding.svg"
 TITLE = f"{FEW} steps of thinking help a weak poker bot, {MANY_STEPS:,} hurt it"
 FINDING = (
-    "In small poker games, a bot with little training plays better if it thinks a little before "
-    f"each move ({FEW} steps), and worse if it thinks a lot ({MANY_STEPS:,} steps). One decision "
-    "turns that around: if the bot keeps its trained answer at its last fold or call, long "
-    "thinking helps too."
+    "In small poker games, a bot with little training loses less to a perfect opponent if it "
+    f"thinks a little before each move ({FEW} steps), and more if it thinks a lot "
+    f"({MANY_STEPS:,} steps). One decision turns that around: if the bot keeps its trained answer "
+    "at its last fold or call, long thinking helps too."
 )
 STEPS = (4, 8, 16, 32, 64, 128, 256, 512, 1024)  # with fewer the plan is far too rough
 NOWHERE = "nowhere"  # the runs in which the bot uses the new plan everywhere

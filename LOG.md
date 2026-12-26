@@ -620,3 +620,18 @@ Everything tried, including what failed. Newest entries at the bottom.
   a page break in a certain place. All fixed.
 - Tried the line in RELEASE.md that publishes `site/`, against a made-up remote in the cache folder.
   The new branch holds the two files and nothing else, and no commit changes.
+- **A third helper attacked the changed text like a strict reviewer.** It worked out the numbers again with
+  its own code, and all were right. But it found twelve sentences or gaps to fix. I checked its main
+  points with my own code first, and it was right:
+  - The short abstract hid too much: that a weak blueprint has had fewer than ten iterations, that the
+    rate is about one from the usual start, and that solving only once per hand helps even more (in 14
+    of 14 decks). All three are in it now, with 168 words.
+  - "Nearly everywhere" was too strong for the second solver. All its runs think for 1,024 steps in
+    Leduc. So it never checked the gain from 16 steps, or the rate of passes per step. The paper,
+    README.md and EXPLAIN.md say so now.
+  - The first sentence of README.md said that a bot "plays better". We only measured how much it loses to
+    a perfect opponent.
+  - The page did not say that the AI drafted the paper, too.
+  - Several reports spoke of "a strict reviewer". They say now that it was an AI.
+  - RELEASE.md did not say what to do if GitHub does not delete the old commits. Now that step comes
+    first: then this repository never becomes public, and a new one with the same name takes its place.

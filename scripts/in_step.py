@@ -257,7 +257,7 @@ def report(runs: Runs) -> tuple[dict, list[str]]:
         "how many times as much the usual start loses, without thinking, on average over "
         f"{SETTLED} to {levels()[-1]:,} passes. {len(SEEDS)} random starts, 95% intervals in "
         "brackets.",
-        "**The idea, from the author's second reviewer:** from the usual start all hands of a spot "
+        "**The idea, from the author's second Claude:** from the usual start all hands of a spot "
         f"move in step. Look at its second pass: at most {max(raisers)} hands open with a raise, "
         "and all others check. I wrote down two tests before I ran them. The idea needed both, so "
         "it is **only partly right**.",
@@ -266,8 +266,8 @@ def report(runs: Runs) -> tuple[dict, list[str]]:
         "hands that begin differently from each other. But not all of it.",
         f"2. **Random amounts after a usual first pass: right in {right[1]} of {len(found)} "
         "decks.** Here the regrets of every hand are multiplied by a random number of its own. "
-        "That changes how long a hand sticks to its choice, but not what it plays next. It brings "
-        "nothing: without these numbers, the same start loses only "
+        "That changes how long a hand sticks to its choice, but not what it plays next. It does "
+        "not help, and even does a little harm: without these numbers, the same start loses only "
         f"{span([deck.gain[own].centre for deck in found.values()])} times as much. Even next to "
         "the plain usual start, which has one pass less, they clearly help in only "
         f"{sum(clearly)} decks.",

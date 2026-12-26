@@ -159,7 +159,7 @@ def collect() -> Facts:
     if len(new["c"]) != len(NEW_DECKS):
         raise ValueError("the new decks are not complete")
     rates = patterns.rates(old, new)
-    return {
+    facts = {
         **advance.setup(),
         **advance.worth_of_solving_once(kinds, usual),
         **rates,
@@ -183,6 +183,8 @@ def collect() -> Facts:
         **advance.early_decks(decks, new, copy_from=ODD),
         **release.collect(),
     }
+    release.words_of_the_abstract(facts)
+    return facts
 
 
 def content() -> dict[str, dict]:

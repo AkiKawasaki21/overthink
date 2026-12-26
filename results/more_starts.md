@@ -21,7 +21,7 @@ Made by `scripts/more_starts_report.py`. After how many passes of training does 
 | The plan's 20 starts | 117 (88.0 to 155) | 1.06 (too high) | 1.15 (too high) | 1.35 (too low) | **yes** |
 | 200 new starts | 109 (94.7 to 126) | 1.13 (too high) | 1.23 (too high) | 1.26 (too low) | **yes** |
 | All 220 starts | 110 (97.3 to 125) | 1.12 (too high) | 1.21 (too high) | 1.27 (too low) | **yes** |
-| The second reviewer's own solver, 105 other starts | 102 (88.9 to 117) | 1.22 (too high) | 1.32 (too high) | 1.18 (too low) | **no** |
+| The second solver, 105 other starts | 102 (88.9 to 117) | 1.22 (too high) | 1.32 (too high) | 1.18 (too low) | **no** |
 
 **This yes is close to a coin toss.** The frozen rule says yes if the number lies between 107 and 155. The new starts put it at 109, just above that limit, and their interval lies on both sides of it. If the 200 new starts are drawn again, with repeats, the rule says yes in 61.4% of 1,000 draws. The answer stays, because the plan scored it that way.
 

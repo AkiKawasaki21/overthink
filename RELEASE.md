@@ -1,7 +1,8 @@
 # Before this goes public
 
-Nothing here has been published. This file says what strangers would learn about you, and lists the
-steps to publish. You decide if and when (questions 24 to 26 in [DECISIONS.md](DECISIONS.md)).
+Written before anything was published. This file says what strangers would learn about you, and
+lists the steps to publish. You decide if and when (questions 24 to 26 in
+[DECISIONS.md](DECISIONS.md)).
 
 ## What strangers would see about you
 
@@ -54,33 +55,50 @@ private address. A push does not send them.
 ## Steps to publish
 
 1. **Approve STOP 4.** Then the branch `release` is merged into `main` and gets a tag, like after
-   the other stops. Strangers see `main` first, and the links in the paper point there.
-2. **Write the introduction.** Put your text into `paper/introduction.typ` instead of the points.
+   the other stops. Strangers see `main` first, and the links in the paper point there. Do all later
+   steps on `main`:
+
+   ```bash
+   git switch main
+   ```
+
+2. **Settle the old commits first,** because the answer can take days. Write to [GitHub
+   Support](https://support.github.com). The text is ready in the file `for-github-support.txt` in
+   this folder. Git ignores that file, so it is only on your Mac. If GitHub says no, never make this
+   repository public. Rename it, make a new one with the old name, and push the same history there.
+   All links in the paper stay right.
+3. **Read the whole paper yourself,** sentence by sentence. Your name is on it, so you answer for
+   it.
+4. **Write the introduction.** Put your text into `paper/introduction.typ` instead of the points.
    About 450 words fit. Begin the file with the line `// Written by the author.`, so that the tests
-   know that the text is yours. Write numbers as words, or take them from the results like the rest
-   of the paper does. Then build the paper and the folder `site/`:
+   know that the text is yours. Write numbers as words, or let the paper read them from the results:
+   `#n("few")` prints 16, and `paper/numbers.json` has all names. Then build the paper and the
+   folder `site/`:
 
    ```bash
    ./run python scripts/paper.py pdf && ./run python scripts/site.py
    ```
 
    Also take out what says that the introduction is missing: "Status" in README.md and "What happens
-   next" in EXPLAIN.md. Commit and push.
-3. **Ask a person who knows this field to read the paper.** So far only copies of Claude have
-   reviewed it.
-4. **Settle the old commits.** Write to [GitHub Support](https://support.github.com). The text is
-   ready in the file `for-github-support.txt` in this folder. Git ignores that file, so it is only
-   on your Mac. Wait for the answer before you go on.
-5. **Run the proof once more.** One line has to fail now, because the introduction is no longer only
+   next" in EXPLAIN.md. Then save it:
+
+   ```bash
+   git add -A && git commit -m "docs: add the introduction" && git push
+   ```
+
+5. **Ask a person who knows this field to read the paper.** So far only copies of Claude have
+   reviewed it. Afterwards change the sentences that say so, in README.md, EXPLAIN.md, and Section 8
+   of the paper (`paper/paper.typ`), and build and save again.
+6. **Run the proof once more.** One line has to fail now, because the introduction is no longer only
    bullet points:
 
    ```bash
    ./run python scripts/prove_stop_4.py
    ```
 
-6. **Make the repository public.** On GitHub: Settings, then "Danger Zone", then "Change repository
+7. **Make the repository public.** On GitHub: Settings, then "Danger Zone", then "Change repository
    visibility". From then on everyone can read and copy everything in the list above.
-7. **Put the page on a website.** Any website will do: copy the two files of `site/` into one folder
+8. **Put the page on a website.** Any website will do: copy the two files of `site/` into one folder
    there. With GitHub Pages, this line makes a branch that holds only these two files. It changes no
    commit:
 
@@ -90,12 +108,12 @@ private address. A push does not send them.
 
    Then on GitHub: Settings, "Pages", "Deploy from a branch", branch `gh-pages`, folder `/ (root)`,
    "Save". The address will be `https://akikawasaki21.github.io/overthink/`.
-8. **Tell people where the page is.** Put its address into README.md instead of `site/index.html`,
+9. **Tell people where the page is.** Put its address into README.md instead of `site/index.html`,
    and into the "About" box on GitHub. A description for that box: "How much training is thinking
    worth in small poker games? Paper, demo page, code and all results." Commit and push.
-9. **Look at it like a stranger.** Open the repository, the page and the paper in a private browser
-   window, and click every link once.
-10. **Later, if you want: arXiv or a workshop.** arXiv asks new authors for an
+10. **Look at it like a stranger.** Open the repository, the page and the paper in a private browser
+    window, and click every link once.
+11. **Later, if you want: arXiv or a workshop.** arXiv asks new authors for an
     [endorsement](https://info.arxiv.org/help/endorsement.html). It does not accept an AI as an
     author and [wants its use reported](https://info.arxiv.org/help/moderation/index.html). The
     paper does that on page 1 and in Section 8. A

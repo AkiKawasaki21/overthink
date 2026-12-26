@@ -213,17 +213,17 @@ choices I carry on with my pick until you write something.
 - **My pick:** (a) until you decide. If you publish, make the repository public at the same time.
   Then anyone can check that the prediction and the guesses came first. Before (c), a person who
   knows this field should read the paper, because so far only AI models have reviewed it.
-- **Your answer:** private for now. You decide about publishing at STOP 4.
+- **Your answer:** "private for now, I decide about publishing at STOP 4."
 
 ## 24. The old commits that show your private email address
 
 - **The issue:** the first 16 commits carried your private address. We replaced them at STOP 1, and
   no branch, tag or file shows it now. But GitHub still keeps the old 16, and strangers could find
   them once the repository is public.
-- **Options:** (a) ask GitHub Support to remove the old commits first. (b) Push the same history to
-  a new repository and keep this one private. Every commit ID stays the same, but strangers lose
-  GitHub's list of pushes. That list proves when the prediction and the guesses arrived. (c) Publish
-  as it is.
+- **Options:** (a) ask GitHub Support to remove the old commits first. (b) Rename this repository,
+  keep it private, and push the same history to a new one with the old name. Every commit ID and
+  every link stays the same, but strangers lose GitHub's list of pushes. That list proves when the
+  prediction and the guesses arrived. (c) Publish as it is.
 - **My pick:** (a), and (b) if GitHub says no. GitHub writes that it only removes sensitive data, so
   it may say no. An address that is out cannot be taken back. The steps are in
   [RELEASE.md](RELEASE.md).

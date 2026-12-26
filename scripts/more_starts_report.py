@@ -259,7 +259,7 @@ def report() -> tuple[dict, list[str]]:
         f"The plan's {FEW} starts": stop_of(planned(target)),
         f"{len(SEEDS)} new starts": stop_of(new(target)),
         f"All {len(SEEDS) + FEW} starts": stop_of(pooled(target)),
-        f"The second reviewer's own solver, {len(other.seeds)} other starts": stop_of(other),
+        f"The second solver, {len(other.seeds)} other starts": stop_of(other),
     }
     truths = [Truth(words, found, rule(found.centre)) for words, found in measured.items()]
     fresh = truths[1].found

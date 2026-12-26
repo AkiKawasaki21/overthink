@@ -456,7 +456,7 @@ def report(found: Found, plan: Mapping) -> list[str]:
         f"Made by `scripts/{NAME}.py`. CFR+ usually begins with every move equally likely. Our 20 "
         "random starts begin with random moves in the first pass, to show how much luck there is. "
         "The usual start is one run for each game, so it has no interval. It is in every results "
-        "file and never in an average. A strict reviewer of the paper asked for this after the "
+        "file and never in an average. A strict AI reviewer of the paper asked for this after the "
         "results were in, so it describes and does not test. For the two poker patterns see also "
         "[other_training.md](other_training.md).",
         *blueprints_part(found),

@@ -2,11 +2,11 @@
 
 Made by `scripts/in_step.py`. CFR+ usually begins with the same even mix for every hand. Our starts give every hand its own random mix. That decides only the first pass, but in Leduc with 4 or more ranks our bots stay better for as long as we trained. The table says how many times as much the usual start loses, without thinking, on average over 8 to 1,024 passes. 20 random starts, 95% intervals in brackets.
 
-**The idea, from the author's second reviewer:** from the usual start all hands of a spot move in step. Look at its second pass: at most 2 hands open with a raise, and all others check. I wrote down two tests before I ran them. The idea needed both, so it is **only partly right**.
+**The idea, from the author's second Claude:** from the usual start all hands of a spot move in step. Look at its second pass: at most 2 hands open with a raise, and all others check. I wrote down two tests before I ran them. The idea needed both, so it is **only partly right**.
 
 1. **One random mix for all hands of a spot: right in 13 of 13 decks.** 40% to 71% of the gain is gone then. So much of the gain comes from hands that begin differently from each other. But not all of it.
 
-2. **Random amounts after a usual first pass: right in 0 of 13 decks.** Here the regrets of every hand are multiplied by a random number of its own. That changes how long a hand sticks to its choice, but not what it plays next. It brings nothing: without these numbers, the same start loses only 0.908 to 0.983 times as much. Even next to the plain usual start, which has one pass less, they clearly help in only 4 decks.
+2. **Random amounts after a usual first pass: right in 0 of 13 decks.** Here the regrets of every hand are multiplied by a random number of its own. That changes how long a hand sticks to its choice, but not what it plays next. It does not help, and even does a little harm: without these numbers, the same start loses only 0.908 to 0.983 times as much. Even next to the plain usual start, which has one pass less, they clearly help in only 4 decks.
 
 So a part of the reason stays open.
 

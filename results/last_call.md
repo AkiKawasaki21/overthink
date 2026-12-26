@@ -36,4 +36,4 @@ With 1,024 steps, thinking makes a weak bot worse in 5 of 5 decks. If the bot ke
 
 ## This decision is not the whole story
 
-A strict reviewer asked for two more bots. One takes its last fold or call from its first plan of the round and does nearly as well, so thinking *again* does the harm there. The other thinks only once per hand, and it does better still. For strong bots this one decision explains much less. See [last_call_control.md](last_call_control.md).
+A strict AI reviewer asked for two more bots. One takes its last fold or call from its first plan of the round and does nearly as well, so thinking *again* does the harm there. The other thinks only once per hand, and it does better still. For strong bots this one decision explains much less. See [last_call_control.md](last_call_control.md).

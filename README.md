@@ -1,13 +1,13 @@
 # overthink
 
-In small poker games, a bot with little training plays better if it thinks a little before each move
-(16 steps), and worse if it thinks a lot (1,024 steps). One decision turns that around: if the bot
-keeps its trained answer at its last fold or call, long thinking helps too.
+In small poker games, a bot with little training loses less to a perfect opponent if it thinks a
+little before each move (16 steps), and more if it thinks a lot (1,024 steps). One decision turns
+that around: if the bot keeps its trained answer at its last fold or call, long thinking helps too.
 
 ![Line chart for 14 deck sizes. With 16 steps of thinking before each move, a weak poker bot loses 18% to 33% fewer chips than without thinking. With 1,024 steps it loses 2% to 24% more. If it keeps its trained answer at the last fold or call, 1,024 steps make it lose 23% to 37% fewer.](results/finding.svg)
 
 - **Try it:** the demo page, [site/index.html](site/index.html). Two sliders, training and thinking,
-  show which bot wins. Open the file in a browser. It needs no internet.
+  show which bot wins. Download the file and open it in a browser. It needs no internet.
 - **Read it:** the paper, [paper/paper.pdf](paper/paper.pdf), eight pages for researchers.
 - **In simple English:** [EXPLAIN.md](EXPLAIN.md), with the five hardest questions about this work.
 
@@ -19,9 +19,14 @@ writes.
 In poker-like games, how much extra training is thinking before each move worth? When does thinking
 backfire? How do both change as the game grows?
 
-We use games small enough to score exactly, by the loss per hand to a perfect opponent. *Training*
-is what a bot does before the game, here with CFR+. *Thinking* means that it works out a new plan
-for the rest of the hand during the game. Researchers call that subgame solving. The picture shows
+We use games small enough to score exactly, by the loss per hand to a perfect opponent. That is the
+hardest test, and it does not say how a bot does against ordinary players. Most results are about
+Leduc poker: two betting rounds, one card for each player and one on the table. We vary the number
+of card ranks from 3 to 20.
+
+*Training* is what a bot does before the game, here with CFR+. One pass goes through the whole game
+once. *Thinking* means that the bot works out a new plan for the rest of the hand during the game.
+One step goes through that rest once. Researchers call this subgame solving. The picture shows
 *simple* thinking: the bot plans as if both players had followed its trained plan so far ("unsafe"
 solving). *Safe* thinking also has to make sure that the opponent cannot win more against the new
 plan than against the old one. The best-known way to do that is the resolving gadget.
@@ -62,12 +67,13 @@ Four limits belong to these patterns:
   stronger ones lose with both ([results/strengths.md](results/strengths.md)).
 - **Our random starts are not quite normal.** We begin the training in 20 random ways, to see how
   much the results vary. In Leduc with 4 or more ranks this trains better bots than the usual start.
-  One reason: from the usual start, all hands begin with the same plan. If we let all hands at a
-  decision share one random first plan, 40% to 71% of the advantage is gone
-  ([results/in_step.md](results/in_step.md)). The rest is still open. From the usual start long
-  thinking hurts in 13 of 14 decks, and the repair works in all of them. But fewer decks keep to one
-  rate of passes per step, and simple thinking once per hand hurts weak bots in two sizes of Liar's
-  Dice ([results/usual_start.md](results/usual_start.md)).
+  One reason: from the usual start, all hands begin with the same plan, every move equally likely.
+  If we let all hands at a decision share one random first plan, 40% to 71% of the advantage is
+  gone. A second test of this idea failed, so the rest is still open
+  ([results/in_step.md](results/in_step.md)). From the usual start long thinking hurts in 13 of 14
+  decks, and the repair works in all of them. But fewer decks keep to one rate of passes per step,
+  and simple thinking once per hand hurts weak bots in two sizes of Liar's Dice
+  ([results/usual_start.md](results/usual_start.md)).
 
 ## Were these patterns luck?
 
@@ -93,11 +99,11 @@ We saw them after the runs. So we wrote them down as guesses ([GUESSES.md](GUESS
 
 ## The nine answers
 
-The pass marks were fixed before the runs. For most questions, a "yes" needs **every** scored game
-to agree, with its whole 95% interval. Questions 6 and 9 are different: every prediction has to be
-close to the middle value of the truth. In brackets: how many games say yes on their own (for
-questions 2 and 4: how many of the two game families, for 6 and 9: how many of the predicted numbers
-were right).
+The pass marks were fixed before the full runs, after small pilots. For most questions, a "yes"
+needs **every** scored game to agree, with its whole 95% interval. Questions 6 and 9 are different:
+every prediction has to be close to the middle value of the truth. In brackets: how many games say
+yes on their own (for questions 2 and 4: how many of the two game families, for 6 and 9: how many of
+the predicted numbers were right).
 
 | # | Question | Thinking once | Thinking every move |
 |---|---|---|---|
@@ -186,9 +192,10 @@ Every number, and the other questions repeated on the three locked games, are in
 
 ## Does a second solver agree?
 
-Nearly everywhere. The copy of Claude that reviewed the work at each stop (see [How AI was
-used](#how-ai-was-used)) wrote its own solver, which shares no code with ours:
-[second_solver](second_solver). With other random starts it agrees with us on
+On nearly all that it measured. The copy of Claude that reviewed the work at each stop (see [How AI
+was used](#how-ai-was-used)) wrote its own solver, which shares no code with ours:
+[second_solver](second_solver). All its runs think for 1,024 steps in Leduc, so it did not check the
+gain from 16 steps, or the rate of passes per step. With other random starts it agrees with us on
 
 - five of the eight numbers for 20 ranks. It measured six, and the last one is the shaky number
   above.
@@ -366,9 +373,10 @@ Nearly everything here was made with Claude, an AI model. Several copies of it h
 
 - **One copy, in a separate chat with the author, suggested the question.** It also wrote the brief
   and the rules ([BRIEF.md](BRIEF.md)), and drafted most of the author's answers at the stops
-  between the stages ([DECISIONS.md](DECISIONS.md)). It reviewed the work at these stops as well,
-  with its own solver, and noticed the first two patterns, that one number was shaky, and one reason
-  why the usual start trains worse bots.
+  between the stages ([DECISIONS.md](DECISIONS.md)). The quick-test numbers in the brief came from
+  Claude, too. This copy also reviewed the work at the stops, with its own solver, and noticed the
+  first two patterns, that one number was shaky, and one reason why the usual start trains worse
+  bots.
 - **Another copy, the coding agent (Claude Code),** searched the literature, wrote all other code,
   ran all other experiments, made the demo page, and drafted these documents and every section of
   the paper except the introduction.
@@ -384,4 +392,4 @@ Claude did not write. The pass marks were set before the full experiments.
 
 The code and the results are under the [MIT license](LICENSE). The paper and the demo page are under
 CC BY 4.0 ([paper](paper/LICENSE.md), [page](page/LICENSE.md)): you may share and change them if you
-name the author.
+name the author, link to the license and say what you changed.

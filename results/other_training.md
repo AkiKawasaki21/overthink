@@ -1,6 +1,6 @@
 # Do the two poker patterns hold for bots that start or train in another way?
 
-Made by `scripts/other_training.py`. Leduc. The patterns are (b) and (c) of [GUESSES.md](../GUESSES.md): resolving stops helping after a fixed number of passes for each step, and simple thinking before every move helps a weak bot with a few steps and hurts it with many. Here (c) also asks that 16 steps help. A strict reviewer of the paper asked for this after the results were in. So it describes, and does not test.
+Made by `scripts/other_training.py`. Leduc. The patterns are (b) and (c) of [GUESSES.md](../GUESSES.md): resolving stops helping after a fixed number of passes for each step, and simple thinking before every move helps a weak bot with a few steps and hurts it with many. Here (c) also asks that 16 steps help. A strict AI reviewer of the paper asked for this after the results were in. So it describes, and does not test.
 
 ## The usual start
 

@@ -904,8 +904,8 @@
    "text": "5",
    "source": "results/second_solver.json"
   },
-  "second-measured": {
-   "text": "6",
+  "second-left-out": {
+   "text": "2",
    "source": "results/second_solver.json"
   },
   "second-repairs": {

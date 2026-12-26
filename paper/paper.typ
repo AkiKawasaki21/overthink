@@ -12,14 +12,14 @@
     text, except for the introduction. See @sec-ai. Not peer reviewed. License: #n("license").],
   abstract: [
     In small poker games, a little unsafe subgame solving helps a weak blueprint, and a lot hurts.
-    When an agent solves before each of its decisions, #n("few") iterations of CFR+ per solve are worth
-    #n("few-worth") times the training of the blueprint. With #n("most-steps") iterations the agent does
-    better without solving. One decision turns that around: if the agent keeps the blueprint at its
-    last choice between folding and calling, long solves help too. Safe solving (resolving) has to
-    keep up with training. It helps only up to about #n("rate") training iterations for each
-    iteration of a solve. We measured exact exploitability in Leduc poker, stored these patterns as
-    predictions, and then found them again in #n("new-decks") new deck sizes, which lie between known
-    ones. Much else failed. In Liar's Dice, in Goofspiel and after sampled training the patterns
+    If an agent solves before every decision, #n("few") iterations of CFR+ per solve are worth
+    #n("few-worth") times the training of a blueprint with fewer than ten iterations.
+    With #n("most-steps") it does better without solving. One decision turns that
+    around: if the agent keeps the blueprint at its last choice between folding and calling, long
+    solves help too. Safe solving (resolving) has to keep up with
+    training. It helps only up to about #n("rate") training iterations (one from the usual start) per
+    iteration of a solve. We measured exact exploitability in Leduc poker, stored these patterns as predictions, and found them again in #n("new-decks") new deck sizes between known ones. Solving only once per hand helps
+    even more. Much else failed. In Liar's Dice, Goofspiel and after sampled training the patterns
     mostly do not hold, and of #n("questions") questions with pass marks fixed in advance, only
     #n("yeses") got a yes.
   ],
@@ -82,10 +82,10 @@ Without brackets, "a to b" runs from the lowest to the highest average over game
 not just one more draw. In Leduc poker with #n("start-ranks") or more ranks, after at least
 #n("start-from") iterations, its blueprint is #n("start-worse") times as exploitable as our average,
 and worse than all #n("starts") of ours in #n("start-worse-cases") of #n("start-cases") cases. One
-reason is that from zero regrets all hands at a decision begin alike: if they share one random first
-strategy, #n("alike-gone") of the difference is gone. Random factors on the regrets of each hand, after a
-usual first iteration, add nothing. So a part stays open. We report the usual start wherever it
-changes the picture.
+reason is that from zero regrets all hands at a decision begin alike: if they share one random first strategy,
+#n("alike-gone") of the difference (on a log scale) is gone. The rest is open: random factors on the
+regrets of each hand, after a usual first iteration, add nothing. We report the usual start wherever
+it changes the picture.
 
 *Measures.* The _worth_ of solving is the factor by which training would have to grow to reach the
 same exploitability without solving. Below one, solving hurts. The _break-even training_ is the
@@ -96,21 +96,22 @@ fallen to #n("weak") of that of uniformly random play, which takes only #n("weak
 iterations, and _strong_ at #n("strong"). This compares equally good blueprints across games. Weak
 blueprints matter because in large games even good programs can be far from perfect play. Lisý and
 Bowling @lisy2016 showed that leading no-limit poker programs of their time lose at least four times
-as much to a best response as a player who always folds. (They blame mostly the coarse grouping of
-cards. Our weak blueprints just had little training.) Compute is counted in game positions
+as much to a best response as a player who always folds. (They blame mostly the coarse grouping of cards. Our blueprints just had little training, so our results may not carry over.) Compute is counted in game positions
 visited. In Leduc poker, one training iteration costs as much as
 #n("pass-cost") iterations of resolving once, on average over hands, of which some end before any
 solve. The
 _break-even hands_ are the number of hands up to which solving costs less than the training that
-would match it. We give them for the length of a solve where they are highest.
+would match it. We give the highest over all lengths of a solve.
 
 *Solver.* We wrote a solver in C++. In #n("checks") comparisons with OpenSpiel, with linear
 programming and, on short runs, with a separate Python version, it always agreed. It also kept the
 guarantee of safe solving in #n("guarantees") tests. The same AI model wrote a second solver in a
 separate conversation (@sec-ai). With other random starts it agrees on #n("second-agree") of the
-#n("predicted") numbers of @tab-truth (it measured #n("second-measured")), on the repair of
+#n("predicted") numbers of @tab-truth (it did not measure #n("second-left-out") of them), on the repair of
 @sec-last (#n("second-repairs") ranks), on the curve that fails in @sec-advance (#n("second-curve")
-ranks), and on the usual start being worse (#n("second-usual") ranks).
+ranks), and on the usual start being
+worse (#n("second-usual") ranks). All its solves have #n("most-steps") iterations, so it did not check
+short solves or the rate of @sec-rate.
 
 *What was fixed in advance.* We fixed #n("questions") yes-or-no questions and their pass marks before
 the full runs, but after pilot runs with #n("pilot-decks") ranks, and the last three after we had
@@ -313,7 +314,7 @@ iterations, the opponent inside the solve still raises with too many hands, and 
 #n("most-steps") iterations that opponent bluffs just often enough that calling and folding cost
 almost the same. Nothing in the solve then favours a mix of the two, a tiny error decides, and the
 agent always folds. The best response raises with every card. In all #n("hand-bots") agents of this
-deck, the most costly new action is a last fold of a hand that they called before.
+deck, the most costly new action is a last fold of a hand they called before.
 
 This is a case of the _non-correspondence problem_ @sokota2023. When the agent solves, the raise it
 faces already lies in the past, so the solve sees no price for folding too often. For strong
@@ -479,7 +480,7 @@ far below no search @sokota2025.
 
 - The regularities of @sec-two come from one family of small games and from CFR+. We saw them before
   we tested them, and the new decks lie between known ones. The second one and its repair
-  hold only for weak blueprints.
+  hold only for weak blueprints, and we ran the repair only with CFR+.
 - Our averages are over random starts, which train better blueprints in Leduc poker than the usual
   start does. From the usual start the second regularity and its repair remain. The rate of the first
   is higher and fits fewer decks.
@@ -499,9 +500,8 @@ far below no search @sokota2025.
   the #n("new-starts") new starts, drawn again and again, hold the value of all of them in
   #n("covers-largest") of the draws with #n("leduc-high") ranks, and in #n("covers-others") with
   #n("again-smaller").
-- The same AI model wrote both solvers and the analysis, and its reviewers were instances of it too.
-  They may share blind spots. The checks against OpenSpiel and linear programming do not depend on
-  them.
+- One AI model wrote both solvers and the analysis, and reviewed them (@sec-ai). It may have blind
+  spots. The checks against OpenSpiel and linear programming do not depend on it.
 
 = How AI was used <sec-ai>
 
@@ -514,7 +514,6 @@ runs are in the folder #code(folder: "second_solver")[`second_solver`] of our re
 instance, a coding agent, searched the literature, wrote all other code, ran all other experiments,
 made the figures and drafted every section except the introduction. Further instances attacked
 drafts of this paper as strict reviewers. The author picked the question from the suggestions,
-approved every stage, and writes the introduction. All reviewers of the paper so far were instances
-of this model. A script reads every number from the results files, which are in the repository too.
+approved every stage, and writes the introduction. Nobody else has reviewed the paper yet. A script reads every number from the results files.
 
 #bibliography("references.yml")

@@ -154,7 +154,7 @@ games ([Nau, 1982](https://www.cs.umd.edu/~nau/papers/nau1982investigation.pdf);
 lower a language model's accuracy ([Gema et al., 2025](https://arxiv.org/abs/2507.14417)).
 Those have different causes from ours.
 
-## Have others shown the two patterns that my second reviewer saw?
+## Have others shown the two patterns that the author's second Claude saw?
 
 Both were seen after the locked games had opened ([results/patterns.md](results/patterns.md)). So
 on 26 December 2026 I searched for each of them, and read the pages and figures themselves.
@@ -164,7 +164,8 @@ start of CFR+). The direction is known. I found nobody who measured the rate.**
 - [Burch's thesis (2017)](https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf)
   comes closest in theory. Its theorem 12 bounds the loss of planning again before every move. There,
   the training and every plan get the same number of passes. That is a rate of 1. It measures no
-  rate. I had missed this until a strict reviewer of the paper pointed to it.
+  rate. I had missed this until a strict AI reviewer of the paper pointed
+  to it.
 - [DeepStack](https://arxiv.org/abs/1701.01724) proves a bound on the loss with two parts: one from
   what was trained, and one that shrinks as the steps grow (its Theorem 1). So a better bot must
   need more steps.
@@ -237,7 +238,7 @@ listed the newest arXiv papers on this kind of thinking, up to November 2026. I 
 cites 2608.30635 (one paper, not relevant) and 2106.06068 (23 papers).
 
 The same check failed twice for 2601.17131 and the ICML 2023 paper, because the citation
-service limits how often I may ask. The author's second reviewer ran it instead. The only
+service limits how often I may ask. The author's second Claude ran it instead. The only
 papers found citing 2601.17131 are 2608.30635 and 2611.25981, and both are above. No list was
 available for the ICML 2023 paper, so a follow-up to that one could still be missing.
 

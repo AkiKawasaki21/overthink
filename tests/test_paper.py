@@ -354,6 +354,23 @@ def test_a_sentence_that_the_results_no_longer_support_stops_the_paper(
         paper_numbers.collect()
 
 
+@pytest.mark.parametrize(
+    ("name", "text", "words"),
+    [
+        ("weak-training", "6 to 11", "fewer than ten iterations"),
+        ("usual-rate", "1.24", "about one from the usual start"),
+        ("harm-once", "0.324 to 0.680", "solving once helps more"),
+    ],
+)
+def test_a_word_of_the_abstract_that_is_no_longer_true_stops_the_paper(name, text, words):
+    facts = paper_numbers.collect()
+    paper_numbers.release.words_of_the_abstract(facts)
+    with pytest.raises(ValueError, match=words):
+        paper_numbers.release.words_of_the_abstract(
+            {**facts, name: facts[name]._replace(text=text)}
+        )
+
+
 def test_spans_and_shares_are_written_like_in_the_reports():
     assert paper_facts.span([1.319, 1.161, 1.2]) == "1.16 to 1.32"
     assert paper_facts.percent(0.25) == "25%" and paper_facts.percent(0.001, 1) == "0.1%"

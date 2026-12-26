@@ -154,7 +154,7 @@ def test_the_real_documents_pass(root):
 
 
 def test_a_readme_that_says_the_opposite_fails(root):
-    change(root / "README.md", "plays better if", "plays worse if")
+    change(root / "README.md", "loses less to", "loses more to")
     assert prove.readme_begins_well() == (False, "it begins with another finding")
 
 
