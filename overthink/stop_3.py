@@ -41,6 +41,7 @@ RAW_PARTS = {
     "results/last_call.json": "runs",
     "results/last_call_control.json": "runs",
     "results/last_call_strengths.json": "runs",
+    "results/in_step.json": "runs",
 }
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 # Words in a page, in small letters, that would load something, send something or leave the page.

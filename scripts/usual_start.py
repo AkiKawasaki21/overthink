@@ -266,8 +266,9 @@ def blueprints_part(found: Found) -> list[str]:
         f"**In Leduc with 4 or more ranks, ours.** From {SETTLED} passes on, the bot from the "
         f"usual start loses {number(poker.lowest)} to {number(poker.highest)} times as much as our "
         f"average (middle value {number(poker.middle)}). In {poker.worse} of {poker.levels} cases "
-        "it loses more than every one of our 20 bots. We do not know why. In the other games there "
-        "is no such rule.",
+        "it loses more than every one of our 20 bots. Part of the reason is that from the usual "
+        "start all hands begin alike, see [in_step.md](in_step.md). In the other games there is no "
+        "such rule.",
         table(
             ["Game", "Loss, usual start ÷ our average", "Levels where it is worse than all ours"],
             rows,

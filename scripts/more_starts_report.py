@@ -35,6 +35,7 @@ from overthink.new_decks import RUNS as NEW_RUNS
 from overthink.runs import RUNS, Run, load_curves
 from overthink.tables import Group, game_words, measure, number, save, show, show_stop, table
 from scripts.locked_games import off
+from scripts.second_solver import saved
 
 ROOT = Path(__file__).resolve().parent.parent
 STOP = "stopping_point"
@@ -44,8 +45,6 @@ PROMISED = 0.95  # how often it should
 SHOWN_LEVELS = (32, 48, 64, 96, 128, 192, 256, 384)
 GRID = np.arange(40, 240, 0.1)  # passes at which the frozen rule is asked
 COIN_TOSS = (0.3, 0.7)  # a share of yes that may be called one
-# From the author's second reviewer, whose own solver ran other random starts. Its code is not here.
-SECOND_SOLVER, SECOND_STARTS = Interval(102.0, 88.9, 117.0), 105
 
 Rule = Callable[[float], str]  # what question 6 says if this were the real stopping point
 
@@ -255,11 +254,12 @@ def report() -> tuple[dict, list[str]]:
     evidence, target = frozen_evidence(read_prediction(text)), TARGET[1]
     rule = rule_for(evidence)
     limits = yes_range(rule)
+    other = saved("once", target, TIMING)
     measured = {
         f"The plan's {FEW} starts": stop_of(planned(target)),
         f"{len(SEEDS)} new starts": stop_of(new(target)),
         f"All {len(SEEDS) + FEW} starts": stop_of(pooled(target)),
-        f"The second reviewer's own solver, {SECOND_STARTS} other starts": SECOND_SOLVER,
+        f"The second reviewer's own solver, {len(other.seeds)} other starts": stop_of(other),
     }
     truths = [Truth(words, found, rule(found.centre)) for words, found in measured.items()]
     fresh = truths[1].found

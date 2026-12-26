@@ -8,9 +8,9 @@ import pytest
 
 from overthink import stop_3
 from overthink.tables import RESULTS
+from scripts import in_step, made_again, page
 from scripts import last_call_control as control
 from scripts import last_call_strengths as by_strength
-from scripts import made_again, page
 
 
 @pytest.mark.parametrize(
@@ -125,11 +125,21 @@ def test_a_start_that_comes_out_different_is_named(monkeypatch):
 def test_every_set_of_runs_repeats_a_start_of_every_deck_it_has():
     tasks = made_again.repeats()
     every = {*range(3, 7), 8, 10, *range(13, 21)}
+    fewer = {"more_starts": {10, *range(13, 21)}, in_step.NAME: every - {3}}
     for which in made_again.AGAIN:
         decks = [ranks for name, ranks, _ in tasks if name == which]
-        assert set(decks) == ({10, *range(13, 21)} if which == "more_starts" else every)
+        assert set(decks) == fewer.get(which, every)
         assert len(decks) == len(set(decks))
-    assert len(set(tasks)) == len(tasks) == 65
+    assert len(set(tasks)) == len(tasks) == 78
+
+
+def test_an_edited_start_of_the_look_at_the_usual_start_is_noticed(monkeypatch):
+    task = (in_step.NAME, 4, 7)
+    assert made_again.start_differs(task) is None
+    saved = in_step.read_saved()
+    saved[4][in_step.SHARED_MIX][6] *= 1.0001
+    monkeypatch.setattr(in_step, "read_saved", lambda: saved)
+    assert made_again.start_differs(task) == "in_step leduc-4"
 
 
 def test_the_control_runs_of_weak_and_of_strong_bots_are_repeated():

@@ -1,9 +1,10 @@
 """Checks of the script that asks why the usual start trains worse poker bots."""
 
+import math
+
 import numpy as np
 import pytest
 
-from overthink.intervals import Interval
 from overthink.leduc import make_leduc
 from overthink.leduc_layout import from_fast
 from overthink.solver import normalise
@@ -82,37 +83,69 @@ def test_going_on_after_the_usual_first_pass_is_the_usual_start():
     assert abs(np.log(again / usual).mean()) < 0.1
 
 
-def test_the_share_that_is_gone():
-    own, shared = [0.4, 0.6], [0.1, 0.3]
-    assert look.gone(own, shared).centre == pytest.approx(1 - 0.2 / 0.5)
-    assert look.gone(own, own).centre == pytest.approx(0)
+def runs(**changes):
+    """Two random starts of a deck where the idea holds. Typical losses, the usual start's is 1."""
+    fine = {
+        look.USUAL: [1.0],
+        look.UNTOUCHED: [1.0],
+        look.OWN_MIX: [0.50, 0.51],
+        look.SHARED_MIX: [0.80, 0.81],
+        look.OWN_AMOUNT: [0.60, 0.61],
+        look.SPOT_AMOUNT: [0.90, 0.91],
+        look.ONE_AMOUNT: [1.00, 1.01],
+    }
+    return {**fine, **changes}
 
 
-def deck(**changes):
-    """A deck where the idea holds."""
-    fine = look.Deck(
-        advantage={
-            look.OWN_MIX: Interval(1.6, 1.5, 1.7),
-            look.SHARED_MIX: Interval(1.2, 1.1, 1.3),
-            look.OWN_AMOUNT: Interval(1.4, 1.3, 1.5),
-            look.SPOT_AMOUNT: Interval(1.1, 1.0, 1.2),
-            look.ONE_AMOUNT: Interval(1.0, 0.9, 1.1),
-        },
-        gone=Interval(0.6, 0.4, 0.8),
-        own_over_spot=Interval(1.3, 1.1, 1.4),
-        restart=1.01,
+def test_what_a_deck_says():
+    deck = look.deck_of(runs())
+    assert deck.gain[look.OWN_MIX].centre == pytest.approx((0.50 * 0.51) ** -0.5)
+    assert deck.gone.centre == pytest.approx(1 - math.log(0.80 * 0.81) / math.log(0.50 * 0.51))
+    assert deck.own_over_spot.centre == pytest.approx((0.90 * 0.91 / 0.60 / 0.61) ** 0.5)
+    again = look.deck_of(runs(**{look.UNTOUCHED: [0.9]}))
+    assert again.gain[look.OWN_AMOUNT].centre == pytest.approx(
+        0.9 * deck.gain[look.OWN_AMOUNT].centre
     )
-    return fine._replace(**changes)
+    assert again.gain[look.OWN_MIX] == deck.gain[look.OWN_MIX]
 
 
 def test_when_the_idea_holds_in_a_deck():
-    assert look.first_test(deck()) and look.second_test(deck())
-    assert not look.first_test(deck(gone=Interval(0.2, -0.1, 0.5)))
-    assert not look.second_test(deck(own_over_spot=Interval(1.1, 0.9, 1.3)))
-    weak = {**deck().advantage, look.OWN_AMOUNT: Interval(1.1, 0.98, 1.3)}
-    assert not look.second_test(deck(advantage=weak))
+    assert look.first_test(look.deck_of(runs())) and look.second_test(look.deck_of(runs()))
+    nothing_gone = look.deck_of(runs(**{look.SHARED_MIX: [0.50, 0.51]}))
+    assert not look.first_test(nothing_gone) and look.second_test(nothing_gone)
+    no_gain = look.deck_of(runs(**{look.OWN_AMOUNT: [1.0, 1.01], look.SPOT_AMOUNT: [1.2, 1.21]}))
+    assert not look.second_test(no_gain)
+    no_better_than_a_spot = look.deck_of(runs(**{look.SPOT_AMOUNT: [0.60, 0.61]}))
+    assert not look.second_test(no_better_than_a_spot)
 
 
 @pytest.mark.parametrize(("right", "asked", "holds"), [(12, 13, True), (11, 13, False)])
 def test_the_idea_needs_nine_decks_in_ten(right, asked, holds):
     assert look.holds(right, asked) is holds
+
+
+def test_one_start_run_again_gives_the_saved_numbers():
+    saved = look.read_saved()
+    assert sorted(saved) == look.sizes()
+    again = look.run_start(4, 7)
+    for kind, loss in again.items():
+        assert loss == pytest.approx(saved[4][kind][6], rel=1e-8), kind
+
+
+@pytest.mark.parametrize(
+    ("kind", "losses", "words"),
+    [
+        (look.SHARED_MIX, [0.50, 0.51], "sharing a mix costs part of the gain in every deck"),
+        (look.SHARED_MIX, [1.00, 1.01], "but never all of it"),
+        (look.OWN_AMOUNT, [0.60, 0.61], "random amounts bring nothing in any deck"),
+    ],
+)
+def test_a_sentence_that_is_no_longer_true_stops_the_report(kind, losses, words):
+    saved = look.read_saved()
+    changed = {
+        **saved,
+        6: {**saved[6], look.USUAL: [1.0], look.UNTOUCHED: [1.0], kind: losses * 10},
+    }
+    changed[6][look.OWN_MIX] = [0.50, 0.51] * 10
+    with pytest.raises(ValueError, match=words):
+        look.report(changed)

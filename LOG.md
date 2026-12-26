@@ -560,3 +560,23 @@ Everything tried, including what failed. Newest entries at the bottom.
   (`scripts/in_step.py`), and pushed them before I ran them. While testing the code I saw one thing
   that fits: after the usual first pass every hand opens the same way in small decks, so one branch of
   the game learns nothing in the second pass.
+- **The second solver agrees with ours** ([results/second_solver.md](results/second_solver.md)). I read
+  its saved runs with the measures of the plan, and got the reviewer's own numbers. For 20 ranks it
+  measured six of the eight numbers. Five agree. The sixth is the shaky one, 102 (88.9 to 117). It also
+  agrees on the repair at the last fold or call in five decks, on the curve that fails with 15 and 18
+  ranks, and on the usual start being worse. From the usual start, where there is no luck, both
+  solvers train the same bots to the last digit.
+- My first try to repeat its runs took too long, because one start with 20 ranks takes 45 seconds. Now
+  it repeats one such start and a few small ones. I also first thought that training repeats to the
+  last digit. That is true for up to 48 passes. After that rounding slowly grows, to about 1% after
+  1,024 passes, because the saved runs come from another kind of computer.
+- **The idea about the usual start is only partly right** ([results/in_step.md](results/in_step.md)).
+  Test 1 holds in 13 of 13 decks: if all hands of a spot share one random first mix, 40% to 71% of what
+  our starts gain is gone. Test 2 holds in none: random amounts of regret after a usual first pass
+  bring nothing. I had written that the idea needs both. So it matters that hands begin differently
+  from each other, but it is not the whole reason, and a part stays open.
+- One of my commits (17734bc) went out although the linter had found missing imports, because I had not
+  tied the two steps together. The next commit fixed it before the run.
+- Read Lisý and Bowling (2016) at its source. It says what the author remembered: the programs that they
+  tested lose at least four times as much to a perfect opponent as a player who always folds. But
+  they blame mostly the coarse view of the cards, not too little training. The paper will say so.

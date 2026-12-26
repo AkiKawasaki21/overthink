@@ -185,9 +185,9 @@
   {
    "words": "The second reviewer's own solver, 105 other starts",
    "found": {
-    "centre": 102.0,
-    "low": 88.9,
-    "high": 117.0
+    "centre": 102.02429731492757,
+    "low": 88.85732820528449,
+    "high": 117.14236127556329
    },
    "answer": "no"
   }

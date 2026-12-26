@@ -4,7 +4,7 @@ Made by `scripts/usual_start.py`. CFR+ usually begins with every move equally li
 
 ## Which start trains better bots?
 
-**In Leduc with 4 or more ranks, ours.** From 8 passes on, the bot from the usual start loses 1.08 to 2.28 times as much as our average (middle value 1.65). In 173 of 195 cases it loses more than every one of our 20 bots. We do not know why. In the other games there is no such rule.
+**In Leduc with 4 or more ranks, ours.** From 8 passes on, the bot from the usual start loses 1.08 to 2.28 times as much as our average (middle value 1.65). In 173 of 195 cases it loses more than every one of our 20 bots. Part of the reason is that from the usual start all hands begin alike, see [in_step.md](in_step.md). In the other games there is no such rule.
 
 | Game | Loss, usual start ÷ our average | Levels where it is worse than all ours |
 |---|---|---|

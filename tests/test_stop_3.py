@@ -332,6 +332,7 @@ def kept(tmp_path):
     commit(tmp_path, "results/last_call.json", json.dumps(RUNS))
     commit(tmp_path, "results/last_call_control.json", json.dumps(RUNS))
     commit(tmp_path, "results/last_call_strengths.json", json.dumps(RUNS))
+    commit(tmp_path, "results/in_step.json", json.dumps(RUNS))
     commit(tmp_path, "results/more_starts/leduc-10.json", "{}")
     commit(tmp_path, "results/new_decks/runs/leduc-14/full-simple.json", "{}")
     return tmp_path
@@ -343,7 +344,7 @@ def test_more_decks_and_other_words_around_the_raw_values_are_fine(kept):
     commit(kept, "results/more_starts/leduc-13.json", "{}")
     assert stop_3.raw_never_edited(kept) == (
         True,
-        "3 files and 5 parts, none changed since its run",
+        "3 files and 6 parts, none changed since its run",
     )
 
 
@@ -353,6 +354,7 @@ def test_more_decks_and_other_words_around_the_raw_values_are_fine(kept):
         ("results/last_call.json", {"runs": {"3": [1.0, 2.5]}}),
         ("results/last_call_control.json", {"runs": {"4": [1.0, 2.0]}}),  # a deck is gone
         ("results/last_call_strengths.json", {"runs": {"3": [1.0, 2.5]}}),
+        ("results/in_step.json", {"runs": {"3": [1.0, 2.5]}}),
         ("results/bluffs.json", {"decks": [{"ranks": 3, "same": [1.5]}]}),
         ("results/why_early.json", {"decks": [{"ranks": 14, "same": [2.5]}]}),
         ("results/more_starts/leduc-10.json", {"a": 1}),

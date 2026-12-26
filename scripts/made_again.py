@@ -28,6 +28,7 @@ from overthink.patterns import MANY_STEPS
 from overthink.runs import RUNS, Run, load_curves
 from overthink.sweep import Group, levels_of, train
 from overthink.tables import RESULTS
+from scripts import in_step
 from scripts import last_call_control as control
 from scripts import last_call_strengths as by_strength
 from scripts.bluffs import look_at
@@ -58,6 +59,8 @@ REPORTS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("why_early", ("report",)),
     ("other_training", ()),
     ("usual_start", ()),
+    ("in_step", ("report",)),
+    ("second_solver", ()),
     ("price", ()),
     ("one_hand", ()),
     ("summary", ()),
@@ -267,12 +270,19 @@ def look_again(ranks: int, seed: int) -> Pairs:
     return pairs
 
 
+def in_step_again(ranks: int, seed: int) -> Pairs:
+    kept = in_step.read_saved()[ranks]
+    again = in_step.run_start(ranks, seed)
+    return [([loss], [kept[kind][seed - 1]]) for kind, loss in again.items()]
+
+
 AGAIN: dict[str, Callable[[int, int], Pairs]] = {
     "last_call": last_call_again,
     control.NAME: control_again,
     by_strength.NAME: strength_again,
     "more_starts": more_starts_again,
     "bluffs or why_early": look_again,
+    in_step.NAME: in_step_again,
 }
 
 
@@ -285,13 +295,14 @@ def start_differs(task: Task) -> str | None:
 
 
 def repeats() -> list[Task]:
-    """One random start of every deck in each of five sets of runs. The start is another one for
+    """One random start of every deck in each of six sets of runs. The start is another one for
     each deck, and for each set."""
     decks = {
         "last_call": sorted(saved_calls()),
         control.NAME: sorted(control.read_saved()),
         by_strength.NAME: sorted(by_strength.read_saved()),
         "bluffs or why_early": [deck["ranks"] for name in LOOKS for deck in saved_looks(name)],
+        in_step.NAME: sorted(in_step.read_saved()),
     }
     tasks = [
         (which, ranks, 1 + (SHIFT * set_place + place) % STARTS)
