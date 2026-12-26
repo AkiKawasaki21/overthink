@@ -5,8 +5,10 @@ import json
 import pytest
 
 from overthink import guesses, judge
+from overthink.intervals import Interval
 from overthink.locks import ROOT
 from overthink.runs import RUNS
+from overthink.tables import show
 from scripts import score_guesses
 from tests.test_judge import GAME, PREDICTION, RIVALS
 
@@ -23,7 +25,11 @@ def shown():
         {"a": {GAME: by_timing}}, load, lambda game: load(game, "simple", "once"), load, RIVALS
     )
     parts = found, judge.second_guess(load, [GAME]), judge.third_guess(load, [GAME])
-    return score_guesses.content_of(*parts), "\n\n".join(score_guesses.report(*parts, load)), found
+    return (
+        score_guesses.content_of(*parts, load),
+        "\n\n".join(score_guesses.report(*parts, load)),
+        found,
+    )
 
 
 def test_the_report_counts_every_guess(shown):
@@ -36,6 +42,13 @@ def test_the_report_counts_every_guess(shown):
         "c": True,
     }
     json.dumps(content, allow_nan=False)
+
+
+def test_the_worths_of_the_table_are_saved_too(shown):
+    content, text, _ = shown
+    saved = content["worth_every_move"][GAME]
+    assert set(saved) >= {"16", "1024"}
+    assert show(Interval(**saved["16"])) in text
 
 
 def test_a_wrong_guess_is_shown_with_how_far_it_is_off(shown):

@@ -22,7 +22,7 @@ from overthink.patterns import FEW_STEPS, MANY_STEPS
 from overthink.runs import RUNS, Run
 from overthink.tables import WAYS, Group, load_group, number, save, show, table
 from scripts.locked_games import off
-from scripts.patterns import Rates, rates_table, worth_table
+from scripts.patterns import Rates, rates_table, worth_by_steps, worth_table
 
 ROOT = Path(__file__).resolve().parent.parent
 IN_SHORT = {
@@ -113,7 +113,7 @@ def report(
 
 
 def content_of(
-    found: Sequence[Number], speeds: Sequence[Speed], decks: Sequence[Deck]
+    found: Sequence[Number], speeds: Sequence[Speed], decks: Sequence[Deck], load: Load
 ) -> dict[str, object]:
     """Every number, for other scripts."""
     parts: dict[str, Sequence[judge.Part]] = {"a": found, "b": speeds, "c": decks}
@@ -142,6 +142,13 @@ def content_of(
             for one in speeds
         ],
         "c": [{**one._asdict(), "many": one.many and one.many._asdict()} for one in decks],
+        "worth_every_move": {
+            one.game: {
+                str(steps): cell and cell._asdict()
+                for steps, cell in worth_by_steps(load, one.game).items()
+            }
+            for one in decks
+        },
     }
 
 
@@ -177,7 +184,8 @@ def main() -> int:
         raise ValueError(f"{GUESSES} does not say what the rules judge")
     new = loader(ROOT / NEW_RUNS)
     parts = judged(numbers, new, many_starts, loader(ROOT / RUNS))
-    print(save("new_decks", {**content_of(*parts), "started": started}, report(*parts, new)))
+    content = {**content_of(*parts, new), "started": started}
+    print(save("new_decks", content, report(*parts, new)))
     return 0
 
 
