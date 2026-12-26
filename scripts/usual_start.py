@@ -407,6 +407,12 @@ def solves_part(found: Found) -> list[str]:
     ]
 
 
+def alike_at_first() -> bool:
+    """Whether hands that begin alike cost a part of the gain in every deck, see in_step.py."""
+    right = json.loads((ROOT / "results" / "in_step.json").read_text())["right"]
+    return right["shared_mix"] == right["asked"]
+
+
 def check(found: Found) -> None:
     """Stops if a sentence of the report is no longer true."""
     rows = found.solves.values()
@@ -427,6 +433,7 @@ def check(found: Found) -> None:
         "twice as many are often too few in the other games": all(
             row[TWICE].helps < 0.8 * row[TWICE].cases for row in found.elsewhere.values()
         ),
+        "hands that begin alike are a part of the reason": alike_at_first(),
         "the usual start mostly stops later": sum(
             one.usual > one.ours for one in found.stops.values()
         )

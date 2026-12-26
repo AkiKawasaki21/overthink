@@ -23,6 +23,7 @@ SOURCE = ROOT / "paper" / "paper.typ"
 PDF = ROOT / "paper" / "paper.pdf"
 MOST_PAGES = 8
 PARAGRAPH = 100  # words, for the text that stands in for the introduction
+BY_THE_AUTHOR = "// Written by the author."  # first line of an introduction that is no longer ours
 
 
 def typst(root: Path = ROOT) -> Path:

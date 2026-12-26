@@ -1,8 +1,8 @@
 # overthink
 
-In small poker games, a bot with little training plays better if it thinks a little before each
-move, and worse if it thinks a lot. One decision turns that around: if the bot keeps its trained
-answer at its last fold or call, long thinking helps too.
+In small poker games, a bot with little training plays better if it thinks a little before each move
+(16 steps), and worse if it thinks a lot (1,024 steps). One decision turns that around: if the bot
+keeps its trained answer at its last fold or call, long thinking helps too.
 
 ![Line chart for 14 deck sizes. With 16 steps of thinking before each move, a weak poker bot loses 18% to 33% fewer chips than without thinking. With 1,024 steps it loses 2% to 24% more. If it keeps its trained answer at the last fold or call, 1,024 steps make it lose 23% to 37% fewer.](results/finding.svg)
 
@@ -33,8 +33,8 @@ training in poker, and 5 to 13 in all our games ([results/price.md](results/pric
 
 - **The right amount of simple thinking helps a weak bot, too much hurts it.** The bot thinks before
   every move. In our 14 decks, 16 steps are worth 1.16 to 1.32 times the training. 1,024 steps are
-  worth 0.856 to 0.983 times, so the bot would do better without thinking. With only 1 or 2 steps
-  the new plan is too rough, and that hurts as well.
+  worth 0.856 to 0.983 times, so the bot would do better without thinking. In 11 decks the whole 95%
+  interval says so. With only 1 or 2 steps the new plan is too rough, and that hurts as well.
 - **One decision turns the harm into help: the last fold or call.** If a weak bot keeps its trained
   answer there and thinks everywhere else, 1,024 steps help it in all 14 decks
   ([results/last_call.md](results/last_call.md)). What hurts there is thinking *again*: with the

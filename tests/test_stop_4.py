@@ -4,6 +4,7 @@ import io
 
 import pytest
 from pypdf import PdfWriter
+from pypdf.annotations import Link
 
 from overthink import stop_4
 from tests.repos import commit, git
@@ -49,8 +50,9 @@ def test_a_page_that_needs_something_else(site, old, new, words):
     assert not passed and words in detail
 
 
-def test_another_file_in_the_folder_is_noticed(site):
-    (site / "notes.txt").write_text("hello")
+@pytest.mark.parametrize("name", ["notes.txt", ".env"])
+def test_another_file_in_the_folder_is_noticed(site, name):
+    (site / name).write_text("hello")
     assert not stop_4.stands_alone(site, ALLOWED)[0]
 
 
@@ -93,20 +95,35 @@ def test_a_readme_that_does_not(pictured, old, new, words):
     assert not passed and words in detail
 
 
-CREDITS = """One copy suggested the question, wrote the brief and the
-rules, drafted most of the author's answers. The author picked the question, approved every stage,
-and writes the introduction."""
+CREDITS = """One copy of Claude suggested the question, wrote the brief and the
+rules, and drafted most of the author's answers. The author picked the question, approved every
+stage, and writes the introduction."""
 
 
 def test_who_did_what():
     assert stop_4.wrong_credits(CREDITS) == []
-    assert stop_4.wrong_credits(CREDITS.replace("suggested", "liked")) == ["suggested the question"]
+    assert stop_4.wrong_credits(CREDITS.replace("suggested", "liked")) == [stop_4.THE_AI_DID]
+    assert stop_4.wrong_credits(CREDITS.replace("approved", "saw")) == [stop_4.THE_AUTHOR_DID]
     old = CREDITS + " The author chose the question."
     assert stop_4.wrong_credits(old) == ["still says 'the author chose the question'"]
 
 
-HOME = "/Us" + "ers/somebody/notes"  # in two parts, so that the real scan does not find it here
+def test_all_the_right_words_about_the_wrong_one():
+    everything = CREDITS.replace("One copy of Claude", "The author").replace(". The author", ", ")
+    assert stop_4.wrong_credits(everything) == [stop_4.THE_AI_DID]
+    assert stop_4.wrong_credits(CREDITS + " The author set the rules.") != []
+
+
+# In two parts, so that the real scan does not find them here.
+HOME = "/Us" + "ers/somebody/notes"
 MAIL = "somebody" + "@mail.example.net"
+PRIVATE = [
+    *(HOME, "C:\\Us" + "ers\\somebody", "-Us" + "ers-somebody-project", "/Vol" + "umes/Disk"),
+    *(MAIL, "Somebody" + "@MAIL.EXAMPLE.NET", "somebody at gma" + "il.com"),
+    *("+1 (718) 555-" + "0100", "(718) 555-" + "0100", "718-555-" + "0100"),
+    *("+381 64 " + "1234567", "+44 7700 " + "900123"),
+    *("gh" + "p_" + "a" * 36, "github_" + "pat_" + "a1" * 20, "BEGIN PRI" + "VATE KEY"),
+]
 
 
 @pytest.fixture
@@ -123,23 +140,48 @@ def test_the_scan_reads_old_versions_too(repo):
     assert stop_4.scan(repo, looks) == {"name": {"a.md"}}
 
 
-@pytest.mark.parametrize("text", [HOME, MAIL, "ghp_" + "a" * 36, "+1 (718) 555-" + "0100"])
+@pytest.mark.parametrize("text", PRIVATE)
 def test_what_nobody_may_find(repo, text):
     assert stop_4.scan(repo, stop_4.NEVER) == {}
     commit(repo, "notes/b.md", f"see {text} for more")
     commit(repo, "notes/b.md", "gone again")
-    assert list(stop_4.scan(repo, stop_4.NEVER).values()) == [{"notes/b.md"}]
+    assert {"notes/b.md"} in stop_4.scan(repo, stop_4.NEVER).values()
+
+
+def test_a_copy_of_a_file_is_seen(repo):
+    commit(repo, "copy/c.md", "My name is Ada Lovelace.")
+    git(repo, "mv", "a.md", "moved.md")
+    commit(repo, "d.md")
+    assert stop_4.scan(repo, {"name": "Ada"}) == {"name": {"a.md", "copy/c.md", "moved.md"}}
+
+
+def test_names_of_files_and_branches_are_read(repo):
+    git(repo, "branch", "ada-tries-this")
+    assert stop_4.scan(repo, {"name": "ada"}) == {"name": {stop_4.NAMES}}
+    commit(repo, "ada.md", "nothing")
+    git(repo, "branch", "-D", "ada-tries-this")
+    assert stop_4.scan(repo, {"name": "ada"}) == {"name": {stop_4.NAMES}}
+
+
+def test_a_file_that_is_no_text_stops_the_scan(repo):
+    (repo / "old.doc").write_bytes(b"A\0d\0a\0")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-m", "m")
+    with pytest.raises(ValueError, match="old.doc"):
+        stop_4.scan(repo, {"name": "Ada"})
 
 
 def test_the_scan_opens_pdfs(repo):
     paper, file = PdfWriter(), io.BytesIO()
     paper.add_blank_page(100, 100)
     paper.add_metadata({"/Author": "Ada Lovelace"})
+    paper.add_annotation(0, Link(rect=(1, 1, 9, 9), url="https://a.example/hidden"))
     paper.write(file)
     (repo / "paper.pdf").write_bytes(file.getvalue())
     git(repo, "add", "-A")
     git(repo, "commit", "-m", "m")
     assert stop_4.scan(repo, {"name": "Ada"}) == {"name": {"a.md", "paper.pdf"}}
+    assert stop_4.scan(repo, {"link": "hidden"}) == {"link": {"paper.pdf"}}
 
 
 def test_a_damaged_pdf_stops_the_scan(repo):
@@ -156,8 +198,11 @@ def test_messages_are_read_as_well(repo):
 
 
 def test_every_place_has_to_be_on_the_list():
-    text = "| Your name | [the paper](paper), LICENSE |\n| Your computer | BRIEF.md |\n"
+    text = "| Your name | [the paper](paper), LICENSE |\n| **Your computer** | BRIEF.md. |\n"
     found = {"your name": {"paper/paper.typ", "LICENSE"}, "your computer": {"BRIEF.md"}}
     assert stop_4.not_listed(text, found) == []
     more = {**found, "your computer": {"BRIEF.md", "LOG.md"}, "your school": {"a.md"}}
     assert stop_4.not_listed(text, more) == ["your computer: LOG.md", "your school: a.md"]
+    told = {"your computer": {stop_4.MESSAGES}}
+    assert stop_4.not_listed(text, told) == [f"your computer: {stop_4.MESSAGES}"]
+    assert stop_4.not_listed(text.replace("BRIEF.md", stop_4.MESSAGES), told) == []

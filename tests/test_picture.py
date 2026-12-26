@@ -26,7 +26,7 @@ def test_it_is_a_picture_with_words_for_those_who_cannot_see_it(found, drawn):
     root = ET.fromstring(drawn)
     names = [child.tag.split("}")[1] for child in root]
     assert root.get("role") == "img" and names[:2] == ["title", "desc"]
-    assert root[1].text == picture.description(found)
+    assert root[1].text == f"{picture.description(found)} {picture.noise(found)}"
 
 
 def test_it_loads_nothing(drawn):
@@ -39,6 +39,11 @@ def test_every_mark_lies_inside(drawn):
     _, _, width, height = map(float, root.get("viewBox").split())
     for text in root.iter("{http://www.w3.org/2000/svg}text"):
         assert 0 < float(text.get("x")) < width and 0 < float(text.get("y")) < height
+
+
+def test_the_noise_is_told_too(found, drawn):
+    assert found.clearly == {picture.FEW: 14, picture.MANY_STEPS: 11}
+    assert "clearly help in all 14 decks, and 1,024 clearly hurt in 11." in drawn
 
 
 def test_the_words_name_what_was_measured(found):

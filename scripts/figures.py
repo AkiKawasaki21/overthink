@@ -5,6 +5,7 @@ Reads results/runs, results/new_decks and results/last_call.json. Writes paper/f
 """
 
 import json
+import logging
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import NamedTuple
@@ -452,7 +453,9 @@ def save(figure: Figure, name: str, words: str, folder: Path = FOLDER) -> Path:
 
 
 def set_style() -> None:
-    """Words stay words, so that Typst writes them in the paper's own font."""
+    """Words stay words, so that Typst writes them in the paper's own font. Nothing here needs that
+    font, so matplotlib does not have to complain that it is missing."""
+    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
     plt.rcParams.update(
         {
             "svg.fonttype": "none",

@@ -179,11 +179,11 @@ def reports_only_grew(repo: Path) -> tuple[bool, str]:
 
 
 def pushes(repo: Path) -> list[Mapping]:
-    """GitHub's own list of the latest pushes, the newest first."""
+    """GitHub's own list of all pushes, the newest first."""
     address = git(repo, "remote", "get-url", "origin").strip()
     name = re.sub(r"^.*github\.com[:/]|\.git$", "", address)
     done = subprocess.run(
-        ["gh", "api", f"repos/{name}/activity?per_page=100"],
+        ["gh", "api", "--paginate", "--slurp", f"repos/{name}/activity?per_page=100"],
         cwd=repo,
         capture_output=True,
         text=True,
@@ -191,7 +191,7 @@ def pushes(repo: Path) -> list[Mapping]:
     )
     if done.returncode:
         raise RuntimeError("GitHub does not answer")
-    return json.loads(done.stdout)
+    return [one for some in json.loads(done.stdout) for one in some]
 
 
 def pushed_at(found: Iterable[Mapping], commit: str) -> datetime:
@@ -258,9 +258,13 @@ def starts_complete(
 # ---- the paper -------------------------------------------------------------------------------
 
 
+def without_comments(source: str) -> str:
+    return re.sub(r"(?m)(?<!:)//.*$", "", source)
+
+
 def typed_digits(source: str) -> list[str]:
     """Digits that someone typed into the text of the paper. Names of numbers do not count."""
-    text = re.sub(r"(?m)(?<!:)//.*$", "", source)
+    text = without_comments(source)
     text = re.sub(r'\b(?:n|rows)\("[a-z0-9_-]+"\)', "", text)  # a number asked for by its name
     text = re.sub(r"@[a-z][a-z0-9-]*|<[a-z][a-z0-9-]*>", "", text)  # references and labels
     return re.findall(r"\S*\d\S*", text)

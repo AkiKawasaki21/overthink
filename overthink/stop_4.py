@@ -19,22 +19,25 @@ from overthink.stop_3 import connections, git
 
 SITE = ("index.html", "paper.pdf")
 RELEASE_PARTS = ("## What strangers would see about you", "## Steps to publish")
-MESSAGES = "messages of commits and tags"
-Places = dict[str, set[str]]  # [what was found][file, or MESSAGES]
-# What has to be said wherever the work is credited, and how it may be said.
+MESSAGES, NAMES = "messages of commits and tags", "names of files, branches and tags"
+Places = dict[str, set[str]]  # [what was found][file, MESSAGES or NAMES]
+# Who did what. The gaps between the parts are short, so that nobody else can be meant.
+THE_AI_DID = "a copy of the AI suggested the question, wrote the rules and drafted most answers"
+THE_AUTHOR_DID = "the author picked the question, approved every stage and writes the introduction"
 CREDITS = {
-    "suggested the question": r"suggested (?:this|the) question",
-    "wrote the rules": r"wrote the (?:brief and the )?rules",
-    "drafted most of the answers": r"drafted most of (?:my|the author's) answers",
-    "picked the question": r"picked (?:this|the) question",
-    "approved every stage": r"approved every stage",
-    "writes the introduction": r"writes? (?:the|its|the paper's) introduction",
+    THE_AI_DID: r"\b(?:copy|copies|instance)\b.{0,60}suggested the question.{0,60}"
+    r"wrote the (?:brief and the )?rules.{0,60}drafted most of (?:my|the author's) answers",
+    THE_AUTHOR_DID: r"\b(?:the author|i)\b.{0,30}picked the question.{0,40}approved every stage"
+    r".{0,20}writes? (?:the|its|the paper's) introduction",
 }
 # Sentences of the earlier versions that gave the author too much, or are no longer true.
 OUTDATED = (
     "the author chose the question",
     "the author asked the question",
+    "the author asked this question",
     "i chose the question",
+    "set the rules",
+    "sets the rules",
     "do not have its code",
     "do not know why",
     "private for now",
@@ -45,21 +48,27 @@ LISTED = {
     "your name": r"Aleks[a]|Vujosevi[c]",
     "your university": r"Long Island Universit[y]",
     "your github name": r"AkiKawasaki2[1]|8139121[8]",
+    "your email provider": r"Gmai[l]",
     "your computer": r"MacBoo[k]|\bM[4]\b|full interna[l]|batter[y]|the Mac (?:was|slep[t])"
-    r"|drive[^.]{0,30}disconnec[t]|disconnec[t] costs",
-    "your other work": r"iOS simulato[r]|nother agent is runnin[g]|another projec[t]"
-    r"|busy with other wor[k]",
-    "interviews": r"[Ii]ntervie[w]",
+    r"|drive[^.]{0,30}disconnec[t]|disconnec[t] costs|survive a disconnec[t]"
+    r"|folders on this driv[e]|start a program from\s+this driv[e]|on your Ma[c]"
+    r"|your computer and its ful[l]|Apple clan[g]",
+    "your other work": r"iOS simulato[r]|nother agent is runnin[g]|nother agent share[s]"
+    r"|another projec[t]|busy with other wor[k]",
+    "interviews": r"[Ii]ntervie[w]|answers that the A[I] drafted",
 }
 # What must be in no version of any file: [what][pattern].
 NEVER = {
-    "a private address": r"[\w.+-]+@(?!users\.noreply\.github\.com|example\.(?:com|org))"
+    "a private address": r"(?i)[\w.+-]+@(?!users\.noreply\.github\.com|example\.(?:com|org))"
     r"[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b",
-    "a home folder": r"(?:/Users|/home)/[A-Za-z]\w+",
+    "a mailbox": r"(?i)\b(?:gmail|googlemail|outlook|hotmail|yahoo|icloud|proton(?:mail)?)"
+    r"\.(?:com|me|net)\b",
+    "a home folder": r"(?:/Users/|/home/|\bC:\\+Users\\+|-Users-)[A-Za-z]\w+",
     "a drive": r"/Volumes/\w",
-    "a key": r"-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{30,}|\bsk-[\w-]{20,}"
-    r"|\bAKIA[0-9A-Z]{16}",
-    "a phone number": r"\+\d{1,3}[ .-]?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{2,4}\b",
+    "a key": r"BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{30,}|\bgithub_pat_\w{20,}"
+    r"|\bsk-[\w-]{20,}|\bAKIA[0-9A-Z]{16}",
+    "a phone number": r"\+\d{1,3}[ .-]\(?\d{2,4}\)?[ .-]?\d{3}[ .-]?\d{3,4}\b"
+    r"|\(\d{3}\) ?\d{3}-\d{4}\b|(?<![\w.-])\d{3}-\d{3}-\d{4}(?![\w-])",
 }
 
 
@@ -73,10 +82,14 @@ def abstract_of(pages: Sequence[str]) -> str:
     return text[begin : text.index(" 1 Introduction", begin)]
 
 
-def links_of(pdf: Path) -> set[str]:
-    """Every address that a click in this PDF can open."""
-    notes = [note.get_object() for one in PdfReader(pdf).pages for note in one.get("/Annots", ())]
+def links_in(reader: PdfReader) -> set[str]:
+    """Every address that a click in a PDF can open."""
+    notes = [note.get_object() for one in reader.pages for note in one.get("/Annots", ())]
     return {str(note["/A"]["/URI"]) for note in notes if "/URI" in note.get("/A", {})}
+
+
+def links_of(pdf: Path) -> set[str]:
+    return links_in(PdfReader(pdf))
 
 
 def begins_with_the_finding(text: str, folder: Path, links: Iterable[str]) -> tuple[bool, str]:
@@ -96,7 +109,8 @@ def begins_with_the_finding(text: str, folder: Path, links: Iterable[str]) -> tu
 
 
 def wrong_credits(text: str) -> list[str]:
-    """What a text does not say about who did what, or what it should no longer say."""
+    """What a text does not say about who did what, or what it should no longer say. The three
+    parts of each credit have to stand together, in this order, after the one who did them."""
     plain = " ".join(re.sub(r"[*_`]", "", text).split()).replace("\u2019", "'").lower()
     missing = [words for words, pattern in CREDITS.items() if not re.search(pattern, plain)]
     return missing + [f"still says {words!r}" for words in OUTDATED if words in plain]
@@ -108,7 +122,7 @@ def wrong_credits(text: str) -> list[str]:
 def stands_alone(folder: Path, allowed: Collection[str]) -> tuple[bool, str]:
     """The page needs nothing but the paper next to it. The allowed addresses are links that only a
     reader can follow."""
-    files = {path.name for path in folder.iterdir() if not path.name.startswith(".")}
+    files = {path.name for path in folder.iterdir()} - {".DS_Store"}  # the Mac makes that one
     if files != set(SITE):
         return False, f"the folder holds {', '.join(sorted(files))}"
     page = (folder / SITE[0]).read_text()
@@ -133,17 +147,18 @@ def stands_alone(folder: Path, allowed: Collection[str]) -> tuple[bool, str]:
 
 
 def versions(repo: Path) -> dict[str, set[str]]:
-    """Every version of every file in all branches and tags: the paths that it ever had."""
-    found = defaultdict(set)
-    for line in git(repo, "rev-list", "--all", "--objects").splitlines():
-        name, _, path = line.partition(" ")
-        if path:
-            found[name].add(path)
-    return found
+    """Every version of every file in all branches and tags: all the paths that it ever had."""
+    found: defaultdict[str, set[str]] = defaultdict(set)
+    for commit in git(repo, "rev-list", "--all").split():
+        for line in git(repo, "ls-tree", "-r", "-z", commit).split("\0"):
+            about, _, path = line.partition("\t")
+            if path:
+                found[about.split()[2]].add(path)
+    return dict(found)
 
 
 def contents(repo: Path, names: Iterable[str]) -> Iterable[tuple[str, bytes]]:
-    """The content of files in git, by the name of the version. Folders are left out."""
+    """What is in these versions of files."""
     asked = "\n".join(names).encode()
     done = subprocess.run(
         ["git", "cat-file", "--batch"], cwd=repo, input=asked, capture_output=True, check=True
@@ -151,40 +166,45 @@ def contents(repo: Path, names: Iterable[str]) -> Iterable[tuple[str, bytes]]:
     place = 0
     while place < len(done):
         end = done.index(b"\n", place)
-        name, kind, size = done[place:end].decode().split()
-        content = done[end + 1 : end + 1 + int(size)]
+        name, _, size = done[place:end].decode().split()
+        yield name, done[end + 1 : end + 1 + int(size)]
         place = end + 2 + int(size)
-        if kind == "blob":
-            yield name, content
 
 
 def words_in(content: bytes) -> str:
-    """The text of a file. Of a PDF: what its pages say, and what its author field says."""
-    if not content.startswith(b"%PDF"):
-        return "" if b"\0" in content else content.decode("utf-8", "replace")
-    reader = PdfReader(io.BytesIO(content))
-    about = [str(value) for value in (reader.metadata or {}).values()]
-    return "\n".join([*about, *(page.extract_text() for page in reader.pages)])
+    """The text of a file. Of a PDF: its pages, its links, and what it says about itself."""
+    if content.startswith(b"%PDF"):
+        reader = PdfReader(io.BytesIO(content))
+        about = [str(value) for value in (reader.metadata or {}).values()]
+        return "\n".join([*about, *links_in(reader), *(one.extract_text() for one in reader.pages)])
+    if b"\0" in content:
+        raise ValueError("this is no text")
+    return content.decode("utf-8", "replace")
 
 
 def scan(repo: Path, looks: Mapping[str, str]) -> Places:
-    """Where these patterns are found: in any version of any file, or in a message."""
+    """Where these patterns are found: in any version of any file, in a message, or in a name."""
     paths = versions(repo)
-    found: defaultdict[str, set[str]] = defaultdict(set)
-    patterns = {what: re.compile(pattern) for what, pattern in looks.items()}
-    for name, content in contents(repo, paths):
-        try:
-            text = words_in(content)
-        except PyPdfError as error:
-            raise ValueError(f"cannot read {', '.join(sorted(paths[name]))}") from error
-        for what, pattern in patterns.items():
-            if pattern.search(text):
-                found[what] |= paths[name]
     messages = git(repo, "log", "--all", "--format=%B")
     messages += git(repo, "for-each-ref", "refs/tags", "--format=%(contents)")
-    for what, pattern in patterns.items():
-        if pattern.search(messages):
-            found[what].add(MESSAGES)
+    names = {path for some in paths.values() for path in some}
+    names |= set(git(repo, "for-each-ref", "--format=%(refname:short)").splitlines())
+
+    def texts() -> Iterable[tuple[set[str], str]]:
+        yield {MESSAGES}, messages
+        yield {NAMES}, "\n".join(sorted(names))
+        for name, content in contents(repo, paths):
+            try:
+                yield paths[name], words_in(content)
+            except (ValueError, PyPdfError) as error:
+                raise ValueError(f"cannot read {', '.join(sorted(paths[name]))}") from error
+
+    patterns = {what: re.compile(pattern) for what, pattern in looks.items()}
+    found: defaultdict[str, set[str]] = defaultdict(set)
+    for places, text in texts():
+        for what, pattern in patterns.items():
+            if pattern.search(text):
+                found[what] |= places
     return dict(found)
 
 
@@ -208,19 +228,22 @@ def rewritten(record: Iterable[Mapping], since: datetime) -> list[str]:
 def not_listed(text: str, found: Mapping[str, Collection[str]]) -> list[str]:
     """Places of personal things that their row in the list does not name. Naming a folder names
     everything in it."""
-    rows = {}
-    for line in text.splitlines():
-        if line.startswith("|"):
-            what = line.split("|")[1].strip(" *").lower()
-            rows[what] = set(re.findall(r"[\w./-]+", line.replace("](", " ").replace(")", " ")))
+    rows = {
+        line.split("|")[1].strip(" *").lower(): line
+        for line in text.splitlines()
+        if line.startswith("|")
+    }
 
-    def named(path: str, words: set[str]) -> bool:
-        folders = [str(folder) for folder in Path(path).parents if str(folder) != "."]
-        return any(one in words or f"{one}/" in words for one in (path, *folders))
+    def named(place: str, row: str) -> bool:
+        if place in (MESSAGES, NAMES):
+            return place in row
+        words = {word.rstrip(".") for word in re.findall(r"[\w./-]+", row.replace("](", " "))}
+        folders = [str(folder) for folder in Path(place).parents if str(folder) != "."]
+        return any(one in words or f"{one}/" in words for one in (place, *folders))
 
     return [
-        f"{what}: {path}"
+        f"{what}: {place}"
         for what, places in found.items()
-        for path in sorted(places)
-        if not named(path, rows.get(what, set()))
+        for place in sorted(places)
+        if not named(place, rows.get(what, ""))
     ]

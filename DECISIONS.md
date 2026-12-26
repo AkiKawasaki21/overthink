@@ -2,8 +2,9 @@
 
 Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25. The other
 answers are from 2026-12-26: 14 to 17 at the prediction check, 18 and 19 at STOP 2, and 20 to 23 at
-STOP 3. The second Claude drafted most of these answers, and you approved them. 24 to 26 are open.
-For new choices I carry on with my pick until you write something.
+STOP 3. The second Claude drafted most of these answers, and you approved them. It also wrote the
+brief, so "your question" and "your quick test" below come from it, too. 24 to 26 are open. For new
+choices I carry on with my pick until you write something.
 
 ## 1. When does the bot think?
 

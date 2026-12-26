@@ -1,7 +1,8 @@
 """Draws the one picture of README.md: a little thinking helps a weak poker bot, a lot hurts it.
 
 The picture is plain SVG with its own light and dark colors, so that it looks right on any page. All
-numbers come from the results files. It stops if the story is no longer true.
+numbers come from the results files. It stops if they no longer say what the picture and the first
+two sentences of README.md (FINDING) say.
 
 Usage: ./run python scripts/picture.py    (after scripts/last_call.py all)
 Writes results/finding.svg.
@@ -16,11 +17,20 @@ from overthink.last_call import FEW, LAST_CALL
 from overthink.patterns import MANY_STEPS, MORE_HURTS_KIND, MORE_HURTS_TIMING, weak_ratio
 from overthink.tables import RESULTS
 from scripts.figures import games, load
+from scripts.last_call import SEEDS
 from scripts.paper_facts import read, true
 
 PICTURE = RESULTS / "finding.svg"
+TITLE = f"{FEW} steps of thinking help a weak poker bot, {MANY_STEPS:,} hurt it"
+FINDING = (
+    "In small poker games, a bot with little training plays better if it thinks a little before "
+    f"each move ({FEW} steps), and worse if it thinks a lot ({MANY_STEPS:,} steps). One decision "
+    "turns that around: if the bot keeps its trained answer at its last fold or call, long "
+    "thinking helps too."
+)
 STEPS = (4, 8, 16, 32, 64, 128, 256, 512, 1024)  # with fewer the plan is far too rough
-WIDTH, HEIGHT = 760, 404
+NOWHERE = "nowhere"  # the runs in which the bot uses the new plan everywhere
+WIDTH, HEIGHT = 760, 428
 LEFT, RIGHT, TOP, BOTTOM = 112, 548, 74, 344  # the frame of the chart
 HIGHEST, LOWEST = 1.36, 0.50  # loss with thinking, divided by the loss without
 LINES = {1.2: "20% more", 1.0: "no thinking", 0.8: "20% less", 0.6: "40% less"}
@@ -59,6 +69,7 @@ class Found(NamedTuple):
     everywhere: dict[int, Span]  # [steps] the bot thinks before every move
     repaired: Span  # MANY_STEPS, but its last fold or call is the trained one
     decks: int
+    clearly: dict[int, int]  # [steps] decks where the whole 95% interval shows the help or harm
 
 
 def span(values: Sequence[float]) -> Span:
@@ -79,8 +90,16 @@ def collect() -> Found:
     kept: Mapping = read("last_call")["ratios"]
     if set(kept) != set(decks):
         raise ValueError("the runs with the trained answer are about other decks")
-    repaired = [row[LAST_CALL][str(MANY_STEPS)]["centre"] for row in kept.values()]
-    return Found({steps: span(ratios(steps)) for steps in STEPS}, span(repaired), len(decks))
+    repaired = [row[LAST_CALL][str(MANY_STEPS)] for row in kept.values()]
+    if not all(one["high"] < 1 for one in repaired):
+        raise ValueError("in some deck it is not clear that the trained answer helps")
+    few, many = ([row[NOWHERE][str(steps)] for row in kept.values()] for steps in (FEW, MANY_STEPS))
+    clearly = {
+        FEW: sum(one["high"] < 1 for one in few),
+        MANY_STEPS: sum(one["low"] > 1 for one in many),
+    }
+    everywhere = {steps: span(ratios(steps)) for steps in STEPS}
+    return Found(everywhere, span([one["centre"] for one in repaired]), len(decks), clearly)
 
 
 def check(found: Found) -> None:
@@ -89,6 +108,8 @@ def check(found: Found) -> None:
         {
             "a few steps help in every deck": few.high < 1,
             "many steps hurt in every deck": many.low > 1,
+            "a few steps clearly help in every deck": found.clearly[FEW] == found.decks,
+            "many steps clearly hurt in most decks": 2 * found.clearly[MANY_STEPS] > found.decks,
             "one answer turns that around in every deck": found.repaired.high < 1,
             "no other number of steps is better": min(
                 found.everywhere, key=lambda steps: found.everywhere[steps].middle
@@ -115,6 +136,14 @@ def description(found: Found) -> str:
         f"a weak poker bot loses {less(few)} fewer chips than without thinking. With "
         f"{MANY_STEPS:,} steps it loses {more(many)} more. If it keeps its trained answer at the "
         f"last fold or call, {MANY_STEPS:,} steps make it lose {less(found.repaired)} fewer."
+    )
+
+
+def noise(found: Found) -> str:
+    """What the ranges over the decks do not show: how much of it could be luck."""
+    return (
+        f"By the 95% intervals of {len(SEEDS)} random starts, {FEW} steps clearly help in all "
+        f"{found.decks} decks, and {MANY_STEPS:,} clearly hurt in {found.clearly[MANY_STEPS]}."
     )
 
 
@@ -185,7 +214,7 @@ def draw(found: Found) -> str:
     side = RIGHT + 18
     parts = [
         f'<rect x=".5" y=".5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="10" class="card"/>',
-        text(24, 32, "A little thinking helps a weak poker bot, a lot hurts it", "title"),
+        text(24, 32, TITLE, "title"),
         text(
             24,
             53,
@@ -193,6 +222,7 @@ def draw(found: Found) -> str:
             f"Average and range of {found.decks} deck sizes.",
         ),
         *frame(),
+        text(24, HEIGHT - 18, noise(found)),
         f'<polygon points="{points(band)}" class="bot-fill" opacity=".16"/>',
         f'<polyline points="{points(line)}" class="bot" fill="none" stroke-width="2.5" '
         'stroke-linejoin="round" stroke-linecap="round"/>',
@@ -212,8 +242,8 @@ def draw(found: Found) -> str:
         [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" '
             f'width="{WIDTH}" height="{HEIGHT}" role="img" aria-labelledby="name words">',
-            '<title id="name">A little thinking helps a weak poker bot, a lot hurts it</title>',
-            f'<desc id="words">{escape(description(found))}</desc>',
+            '<title id="name">' + TITLE + "</title>",
+            f'<desc id="words">{escape(description(found))} {escape(noise(found))}</desc>',
             f"<style>{STYLE}</style>",
             *parts,
             "</svg>\n",

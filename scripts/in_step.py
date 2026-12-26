@@ -229,6 +229,7 @@ def report(runs: Runs) -> tuple[dict, list[str]]:
     right = [sum(map(test, found.values())) for test in (first_test, second_test)]
     restart = [some[USUAL][0] / some[UNTOUCHED][0] for some in runs.values()]
     raisers = [openers(ranks) for ranks in found]
+    clearly = [average(gains(one[USUAL][0], one[OWN_AMOUNT])).low > 1 for one in runs.values()]
     rows = [
         [
             game_words(f"leduc-{ranks}"),
@@ -266,7 +267,10 @@ def report(runs: Runs) -> tuple[dict, list[str]]:
         f"2. **Random amounts after a usual first pass: right in {right[1]} of {len(found)} "
         "decks.** Here the regrets of every hand are multiplied by a random number of its own. "
         "That changes how long a hand sticks to its choice, but not what it plays next. It brings "
-        f"nothing ({span([deck.gain[own].centre for deck in found.values()])} times).",
+        "nothing: without these numbers, the same start loses only "
+        f"{span([deck.gain[own].centre for deck in found.values()])} times as much. Even next to "
+        "the plain usual start, which has one pass less, they clearly help in only "
+        f"{sum(clearly)} decks.",
         "So a part of the reason stays open.",
         table(heads, rows),
         "The last three columns compare with the usual start when it is stopped after its first "

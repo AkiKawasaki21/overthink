@@ -6,7 +6,7 @@ Made by `scripts/in_step.py`. CFR+ usually begins with the same even mix for eve
 
 1. **One random mix for all hands of a spot: right in 13 of 13 decks.** 40% to 71% of the gain is gone then. So much of the gain comes from hands that begin differently from each other. But not all of it.
 
-2. **Random amounts after a usual first pass: right in 0 of 13 decks.** Here the regrets of every hand are multiplied by a random number of its own. That changes how long a hand sticks to its choice, but not what it plays next. It brings nothing (0.908 to 0.983 times).
+2. **Random amounts after a usual first pass: right in 0 of 13 decks.** Here the regrets of every hand are multiplied by a random number of its own. That changes how long a hand sticks to its choice, but not what it plays next. It brings nothing: without these numbers, the same start loses only 0.908 to 0.983 times as much. Even next to the plain usual start, which has one pass less, they clearly help in only 4 decks.
 
 So a part of the reason stays open.
 

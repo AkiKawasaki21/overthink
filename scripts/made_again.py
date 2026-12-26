@@ -25,7 +25,7 @@ from overthink.leduc import make_leduc
 from overthink.measures import Curves
 from overthink.new_decks import RUNS as NEW_RUNS
 from overthink.patterns import MANY_STEPS
-from overthink.runs import RUNS, Run, load_curves
+from overthink.runs import EVEN_START, RUNS, Run, load_curves
 from overthink.sweep import Group, levels_of, train
 from overthink.tables import RESULTS
 from scripts import in_step
@@ -273,7 +273,8 @@ def look_again(ranks: int, seed: int) -> Pairs:
 def in_step_again(ranks: int, seed: int) -> Pairs:
     kept = in_step.read_saved()[ranks]
     again = in_step.run_start(ranks, seed)
-    return [([loss], [kept[kind][seed - 1]]) for kind, loss in again.items()]
+    place = max(seed, 1) - 1  # the start without luck is the only one of its kind
+    return [([loss], [kept[kind][place]]) for kind, loss in again.items()]
 
 
 AGAIN: dict[str, Callable[[int, int], Pairs]] = {
@@ -296,7 +297,7 @@ def start_differs(task: Task) -> str | None:
 
 def repeats() -> list[Task]:
     """One random start of every deck in each of six sets of runs. The start is another one for
-    each deck, and for each set."""
+    each deck, and for each set. And the usual start of every deck where it was run on its own."""
     decks = {
         "last_call": sorted(saved_calls()),
         control.NAME: sorted(control.read_saved()),
@@ -309,6 +310,7 @@ def repeats() -> list[Task]:
         for set_place, (which, sizes) in enumerate(decks.items())
         for place, ranks in enumerate(sizes)
     ]
+    tasks += [(in_step.NAME, ranks, EVEN_START) for ranks in decks[in_step.NAME]]
     folder = ROOT / more_starts.FOLDER
     sizes = sorted(int(path.stem.removeprefix("leduc-")) for path in folder.glob("leduc-*.json"))
     first = more_starts.SEEDS[0]

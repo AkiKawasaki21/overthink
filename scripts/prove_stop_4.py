@@ -73,7 +73,8 @@ def new_references_opened() -> Finding:
             return False, f"{key} was never opened"
         if wrong := references.problems(checked[key]):
             return False, f"{key}: {wrong[0]}"
-    if f"@{NEW_WORK}" not in stop_3.section(paper.SOURCE.read_text(), ITS_SECTION):
+    text = stop_3.without_comments(paper.SOURCE.read_text())
+    if f"@{NEW_WORK}" not in stop_3.section(text, ITS_SECTION):
         return False, f"{NEW_WORK} is not cited in Section 3"
     days = sorted({checked[key]["opened"][:10] for key in new})
     return True, f"{', '.join(new)}, opened on {' and '.join(days)}, cited in Section 3"
@@ -135,6 +136,8 @@ def readme_begins_well() -> Finding:
     passed, detail = stop_4.begins_with_the_finding(text, ROOT, READ_FIRST)
     if not passed:
         return False, detail
+    if " ".join(text.split("\n\n")[1].split()) != picture.FINDING:
+        return False, "it begins with another finding"
     name = f"results/{picture.PICTURE.name}"
     if words_of(name) != picture.draw(found):
         return False, "the picture is not what the results files give"
@@ -246,7 +249,7 @@ CHECKS: tuple[tuple[str, Callable[[], Finding]], ...] = (
     ("Nothing private is in the files or the history", nothing_private),
     ("RELEASE.md lists every personal thing", list_is_complete),
     ("The history was not rewritten", history_kept),
-    ("Nothing is published", no_website),
+    ("The repository is private and has no website", no_website),
 )
 
 

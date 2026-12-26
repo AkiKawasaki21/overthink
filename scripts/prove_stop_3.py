@@ -5,6 +5,7 @@ Prints one PASS or FAIL line for each check, then READY FOR STOP 3 if all of the
 """
 
 import json
+import re
 import subprocess
 import tempfile
 from collections.abc import Callable, Sequence
@@ -91,7 +92,7 @@ def told_next_to_the_answer() -> Finding:
         "results/summary.md": [("Question 6, thinking once", again, "coin toss", count)],
         "results/locked_games.md": [("Question 6, thinking once", again, "coin toss"), (count,)],
     }
-    texts = {**{name: words_of(name) for name in asked}, "the paper": " ".join(pdf_pages())}
+    texts = {**{name: words_of(name) for name in asked}, "the paper": text_with_numbers()}
     asked["the paper"] = [(again, "coin toss", count)]
     for name, groups in asked.items():
         for words in groups:
@@ -145,6 +146,14 @@ def guesses_counted() -> Finding:
 
 def pdf_pages() -> list[str]:
     return [one.extract_text() for one in PdfReader(paper.PDF).pages]
+
+
+def text_with_numbers() -> str:
+    """The text of the paper in one piece, so that no page ends inside a paragraph.
+    `built_from_the_results` checks that the PDF is made from it."""
+    facts = json.loads(paper_numbers.NUMBERS.read_text())["facts"]
+    text = stop_3.without_comments((PAPER / "paper.typ").read_text())
+    return re.sub(r'#n\("([a-z0-9_-]+)"\)', lambda name: facts[name[1]]["text"], text)
 
 
 def short_enough() -> Finding:

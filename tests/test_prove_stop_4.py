@@ -62,6 +62,14 @@ def test_a_new_reference_that_nobody_opened_fails(works):
     assert prove.new_references_opened() == (False, "lisy2016 was never opened")
 
 
+def test_a_new_reference_that_only_a_comment_names_fails(tmp_path, monkeypatch):
+    file = tmp_path / "paper.typ"
+    text = prove.paper.SOURCE.read_text().replace("@lisy2016", "")
+    file.write_text(text.replace("= Setup <sec-setup>", "= Setup <sec-setup>\n// @lisy2016\n"))
+    monkeypatch.setattr(prove.paper, "SOURCE", file)
+    assert prove.new_references_opened() == (False, "lisy2016 is not cited in Section 3")
+
+
 def test_a_paper_without_the_new_reference_fails(works):
     change(works / prove.references.REFERENCES.name, "lisy2016:", "other2016:")
     assert not prove.new_references_opened()[0]
@@ -143,6 +151,11 @@ def root(tmp_path, monkeypatch):
 def test_the_real_documents_pass(root):
     checks = (prove.readme_begins_well, prove.credits_are_exact, prove.licensed, prove.answered)
     assert [check() for check in checks if not check()[0]] == []
+
+
+def test_a_readme_that_says_the_opposite_fails(root):
+    change(root / "README.md", "plays better if", "plays worse if")
+    assert prove.readme_begins_well() == (False, "it begins with another finding")
 
 
 def test_an_old_picture_in_the_readme_fails(root):

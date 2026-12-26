@@ -9,6 +9,7 @@ import pytest
 from overthink import stop_3
 from scripts import last_call_control as control
 from scripts import paper, paper_facts, paper_numbers
+from tests import needs
 
 PAPER = paper_facts.ROOT / "paper"
 TEXTS = ("paper.typ", "introduction.typ")
@@ -51,7 +52,8 @@ def test_every_number_names_the_file_it_comes_from(saved):
 
 
 def test_the_introduction_is_left_to_the_author():
-    assert stop_3.only_bullet_points((PAPER / "introduction.typ").read_text())[0]
+    points = (PAPER / "introduction.typ").read_text()
+    assert points.startswith(paper.BY_THE_AUTHOR) or stop_3.only_bullet_points(points)[0]
     text = (PAPER / "paper.typ").read_text()
     assert stop_3.section(text, "Introduction") == '#include "introduction.typ"'
 
@@ -370,13 +372,13 @@ def test_the_text_that_stands_in_for_the_introduction():
     assert text.count("\n\n") == 2 and "comment" not in text and "*" not in text
 
 
-@pytest.mark.skipif(not (paper.ROOT / ".cache" / "typst").exists(), reason="Typst is not here")
+@needs.typst
 def test_a_long_introduction_needs_another_page():
     assert paper.pages_with_introduction(400) <= paper.MOST_PAGES
     assert paper.pages_with_introduction(900) > paper.MOST_PAGES
 
 
-@pytest.mark.skipif(not (paper.ROOT / ".cache" / "typst").exists(), reason="Typst is not here")
+@needs.typst
 def test_the_saved_pdf_is_the_one_that_this_text_gives(tmp_path):
     again = tmp_path / "paper.pdf"
     assert paper.compile_to(again) <= paper.MOST_PAGES

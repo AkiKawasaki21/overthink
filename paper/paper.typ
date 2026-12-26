@@ -84,7 +84,7 @@ not just one more draw. In Leduc poker with #n("start-ranks") or more ranks, aft
 and worse than all #n("starts") of ours in #n("start-worse-cases") of #n("start-cases") cases. One
 reason is that from zero regrets all hands at a decision begin alike: if they share one random first
 strategy, #n("alike-gone") of the difference is gone. Random factors on the regrets of each hand, after a
-usual first iteration, do not help. So a part stays open. We report the usual start wherever it
+usual first iteration, add nothing. So a part stays open. We report the usual start wherever it
 changes the picture.
 
 *Measures.* The _worth_ of solving is the factor by which training would have to grow to reach the

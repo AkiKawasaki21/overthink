@@ -7,6 +7,7 @@ import shutil
 import pytest
 
 from overthink import stop_3
+from overthink.runs import EVEN_START
 from overthink.tables import RESULTS
 from scripts import in_step, made_again, page
 from scripts import last_call_control as control
@@ -127,10 +128,12 @@ def test_every_set_of_runs_repeats_a_start_of_every_deck_it_has():
     every = {*range(3, 7), 8, 10, *range(13, 21)}
     fewer = {"more_starts": {10, *range(13, 21)}, in_step.NAME: every - {3}}
     for which in made_again.AGAIN:
-        decks = [ranks for name, ranks, _ in tasks if name == which]
+        decks = [ranks for name, ranks, seed in tasks if name == which and seed != EVEN_START]
         assert set(decks) == fewer.get(which, every)
         assert len(decks) == len(set(decks))
-    assert len(set(tasks)) == len(tasks) == 78
+    without_luck = {(name, ranks) for name, ranks, seed in tasks if seed == EVEN_START}
+    assert without_luck == {(in_step.NAME, ranks) for ranks in fewer[in_step.NAME]}
+    assert len(set(tasks)) == len(tasks) == 91
 
 
 def test_an_edited_start_of_the_look_at_the_usual_start_is_noticed(monkeypatch):
@@ -138,6 +141,15 @@ def test_an_edited_start_of_the_look_at_the_usual_start_is_noticed(monkeypatch):
     assert made_again.start_differs(task) is None
     saved = in_step.read_saved()
     saved[4][in_step.SHARED_MIX][6] *= 1.0001
+    monkeypatch.setattr(in_step, "read_saved", lambda: saved)
+    assert made_again.start_differs(task) == "in_step leduc-4"
+
+
+def test_an_edited_usual_start_is_noticed(monkeypatch):
+    task = (in_step.NAME, 4, EVEN_START)
+    assert made_again.start_differs(task) is None
+    saved = in_step.read_saved()
+    saved[4][in_step.USUAL][0] *= 1.0001
     monkeypatch.setattr(in_step, "read_saved", lambda: saved)
     assert made_again.start_differs(task) == "in_step leduc-4"
 

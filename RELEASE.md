@@ -11,16 +11,18 @@ table.
 
 | What | In words | Where |
 |---|---|---|
-| **Your name** | Aleksa Vujosevic | README.md, DECISIONS.md, RELEASE.md, LICENSE, page/LICENSE.md, page/index.html, site/index.html, paper/LICENSE.md, paper/paper.typ, and both PDFs (page 1 and their author field): paper/paper.pdf, site/paper.pdf |
-| **Your university** | Long Island University, Brooklyn | DECISIONS.md, RELEASE.md, paper/paper.typ, paper/paper.pdf, site/paper.pdf |
-| **Your GitHub name** | AkiKawasaki21 | BRIEF.md, RELEASE.md, the address of the code on the page and in the paper: page/index.html, site/index.html, paper/numbers.json, paper/paper.pdf, site/paper.pdf, scripts/paper_release.py |
-| **Your computer** | An M4 MacBook Air with 16 GB of memory and a nearly full internal drive. The work lies on another drive that sometimes disconnects. Once the battery was at 4% | BRIEF.md, LOG.md, PLAN.md, RELEASE.md, results/locked_time.md, scripts/last_call_control.py, scripts/locked_time.py, and scripts/strong_last_call.py, which was deleted later |
-| **Your other work** | Another AI agent, an iOS simulator and a second project ran at the same time | BRIEF.md, LOG.md, PLAN.md, RELEASE.md, results/locked_time.md, scripts/locked_time.py |
-| **Interviews** | You asked for the hardest interview questions about this work, with answers that the AI drafted | BRIEF.md, DECISIONS.md, RELEASE.md, and the older versions of README.md and EXPLAIN.md |
+| **Your name** | Aleksa Vujosevic | README.md, DECISIONS.md, RELEASE.md, LICENSE, page/LICENSE.md, page/index.html, site/index.html, paper/LICENSE.md, paper/paper.typ, both PDFs (page 1 and their author field): paper/paper.pdf, site/paper.pdf, and two files that check this list: overthink/stop_4.py, tests/test_prove_stop_4.py |
+| **Your university** | Long Island University, Brooklyn | DECISIONS.md, RELEASE.md, paper/paper.typ, paper/paper.pdf, site/paper.pdf, overthink/stop_4.py |
+| **Your email provider** | Gmail. The address itself is in no file | DECISIONS.md (question 11), RELEASE.md |
+| **Your GitHub name** | AkiKawasaki21 | BRIEF.md, RELEASE.md, the address of the code on the page and in the paper: page/index.html, site/index.html, paper/numbers.json, paper/paper.pdf, site/paper.pdf, scripts/paper_release.py, overthink/stop_4.py |
+| **Your computer** | An M4 MacBook Air with 16 GB of memory and a nearly full internal drive. The work lies on another drive that sometimes disconnects. LOG.md also says which programs are installed, and that the battery was once at 4% | BRIEF.md, CLAUDE.md, DECISIONS.md, LOG.md, PLAN.md, RELEASE.md, results/locked_time.md, scripts/last_call_control.py, scripts/locked_time.py, scripts/strong_last_call.py (deleted later), and one of the messages of commits and tags |
+| **Your other work** | Another AI agent, an iOS simulator and a second project ran at the same time | BRIEF.md, LOG.md, PLAN.md, RELEASE.md, results/locked_time.md, scripts/locked_time.py, and older versions of the file run |
+| **Interviews** | You asked for the hardest interview questions about this work, with answers that the AI drafted | BRIEF.md, DECISIONS.md, RELEASE.md, EXPLAIN.md (now called "the five hardest questions"), older versions of README.md, and overthink/stop_4.py, which looks for the word |
 
 **Every commit shows** your first name, GitHub's private address with the number of your account,
 and the day, the time and the time zone. The first one is from 2026-12-25, 02:08 at night. So
-strangers can see that the work went on over Christmas and at night.
+strangers can see that the work went on over Christmas and at night. The four tags also show when
+you approved the stops, two of them at 00:22 and 04:23.
 
 **How you worked** is all there:
 
@@ -30,6 +32,9 @@ strangers can see that the work went on over Christmas and at night.
 - [LOG.md](LOG.md): everything that went wrong, day by day.
 - The branches `stage-1` to `stage-7`: every older version, also sentences that were wrong and were
   corrected later, and two files that were deleted.
+- **Older versions give you more credit than was right.** README.md, EXPLAIN.md, the page and the
+  paper said that you chose or asked the question and set the rules. The newest versions say exactly
+  who did what, and LOG.md says that this was corrected, and when.
 
 **GitHub itself adds**
 
@@ -39,14 +44,19 @@ strangers can see that the work went on over Christmas and at night.
 - **the 16 oldest commits, in the version that still carries your private email address.** They are
   in no branch any more, but GitHub keeps them. Settle this first (question 24).
 
-**Not found** in any version of any file, or in any message: your private email address, a password
-or key, a phone number, your home folder, or the name of your drive.
+**Not found** in any version of any file, in any message, or in the name of any file or branch: your
+private email address, a password or key, a phone number, your home folder, or the name of your
+drive.
+
+**Never share this folder as a zip.** Its hidden folder `.git` still holds the old commits with your
+private address. A push does not send them.
 
 ## Steps to publish
 
-1. **Write the introduction.** Replace the points in `paper/introduction.typ`. About 450 words fit.
-   Write numbers as words, or take them from the results like the rest of the paper does. Then build
-   the paper and the folder `site/`:
+1. **Write the introduction.** Put your text into `paper/introduction.typ` instead of the points.
+   About 450 words fit. Begin the file with the line `// Written by the author.`, so that the tests
+   know that the text is yours. Write numbers as words, or take them from the results like the rest
+   of the paper does. Then build the paper and the folder `site/`:
 
    ```bash
    ./run python scripts/paper.py pdf && ./run python scripts/site.py

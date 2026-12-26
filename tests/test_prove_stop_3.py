@@ -8,6 +8,7 @@ import pytest
 from overthink import stop_3
 from scripts import page
 from scripts import prove_stop_3 as prove
+from tests import needs
 
 
 @pytest.fixture
@@ -77,12 +78,23 @@ def test_a_page_that_could_reach_the_internet_fails(copied, old, new):
     assert not prove.page_loads_nothing()[0]
 
 
-def test_prose_around_the_introduction_fails(tmp_path, monkeypatch):
-    for name in prove.TEXTS:
-        shutil.copy(prove.PAPER / name, tmp_path)
+@pytest.fixture
+def paper_text(tmp_path, monkeypatch):
+    shutil.copy(prove.PAPER / "paper.typ", tmp_path)
+    (tmp_path / "introduction.typ").write_text("- *One.* A point for the author.\n")
     monkeypatch.setattr(prove, "PAPER", tmp_path)
+    return tmp_path
+
+
+def test_a_paper_that_hides_the_coin_toss_fails(paper_text):
+    assert prove.told_next_to_the_answer()[0]
+    change(paper_text, "paper.typ", "close to a coin toss", "a yes")
+    assert prove.told_next_to_the_answer()[1].startswith("the paper does not say together")
+
+
+def test_prose_around_the_introduction_fails(paper_text):
     assert prove.introduction_is_open()[0]
-    change(tmp_path, "paper.typ", prove.INCLUDED, f"We study poker.\n\n{prove.INCLUDED}")
+    change(paper_text, "paper.typ", prove.INCLUDED, f"We study poker.\n\n{prove.INCLUDED}")
     assert not prove.introduction_is_open()[0]
 
 
@@ -124,6 +136,7 @@ def paper_copy(made, tmp_path, monkeypatch):
     return folder
 
 
+@needs.typst
 def test_the_real_paper_passes(paper_copy):
     assert prove.built_from_the_results()[0]
     assert prove.every_number_known()[0]
@@ -134,7 +147,11 @@ def test_the_real_paper_passes(paper_copy):
     [
         ("numbers.json", '"text": "69"', '"text": "70"', "numbers.json is not"),
         ("figures/worth.svg", "known decks", "all decks", "worth.svg is not"),
-        ("paper.typ", "Two facts weaken this.", "One fact weakens this.", "was not built from"),
+        pytest.param(
+            *("paper.typ", "Two facts weaken this.", "One fact weakens this."),
+            "was not built from",
+            marks=needs.typst,
+        ),
     ],
 )
 def test_a_paper_that_does_not_fit_its_parts_fails(paper_copy, name, old, new, detail):
