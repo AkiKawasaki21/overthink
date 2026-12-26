@@ -1,16 +1,15 @@
 """Checks of the second opinions on the locked games, on small open games."""
 
-import json
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
 from overthink import proof
-from overthink.fast import FastGame
 from overthink.locks import ROOT
-from overthink.runs import Run, read_curves
-from overthink.tables import Group
+from overthink.runs import RUNS, Run, read_curves
+from overthink.tables import Group, load_group
 from scripts import check_locked
-from scripts.check_solver import Found
+from scripts.check_solver import Found, with_plain_python
 from tests.made_up import results
 
 
@@ -19,62 +18,94 @@ def group(**changes) -> Group:
     return Group(read_curves(results(Run("leduc-8", "full", "simple"), **settings), "once"))
 
 
-def test_the_levels_that_decide_are_around_the_weak_bot_and_the_stopping_point():
-    curves = group().typical  # levels 1, 4, 16, 64 ...: weak after 3 passes, hurt after about 9
-    found = check_locked.deciding_places(group())
-    assert [curves.levels[place] for place in found] == [1, 4, 16]
-    always_helps = check_locked.deciding_places(group(floor=0.0))
-    assert [curves.levels[place] for place in always_helps] == [1, 4]
+def levels(places) -> list[float]:
+    return [group().typical.levels[place] for place in places]
 
 
-@pytest.mark.parametrize(("kind", "timing"), [("simple", "once"), ("resolving", "once")])
-def test_python_repeats_a_real_run(kind, timing):
-    """Leduc with 3 ranks, the first random start: the saved losses come out again.
+def test_the_runs_that_decide_are_around_the_weak_bot_and_the_stopping_point():
+    """Training levels 1, 4, 16, 64 ...: weak after 3 passes, hurt after about 9."""
+    simple = check_locked.deciding("simple", group())
+    assert levels(simple) == [1, 4, 16]
+    assert simple[0] == simple[1] == [32, 1024]  # break-even hands need every budget
+    assert simple[2] == [1024]
+    assert levels(check_locked.deciding("simple", group(floor=0.0))) == [1, 4]  # never hurt
+    assert levels(check_locked.deciding("resolving", group())) == [1, 4]
 
-    Not to the last digit. Rounding errors grow over 1,024 steps, see results/rounding.md.
-    """
-    content = json.loads((ROOT / f"results/runs/leduc-3/full-{kind}.json").read_text())
-    places = [2, 5]
-    gaps = check_locked.repeat_start(3, 1, {(kind, timing): places})
-    assert [(gap.kind, gap.timing, gap.passes) for gap in gaps] == [
-        (kind, timing, content["levels"][place]) for place in places
-    ]
-    assert all(gap.share < 1e-3 for gap in gaps)
+
+@pytest.fixture(scope="module")
+def repeated():
+    """Leduc with 3 ranks, the first two random starts, worked out again in Python."""
+    wanted = {
+        ("simple", "once"): {2: [8, 1024], 3: [1024]},
+        ("simple", "every_move"): {2: [8, 16]},
+        ("resolving", "once"): {3: [64]},
+    }
+    with ThreadPoolExecutor(1) as pool:
+        return check_locked.repeat_all(pool, 3, [1, 2], [1, 2, 3, 4, 6], wanted)
+
+
+def test_python_repeats_a_real_run(repeated):
+    """Not to the last digit: rounding errors grow over 1,024 steps, see results/rounding.md."""
+    for timing in ("once", "every_move"):
+        group = load_group(ROOT / RUNS, Run("leduc-3", "full", "simple"), timing)
+        for again, saved in zip(repeated, group.seeds[:2], strict=True):
+            assert list(again.trained) == [0, 1, 2, 3]  # no more than is wanted
+            assert again.trained[3] == pytest.approx(saved.trained[3], rel=1e-9)
+            key, column = ("simple", timing, 2, 8), saved.budgets.index(8)
+            assert again.losses[key] == pytest.approx(saved.thinking[2][column])
+            assert again.costs[key] == pytest.approx(saved.positions_per_hand[2][column])
+        worst = check_locked.furthest({("simple", timing): Group(group.seeds[:2])}, repeated)
+        assert 0 <= worst["losses"] < 1e-3 and 0 <= worst["costs"] < 1e-3
+
+
+def test_pythons_numbers_take_the_place_of_the_saved_ones(repeated):
+    saved = load_group(ROOT / RUNS, Run("leduc-3", "full", "simple"), "once").seeds[0]
+    fake = repeated[0]._replace(trained={0: 9.0}, losses={("simple", "once", 2, 8): 7.0}, costs={})
+    mixed = check_locked.with_python(saved, fake, "simple", "once")
+    assert mixed.trained == (9.0, *saved.trained[1:])
+    column = saved.budgets.index(8)
+    assert mixed.thinking[2][column] == 7.0 and mixed.thinking[3] == saved.thinking[3]
+    assert mixed.positions_per_hand == saved.positions_per_hand
 
 
 def test_openspiel_scores_real_bots():
     gaps = check_locked.score_with_openspiel("goofspiel", 4, places=[3])
     assert {(gap.kind, gap.timing) for gap in gaps} >= {("", ""), ("simple", "every_move")}
-    assert all(gap.share < 1e-6 for gap in gaps)
+    check_locked.check_shares(gaps)
 
 
 def test_a_disagreement_stops_the_report():
     fine = Found("leduc", 20, proof.PYTHON[0], 1e-12, "3 bots")
     check_locked.check_limits([fine])
-    with pytest.raises(ValueError, match="leduc-20"):
-        check_locked.check_limits([fine, fine._replace(difference=1e-3)])
-    with pytest.raises(ValueError, match="leduc-20"):
-        check_locked.check_limits([fine._replace(difference=float("nan"))])
+    for bad in (1e-3, float("nan")):
+        with pytest.raises(ValueError, match="leduc-20"):
+            check_locked.check_limits([fine, fine._replace(difference=bad)])
+    gap = check_locked.Gap("goofspiel-5", "", "", 4, 1e-15)
+    check_locked.check_shares([gap])
+    for bad in (1e-3, float("nan")):
+        with pytest.raises(ValueError, match="goofspiel-5"):
+            check_locked.check_shares([gap, gap._replace(share=bad)])
+    pair = check_locked.Pair("worth", "once", 1.478, 1.4781)
+    check_locked.check_pairs([pair])
+    for bad in (1.5, float("nan")):
+        with pytest.raises(ValueError, match="worth"):
+            check_locked.check_pairs([pair._replace(python=bad)])
 
 
-def test_the_report_shows_the_largest_difference_of_each_kind():
-    gap = check_locked.Gap("leduc-20", "simple", "once", 96, 1e-7)
-    text = "\n".join(
-        check_locked.report(
-            [Found("leduc", 20, proof.PYTHON[0], 1e-12, "3 bots")],
-            [gap, gap._replace(passes=128, share=2.5e-5)],
-            [gap._replace(game="liars_dice-6", kind="", timing="", share=0.0)],
-        )
-    )
-    assert "| Simple | once | 96, 128 | 2 | 0.0025% |" in text
-    assert "| Liar's Dice, 6 sides | none |" in text
+def test_the_report_shows_both_programs_side_by_side():
+    pairs = [check_locked.Pair("worth", "once", 1.47821, 1.47829)]
+    gap = check_locked.Gap("liars_dice-6", "simple", "once", 48, 1e-15)
+    short = [Found("leduc", 20, proof.PYTHON[0], 1e-12, "3 bots")]
+    worst = {"losses": 2.5e-5, "costs": 1e-12}
+    text = "\n".join(check_locked.report(short, pairs, worst, [gap]))
+    assert "| Worth of simple thinking for a weak bot | once | 1.4782 | 1.4783 |" in text
+    assert "0.0025%" in text
+    assert "| Liar's Dice, 6 sides | simple, once |" in text
 
 
 def test_the_plain_solver_can_check_one_kind_at_a_time():
-    from scripts.check_solver import with_plain_python
-
-    assert FastGame("goofspiel", 4).positions > 0
     found = with_plain_python("goofspiel", 4, runs=((2, 2),), kinds=("resolving",))
     assert {one.method for one in found} == {*proof.PYTHON, proof.COST}
     assert all("(resolving)" in one.details for one in found if one.method != proof.PYTHON[0])
+    assert all(one.details.startswith("1 bot,") for one in found)
     assert all(one.difference < 1e-9 for one in found)

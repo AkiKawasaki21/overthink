@@ -87,7 +87,12 @@ def small_reports(stored: float) -> tuple[dict, dict, dict, dict]:
             {**number, "name": name, "timing": timing, "right": name == "worth"}
             for name in (*RULE_NUMBERS, SAFE)
             for timing in answers.WAYS
-        ]
+        ],
+        "luck": [
+            {"test": test, "timing": timing, "yes": 0.701, "weakest": None}
+            for timing in answers.WAYS
+            for test in LOCKED_QUESTIONS
+        ],
     }
     games = [f"{f}-{n}" for f, setup in PLAN["games"].items() for n in setup["scored"]]
     row = {"weak_worth": [1.5, 1.4, 1.6], "break_even_hands": None, "strong_ratio": [0.9, 0.8, 1]}
@@ -101,6 +106,7 @@ def test_the_summary_counts_the_games_and_shows_the_ranges():
     assert "**no** (6 of 7)" in text
     six = next(line for line in text.splitlines() if line.startswith("| 6 "))
     assert six.count("**no** (1 of 3)") == 2  # of the three numbers, one was right
+    assert "question 6 is a yes in 70.1% of the draws for thinking once" in text
     assert "| Simple | once | 1.50 to 1.50 | never | 0.900 to 0.900 |" in text
     assert "costs at most 0.400 of what the plans cost" in text
 

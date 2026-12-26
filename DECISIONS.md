@@ -2,7 +2,7 @@
 
 Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25, and
 14 to 17 at the prediction check, on 2026-12-26. For new choices I carry on with my pick until
-you write something.
+you write something. **New since then: 18 and 19, both about stage 7.**
 
 ## 1. When does the bot think?
 
@@ -154,3 +154,25 @@ you write something.
 - **My pick:** after STOP 2, as a side question. Running them now would tell me a lot about 20 ranks,
   and the prediction should come only from the decks in the plan.
 - **Your answer:** your pick. So the extra decks come after STOP 2.
+
+## 18. Which extra decks between 13 and 20 ranks?
+
+- **The issue:** you said that the extra decks come after STOP 2. With 20 ranks, thinking once stops
+  helping close to where the curve says, so 16 ranks looks like the odd one out. Only more decks can
+  show whether it is alone.
+- **Options:** 14, 15 and 18 ranks, as I first wrote; or all five that are missing: 14, 15, 17, 18
+  and 19.
+- **My pick:** all five, with simple thinking and resolving. That takes about half an hour on 4 free
+  cores. They are a side question and change none of the nine answers.
+- **Your answer:**
+
+## 19. What does the demo page work with?
+
+- **The issue:** the page must run fully in the browser. It can show results that we saved, or it can
+  train and think live.
+- **Options:** (a) saved results, for every training level and thinking budget we ran; (b) a small
+  solver inside the page.
+- **My pick:** (a). The page then shows exactly the numbers in the paper, for every game, and answers
+  at once. A solver in the page would only manage the smallest deck, and it would be a second program
+  that has to be checked.
+- **Your answer:**

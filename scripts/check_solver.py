@@ -160,7 +160,7 @@ class Gaps:
                 size,
                 method,
                 gap,
-                f"{bots} bots, {words[method]}"
+                f"{bots} bot{'s' * (bots > 1)}, {words[method]}"
                 + ("" if method == "python training" else f" ({names})"),
             )
             for method, gap in self.worst.items()

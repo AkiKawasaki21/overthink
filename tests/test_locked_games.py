@@ -4,7 +4,7 @@ import pytest
 
 from overthink.answers import LOCKED_QUESTIONS, QUESTIONS, YES, read_prediction
 from overthink.runs import Run, read_curves
-from overthink.tables import WAYS, Group
+from overthink.tables import WAYS, Group, game_words
 from scripts import locked_games, predict
 from tests.made_up import PLAN, results
 
@@ -80,6 +80,18 @@ def test_misses_are_factors_with_a_direction():
     assert locked_games.off(2.0, 2.001) == "1.00"
 
 
+def test_other_random_starts_show_how_much_was_luck():
+    sure = locked_games.redrawn(world(), PREDICTION, draws=20)
+    assert {(luck.test, luck.timing) for luck in sure} == {(t, w) for t in "69" for w in WAYS}
+    assert all(luck.yes == 1.0 and luck.weakest is None for luck in sure)
+    surprised = locked_games.redrawn(only_locked(0.1), PREDICTION, draws=20)
+    six = next(luck for luck in surprised if (luck.test, luck.timing) == ("6", "once"))
+    assert six.yes == 0.0 and six.weakest in predict.NAMES
+    text = locked_games.luck_words(surprised)
+    assert "Thinking once, test 6 then says yes in 0.0% of the draws" in text
+    assert "test 9 in 100.0%" in text
+
+
 def source(load):
     return lambda family, size, kind, timing: load(family, size, kind, timing).seeds
 
@@ -110,9 +122,13 @@ def test_the_report_covers_all_locked_games_and_counts_what_was_right():
     assert {row.game for row in others} == {"liars_dice-6", "goofspiel-5"}
     again = locked_games.repeated(MORE, source(load))
     behind = locked_games.behind(MORE, source(load))
-    text = "\n".join(locked_games.report(verdicts, main, others, again, behind, MORE))
+    luck = locked_games.redrawn(load, PREDICTION, draws=3)
+    text = "\n".join(locked_games.report(verdicts, main, luck, others, again, behind, MORE))
     for words in LOCKED_QUESTIONS.values():
         assert words in text
+    assert "Copying 16 ranks is closer than the rule for" in text
     right = sum(row.right for row in main if row.timing == "once" and row.name != predict.SAFE)
     assert f"({right} of 3)" in text and "(1 of 1)" in text
-    assert "Liar's Dice, 6 sides" in text and "Goofspiel, 5 cards" in text
+    for game in ("liars_dice-6", "goofspiel-5"):
+        close = sum(locked_games.is_close(x.guess, x.real, 1.25) for x in others if x.game == game)
+        assert f"**{game_words(game)}.** {close} of 8 guesses are within a factor of 1.25" in text

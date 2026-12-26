@@ -83,6 +83,19 @@ def best_stored(side: Mapping) -> float:
     return max(values)
 
 
+def luck_of_question_6(locked: Mapping) -> str:
+    """How sure the answer about the rule is, in one sentence."""
+    shares = [
+        f"{luck['yes']:.1%} of the draws for thinking {WAYS[luck['timing']]}"
+        for luck in locked["luck"]
+        if luck["test"] == "6"
+    ]
+    return (
+        f"If the random starts are drawn again, question 6 is a yes in {' and '.join(shares)} "
+        "([locked_games.md](locked_games.md))."
+    )
+
+
 def report(
     answers: Mapping, kinds: Mapping, side: Mapping, locked: Mapping, plan: Mapping
 ) -> list[str]:
@@ -99,6 +112,7 @@ def report(
         "how many families, for 6 and 9 how many of the predicted numbers were right. The plan "
         "asks for all of them.",
         answers_table(answers, locked),
+        luck_of_question_6(locked),
         f"**What each kind of thinking does**, from the lowest to the highest of the {len(games)} "
         "scored games. 1,024 steps per plan, and the best budget for break-even hands.",
         table(["Kind", "Thinking", *COLUMNS.values()], spans(kinds, games)),

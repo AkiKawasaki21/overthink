@@ -89,6 +89,11 @@ def test_the_odd_deck_is_compared_with_smaller_and_bigger_ones():
     assert odd["ranks"] == bluffs.ODD == 16
 
 
+def test_the_report_needs_a_deck_above_the_odd_one():
+    with pytest.raises(ValueError, match="a bigger deck was run too"):
+        bluffs.report([deck for deck in made_up_decks() if deck["ranks"] <= bluffs.ODD])
+
+
 def test_the_report_refuses_a_sentence_that_is_no_longer_true():
     with pytest.raises(ValueError, match="strong bots are hurt after two checks"):
         bluffs.report(made_up_decks(old_after_checks=1.9))

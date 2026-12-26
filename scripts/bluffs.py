@@ -163,6 +163,7 @@ def check_words(decks: Sequence[Mapping]) -> None:
     bluffed = {deck["ranks"]: read(deck, "same", "bluffed") for deck in (*near, odd)}
     trap = read(odd, "strong", "trapped")
     claims = {
+        "a bigger deck was run too": near[-1]["ranks"] > ODD,
         "thinking hurts these bots in the odd deck": read(odd, "same", "thinks").low > 1,
         "it still helps in the decks next to it": all(
             read(deck, "same", "thinks").centre < 1 for deck in near
@@ -244,9 +245,10 @@ def report(decks: Sequence[Mapping]) -> list[str]:
         f"{most(before, 'strong', 'trapped')} at most, {later}. Keeping the old plan there takes "
         f"the loss from {here('strong', 'thinks')} times to "
         f"{here('strong', 'old_after_checks')} times what it is without thinking.",
-        f"**What we do not know:** why such lies pay most with {ranks} ranks. With "
-        f"{in_a_row([str(deck['ranks']) for deck in after])} they pay less again, so this is not a "
-        "lasting change in bigger decks. A smooth rule cannot tell which deck will be the odd one.",
+        f"**What we do not know:** why such lies pay most with {ranks} ranks. Before "
+        f"{in_a_row([str(deck['ranks']) for deck in after])} ranks was run, this report said that "
+        f"bluffing pays more and more in bigger decks. That was wrong: against bots with {PASSES} "
+        "passes it pays less again there. A smooth rule cannot tell which deck is the odd one.",
     ]
     for name, words in BOTS.items():
         parts += [f"## {words}", deck_table(decks, name)]

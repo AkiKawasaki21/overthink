@@ -9,9 +9,12 @@ Reads PREDICTION.md and results/runs. Writes results/locked_games.json and resul
 """
 
 import json
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import NamedTuple
+
+import numpy as np
 
 from overthink.answers import (
     CLOSE,
@@ -42,6 +45,7 @@ from scripts.predict import NAMES, SAFE, SHOWN, Load, said, values_of
 ROOT = Path(__file__).resolve().parent.parent
 MAIN_GAME = "{}-{}".format(*TARGET)
 TOO_FEW = "too few sizes"
+DRAWS = 1000  # of 20 random starts, to see how much of an answer was luck
 Verdicts = Mapping[str, Mapping[str, Verdict]]  # [test][timing]
 Repeated = Mapping[str, Mapping[str, Mapping[str, Verdict]]]  # [test][timing][family]
 
@@ -68,6 +72,15 @@ class Guessed(NamedTuple):
     real: float | None
     shown: str
     guess: float | None
+
+
+class Luck(NamedTuple):
+    """How often a test would say yes with other random starts."""
+
+    test: str
+    timing: str
+    yes: float  # share of the draws
+    weakest: str | None  # the number that is wrong most often, if any ever is
 
 
 def off(guess: float | None, real: float | None) -> str:
@@ -162,6 +175,63 @@ def check_agreement(rows: Sequence[Row], verdicts: Verdicts) -> None:
             all_right = all(row.right for row in numbers_of(rows, test, timing))
             if all_right != (verdict.answer == YES):
                 raise ValueError(f"test {test} ({timing}) does not agree with its numbers")
+
+
+def other_starts(load: Load, rng: np.random.Generator) -> Source:
+    """The same results, as if 20 other random starts had been drawn: with repeats."""
+
+    def source(family: str, size: int, thinking: str, timing: str) -> list[Curves]:
+        seeds = load(family, size, thinking, timing).seeds
+        return [seeds[i] for i in rng.integers(0, len(seeds), len(seeds))]
+
+    return source
+
+
+def wrong_numbers(evidence: Mapping) -> list[str]:
+    """Which of the three numbers of test 6 were wrong, from what the frozen test found."""
+    guess, copied = evidence["predicted"], evidence["copied from 8 ranks"]
+    return [
+        name
+        for name, real in evidence["truth"].items()
+        if not _is_right(real, copied[name], *(guess[fit][name] for fit in FITS))
+    ]
+
+
+def redrawn(load: Load, prediction: Mapping, draws: int = DRAWS) -> list[Luck]:
+    """How often tests 6 and 9 would say yes with other random starts."""
+    rng, found = np.random.default_rng(1), []
+    for timing in WAYS:
+        source, wrong, yes = other_starts(load, rng), Counter[str](), Counter[str]()
+        for _ in range(draws):
+            six = rule_predicts(source, timing, prediction)
+            yes["6"] += six.answer == YES
+            yes["9"] += safe_rate_holds(source, timing, prediction).answer == YES
+            wrong.update(wrong_numbers(six.evidence))
+        weakest = wrong.most_common(1)[0][0] if wrong else None
+        found.append(Luck("6", timing, yes["6"] / draws, weakest))
+        found.append(Luck("9", timing, yes["9"] / draws, None))
+    return found
+
+
+def luck_words(lucks: Sequence[Luck]) -> str:
+    """The same in a sentence for each way of thinking."""
+    words = []
+    for timing, way in WAYS.items():
+        six, nine = (x for test in "69" for x in lucks if (x.test, x.timing) == (test, timing))
+        weak = (
+            f" The number that fails most often: {lower(NAMES[six.weakest])}."
+            if six.weakest
+            else ""
+        )
+        words.append(
+            f"Thinking {way}, test 6 then says yes in {six.yes:.1%} of the draws and test 9 in "
+            f"{nine.yes:.1%}.{weak}"
+        )
+    return " ".join(words)
+
+
+def lower(words: str) -> str:
+    return words[0].lower() + words[1:]
 
 
 def with_locked(plan: Mapping, test: str) -> dict:
@@ -289,19 +359,20 @@ def closer(rows: Sequence[Row]) -> tuple[int, int]:
 def report(
     verdicts: Verdicts,
     rows: Sequence[Row],
+    lucks: Sequence[Luck],
     others: Sequence[Guessed],
     again: Repeated,
     evidence: Verdicts,
     plan: Mapping,
 ) -> list[str]:
     check_agreement(rows, verdicts)
-    wins, count = closer(rows)
+    wins, total = closer(rows)
     parts = [
         "# The locked games: was the prediction right?",
         f"Made by `scripts/locked_games.py`. [{PREDICTION}](../{PREDICTION}) was on GitHub before "
         "anyone trained or thought on these games. Full training passes, 20 random starts, 95% "
-        "intervals in brackets. The tests compare middle values, as the plan says. In brackets "
-        "after an answer: how many of the numbers it is about were right.",
+        "intervals in brackets. The frozen code of tests 6 and 9 compares middle values, not whole "
+        "intervals. In brackets after an answer: how many of its numbers were right.",
         verdict_table(rows, verdicts),
         f"## {game_words(MAIN_GAME)}: every predicted number",
         f'"Right" is what the plan asks for. For test 6, the first three numbers: within a factor '
@@ -310,14 +381,21 @@ def report(
         f"worth of resolving: within a factor of {SAFE_CLOSE}. {SHAKY.strip()} means that the "
         "ratio crosses 1 more than once, so the interval is too narrow.",
         truth_table(rows),
+        "**How much of this was luck?** The truth is also measured, with 20 random starts. So I "
+        f"drew the starts again {DRAWS:,} times, with repeats, and asked the same frozen code. "
+        f"{luck_words(lucks)} This check was not in the plan.",
         "**The other set of predictions, and simple copies.** From 16 to 20 ranks is a small step, "
-        f"so copying is hard to beat. It is closer than the rule for {wins} of {count} numbers.",
+        f"so the value of 16 ranks is a fair rival. Copying {max(rows[0].copies)} ranks is closer "
+        f"than the rule for {wins} of {total} numbers.",
         copies_table(rows),
         "## The other two locked games",
         "Guesses, reported and not scored. For Goofspiel they simply copy the 4-card values.",
     ]
     for game in dict.fromkeys(row.game for row in others):
-        parts += [f"**{game_words(game)}**", guesses_table(others, game)]
+        close = [is_close(row.guess, row.real, CLOSE) for row in others if row.game == game]
+        count = f"{sum(close)} of {len(close)} guesses are within a factor of {CLOSE}"
+        words = f"**{game_words(game)}.** {count}, or right that the number does not exist."
+        parts += [words, guesses_table(others, game)]
     parts += [
         "## The other tests, repeated on the locked games",
         "Reported, not scored: these games were not part of those tests. Questions 2 and 4 are "
@@ -340,9 +418,11 @@ def main() -> None:
     verdicts = frozen_verdicts(load, prediction)
     rows, others = main_test(load, plan, prediction), other_games(load, plan, prediction)
     again, evidence = repeated(plan, source_of(load)), behind(plan, source_of(load))
+    lucks = redrawn(load, prediction)
     content = {
         "tests": {t: {way: v._asdict() for way, v in by.items()} for t, by in verdicts.items()},
         "numbers": [row._asdict() for row in rows],
+        "luck": [luck._asdict() for luck in lucks],
         "guesses": [row._asdict() for row in others],
         "repeated": {
             t: {way: {f: v.answer for f, v in by.items()} for way, by in ways.items()}
@@ -350,7 +430,7 @@ def main() -> None:
         },
         "evidence": {t: {way: v.evidence for way, v in by.items()} for t, by in evidence.items()},
     }
-    parts = report(verdicts, rows, others, again, evidence, plan)
+    parts = report(verdicts, rows, lucks, others, again, evidence, plan)
     print(save("locked_games", content, parts))
 
 
