@@ -32,6 +32,7 @@ from overthink.tables import (
     Group,
     best_stored_value,
     compared,
+    every_game,
     game_words,
     load_group,
     loss_with_thinking,
@@ -189,5 +190,13 @@ def test_words():
     assert game_words("liars_dice-5") == "Liar's Dice, 5 sides"
     assert game_words("leduc-8", PLAN) == "Leduc, 8 ranks"
     assert game_words("leduc-16", PLAN) == "Leduc, 16 ranks *"
+    assert game_words("leduc-20", PLAN) == "Leduc, 20 ranks (locked)"
     assert open_games(PLAN, scored=True)[:3] == ["leduc-3", "leduc-4", "leduc-16"]
     assert table(["a", "b"], [["1", "2"]]) == "| a | b |\n|---|---|\n| 1 | 2 |"
+
+
+def test_locked_games_come_after_the_open_ones_of_their_family():
+    games = every_game(PLAN)
+    assert games[:5] == ["leduc-3", "leduc-4", "leduc-8", "leduc-16", "leduc-20"]
+    assert games[-2:] == ["goofspiel-4", "goofspiel-5"]
+    assert set(open_games(PLAN)) < set(games) and len(games) == len(set(games))

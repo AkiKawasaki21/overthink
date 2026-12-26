@@ -1,7 +1,7 @@
-"""Answers the plan's questions about the open games.
+"""Answers the plan's nine questions.
 
 Usage: ./run python scripts/answers.py
-Reads results/runs. Writes results/answers.json and results/answers.md.
+Reads PREDICTION.md and results/runs. Writes results/answers.json and results/answers.md.
 """
 
 import json
@@ -9,26 +9,31 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from overthink.answers import (
+    LOCKED_QUESTIONS,
     QUESTIONS,
     SIZES_FOR_A_TREND,
     YES,
     Source,
     Verdict,
-    open_answers,
+    all_answers,
 )
+from overthink.locks import PREDICTION
 from overthink.measures import Curves
 from overthink.runs import RUNS, Run
 from overthink.tables import GAMES, WAYS, game_words, load_group, save, show, table
 
 ROOT = Path(__file__).resolve().parent.parent
+WORDS = dict(sorted({**{k: q.words for k, q in QUESTIONS.items()}, **LOCKED_QUESTIONS}.items()))
 MARKS = {
     "1": "worth above 1.25 in every game",
     "2": "a downward trend in both games: the whole interval below 1",
     "3": "ratio above 1.10 in every game, after 1,024 and after 4,096 steps",
     "4": "a downward trend in both games: the whole interval below 1",
     "5": "ratio below 1.05 in every game, for both kinds",
+    "6": "all three numbers for 20 ranks within a factor of 1.25, and learned from small decks",
     "7": "worth above 1.10 for weak bots and above 1 for strong ones, in every game",
     "8": "at most 1.10 times the loss of thinking once, in every game",
+    "9": "the worth of resolving with 20 ranks within a factor of 1.10",
 }
 TRENDS = ("2", "4")  # these compare sizes, so they are about a whole game family
 
@@ -98,7 +103,7 @@ def summary(found: Mapping[str, Mapping[str, Verdict]]) -> str:
     rows = [
         [
             key,
-            QUESTIONS[key].words,
+            WORDS[key],
             *(f"**{verdicts[way].answer}**" if way in verdicts else "" for way in WAYS),
             MARKS[key],
         ]
@@ -120,25 +125,28 @@ def evidence_table(verdicts: Mapping[str, Verdict]) -> str:
 
 def report(found: Mapping[str, Mapping[str, Verdict]], alone: Mapping) -> list[str]:
     parts = [
-        "# Answers on the open games",
+        "# The nine answers",
         "Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Full "
-        "training passes, 20 random starts, 95% intervals in brackets. Tests 6 and 9 need the "
-        "locked game. A weak bot loses 25% of what random play loses, a strong one 0.1%. "
-        "Crossings count how often the raw ratio crosses 1. More than one means that the interval "
-        "of that stopping point is too narrow.",
+        "training passes, 20 random starts, 95% intervals in brackets. Tests 6 and 9 compare the "
+        "prediction with Leduc with 20 ranks, which stayed locked until the prediction was on "
+        "GitHub. The other tests are about the open games. A weak bot loses 25% of what random "
+        "play loses, a strong one 0.1%. Crossings count how often the raw ratio crosses 1. More "
+        "than one means that the interval of that stopping point is too narrow.",
         summary(found),
         "**One game that says no makes the whole answer no.** Here is the same frozen code on one "
         "game at a time. Questions 2 and 4 compare sizes, so they look at a whole family.",
         split_table(alone),
     ]
     for key, verdicts in found.items():
-        parts += [f"## {key}. {QUESTIONS[key].words}", evidence_table(verdicts)]
+        locked = "Every number is in [locked_games.md](locked_games.md)."
+        behind = locked if key in LOCKED_QUESTIONS else evidence_table(verdicts)
+        parts += [f"## {key}. {WORDS[key]}", behind]
     return parts
 
 
 def main() -> None:
     plan = json.loads((ROOT / "plan.json").read_text())
-    found = open_answers(plan, ROOT / RUNS)
+    found = all_answers(plan, ROOT / RUNS, (ROOT / PREDICTION).read_text())
 
     def source(family: str, size: int, thinking: str, timing: str) -> Sequence[Curves]:
         return load_group(ROOT / RUNS, Run(f"{family}-{size}", "full", thinking), timing).seeds

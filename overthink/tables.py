@@ -215,12 +215,25 @@ def open_games(plan: Mapping, scored: bool = False) -> list[str]:
     return [f"{family}-{size}" for family, sizes in plan["games"].items() for size in sizes[which]]
 
 
+def every_game(plan: Mapping) -> list[str]:
+    """Every game in the plan. In each family the locked one comes after the open ones."""
+    return [
+        f"{family}-{size}"
+        for family, sizes in plan["games"].items()
+        for size in (*sizes["open"], *sizes["locked"])
+    ]
+
+
 def game_words(folder: str, plan: Mapping | None = None) -> str:
-    """`leduc-4` as "Leduc, 4 ranks", with a star if the plan scores it."""
+    """`leduc-4` as "Leduc, 4 ranks". Given the plan, it also marks scored and locked games."""
     family, size = folder.rsplit("-", 1)
     name, unit = GAMES[family]
-    star = " *" if plan and folder in open_games(plan, scored=True) else ""
-    return f"{name}, {size} {unit}{star}"
+    mark = ""
+    if plan and folder in open_games(plan, scored=True):
+        mark = " *"
+    elif plan and folder not in open_games(plan):
+        mark = " (locked)"
+    return f"{name}, {size} {unit}{mark}"
 
 
 def number(value: float) -> str:

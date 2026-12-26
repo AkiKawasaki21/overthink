@@ -33,10 +33,10 @@ from overthink.tables import (
     WAYS,
     Group,
     best_stored_value,
+    every_game,
     game_words,
     load_group,
     measure,
-    open_games,
     save,
     share_kept,
     show,
@@ -144,7 +144,8 @@ def report(found: Mapping, plan: Mapping) -> list[str]:
     parts = [
         "# The side questions",
         "Made by `scripts/side_questions.py`. Reported, not scored. Full training passes, 20 "
-        "random starts, 95% intervals in brackets. The plan scores the games with a star.",
+        "random starts, 95% intervals in brackets. The plan scores the games with a star. The "
+        "locked games were run last, after the prediction was on GitHub.",
         "## What does safety cost?",
         "Worth for weak bots after 1,024 steps. The share is how much of the *extra* training "
         "that simple thinking is worth the safe kind keeps. There is no share where simple "
@@ -199,7 +200,7 @@ def main() -> None:
         return load_group(ROOT / RUNS, Run(game, "full", kind), timing)
 
     found = {
-        name: {t: {game: work(load, game, t) for game in open_games(plan)} for t in WAYS}
+        name: {t: {game: work(load, game, t) for game in every_game(plan)} for t in WAYS}
         for name, work in QUESTIONS.items()
     }
     print(save("side_questions", found, report(found, plan)))

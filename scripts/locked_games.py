@@ -1,0 +1,358 @@
+"""Was the prediction right? Puts PREDICTION.md next to what the locked games really did.
+
+Every judgement comes from the frozen code of the tests. Tests 6 and 9 are about Leduc with 20
+ranks. The guesses for the other two locked games are reported, not scored. The other tests are
+repeated on the locked games, as the plan promised (PLAN.md, section 6).
+
+Usage: ./run python scripts/locked_games.py    (after `scripts/sweep.py locked`)
+Reads PREDICTION.md and results/runs. Writes results/locked_games.json and results/locked_games.md.
+"""
+
+import json
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+from typing import NamedTuple
+
+from overthink.answers import (
+    CLOSE,
+    FITS,
+    LOCKED_QUESTIONS,
+    LONG_JUMP_FROM,
+    QUESTIONS,
+    RULE_NUMBERS,
+    SAFE_CLOSE,
+    SIZES_FOR_A_TREND,
+    TARGET,
+    YES,
+    Source,
+    Verdict,
+    _is_right,
+    _off,
+    read_prediction,
+    rule_predicts,
+    safe_rate_holds,
+)
+from overthink.locks import PREDICTION
+from overthink.measures import Curves
+from overthink.runs import RUNS, Run
+from overthink.tables import SHAKY, WAYS, Group, game_words, load_group, save, table
+from scripts.answers import TRENDS, evidence_table
+from scripts.predict import NAMES, SAFE, SHOWN, Load, said, values_of
+
+ROOT = Path(__file__).resolve().parent.parent
+MAIN_GAME = "{}-{}".format(*TARGET)
+TOO_FEW = "too few sizes"
+Verdicts = Mapping[str, Mapping[str, Verdict]]  # [test][timing]
+Repeated = Mapping[str, Mapping[str, Mapping[str, Verdict]]]  # [test][timing][family]
+
+
+class Row(NamedTuple):
+    """One predicted number for 20 ranks and the real one. None: the number does not exist."""
+
+    name: str
+    timing: str
+    real: float | None
+    shown: str  # the real number with its interval, or why there is none
+    rule: float | None  # fitted on all open decks
+    small: float | None  # fitted on 3 to 8 ranks only
+    copies: dict[int, float | None]  # the value of a smaller deck
+    right: bool  # by the rule of test 6, or of test 9 for the safe rate
+
+
+class Guessed(NamedTuple):
+    """One guess for another locked game and the real number."""
+
+    game: str
+    name: str
+    timing: str
+    real: float | None
+    shown: str
+    guess: float | None
+
+
+def off(guess: float | None, real: float | None) -> str:
+    """By what factor a guess misses, and on which side."""
+    if guess is None or real is None:
+        found = "does not exist" if real is None else "exists"
+        return f"{'right' if guess is real else 'wrong'}, it {found}"
+    factor = f"{_off(guess, real):.2f}"
+    if factor == "1.00":
+        return factor
+    return f"{factor} ({'too high' if guess > real else 'too low'})"
+
+
+def is_close(guess: float | None, real: float | None, factor: float) -> bool:
+    """Whether a guess is within a factor of the truth, or both do not exist."""
+    if guess is None or real is None:
+        return guess is real
+    return _off(guess, real) <= factor
+
+
+def in_words(load: Load, game: str, name: str, timing: str) -> str:
+    """The real number with its interval, or why there is none."""
+    family, size = game.rsplit("-", 1)
+    kind = "resolving" if name == SAFE else "simple"
+    return SHOWN[name](load(family, int(size), kind, timing))
+
+
+def main_test(load: Load, plan: Mapping, prediction: Mapping) -> list[Row]:
+    """Every number that was predicted for 20 ranks, next to the truth and to simple copies."""
+    family, size = TARGET
+    copied = (LONG_JUMP_FROM[1], max(plan["games"][family]["open"]))
+    rows = []
+    for timing in WAYS:
+        guess = prediction[MAIN_GAME][timing]
+        values = values_of(load, family, [*copied, size], timing)
+        for name in NAMES:
+            real, copies = values[name][size], {n: values[name][n] for n in copied}
+            words = in_words(load, MAIN_GAME, name, timing)
+            if name == SAFE:
+                rule, small = guess[SAFE], None
+                right = is_close(rule, real, SAFE_CLOSE)
+            else:
+                rule, small = (guess[fit][name] for fit in FITS)
+                right = _is_right(real, copies[LONG_JUMP_FROM[1]], rule, small)
+            rows.append(Row(name, timing, real, words, rule, small, copies, right))
+    return rows
+
+
+def other_games(load: Load, plan: Mapping, prediction: Mapping) -> list[Guessed]:
+    """The guesses for the two locked games that are not scored."""
+    rows = []
+    for family, setup in plan["games"].items():
+        for size in setup["locked"]:
+            game = f"{family}-{size}"
+            if game == MAIN_GAME:
+                continue
+            for timing in WAYS:
+                values = values_of(load, family, [size], timing)
+                for name in NAMES:
+                    words = in_words(load, game, name, timing)
+                    guess = prediction[game][timing][name]
+                    rows.append(Guessed(game, name, timing, values[name][size], words, guess))
+    return rows
+
+
+def source_of(load: Load) -> Source:
+    def source(family: str, size: int, thinking: str, timing: str) -> list[Curves]:
+        return list(load(family, size, thinking, timing).seeds)
+
+    return source
+
+
+def frozen_verdicts(load: Load, prediction: Mapping) -> dict[str, dict[str, Verdict]]:
+    """Tests 6 and 9, exactly as the proof judges them."""
+    source = source_of(load)
+    return {
+        "6": {timing: rule_predicts(source, timing, prediction) for timing in WAYS},
+        "9": {timing: safe_rate_holds(source, timing, prediction) for timing in WAYS},
+    }
+
+
+def numbers_of(rows: Sequence[Row], test: str, timing: str) -> list[Row]:
+    """The numbers that one test is about."""
+    names = RULE_NUMBERS if test == "6" else (SAFE,)
+    return [row for row in rows if row.timing == timing and row.name in names]
+
+
+def check_agreement(rows: Sequence[Row], verdicts: Verdicts) -> None:
+    """Stop if judging number by number does not add up to what the frozen tests say."""
+    for test, by_timing in verdicts.items():
+        for timing, verdict in by_timing.items():
+            all_right = all(row.right for row in numbers_of(rows, test, timing))
+            if all_right != (verdict.answer == YES):
+                raise ValueError(f"test {test} ({timing}) does not agree with its numbers")
+
+
+def with_locked(plan: Mapping, test: str) -> dict:
+    """The plan, but scored on the locked games. Tests about trends need several sizes, so they get
+    the locked one on top of the scored ones."""
+    games = {
+        family: {
+            **setup,
+            "scored": [*(setup["scored"] if test in TRENDS else []), *setup["locked"]],
+        }
+        for family, setup in plan["games"].items()
+    }
+    return {**plan, "games": games}
+
+
+def repeated(plan: Mapping, source: Source) -> dict[str, dict[str, dict[str, Verdict]]]:
+    """Tests 1 to 5, 7 and 8 on each locked game alone."""
+    found: dict[str, dict[str, dict[str, Verdict]]] = {}
+    for test, question in QUESTIONS.items():
+        games = with_locked(plan, test)["games"]
+        parts = {
+            family: {**plan, "games": {family: setup}}
+            for family, setup in games.items()
+            if test not in TRENDS or len(setup["scored"]) >= SIZES_FOR_A_TREND
+        }
+        found[test] = {
+            timing: {family: question.judge(part, source, timing) for family, part in parts.items()}
+            for timing in question.timings
+        }
+    return found
+
+
+def behind(plan: Mapping, source: Source) -> dict[str, dict[str, Verdict]]:
+    """The same, judged on all locked games at once. Its evidence has every number."""
+    return {
+        test: {
+            timing: question.judge(with_locked(plan, test), source, timing)
+            for timing in question.timings
+        }
+        for test, question in QUESTIONS.items()
+    }
+
+
+def verdict_table(rows: Sequence[Row], verdicts: Verdicts) -> str:
+    """Tests 6 and 9, with how many of their numbers were right."""
+    lines = []
+    for test, by_timing in verdicts.items():
+        cells = []
+        for timing in WAYS:
+            some = numbers_of(rows, test, timing)
+            count = f"({sum(row.right for row in some)} of {len(some)})"
+            cells.append(f"**{by_timing[timing].answer}** {count}")
+        lines.append([test, LOCKED_QUESTIONS[test], *cells])
+    return table(["#", "Question", *(f"Thinking {way}" for way in WAYS.values())], lines)
+
+
+def truth_table(rows: Sequence[Row]) -> str:
+    """The prediction, the truth, and whether that counts as right."""
+    lines = [
+        [
+            NAMES[row.name],
+            WAYS[row.timing],
+            said(row.rule),
+            row.shown,
+            off(row.rule, row.real),
+            f"**{'yes' if row.right else 'no'}**",
+        ]
+        for name in NAMES
+        for row in rows
+        if row.name == name
+    ]
+    head = ["Number", "Thinking", "Predicted", "The truth", "Off by a factor of", "Right?"]
+    return table(head, lines)
+
+
+def copies_table(rows: Sequence[Row]) -> str:
+    """The prediction from small decks, and what simply copying a deck would have said."""
+    decks = list(rows[0].copies)
+    lines = []
+    for name in NAMES:
+        for row in rows:
+            if row.name != name:
+                continue
+            small = ["", ""] if name == SAFE else [said(row.small), off(row.small, row.real)]
+            copies = [x for n in decks for x in (said(row.copies[n]), off(row.copies[n], row.real))]
+            lines.append([NAMES[name], WAYS[row.timing], *small, *copies])
+    head = ["Number", "Thinking", "From small decks", "Off by"]
+    return table([*head, *(x for n in decks for x in (f"Copy of {n} ranks", "Off by"))], lines)
+
+
+def guesses_table(rows: Sequence[Guessed], game: str) -> str:
+    lines = [
+        [NAMES[name], WAYS[row.timing], said(row.guess), row.shown, off(row.guess, row.real)]
+        for name in NAMES
+        for row in rows
+        if (row.game, row.name) == (game, name)
+    ]
+    return table(["Number", "Thinking", "Guess", "The truth", "Off by a factor of"], lines)
+
+
+def repeated_table(plan: Mapping, found: Repeated) -> str:
+    """The answer for each locked game alone."""
+    games = {f: f"{f}-{size}" for f, setup in plan["games"].items() for size in setup["locked"]}
+    lines = [
+        [
+            test,
+            QUESTIONS[test].words,
+            WAYS[timing],
+            *(by_family[f].answer if f in by_family else TOO_FEW for f in games),
+        ]
+        for test, by_timing in found.items()
+        for timing, by_family in by_timing.items()
+    ]
+    return table(["#", "Question", "Thinking", *map(game_words, games.values())], lines)
+
+
+def closer(rows: Sequence[Row]) -> tuple[int, int]:
+    """For how many numbers copying the biggest open deck beats the rule, and out of how many."""
+    biggest = max(rows[0].copies)
+    pairs = [(row.rule, row.copies[biggest], row.real) for row in rows]
+    real = [(_off(a, c), _off(b, c)) for a, b, c in pairs if a and b and c]
+    return sum(copy < rule for rule, copy in real), len(real)
+
+
+def report(
+    verdicts: Verdicts,
+    rows: Sequence[Row],
+    others: Sequence[Guessed],
+    again: Repeated,
+    evidence: Verdicts,
+    plan: Mapping,
+) -> list[str]:
+    check_agreement(rows, verdicts)
+    wins, count = closer(rows)
+    parts = [
+        "# The locked games: was the prediction right?",
+        f"Made by `scripts/locked_games.py`. [{PREDICTION}](../{PREDICTION}) was on GitHub before "
+        "anyone trained or thought on these games. Full training passes, 20 random starts, 95% "
+        "intervals in brackets. The tests compare middle values, as the plan says. In brackets "
+        "after an answer: how many of the numbers it is about were right.",
+        verdict_table(rows, verdicts),
+        f"## {game_words(MAIN_GAME)}: every predicted number",
+        f'"Right" is what the plan asks for. For test 6, the first three numbers: within a factor '
+        f"of {CLOSE}, and the prediction from small decks must beat copying the "
+        f"{LONG_JUMP_FROM[1]}-rank value, or be within {CLOSE} if copying is too. For test 9, the "
+        f"worth of resolving: within a factor of {SAFE_CLOSE}. {SHAKY.strip()} means that the "
+        "ratio crosses 1 more than once, so the interval is too narrow.",
+        truth_table(rows),
+        "**The other set of predictions, and simple copies.** From 16 to 20 ranks is a small step, "
+        f"so copying is hard to beat. It is closer than the rule for {wins} of {count} numbers.",
+        copies_table(rows),
+        "## The other two locked games",
+        "Guesses, reported and not scored. For Goofspiel they simply copy the 4-card values.",
+    ]
+    for game in dict.fromkeys(row.game for row in others):
+        parts += [f"**{game_words(game)}**", guesses_table(others, game)]
+    parts += [
+        "## The other tests, repeated on the locked games",
+        "Reported, not scored: these games were not part of those tests. Questions 2 and 4 are "
+        "about trends, so there the locked size joins the scored ones.",
+        repeated_table(plan, again),
+        "## The numbers behind them",
+    ]
+    for test, by_timing in evidence.items():
+        parts += [f"**{test}. {QUESTIONS[test].words}**", evidence_table(by_timing)]
+    return parts
+
+
+def main() -> None:
+    plan = json.loads((ROOT / "plan.json").read_text())
+    prediction = read_prediction((ROOT / PREDICTION).read_text())
+
+    def load(family: str, size: int, kind: str, timing: str) -> Group:
+        return load_group(ROOT / RUNS, Run(f"{family}-{size}", "full", kind), timing)
+
+    verdicts = frozen_verdicts(load, prediction)
+    rows, others = main_test(load, plan, prediction), other_games(load, plan, prediction)
+    again, evidence = repeated(plan, source_of(load)), behind(plan, source_of(load))
+    content = {
+        "tests": {t: {way: v._asdict() for way, v in by.items()} for t, by in verdicts.items()},
+        "numbers": [row._asdict() for row in rows],
+        "guesses": [row._asdict() for row in others],
+        "repeated": {
+            t: {way: {f: v.answer for f, v in by.items()} for way, by in ways.items()}
+            for t, ways in again.items()
+        },
+        "evidence": {t: {way: v.evidence for way, v in by.items()} for t, by in evidence.items()},
+    }
+    parts = report(verdicts, rows, others, again, evidence, plan)
+    print(save("locked_games", content, parts))
+
+
+if __name__ == "__main__":
+    main()

@@ -36,7 +36,7 @@ def runs(tmp_path_factory):
     folder = tmp_path_factory.mktemp("runs")
     for training, gain in GAIN.items():
         for family, setup in GAMES.items():
-            for size in setup["open"]:
+            for size in [*setup["open"], *setup["locked"]]:
                 for kind, timings in KINDS.items():
                     write(folder, Run(f"{family}-{size}", training, kind), gain, timings)
     return folder
@@ -68,6 +68,7 @@ def test_the_kinds_of_thinking_are_compared_in_every_game(runs):
     assert simple["strong_ratio"].centre > 1
     text = "\n".join(thinking_kinds.report(found, WORLD))
     assert "Leduc, 8 ranks *" in text and "Leduc, 5 ranks |" in text
+    assert "Leduc, 20 ranks (locked)" in text
 
 
 def test_other_training_is_judged_with_the_frozen_tests_on_its_own_games(runs):
@@ -78,6 +79,7 @@ def test_other_training_is_judged_with_the_frozen_tests_on_its_own_games(runs):
     assert answers["sampled"]["1"]["once"].answer == "yes"
     assert answers["network"]["1"]["once"].answer == "no"
     assert set(answers["full"]["1"]["once"].evidence) >= {"leduc-5", "liars_dice-3"}
+    assert "leduc-20" not in answers["full"]["1"]["once"].evidence  # that was locked
 
 
 def test_networks_are_judged_in_passes_like_the_other_kinds(runs):
@@ -104,6 +106,7 @@ def test_the_training_report_covers_everything(runs):
     found = training_kinds.numbers(WORLD, runs)
     text = "\n".join(training_kinds.report(verdicts, found, ends, work))
     assert "neural networks" in text and "Liar's Dice, 3 sides" in text
+    assert "Leduc, 20 ranks |" in text
     stops = [found[name]["leduc-3"]["once"]["simple"]["stop"] for name in ("full", "sampled")]
     assert stops[0].centre < stops[1].centre  # sampled training needs more passes to get there
 

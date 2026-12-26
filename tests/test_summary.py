@@ -2,9 +2,10 @@
 
 import pytest
 
-from overthink.answers import SIZES_FOR_A_TREND
+from overthink.answers import LOCKED_QUESTIONS, RULE_NUMBERS, SIZES_FOR_A_TREND, Verdict
 from overthink.measures import Curves
 from scripts import answers, summary
+from scripts.predict import SAFE
 from tests.made_up import PLAN, RANDOM_PLAY
 
 LEVELS = tuple(4**k for k in range(8))
@@ -59,7 +60,16 @@ def test_a_range_says_when_thinking_never_pays():
     assert summary.span([None]) == "never"
 
 
-def small_reports(stored: float) -> tuple[dict, dict, dict]:
+def test_the_answers_report_covers_the_locked_questions():
+    found = {key: {"once": Verdict("no", {"truth": 1.5})} for key in answers.WORDS}
+    text = "\n".join(answers.report(found, answers.game_by_game(PLAN, source)))
+    assert list(answers.WORDS) == [str(number) for number in range(1, 10)] == list(answers.MARKS)
+    for words in LOCKED_QUESTIONS.values():
+        assert words in text
+    assert text.count("(locked_games.md)") == len(LOCKED_QUESTIONS)
+
+
+def small_reports(stored: float) -> tuple[dict, dict, dict, dict]:
     judged = answers.game_by_game(PLAN, source)
     found = {
         "answers": {
@@ -68,16 +78,29 @@ def small_reports(stored: float) -> tuple[dict, dict, dict]:
         },
         "game_by_game": judged,
     }
+    found["answers"] |= {
+        key: {timing: {"answer": "no"} for timing in answers.WAYS} for key in LOCKED_QUESTIONS
+    }
+    number = {"real": 1.0, "shown": "1.00", "rule": 1.0, "small": 1.0, "copies": {}}
+    locked = {
+        "numbers": [
+            {**number, "name": name, "timing": timing, "right": name == "worth"}
+            for name in (*RULE_NUMBERS, SAFE)
+            for timing in answers.WAYS
+        ]
+    }
     games = [f"{f}-{n}" for f, setup in PLAN["games"].items() for n in setup["scored"]]
     row = {"weak_worth": [1.5, 1.4, 1.6], "break_even_hands": None, "strong_ratio": [0.9, 0.8, 1]}
     kinds = {"once": {"simple": dict.fromkeys(games, row)}, "every_move": {}}
     side = {"stored": {"once": {"leduc-3": {"simple": {"stored": [stored, 0.1, 0.9]}}}}}
-    return found, kinds, side
+    return found, kinds, side, locked
 
 
 def test_the_summary_counts_the_games_and_shows_the_ranges():
     text = "\n".join(summary.report(*small_reports(stored=0.4), PLAN))
     assert "**no** (6 of 7)" in text
+    six = next(line for line in text.splitlines() if line.startswith("| 6 "))
+    assert six.count("**no** (1 of 3)") == 2  # of the three numbers, one was right
     assert "| Simple | once | 1.50 to 1.50 | never | 0.900 to 0.900 |" in text
     assert "costs at most 0.400 of what the plans cost" in text
 

@@ -1,4 +1,4 @@
-"""Compares the five kinds of thinking on every open game and budget. Full training passes.
+"""Compares the five kinds of thinking on every game and budget. Full training passes.
 
 Usage: ./run python scripts/thinking_kinds.py
 Reads results/runs. Writes results/thinking_kinds.json and results/thinking_kinds.md.
@@ -25,6 +25,7 @@ from overthink.tables import (
     SHAKY,
     WAYS,
     Group,
+    every_game,
     game_words,
     load_group,
     measure,
@@ -79,7 +80,7 @@ def read_all(plan: Mapping, runs: Path) -> dict:
         timing: {
             kind: {
                 game: read_group(load_group(runs, Run(game, "full", kind), timing), plan)
-                for game in open_games(plan)
+                for game in every_game(plan)
             }
             for kind in KINDS
             if timing in plan["thinking"][kind]
@@ -96,7 +97,7 @@ def by_kind(found: Mapping, name: str, plan: Mapping) -> str:
 
     rows = [
         [game_words(game, plan), *(cell(found[kind][game]) for kind in found)]
-        for game in open_games(plan)
+        for game in every_game(plan)
     ]
     return table(["Game", *(KINDS[kind] for kind in found)], rows)
 
@@ -116,8 +117,9 @@ def report(found: Mapping, plan: Mapping) -> list[str]:
         "# Five kinds of thinking",
         "Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95% "
         "intervals in brackets. A weak bot loses 25% of what random play loses, a strong one "
-        "0.1%. The plan scores the games with a star. The one-step update only exists for "
-        "every move, and its steps are playouts for each legal move.",
+        "0.1%. The plan scores the games with a star. The locked games were run last, after the "
+        "prediction was on GitHub. The one-step update only exists for every move, and its steps "
+        "are playouts for each legal move.",
     ]
     for name, (title, _) in MEASURES.items():
         parts.append(f"## {title}")

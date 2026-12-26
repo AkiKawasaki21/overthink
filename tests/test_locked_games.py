@@ -1,0 +1,118 @@
+"""Checks that the comparison of the prediction with the truth says what the frozen tests say."""
+
+import pytest
+
+from overthink.answers import LOCKED_QUESTIONS, QUESTIONS, YES, read_prediction
+from overthink.runs import Run, read_curves
+from overthink.tables import WAYS, Group
+from scripts import locked_games, predict
+from tests.made_up import PLAN, results
+
+DECKS = {"leduc": {"open": [3, 4, 5, 6, 8, 10, 16], "scored": [4, 8, 16], "locked": [20]}}
+MORE = {**PLAN, "games": {**PLAN["games"], **DECKS}}
+
+
+def world(floor=lambda game: 0.01):
+    """Simple thinking halves the loss, but leaves a floor. Safe thinking gains less, without it."""
+
+    def load(family, size, kind, timing):
+        simple = {"gain": 0.5, "floor": floor(f"{family}-{size}")}
+        run = Run(f"{family}-{size}", "full", kind)
+        settings = simple if kind == "simple" else {"gain": 0.8}
+        return Group(read_curves(results(run, **settings), timing))
+
+    return load
+
+
+def only_locked(floor):
+    """The same world, but with another floor in the locked games."""
+    locked = ("leduc-20", "liars_dice-6", "goofspiel-5")
+    return world(lambda game: floor if game in locked else 0.01)
+
+
+PREDICTION = read_prediction(predict.make(MORE, world()))
+
+
+def by_name(truth):
+    rows = locked_games.main_test(truth, MORE, PREDICTION)
+    return {(row.name, row.timing): row for row in rows}
+
+
+def test_every_predicted_number_is_compared():
+    rows = by_name(world())
+    assert set(rows) == {(name, timing) for name in predict.NAMES for timing in WAYS}
+    assert all(row.right for row in rows.values())
+    numbers = [value for row in rows.values() for value in (row.rule, row.small) if value]
+    assert len(numbers) == 14  # everything that PREDICTION.md says about 20 ranks
+
+
+def test_a_surprise_in_the_locked_game_makes_a_number_wrong():
+    rows = by_name(only_locked(0.1))
+    stop = rows["stopping_point", "once"]
+    assert not stop.right and stop.rule > stop.real
+    assert locked_games.off(stop.rule, stop.real).endswith("(too high)")
+    assert rows["safe_worth", "once"].right  # safe thinking did not change
+
+
+def test_the_frozen_tests_have_the_last_word(monkeypatch):
+    surprise = only_locked(0.1)
+    verdicts = locked_games.frozen_verdicts(surprise, PREDICTION)
+    rows = locked_games.main_test(surprise, MORE, PREDICTION)
+    locked_games.check_agreement(rows, verdicts)
+    assert verdicts["6"]["once"].answer != YES and verdicts["9"]["once"].answer == YES
+    monkeypatch.setattr(locked_games, "_is_right", lambda *_: True)
+    with pytest.raises(ValueError, match="test 6"):
+        locked_games.check_agreement(locked_games.main_test(surprise, MORE, PREDICTION), verdicts)
+
+
+def test_a_number_that_does_not_exist_is_right_only_if_that_was_predicted():
+    assert locked_games.off(None, None) == "right, it does not exist"
+    assert locked_games.off(3.0, None) == "wrong, it does not exist"
+    assert locked_games.off(None, 3.0) == "wrong, it exists"
+    always_helps = by_name(only_locked(0.0))["stopping_point", "once"]
+    assert always_helps.real is None and not always_helps.right
+    assert always_helps.shown == "always helped"
+
+
+def test_misses_are_factors_with_a_direction():
+    assert locked_games.off(3.0, 2.0) == "1.50 (too high)"
+    assert locked_games.off(2.0, 3.0) == "1.50 (too low)"
+    assert locked_games.off(2.0, 2.001) == "1.00"
+
+
+def source(load):
+    return lambda family, size, kind, timing: load(family, size, kind, timing).seeds
+
+
+def test_the_other_tests_are_repeated_on_each_locked_game():
+    found = locked_games.repeated(MORE, source(world()))
+    assert set(found) == set(QUESTIONS)
+    assert set(found["1"]["once"]) == {"leduc", "liars_dice", "goofspiel"}
+    assert set(found["2"]["once"]) == {"leduc", "liars_dice"}  # two sizes are too few for a trend
+    text = locked_games.repeated_table(MORE, found)
+    assert "| Leduc, 20 ranks | Liar's Dice, 6 sides | Goofspiel, 5 cards |" in text
+    trend = next(line for line in text.splitlines() if line.startswith("| 2 "))
+    assert trend.endswith("| too few sizes |")
+
+
+def test_trends_get_the_locked_size_on_top_of_the_scored_ones():
+    steady, turn = (
+        locked_games.with_locked(MORE, key)["games"]["leduc"]["scored"] for key in ("1", "4")
+    )
+    assert steady == [20] and turn == [4, 8, 16, 20]
+
+
+def test_the_report_covers_all_locked_games_and_counts_what_was_right():
+    load = only_locked(0.1)
+    verdicts = locked_games.frozen_verdicts(load, PREDICTION)
+    main = locked_games.main_test(load, MORE, PREDICTION)
+    others = locked_games.other_games(load, MORE, PREDICTION)
+    assert {row.game for row in others} == {"liars_dice-6", "goofspiel-5"}
+    again = locked_games.repeated(MORE, source(load))
+    behind = locked_games.behind(MORE, source(load))
+    text = "\n".join(locked_games.report(verdicts, main, others, again, behind, MORE))
+    for words in LOCKED_QUESTIONS.values():
+        assert words in text
+    right = sum(row.right for row in main if row.timing == "once" and row.name != predict.SAFE)
+    assert f"({right} of 3)" in text and "(1 of 1)" in text
+    assert "Liar's Dice, 6 sides" in text and "Goofspiel, 5 cards" in text

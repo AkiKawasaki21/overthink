@@ -1,7 +1,8 @@
 """Do the answers carry over to sampled training and to small neural networks?
 
 Judges both with the frozen code of the tests, on the open games they were run on. That is
-reported, not scored. Full passes are judged on the same games too, for a fair comparison.
+reported, not scored. Full passes are judged on the same games too, for a fair comparison. The
+tables with numbers also have the locked games.
 
 Usage: ./run python scripts/training_kinds.py
 Reads results/runs. Writes results/training_kinds.json and results/training_kinds.md.
@@ -105,9 +106,11 @@ def judge(plan: Mapping, runs: Path, training: str) -> dict[str, dict[str, Verdi
 
 
 def folders(plan: Mapping) -> list[str]:
-    if games_of(plan, OTHERS[0]) != games_of(plan, OTHERS[1]):
+    """Every game that sampled training and networks were run on, the locked ones too."""
+    sampled, network = (plan["training"][training]["sizes"] for training in OTHERS)
+    if sampled != network:
         raise ValueError("both kinds of training should have been run on the same games")
-    return [f"{family}-{n}" for family, sizes in games_of(plan, OTHERS[0]).items() for n in sizes]
+    return [f"{family}-{n}" for family, sizes in sampled.items() for n in sizes]
 
 
 def numbers(plan: Mapping, runs: Path) -> dict:
@@ -287,8 +290,8 @@ def report(verdicts: Mapping, found: Mapping, ends: Mapping, work: Mapping) -> l
         "# Do the answers carry over to other kinds of training?",
         "Made by `scripts/training_kinds.py`. The tests are scored on full passes only. Here the "
         "same frozen code judges sampled training (20 seeds) and small neural networks (10 "
-        "seeds) on the games they were run on. The second column judges full passes on those "
-        "same games.",
+        "seeds) on the open games they were run on. The second column judges full passes on those "
+        "same games. The tables with numbers also have the locked games that were run this way.",
         "**Safe thinking is worth more when training is slow.** Loss falls more slowly with "
         "sampled passes, and networks get stuck at a much higher loss, so the same gain matches "
         "more training. That holds in every game and for all three safe kinds. The table shows "
