@@ -23,23 +23,20 @@ repeat everything 20 times. "1.84 (1.74 to 1.95)" means a middle value and its 9
   makes strong bots worse in every deck.
 - **Other games do not follow.** In Liar's Dice with 4 sides, simple thinking is worth almost
   nothing: 1.04 (0.929 to 1.17). In Goofspiel, thinking once helps strong bots with 4 cards and
-  hurts them with 5. So for these games our guesses were often far off. We had promised to say yes
-  only if every game agrees, so most of our answers are "no".
-- **Thinking again before every move makes simple thinking worse.** In poker a strong bot then
-  loses about 200 to 300 times as much, and weak bots gain nothing.
+  hurts them with 5. We had promised to say yes only if every game agrees, so most of our answers
+  are "no".
+- **Simple thinking before every move is a bad idea.** In poker, a strong bot then loses about 190
+  to 340 times as much, and weak bots gain nothing.
 - **Safe thinking works if the bot thinks long enough.** The resolving gadget helped weak bots in
-  all 15 games. But in Goofspiel with 5 cards, strong bots lost 1.96 (1.86 to 2.07) times as much
-  with it. A safe plan is only safe once it is worked out well, and 1,024 steps were too few
-  there. We let three bots think 64 times longer, and almost nothing of the harm was left.
-- **Two other safe kinds are better still.** Max-margin and "resolving with a prior" made weak bots
-  better in all 15 games, and with 4,096 steps strong ones too.
+  all 15 games. In Goofspiel with 5 cards it made strong bots worse, because 1,024 steps were too
+  few there. With 64 times as many, almost nothing of the harm was left in the bots we tried. Two
+  other safe kinds, max-margin and "resolving with a prior", did better still.
 - **Thinking is expensive.** You train once, but you think again every hand. In poker, simple
-  thinking is the cheaper choice for a weak bot for 30.0 (26.0 to 34.7) hands at most,
-  in the other games for about one. After that, more training would have been cheaper.
-- **Slow learners gain more from thinking.** The numbers above are for thorough training. We also
-  trained bots by sampling, and with small neural networks. Thinking once with the resolving gadget
-  is then worth 1.34 to 3.68 times the training, instead of 1.10 to 1.24 in the same
-  games. The networks get stuck early, so in poker even simple thinking once always helped them.
+  thinking is the cheaper way for a weak bot for 30.0 (26.0 to 34.7) hands at most, in the
+  other games for about one.
+- **Slow learners gain more from thinking.** We also trained bots by sampling, and with small neural
+  networks. Thinking once with the resolving gadget is then worth 1.09 to 3.68 times the
+  training, instead of 1.02 to 1.24 in the same games.
 
 **Why would thinking ever hurt?** The simple kind guesses what the opponent is holding by
 asking "how would a trained player have bet to get here?" Then it finds a great answer to
@@ -63,8 +60,8 @@ in tiny games. We put a price on it: how much training it is worth, for how many
 it starts to hurt, and how all of that changes with training and with the size of the game. And
 we predicted a bigger game before running it.
 
-**What happens next.** The paper and a demo page. We will also run a few more decks between 13
-and 20 ranks, because 16 does not fit the curve and we want to know if it is the only one.
+**What happens next.** The paper, a demo page, and a few more decks between 13 and 20 ranks: 16
+does not fit the curve, and we want to know if it is the only one.
 
 ---
 

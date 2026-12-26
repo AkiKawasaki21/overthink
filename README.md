@@ -52,9 +52,10 @@ were right).
   The one-step update is the exception: it gains little, but it is so cheap that it pays for a
   long time.
 - **Safe thinking is worth more when training is slow.** Thinking once with the resolving gadget
-  is worth 1.34 to 2.06 times the training after sampled passes and 1.60 to 3.68 times with small
-  neural networks. After full passes it is 1.10 to 1.24 times in the same games
-  ([results/training_kinds.md](results/training_kinds.md)).
+  is worth 1.09 to 2.06 times the training after sampled passes and 1.60 to 3.68 times with small
+  neural networks. After full passes it is 1.02 to 1.24 times in the same games
+  ([results/training_kinds.md](results/training_kinds.md)). In Liar's Dice with 5 sides and
+  Goofspiel with 5 cards, the networks never got good enough to compare.
 
 ## Was the prediction right?
 

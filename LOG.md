@@ -346,5 +346,9 @@ Everything tried, including what failed. Newest entries at the bottom.
 - One measurement used a fifth core for 19 seconds, because my script looked up the wrong process to
   pause. Fixed.
 - Searched for new papers once more. Nobody has published this map.
-- The Mac ran on battery and was busy with other work, so the runs took longer than the 1.8 to 3.1
-  hours I had estimated. At 4% I froze my programs and waited for the charger.
+- **Sampled training and small networks** on Leduc with 20 ranks and Goofspiel with 5 cards: safe
+  thinking is again worth more when training is slow, wherever the bots got good enough to compare.
+  In Goofspiel with 5 cards the networks never did.
+- The locked runs took 2.9 hours, not counting the time the Mac slept. I had estimated 1.8 to 3.1.
+  The Mac was busy with other work, and at 4% of battery I froze my programs until the charger was
+  back.

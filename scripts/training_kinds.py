@@ -294,9 +294,9 @@ def report(verdicts: Mapping, found: Mapping, ends: Mapping, work: Mapping) -> l
         "same games. The tables with numbers also have the locked games that were run this way.",
         "**Safe thinking is worth more when training is slow.** Loss falls more slowly with "
         "sampled passes, and networks get stuck at a much higher loss, so the same gain matches "
-        "more training. That holds in every game and for all three safe kinds. The table shows "
-        'worth for weak bots after 1,024 steps, from the lowest to the highest game. "Over" '
-        "means that thinking beats all the training we ran.",
+        "more training. That holds for all three safe kinds, in every game where the bots got good "
+        "enough to compare. The table shows worth for weak bots after 1,024 steps, from the lowest "
+        'to the highest game. "Over" means that thinking beats all the training we ran.',
         short_table(found),
         "## The answers",
         *both_ways(lambda way: answers_table(verdicts, way)),
