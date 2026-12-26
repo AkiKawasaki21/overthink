@@ -1,0 +1,93 @@
+{
+ "ranks": 6,
+ "cards": [
+  "9",
+  "10",
+  "J",
+  "Q",
+  "K",
+  "A"
+ ],
+ "passes": 8,
+ "seed": 4,
+ "harm": 1.5301320727830632,
+ "typical_harm": 1.5236572146338645,
+ "spot": {
+  "place": 5,
+  "ending": 2,
+  "table": 5,
+  "hand": 4
+ },
+ "round_one": "the opponent checked, the bot raised, the opponent called",
+ "fold_costs": 7,
+ "call_wins_or_loses": 11,
+ "views": {
+  "0": {
+   "loss": 0.4633000140286458,
+   "calls": 0.9136310843536501,
+   "believes": [
+    0.08905472722328397,
+    0.19547887848238596,
+    0.2038756332703507,
+    0.11291624846190848,
+    0.3729119914708524,
+    0.025762521091218668
+   ],
+   "calling_is_worth": 6.331192629813815,
+   "perfect_opponent_raises_with": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  "16": {
+   "loss": 0.3527265748328683,
+   "calls": 0.9963235294117647,
+   "believes": [
+    0.03180191941395842,
+    0.05360695430723499,
+    0.15560725539758113,
+    0.18571091283705585,
+    0.3453029836722296,
+    0.22796997437193992
+   ],
+   "calling_is_worth": 2.1863277434227952,
+   "perfect_opponent_raises_with": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  },
+  "1024": {
+   "loss": 0.7089102107860741,
+   "calls": 9.527439024390244e-07,
+   "believes": [
+    2.8931141038201308e-05,
+    0.01889579176576945,
+    0.0722343971344362,
+    0.089797078601379,
+    0.0003141322758383007,
+    0.8187296690815388
+   ],
+   "calling_is_worth": -7.015508174828076,
+   "perfect_opponent_raises_with": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "saved_by_the_trained_answer": 0.06793110928736346,
+ "bots": 20,
+ "bots_whose_worst_answer_is_a_last_fold_or_call": 20,
+ "bots_that_fold_there_and_called_before": 20
+}
