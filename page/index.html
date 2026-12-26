@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RvjeAjy4E5dWY/ePjRdDoU51Ij7TqyJvm20B5/4v0T0='; script-src 'sha256-kN3DXlZlv3QoqiKCuySDV7j37xlzAAAL17+4hkvpmKc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-4gmoPzE9A9Ykwf2RIlFYK0vVQmgxN1O9lTi2A8W+z04='; script-src 'sha256-kN3DXlZlv3QoqiKCuySDV7j37xlzAAAL17+4hkvpmKc='; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Two sliders show when a poker bot plays worse because it thinks longer.">
 <meta name="color-scheme" content="light dark">
 <title>Can a poker bot think too much?</title>
@@ -197,6 +197,7 @@ input[type=range]:active::-webkit-slider-thumb { scale: 1.12; }
 .limits h2 { font-size: var(--step-2); }
 .limits ul { list-style: none; padding: 0; margin: 1.4rem 0 1.8rem; display: grid; gap: 1.1rem 3rem; }
 .limits li { max-width: 34rem; }
+.credit { margin-top: 1.1rem; max-width: 34rem; overflow-wrap: anywhere; }
 .noscript { padding: 1rem var(--edge); }
 
 @media (min-width: 44rem) {
@@ -351,10 +352,14 @@ input[type=range]:active::-webkit-slider-thumb { scale: 1.12; }
     ordinary players.</li>
     <li><b>Where the numbers come from.</b> Each is an average over 20 bots that began their
     practice in different random ways. If these do not agree on a winner, the page says so.</li>
-    <li><b>AI made most of this.</b> Claude, an AI model, wrote the code and this page, and ran the
-    experiments. The author asked the question, set the rules and checked each stage.</li>
+    <li><b>AI made most of this.</b> One copy of Claude, an AI model, suggested the question, wrote the
+    rules, drafted most of the author's answers along the way, and checked the work. Another copy
+    wrote the code and this page, and ran the experiments. The author picked the question from the
+    suggestions, approved every stage, and writes the paper's introduction.</li>
   </ul>
   <p><a href="../paper/paper.pdf">Read the paper (PDF)</a></p>
+  <p class="small credit">© 2026 Aleksa Vujosevic. You may share and change this page and the paper if you name the
+  author: CC BY 4.0. The code and all results: github.com/AkiKawasaki21/overthink.</p>
 </section>
 </main>
 

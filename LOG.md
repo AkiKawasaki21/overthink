@@ -580,3 +580,20 @@ Everything tried, including what failed. Newest entries at the bottom.
 - Read Lisý and Bowling (2016) at its source. It says what the author remembered: the programs that they
   tested lose at least four times as much to a perfect opponent as a player who always folds. But
   they blame mostly the coarse view of the cards, not too little training. The paper will say so.
+- **Shortened the abstract** to 159 words and eight numbers. It leads with poker now: a little helps, a
+  lot hurts, one decision turns that around, and safe solving has to keep up with training. Then it
+  says what failed.
+- **Corrected who did what.** Until now the paper, the page, README.md and EXPLAIN.md said that the
+  author asked or chose the question and set the rules. In truth the second Claude suggested the
+  question, wrote the brief and the rules, and drafted most of the author's answers at the stops. The
+  author picked the question, approved every stage, and writes the introduction.
+- **The folder `site/`** holds the page and the paper side by side. I served only that folder on this
+  Mac: the page loads nothing, the link opens the paper, and all 220 settings of simple thinking show
+  a winner.
+- **Looked for personal things in every version of every file** (`overthink/stop_4.py`). There is no
+  key, password, phone number or private address in any of them. What strangers would see is listed in
+  [RELEASE.md](RELEASE.md). GitHub itself still keeps the 16 commits from before STOP 1, so there is a
+  new question 24 in [DECISIONS.md](DECISIONS.md).
+- One of my changes broke a check of the last proof: it built the original paper instead of the changed
+  copy, so it could not have noticed a difference. A test from stage 7 failed because of that, and I
+  fixed it.

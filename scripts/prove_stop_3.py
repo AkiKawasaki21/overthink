@@ -247,17 +247,23 @@ def page_from_the_results() -> Finding:
     return True, "built again from the results files, no number typed by hand"
 
 
-def page_loads_nothing() -> Finding:
-    text = (PAGE / "index.html").read_text()
-    if found := stop_3.connections(text):
-        return False, f"it could open {found[:3]}"
+def forbids_connections(text: str) -> Finding:
+    """The page's own security policy, which the browser enforces."""
     rule = page.policy(*((PAGE / name).read_text() for name in ("page.css", "page.js")))
     tag = f'<meta http-equiv="Content-Security-Policy" content="{rule}">'
     if "default-src 'none'" not in rule or text.count("http-equiv") != 1 or "<!--" in text:
         return False, "its security policy does not forbid every connection"
     if not 0 < text.find(tag) < text.index("<style"):
         return False, "its security policy comes too late, or is not there"
-    return True, "no outside address, and its own policy forbids every connection"
+    return True, "its own policy forbids every connection"
+
+
+def page_loads_nothing() -> Finding:
+    text = (PAGE / "index.html").read_text()
+    if found := stop_3.connections(text):
+        return False, f"it could open {found[:3]}"
+    passed, detail = forbids_connections(text)
+    return passed, f"no outside address, and {detail}" if passed else detail
 
 
 def sliders_begin_with_the_harm() -> Finding:

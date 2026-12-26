@@ -4,6 +4,9 @@ The words are in page/template.html, the look in page/page.css, the behaviour in
 This script puts them into page/index.html together with the saved results. The page's own security
 policy forbids every connection, and allows only this one script and this one style by checksum.
 
+scripts/site.py builds the same page for a website. There the paper lies next to it, and two
+addresses become links that a reader can follow.
+
 Usage: ./run python scripts/page.py    (after two_sliders.py, one_hand.py and last_call.py all)
 """
 
@@ -21,6 +24,7 @@ from overthink.leduc import SUITS
 from overthink.patterns import MANY_STEPS
 from overthink.tables import RESULTS
 from scripts.paper_facts import Fact, from_file, true
+from scripts.paper_release import LICENSE_NAME, REPOSITORY
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "page"
@@ -29,6 +33,13 @@ READS = ("two_sliders", "one_hand", "last_call", "other_training", "patterns", "
 HANDS = 100  # losses are shown for this many hands
 STRONG = 64  # rounds of practice in the second thing to try
 CARD_NAMES = {"J": "jack", "Q": "queen", "K": "king", "A": "ace"}
+LICENSE, CODE_LICENSE = "page/LICENSE.md", "LICENSE"
+OWNER = re.compile(r"Copyright \(c\) (.+)")
+PAPER, PAPER_ONLINE = "../paper/paper.pdf", "paper.pdf"  # where the page finds the paper
+LINKS = {  # what a reader can follow on a website, by the name of the words that carry the link
+    "code": f"https://{REPOSITORY}",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+}
 
 
 def read(name: str) -> Any:
@@ -129,6 +140,19 @@ def check_the_rest(hand: Mapping, calls: Mapping, other: Mapping, old: Mapping) 
     )
 
 
+def rights() -> dict[str, Fact]:
+    """Whose page this is, what others may do with it, and where the code is."""
+    owner = OWNER.search((ROOT / CODE_LICENSE).read_text())
+    name = LICENSE_NAME.search((ROOT / LICENSE).read_text())
+    if not owner or not name:
+        raise ValueError("a license file does not name the owner or the license")
+    return {
+        **from_file(CODE_LICENSE, {"owner": owner[1]}),
+        **from_file(LICENSE, {"license": name[0]}),
+        **from_file("scripts/paper_release.py", {"code": REPOSITORY}),
+    }
+
+
 def facts(sliders: Mapping, hand: Mapping, *rest: Mapping) -> dict[str, Fact]:
     """Every number in the words of the page. Stops if a sentence is no longer true."""
     check_sliders(sliders)
@@ -176,6 +200,7 @@ def facts(sliders: Mapping, hand: Mapping, *rest: Mapping) -> dict[str, Fact]:
             "results/last_call.json",
             {"decks": str(len(sizes)), "low": str(min(sizes)), "high": str(max(sizes))},
         ),
+        **rights(),
     }
 
 
@@ -293,12 +318,20 @@ def fill(template: str, parts: Mapping[str, str]) -> str:
     return re.sub(r"\[\[([a-z-]+)\]\]", lambda found: parts[found[1]], template)
 
 
-def build(sliders: Mapping, hand: Mapping, *rest: Mapping) -> str:
-    """The whole page. The rest are the other results files of READS, in their order."""
+def link(address: str, words: str) -> str:
+    return f'<a href="{address}">{words}</a>'
+
+
+def build(sliders: Mapping, hand: Mapping, *rest: Mapping, online: bool = False) -> str:
+    """The whole page. The rest are the other results files of READS, in their order. `online` is
+    the page for a website, see scripts/site.py."""
     css, js = ((PAGE / name).read_text() for name in ("page.css", "page.js"))
     # "<" could end the block early, so it is written as an escape
     block = json.dumps(data(sliders, hand), separators=(",", ":")).replace("<", "\\u003c")
     words = {key: fact.text for key, fact in facts(sliders, hand, *rest).items()}
+    if online:
+        words |= {key: link(address, words[key]) for key, address in LINKS.items()}
+    words["paper"] = PAPER_ONLINE if online else PAPER
     return fill(
         (PAGE / "template.html").read_text(),
         {**words, "css": css, "js": js, "csp": policy(css, js), "data": block},

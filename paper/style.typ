@@ -5,6 +5,12 @@
 #let n(name) = numbers.facts.at(name).text
 #let rows(name) = numbers.tables.at(name).rows
 
+// A link to our code, or to one folder of it.
+#let code(folder: none, words) = link(
+  "https://" + n("repository") + if folder != none { "/tree/main/" + folder },
+  words,
+)
+
 #let ink = rgb("#191919")
 #let soft = rgb("#5a5a5a")
 #let rule = 0.5pt + rgb("#8a8a8a")
@@ -52,7 +58,9 @@
   left, right,
 )
 
-#let paper(title: "", subtitle: "", author: "", notice: [], abstract: [], body) = {
+#let paper(
+  title: "", subtitle: "", author: "", place: "", notice: [], abstract: [], body,
+) = {
   set document(title: title + " " + subtitle, author: author, date: none)
   set page(
     paper: "us-letter",
@@ -85,7 +93,8 @@
   align(center, {
     block(below: 0.9em, text(size: 17pt, weight: "bold", title))
     block(below: 1.1em, text(size: 12pt, subtitle))
-    block(below: 0.6em, author)
+    block(below: 0.45em, author)
+    block(below: 0.8em, text(fill: soft, place))
     block(below: 1.5em, text(size: small-size, fill: soft, notice))
   })
   pad(x: 0.45in, {

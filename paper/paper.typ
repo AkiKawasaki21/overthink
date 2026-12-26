@@ -6,38 +6,22 @@
 #show: paper.with(
   title: "How Much Training Is Thinking Worth?",
   subtitle: "Pricing Subgame Solving in Small Games with Hidden Information",
-  author: "[Name of the author]",
-  notice: [An AI model wrote the code, ran the experiments and drafted this text, except for the
-    introduction. See @sec-ai. Not peer reviewed.],
+  author: "Aleksa Vujosevic",
+  place: "Long Island University, Brooklyn",
+  notice: [An AI model suggested the question, wrote the code, ran the experiments and drafted this
+    text, except for the introduction. See @sec-ai. Not peer reviewed. License: #n("license").],
   abstract: [
-    Programs for games with hidden information spend compute twice: on training a blueprint
-    strategy before play, and on solving subgames during play. We measure how much extra training
-    subgame solving is worth, and when it backfires, in #n("games") games that are small enough to
-    compute exploitability exactly. Blueprints have up to #n("most-training") iterations of CFR+, and
-    most solves too: safe and unsafe, once per hand and nested. For a weak blueprint, which here has
-    had only #n("weak-anywhere") iterations, an unsafe solve of #n("most-steps") iterations once per hand
-    is worth #n("unsafe-once") times its training, and a safe one (resolving) #n("resolving-once")
-    times. These are averages over random starts. From the usual start of CFR+ the unsafe solve is
-    worth #n("usual-unsafe-once") times, so it can hurt. And within a single hand, solves this long
-    already cost more compute than the training that they replace.
-
-    Two regularities appear in Leduc poker when CFR+ both trains the blueprint and solves the
-    subgames. We saw them in finished results, stored them as predictions, and then ran
-    #n("new-decks") new deck sizes between the known ones. First, resolving has to keep up with
-    training. It helps only up to about #n("rate") training iterations for each iteration of a solve
-    (#n("usual-rate") from the usual start). Of the new rates, #n("new-rates-near") of #n("new-rates")
-    were within a factor of #n("rate-within") of #n("rate"), and in #n("new-decks-near") decks all were.
-    Second, unsafe nested solving helps a weak blueprint most with about #n("few") iterations per
-    solve, and with #n("most-steps") it is worse than no solving. All #n("new-turns") new decks agreed.
-    There the loss turns into a gain if the agent keeps the blueprint at one decision, its last
-    choice between folding and calling.
-
-    Much else failed. In Liar's Dice and Goofspiel only #n("other-rates-near") of #n("other-rates")
-    rates fit, and only #n("others-turn-real") of #n("other-games") games shows the second regularity.
-    After sampled training the rates do not fit, and long unsafe solves mostly help. Of
-    #n("questions") questions with pass marks fixed in advance, only #n("yeses") got a yes. Curves
-    fitted to small decks passed their test on a larger one, but one hit is close to a coin toss, and
-    in the new decks copying a neighbour did better.
+    In small poker games, a little unsafe subgame solving helps a weak blueprint, and a lot hurts.
+    When an agent solves before each of its decisions, #n("few") iterations of CFR+ per solve are worth
+    #n("few-worth") times the training of the blueprint. With #n("most-steps") iterations the agent does
+    better without solving. One decision turns that around: if the agent keeps the blueprint at its
+    last choice between folding and calling, long solves help too. Safe solving (resolving) has to
+    keep up with training. It helps only up to about #n("rate") training iterations for each
+    iteration of a solve. We measured exact exploitability in Leduc poker, stored these patterns as
+    predictions, and then found them again in #n("new-decks") new deck sizes, which lie between known
+    ones. Much else failed. In Liar's Dice, in Goofspiel and after sampled training the patterns
+    mostly do not hold, and of #n("questions") questions with pass marks fixed in advance, only
+    #n("yeses") got a yes.
   ],
 )
 
@@ -50,7 +34,7 @@
 *Exploitability.* We study two-player zero-sum games with hidden information. The _exploitability_
 of a strategy is what it loses per game to a _best response_, an opponent that knows the strategy
 and plays as well as possible against it, averaged over the two seats. It is zero only in a Nash
-equilibrium. In our poker games it is measured in chips per hand.
+equilibrium. In poker we give it in chips per hand.
 
 *Blueprints.* Counterfactual regret minimization (CFR) @zinkevich2007 walks through the whole game
 many times. Each time it plays every action in proportion to its regret, which is how much better
@@ -83,8 +67,8 @@ public card. Each round allows two raises, of #n("bet-one") chips in the first r
 #n("bet-two") in the second. We vary the number of card ranks from #n("leduc-low") to
 #n("leduc-high"), with two suits. We add Liar's Dice with #n("liars-low") to #n("liars-high") sides
 and one die each, and Goofspiel with hidden bids and #n("goofspiel-low") or #n("goofspiel-high")
-cards. The rules are those of OpenSpiel @lanctot2019. The games have #n("smallest") to #n("largest")
-positions. The opening, which is the first betting round, bid or card, is always played from the
+cards. The rules are those of OpenSpiel @lanctot2019. These #n("games") games have #n("smallest") to
+#n("largest") positions. The opening, which is the first betting round, bid or card, is always played from the
 blueprint.
 
 *Grid.* Blueprints have #n("least-training") to #n("most-training") iterations, at #n("levels")
@@ -97,8 +81,11 @@ start it from random regrets, so small that they decide only the first iteration
 Without brackets, "a to b" runs from the lowest to the highest average over games. The usual start is
 not just one more draw. In Leduc poker with #n("start-ranks") or more ranks, after at least
 #n("start-from") iterations, its blueprint is #n("start-worse") times as exploitable as our average,
-and worse than all #n("starts") of ours in #n("start-worse-cases") of #n("start-cases") cases. We do
-not know why, and report it wherever it changes the picture.
+and worse than all #n("starts") of ours in #n("start-worse-cases") of #n("start-cases") cases. One
+reason is that from zero regrets all hands at a decision begin alike: if they share one random first
+strategy, #n("alike-gone") of the difference is gone. Random factors on the regrets of each hand, after a
+usual first iteration, do not help. So a part stays open. We report the usual start wherever it
+changes the picture.
 
 *Measures.* The _worth_ of solving is the factor by which training would have to grow to reach the
 same exploitability without solving. Below one, solving hurts. The _break-even training_ is the
@@ -106,8 +93,12 @@ number of training iterations after which solving no longer lowers exploitabilit
 the averaged curves, on log scales. For break-even training we first fit a ratio that can only rise
 with training, so that there is one crossing. A blueprint is _weak_ when its exploitability has
 fallen to #n("weak") of that of uniformly random play, which takes only #n("weak-anywhere")
-iterations, and _strong_ at #n("strong"). This compares equally good blueprints across games. Compute
-is counted in game positions visited. In Leduc poker, one training iteration costs as much as
+iterations, and _strong_ at #n("strong"). This compares equally good blueprints across games. Weak
+blueprints matter because in large games even good programs can be far from perfect play. Lisý and
+Bowling @lisy2016 showed that leading no-limit poker programs of their time lose at least four times
+as much to a best response as a player who always folds. (They blame mostly the coarse grouping of
+cards. Our weak blueprints just had little training.) Compute is counted in game positions
+visited. In Leduc poker, one training iteration costs as much as
 #n("pass-cost") iterations of resolving once, on average over hands, of which some end before any
 solve. The
 _break-even hands_ are the number of hands up to which solving costs less than the training that
@@ -115,19 +106,22 @@ would match it. We give them for the length of a solve where they are highest.
 
 *Solver.* We wrote a solver in C++. In #n("checks") comparisons with OpenSpiel, with linear
 programming and, on short runs, with a separate Python version, it always agreed. It also kept the
-guarantee of safe solving in #n("guarantees") tests.
+guarantee of safe solving in #n("guarantees") tests. The same AI model wrote a second solver in a separate conversation (@sec-ai). With other random
+starts it agrees on #n("second-agree") of the #n("predicted") numbers of @tab-truth (it measured #n("second-measured")), on
+the repair of @sec-last (#n("second-repairs") ranks), on the curve that fails in @sec-advance
+(#n("second-curve") ranks), and on the usual start being worse (#n("second-usual") ranks).
 
 *What was fixed in advance.* We fixed #n("questions") yes-or-no questions and their pass marks before
 the full runs, but after pilot runs with #n("pilot-decks") ranks, and the last three after we had
 seen resolving in these pilots. So we score them only on games without pilot results: Leduc poker
 with #n("scored-decks") ranks, Liar's Dice with #n("scored-liars") sides, and Goofspiel with
 #n("goofspiel-low") cards. The largest size of each game stayed locked until predictions for it were
-stored (commit #n("commit-prediction") of the project's repository, which is private for now). The
+stored (commit #n("commit-prediction") of #code()[#n("repository")]). The
 regularities of @sec-two were not among the questions. A second instance of the same AI model noticed
 the first two while reviewing the finished results. We stored them as predictions, with the code that
 judges them (commit #n("commit-guesses")), and only then ran Leduc poker with #n("new-list") ranks.
-These decks lie between decks that we knew. So they test whether the patterns are more than noise,
-and not whether they reach other games.
+They lie between known decks, so they test only whether the patterns
+are more than noise.
 
 = Regularities in Leduc poker <sec-two>
 
@@ -195,8 +189,7 @@ which grows with the power $q\/p$. We fit $a$ and $p$ to the blueprints, and $r$
 their solves, with #n("rate-steps") iterations each. In Leduc poker this describes an exploitability
 to within #n("model-off") on average. Training and solving improve about equally fast ($p$ is
 #n("power-training"), $q$ is #n("power-solving")), so the model expects a power of
-#n("power-expected"). The measured #n("growth") is close, though in #n("model-differs") of
-#n("model-cases") cases the difference is larger than the noise.
+#n("power-expected"). The measured #n("growth") is close, though #n("model-differs") of #n("model-cases") differences exceed the noise.
 
 The other games show what breaks the pattern. In Goofspiel with #n("goofspiel-low") cards solving
 improves faster than training, and the power is #n("goofspiel-low-growth"). With #n("goofspiel-high")
@@ -316,8 +309,8 @@ most, #n("hand-part") of its harm. Only the other ace beats the agent's king. Af
 iterations, the opponent inside the solve still raises with too many hands, and calling pays. After
 #n("most-steps") iterations that opponent bluffs just often enough that calling and folding cost
 almost the same. Nothing in the solve then favours a mix of the two, a tiny error decides, and the
-agent always folds. The best response raises with every card. All #n("hand-bots") agents of this deck
-make this mistake: their most costly new action is a last fold with a hand that they called before.
+agent always folds. The best response raises with every card. In all #n("hand-bots") agents of this deck, the most costly new action is a last fold of a hand
+that they called before.
 
 This is a case of the _non-correspondence problem_ @sokota2023. When the agent solves, the raise it
 faces already lies in the past, so the solve sees no price for folding too often. For strong
@@ -358,14 +351,14 @@ With #n("new-starts") new starts, unsafe solving once stops helping after #n("st
 iterations. The fixed rule also asks that curves fitted to at most #n("small-high") ranks, which say
 #n("stop-small"), are within a factor of #n("close") or closer than a copy of the deck with
 #n("small-high") ranks. So a yes needs at least #n("stop-limit"). Redrawing the new starts gives a
-yes in only #n("stop-luck") of the draws. The AI reviewer of @sec-ai, with its own solver and other
-starts, reports #n("stop-second-solver"), which would be a no. We keep the answer that the fixed rule
-gave, and call it close to a coin toss.
+yes in only #n("stop-luck") of the draws. The second solver, with #n("second-starts") other starts,
+gives #n("stop-second-solver"), which would be a no. We keep the answer that the fixed rule gave, and
+call it close to a coin toss.
 
 For the other two locked games we had too few sizes to fit a curve and wrote down guesses. Of
 #n("guesses-each") guesses each, #n("liars-right") were within a factor of #n("close") in Liar's Dice
 with #n("liars-high") sides, and #n("goofspiel-right") in Goofspiel with #n("goofspiel-high") cards.
-The worst was off by a factor of #n("worst-guess").
+The worst was #n("worst-guess") times off.
 
 #beside(
   share: half,
@@ -482,11 +475,11 @@ far below no search @sokota2025.
 = Limits <sec-limits>
 
 - The regularities of @sec-two come from one family of small games and from CFR+. We saw them before
-  we tested them, and the new decks lie between known ones. The second one and the repair of
-  @sec-last are about weak blueprints only.
+  we tested them, and the new decks lie between known ones. The second one and its repair
+  hold only for weak blueprints.
 - Our averages are over random starts, which train better blueprints in Leduc poker than the usual
   start does. From the usual start the second regularity and its repair remain. The rate of the first
-  is higher, and fewer decks keep to it.
+  is higher and fits fewer decks.
 - Every solve starts from zero regrets, so the best length of about #n("few") iterations may belong to
   this start. We did not try solves that start from the blueprint, or unsafe solving with
   regularization, which is a known remedy @sokota2023.
@@ -503,20 +496,22 @@ far below no search @sokota2025.
   the #n("new-starts") new starts, drawn again and again, hold the value of all of them in
   #n("covers-largest") of the draws with #n("leduc-high") ranks, and in #n("covers-others") with
   #n("again-smaller").
-- The same AI model wrote the solver and the analysis, and its reviewers were instances of it too.
+- The same AI model wrote both solvers and the analysis, and its reviewers were instances of it too.
   They may share blind spots. The checks against OpenSpiel and linear programming do not depend on
   them.
 
 = How AI was used <sec-ai>
 
-Claude, an AI model by Anthropic, did nearly all of this work. As a coding agent it searched the
-literature, wrote all code, ran all experiments, made the figures and drafted every section except
-the introduction. The author chose the question, set the rules, approved the plan and
-the pass marks, decided at each stop whether the work could go on, and writes the introduction. A
-second instance of Claude, which the author ran in a separate conversation with its own solver,
-reviewed the work between stops. It noticed the regularities of @sec-rate and @sec-turn, and that one
-yes in @sec-advance was shaky. Its own measurement there is quoted as it was reported to us. We do not
-have its code. Further instances attacked drafts of this paper as strict reviewers. All other
-numbers are read by a script from the results files of the project.
+Claude, an AI model by Anthropic, did nearly all of this work. One instance of it, in a separate
+conversation with the author, suggested the question, wrote the brief and the rules, and drafted most of the author's answers at the stops between stages. It also
+reviewed the work at these stops, with a solver of its own. It noticed the regularities of @sec-rate
+and @sec-turn and that one yes in @sec-advance was shaky, and it suggested one reason why the usual
+start is worse. Its code and saved runs are in the folder
+#code(folder: "second_solver")[`second_solver`] of our repository. Another instance, a coding agent,
+searched the literature, wrote all other code, ran all other experiments, made the figures and
+drafted every section except the introduction. Further instances attacked drafts of this paper as
+strict reviewers. The author picked the question from the suggestions, approved every stage, and
+writes the introduction. All reviewers of the paper so far were instances of this model. A script reads every
+number from the results files, which are in the repository too.
 
 #bibliography("references.yml")

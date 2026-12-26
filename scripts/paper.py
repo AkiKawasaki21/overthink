@@ -6,8 +6,12 @@ Usage: paper/get_typst.sh                  once, downloads Typst into this folde
 Writes paper/numbers.json, paper/figures/*.svg and paper/paper.pdf.
 """
 
+import re
+import shutil
 import subprocess
 import sys
+import tempfile
+from itertools import cycle, islice
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -18,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "paper" / "paper.typ"
 PDF = ROOT / "paper" / "paper.pdf"
 MOST_PAGES = 8
+PARAGRAPH = 100  # words, for the text that stands in for the introduction
 
 
 def typst(root: Path = ROOT) -> Path:
@@ -28,10 +33,10 @@ def typst(root: Path = ROOT) -> Path:
     return found[-1]
 
 
-def compile_to(target: Path) -> int:
+def compile_to(target: Path, source: Path | None = None) -> int:
     """Writes the PDF and returns its number of pages. Uses only the fonts that Typst brings."""
     done = subprocess.run(
-        [str(typst()), "compile", "--ignore-system-fonts", str(SOURCE), str(target)],
+        [str(typst()), "compile", "--ignore-system-fonts", str(source or SOURCE), str(target)],
         capture_output=True,
         text=True,
         check=False,
@@ -39,6 +44,28 @@ def compile_to(target: Path) -> int:
     if done.returncode or "warning" in done.stderr:
         raise RuntimeError(done.stderr)
     return len(PdfReader(target).pages)
+
+
+def stand_in(points: str, words: int) -> str:
+    """So many words in place of the introduction: those of its own bullet points, again and again,
+    in paragraphs. Cites the same works, so that the list of sources stays as long."""
+    text = re.sub(r"(?m)^//.*$|^- ", "", points)
+    works = re.findall(r"@[a-z]+\d+[a-z]?", text)
+    plain = re.sub(r"[*#]|@[a-z]+\d+[a-z]?", "", text).split()
+    some = list(islice(cycle(plain), words))
+    paragraphs = [" ".join(some[at : at + PARAGRAPH]) for at in range(0, words, PARAGRAPH)]
+    return "\n\n".join(paragraphs) + " " + " ".join(dict.fromkeys(works)) + "\n"
+
+
+def pages_with_introduction(words: int) -> int:
+    """How many pages the paper gets if the author writes an introduction of this length. Works on a
+    copy."""
+    with tempfile.TemporaryDirectory(dir=ROOT / ".cache") as folder:
+        copy = Path(folder) / "paper"
+        shutil.copytree(SOURCE.parent, copy, ignore=shutil.ignore_patterns("*.pdf"))
+        file = copy / "introduction.typ"
+        file.write_text(stand_in(file.read_text(), words))
+        return compile_to(copy / PDF.name, copy / SOURCE.name)
 
 
 def main(only_the_pdf: bool = False) -> int:

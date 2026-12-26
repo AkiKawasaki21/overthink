@@ -1,6 +1,6 @@
 # The project in simple English
 
-*Updated at STOP 3.*
+*Updated at STOP 4.*
 
 **The idea.** A poker bot can get better in two ways. It can train before the game, like studying
 before an exam. Or it can think before each move, like working through a question during the exam.
@@ -10,7 +10,9 @@ We ask how much studying a bit of exam-time thinking is worth, and when it does 
 Liar's Dice and Goofspiel. For any bot we can compute how much it loses per hand to a perfect
 opponent. There is no luck in that number. But every training run starts in a different random way,
 so we repeat everything 20 times. "1.84 (1.74 to 1.95)" means a middle value and its 95% interval.
-In poker these random starts even train better bots than the usual start. We do not know why.
+In poker these random starts even train better bots than the usual start. One reason: from the usual
+start, all hands begin with the same plan. If all hands share one random plan instead, 40% to 71% of
+the advantage is gone. The rest is still open.
 
 **What we found.**
 
@@ -32,6 +34,10 @@ In poker these random starts even train better bots than the usual start. We do 
   thinking once should stop helping after 124 passes, and we measured 117 (88.0 to 155). With 200
   new random starts it is 109 (94.7 to 126), and our rule needs at least 107. So that yes is close
   to a coin toss. And in 4 of the five new decks the curve for this number was wrong.
+- **A second solver agrees.** Another copy of the AI wrote it, without using our code. With other
+  random starts it finds the same on five of the eight numbers, on the repair at the last fold or
+  call, and on the curve that fails. For the shaky number it finds 102 (88.9 to 117), which would be
+  a no.
 - **Much of this does not carry over.** The patterns fail in Liar's Dice and Goofspiel. They also
   change if the bot trains in another way: after training on random hands, long thinking still helps
   weak bots in 4 of 5 decks. And we had promised to say yes only if every game agrees, so most of
@@ -60,13 +66,19 @@ tiny games. We put a price on it: how much training it is worth, for how many ha
 changes with training and with the size of the game. We also found one decision that turns the harm
 into help.
 
-**What happens next.** The paper ([paper/paper.pdf](paper/paper.pdf)) still needs its introduction,
-which the author writes. The demo page ([page/index.html](page/index.html)) works on its own.
-Nothing is published.
+**Who did what.** Copies of Claude, an AI model, did nearly all of the work. One copy suggested the
+question, wrote the brief and the rules, and drafted most of the author's answers at the stops. It
+also checked the work with a solver of its own. Another copy, the coding agent, wrote the rest of
+the code, ran the experiments and drafted the paper. The author picked the question from the
+suggestions, approved every stage, and writes the introduction.
+
+**What happens next.** The paper ([paper/paper.pdf](paper/paper.pdf)) still needs that introduction.
+The demo page ([site/index.html](site/index.html)) works on its own. [RELEASE.md](RELEASE.md) has
+the steps to publish both, and says what they show about the author.
 
 ---
 
-## The five hardest interview questions
+## The five hardest questions
 
 **1. Isn't this already known?**
 Partly, and we say so. Papers from 2014, 2017 and 2026 show that simple thinking can backfire. Two
@@ -92,9 +104,10 @@ both kinds of thinking we checked this with (simple and the resolving gadget). T
 when a bot sees a small share of the game's situations. That is false in our smallest games and true
 in real poker, and we report both.
 
-**5. An AI wrote the code and drafted the paper. How do you know it is right, and what did you do?**
+**5. An AI did nearly all of this. How do you know it is right, and what did you do?**
 It is checked against tools the AI did not write: OpenSpiel gives the same losses, and a standard
 linear programming solver finds the same perfect play. The pass marks, the prediction and the
 guesses were fixed before the runs they judge. Every number in the paper is read from a results file
-by a script. I chose the question and the rules, decide at each stop, and write the introduction. I
-say openly that the AI did most of the rest.
+by a script. I picked the question from the AI's suggestions, approved every stage, and write the
+introduction. Another copy of the AI, in a separate chat, wrote the brief and the rules and drafted
+most of my answers. No expert has reviewed the work yet. I say all of this openly.

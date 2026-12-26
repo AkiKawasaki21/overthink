@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" width="760" height="404" role="img" aria-labelledby="name words">
+<title id="name">A little thinking helps a weak poker bot, a lot hurts it</title>
+<desc id="words">Line chart for 14 deck sizes. With 16 steps of thinking before each move, a weak poker bot loses 18% to 33% fewer chips than without thinking. With 1,024 steps it loses 2% to 24% more. If it keeps its trained answer at the last fold or call, 1,024 steps make it lose 23% to 37% fewer.</desc>
+<style>
+  .card { fill: #ffffff; stroke: #dcdcdc; }
+  text { font: 400 13px system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  text { fill: #666666; }
+  .title { font-size: 17px; font-weight: 650; fill: #191919; }
+  .says { fill: #191919; } .strong { fill: #191919; font-weight: 650; }
+  .over { stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+  .line { stroke: #e6e6e6; } .zero { stroke: #8a8a8a; }
+  .bot { stroke: #257de0; } .bot-fill { fill: #257de0; }
+  .kept { stroke: #f47230; } .kept-fill { fill: #f47230; }
+  .ring { stroke: #ffffff; } .way { stroke: #8a8a8a; } .way-fill { fill: #8a8a8a; }
+  @media (prefers-color-scheme: dark) {
+    .card { fill: #191919; stroke: #3a3a3a; }
+    text { fill: #9c9c9c; }
+    .title, .says, .strong { fill: #efefef; }
+    .line { stroke: #333333; } .zero { stroke: #8a8a8a; }
+    .bot { stroke: #338ced; } .bot-fill { fill: #338ced; }
+    .kept { stroke: #e76624; } .kept-fill { fill: #e76624; }
+    .ring, .over { stroke: #191919; }
+  }
+</style>
+<rect x=".5" y=".5" width="759" height="403" rx="10" class="card"/>
+<text x="24.0" y="32.0" class="title" text-anchor="start">A little thinking helps a weak poker bot, a lot hurts it</text>
+<text x="24.0" y="53.0" text-anchor="start">Chips lost to a perfect opponent, compared with the same bot without thinking. Average and range of 14 deck sizes.</text>
+<line x1="112" x2="548" y1="124.2" y2="124.2" class="line"/>
+<line x1="112" x2="548" y1="187.0" y2="187.0" class="zero"/>
+<line x1="112" x2="548" y1="249.8" y2="249.8" class="line"/>
+<line x1="112" x2="548" y1="312.6" y2="312.6" class="line"/>
+<text x="100.0" y="128.7" text-anchor="end">20% more</text>
+<text x="100.0" y="191.5" class="says" text-anchor="end">no thinking</text>
+<text x="100.0" y="254.3" text-anchor="end">20% less</text>
+<text x="100.0" y="317.1" text-anchor="end">40% less</text>
+<text x="112.0" y="364.0" text-anchor="middle">4</text>
+<text x="221.0" y="364.0" text-anchor="middle">16</text>
+<text x="330.0" y="364.0" text-anchor="middle">64</text>
+<text x="439.0" y="364.0" text-anchor="middle">256</text>
+<text x="548.0" y="364.0" text-anchor="middle">1,024</text>
+<text x="330.0" y="386.0" text-anchor="middle">Steps of thinking before each move</text>
+<polygon points="112.0,87.8 166.5,180.3 221.0,243.6 275.5,174.9 330.0,151.3 384.5,133.1 439.0,122.9 493.5,117.9 548.0,113.2 548.0,179.8 493.5,172.6 439.0,228.0 384.5,234.7 330.0,255.7 275.5,270.5 221.0,290.4 166.5,269.7 112.0,195.8" class="bot-fill" opacity=".16"/>
+<polyline points="112.0,161.8 166.5,257.4 221.0,276.3 275.5,210.8 330.0,186.9 384.5,168.0 439.0,156.1 493.5,146.1 548.0,146.1" class="bot" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="548.0" x2="548.0" y1="184.8" y2="247.0" class="way" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M543.5 246.0h9l-4.5 8z" class="way-fill"/>
+<line x1="548.0" x2="548.0" y1="259.0" y2="304.1" class="kept" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+<circle cx="548.0" cy="288.8" r="6" class="kept-fill ring" stroke-width="2"/>
+<circle cx="221.0" cy="276.3" r="6" class="bot-fill ring" stroke-width="2"/>
+<circle cx="548.0" cy="146.1" r="6" class="bot-fill ring" stroke-width="2"/>
+<text x="221.0" y="310.4" class="strong over" text-anchor="middle">16 steps</text>
+<text x="221.0" y="327.4" class="says over" text-anchor="middle">18% to 33% less</text>
+<text x="566.0" y="143.1" class="strong" text-anchor="start">1,024 steps</text>
+<text x="566.0" y="160.1" class="says" text-anchor="start">2% to 24% more</text>
+<text x="566.0" y="260.8" class="strong" text-anchor="start">1,024 steps, but it</text>
+<text x="566.0" y="277.8" class="strong" text-anchor="start">keeps its trained answer</text>
+<text x="566.0" y="294.8" class="strong" text-anchor="start">at the last fold or call</text>
+<text x="566.0" y="311.8" class="says" text-anchor="start">23% to 37% less</text>
+</svg>

@@ -1,5 +1,5 @@
 // The author writes the introduction. Until then this file holds only bullet points for it.
-// About 400 words fit in place of the points before the paper needs a ninth page.
+// About 450 words fit in place of the points before the paper needs a ninth page.
 
 - *This section is the author's.* Below are points that it could make.
 - *The question.* A program can train before the game and think during it. How much of the one is
@@ -17,4 +17,4 @@
   gain, if the agent does not solve again there.
 - *What we do not claim.* That the shapes of the curves are new, that they hold outside Leduc
   poker or for other kinds of training, or anything about large games.
-- *In your own words.* Why did you ask this, and what surprised you?
+- *In your own words.* Why did you pick this question, and what surprised you?

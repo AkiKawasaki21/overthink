@@ -3,7 +3,8 @@
 The text of the paper holds no result typed by hand. It asks for a number by its name, for example
 #n("few-worth"), and Typst reads it from paper/numbers.json. The functions that collect the numbers
 also check the sentences of the paper that a changed number could make false, and stop if one is.
-They are in scripts/paper_patterns.py (Section 4) and scripts/paper_advance.py (the other sections).
+They are in scripts/paper_patterns.py (Section 4), scripts/paper_advance.py (the other sections) and
+scripts/paper_release.py (the second solver, and where things are).
 
 Usage: ./run python scripts/paper_numbers.py    (after all other reports)
 Writes paper/numbers.json.
@@ -27,6 +28,7 @@ from overthink.patterns import MANY_STEPS
 from overthink.tables import number
 from scripts import paper_advance as advance
 from scripts import paper_patterns as patterns
+from scripts import paper_release as release
 from scripts import why_early
 from scripts.bluffs import ODD
 from scripts.paper_facts import ROOT, Fact, Facts, Table, percent, read
@@ -179,6 +181,7 @@ def collect() -> Facts:
         **advance.predictions(locked, starts, new),
         **advance.other_guesses(locked),
         **advance.early_decks(decks, new, copy_from=ODD),
+        **release.collect(),
     }
 
 

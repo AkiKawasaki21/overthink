@@ -1,17 +1,30 @@
 # overthink
 
+In small poker games, a bot with little training plays better if it thinks a little before each
+move, and worse if it thinks a lot. One decision turns that around: if the bot keeps its trained
+answer at its last fold or call, long thinking helps too.
+
+![Line chart for 14 deck sizes. With 16 steps of thinking before each move, a weak poker bot loses 18% to 33% fewer chips than without thinking. With 1,024 steps it loses 2% to 24% more. If it keeps its trained answer at the last fold or call, 1,024 steps make it lose 23% to 37% fewer.](results/finding.svg)
+
+- **Try it:** the demo page, [site/index.html](site/index.html). Two sliders, training and thinking,
+  show which bot wins. Open the file in a browser. It needs no internet.
+- **Read it:** the paper, [paper/paper.pdf](paper/paper.pdf), eight pages for researchers.
+- **In simple English:** [EXPLAIN.md](EXPLAIN.md), with the five hardest questions about this work.
+
+**Status:** the research is finished. The paper still needs its introduction, which the author
+writes.
+
+## The question
+
 In poker-like games, how much extra training is thinking before each move worth? When does thinking
 backfire? How do both change as the game grows?
 
-We use games small enough to score exactly, by the loss per hand to a perfect opponent.
-
-**Status:** All seven stages are done, and the author looks at the result at STOP 3. The paper still
-needs its introduction, which the author writes. Nothing is published.
-
-- **The paper**, for researchers: [paper/paper.pdf](paper/paper.pdf)
-- **The demo page**, for everyone: open [page/index.html](page/index.html) in a browser. Two
-  sliders, training and thinking, show which bot wins. It needs no internet.
-- **The project in simple English:** [EXPLAIN.md](EXPLAIN.md)
+We use games small enough to score exactly, by the loss per hand to a perfect opponent. *Training*
+is what a bot does before the game, here with CFR+. *Thinking* means that it works out a new plan
+for the rest of the hand during the game. Researchers call that subgame solving. The picture shows
+*simple* thinking: the bot plans as if both players had followed its trained plan so far ("unsafe"
+solving). *Safe* thinking also has to make sure that the opponent cannot win more against the new
+plan than against the old one. The best-known way to do that is the resolving gadget.
 
 ## What we found in poker
 
@@ -48,11 +61,13 @@ Four limits belong to these patterns:
 - **The first one needs weak bots.** Much weaker ones gain with 16 and with 1,024 steps, much
   stronger ones lose with both ([results/strengths.md](results/strengths.md)).
 - **Our random starts are not quite normal.** We begin the training in 20 random ways, to see how
-  much the results vary. In Leduc with 4 or more ranks this trains better bots than the usual start,
-  and we do not know why. From the usual start long thinking hurts in 13 of 14 decks, and the repair
-  works in all of them. But fewer decks keep to one rate of passes per step, and simple thinking
-  once per hand hurts weak bots in two sizes of Liar's Dice
-  ([results/usual_start.md](results/usual_start.md)).
+  much the results vary. In Leduc with 4 or more ranks this trains better bots than the usual start.
+  One reason: from the usual start, all hands begin with the same plan. If we let all hands at a
+  decision share one random first plan, 40% to 71% of the advantage is gone
+  ([results/in_step.md](results/in_step.md)). The rest is still open. From the usual start long
+  thinking hurts in 13 of 14 decks, and the repair works in all of them. But fewer decks keep to one
+  rate of passes per step, and simple thinking once per hand hurts weak bots in two sizes of Liar's
+  Dice ([results/usual_start.md](results/usual_start.md)).
 
 ## Were these patterns luck?
 
@@ -151,9 +166,9 @@ here 8:
 - **Simply copying 16 ranks gets 6 of the 8 numbers right as well.** So most of them are easy to
   guess from a neighbouring deck.
 - **The first number is shaky.** With 200 new random starts it is 109 (94.7 to 126), not 117. The
-  author's second reviewer, with its own solver and 105 other starts, found 102 (88.9 to 117), and
-  then the answer to question 6 for thinking once would be a no. The interval of the first 20 starts
-  is also too narrow: such intervals hold the value from all 200 in only 68% of the draws.
+  second solver, with 105 other starts, finds 102 (88.9 to 117), and then the answer to question 6
+  for thinking once would be a no. The interval of the first 20 starts is also too narrow: such
+  intervals hold the value from all 200 in only 68% of the draws.
 - **The curve for that number does not hold in between.** It fits 20 ranks, but not 16 ranks, and
   not most of the new decks above. One line of play seems to be behind it: a raise, a re-raise and a
   call in round one, then a raise in round two. There the thinking bot folds too often, and a
@@ -168,6 +183,22 @@ here 8:
 
 Every number, and the other questions repeated on the three locked games, are in
 [results/locked_games.md](results/locked_games.md).
+
+## Does a second solver agree?
+
+Nearly everywhere. The copy of Claude that reviewed the work at each stop (see [How AI was
+used](#how-ai-was-used)) wrote its own solver, which shares no code with ours:
+[second_solver](second_solver). With other random starts it agrees with us on
+
+- five of the eight numbers for 20 ranks. It measured six, and the last one is the shaky number
+  above.
+- the repair at the last fold or call, with 6, 10, 14, 15 and 18 ranks.
+- the curve that fails, with 15 and 18 ranks.
+- the usual start being worse than random ones, with 6, 10 and 14 ranks.
+
+The comparison is in [results/second_solver.md](results/second_solver.md). Both solvers come from
+the same AI model, so they could share a mistake. That is why ours is also checked against OpenSpiel
+and linear programming ([results/solver_checks.md](results/solver_checks.md)).
 
 ## What each kind of thinking does
 
@@ -196,15 +227,18 @@ resolving ([results/side_questions.md](results/side_questions.md)).
 | File | What it is |
 |---|---|
 | [paper/paper.pdf](paper/paper.pdf) | The paper. Its text is in [paper/paper.typ](paper/paper.typ), and [paper/REFERENCES.md](paper/REFERENCES.md) says how each cited work was checked |
-| [page/index.html](page/index.html) | The demo page |
-| [EXPLAIN.md](EXPLAIN.md) | The project in simple English, with five hard interview questions |
-| [BRIEF.md](BRIEF.md) | The author's brief, word for word: stages, stops and rules |
+| [site](site) | The demo page and the paper side by side, ready for any website |
+| [page](page) | The parts that the demo page is built from |
+| [EXPLAIN.md](EXPLAIN.md) | The project in simple English, with the five hardest questions |
+| [RELEASE.md](RELEASE.md) | How to publish this, and what it shows about the author |
+| [BRIEF.md](BRIEF.md) | The brief that the work began with, word for word: stages, stops and rules |
 | [PLAN.md](PLAN.md) | The exact tests and pass marks, written before the full runs |
 | [PREDICTION.md](PREDICTION.md) | What the rule said about the locked games, and where it might fail |
 | [GUESSES.md](GUESSES.md), [GUESS_D.md](GUESS_D.md) | The guesses about the five new decks, written before their runs |
 | [DECISIONS.md](DECISIONS.md) | Choices and the author's answers |
 | [RELATED.md](RELATED.md) | What others did and what is new here |
 | [LOG.md](LOG.md) | Everything tried, including what failed |
+| [second_solver](second_solver) | The second solver with its saved runs, unchanged |
 
 Results, all written by scripts:
 
@@ -229,6 +263,8 @@ Results, all written by scripts:
 | [results/why_early.md](results/why_early.md) | The same check on the new decks |
 | [results/speeds.md](results/speeds.md) | Why does safe thinking have to keep up with training? |
 | [results/usual_start.md](results/usual_start.md) | What changes if training begins in the usual way, and how long a safe plan has to be |
+| [results/in_step.md](results/in_step.md) | Why does the usual start train worse poker bots? |
+| [results/second_solver.md](results/second_solver.md) | Does the second solver agree? |
 | [results/price.md](results/price.md) | What long thinking costs |
 | [results/other_training.md](results/other_training.md) | Do the patterns hold for bots that start or train in another way? |
 | [results/solver_checks.md](results/solver_checks.md) | The solver against OpenSpiel, linear programming and other code |
@@ -251,7 +287,7 @@ all stay inside this folder.
 ./run uv python install 3.12 && ./run uv sync
 ```
 
-All checks and tests (about three minutes):
+All checks and tests (one to three minutes):
 
 ```bash
 ./check
@@ -292,6 +328,12 @@ The runs around the last fold or call (about 45 minutes for all three):
 ./run python scripts/last_call_strengths.py
 ```
 
+The second solver, against its saved runs and against ours (about a minute):
+
+```bash
+./run python scripts/second_solver.py
+```
+
 The answers, from the results files:
 
 ```bash
@@ -308,26 +350,38 @@ paper/get_typst.sh
 ./run python scripts/paper.py
 ```
 
-The demo page:
+The demo page, and then the folder `site/`:
 
 ```bash
 ./run python scripts/page.py
 ```
 
+```bash
+./run python scripts/site.py
+```
+
 ## How AI was used
 
-Nearly everything here was made with Claude, an AI model.
+Nearly everything here was made with Claude, an AI model. Several copies of it had different jobs.
 
-- **Code, experiments, the paper's draft and the demo page:** written and run by Claude Code,
-  working from the author's brief ([BRIEF.md](BRIEF.md)).
-- **The quick-test numbers in that brief:** these also came from Claude.
-- **The reviews between stops:** these are Claude too. Some are helpers started by the coding agent.
-  One is a second Claude, which the author runs in a separate chat with its own solver. It noticed
-  the first two patterns, and that one number was shaky.
+- **One copy, in a separate chat with the author, suggested the question.** It also wrote the brief
+  and the rules ([BRIEF.md](BRIEF.md)), and drafted most of the author's answers at the stops
+  between the stages ([DECISIONS.md](DECISIONS.md)). It reviewed the work at these stops as well,
+  with its own solver, and noticed the first two patterns, that one number was shaky, and one reason
+  why the usual start trains worse bots.
+- **Another copy, the coding agent (Claude Code),** searched the literature, wrote all other code,
+  ran all other experiments, made the demo page, and drafted these documents and every section of
+  the paper except the introduction.
+- **More copies, started by the coding agent,** reviewed its code and attacked drafts of the paper.
+- **The author, Aleksa Vujosevic,** picked the question from the suggestions, approved every stage,
+  and writes the paper's introduction.
 
-The author chose the question, set the rules and the stops, decides at every stop, opened the locked
-games, asked for the test on new decks, and writes the paper's introduction.
+So far nobody but copies of this one AI model has reviewed the work, and one copy can miss the same
+mistake as another. So the solver is also checked against OpenSpiel and linear programming, which
+Claude did not write. The pass marks were set before the full experiments.
 
-One AI checking another can miss the same mistake twice. So the code is also checked against
-OpenSpiel and linear programming, which Claude did not write, and the pass marks were set before the
-full experiments.
+## License
+
+The code and the results are under the [MIT license](LICENSE). The paper and the demo page are under
+CC BY 4.0 ([paper](paper/LICENSE.md), [page](page/LICENSE.md)): you may share and change them if you
+name the author.

@@ -205,8 +205,8 @@ def questions(answers: Mapping, locked: Mapping, side: Mapping) -> Facts:
 
 
 def worth_of_solving_once(kinds: Mapping, usual: Mapping) -> Facts:
-    """The abstract: what solving once is worth to a weak blueprint, in all games. And Section 5:
-    the same from the usual start of CFR+."""
+    """Section 5: what solving once is worth to a weak blueprint, from our starts and from the usual
+    start of CFR+."""
 
     def worths(kind: str) -> list[float]:
         return [row["weak_worth"][0] for row in kinds["once"][kind].values()]
@@ -231,18 +231,12 @@ def worth_of_solving_once(kinds: Mapping, usual: Mapping) -> Facts:
             == ["liars_dice-3", "liars_dice-4"],
         }
     )
-    return {
-        **from_file(
-            "results/thinking_kinds.json",
-            {"unsafe-once": span(unsafe), "resolving-once": span(safe)},
-        ),
-        **from_file("results/usual_start.json", {"usual-unsafe-once": span(from_usual.values())}),
-    }
+    return from_file("results/usual_start.json", {"usual-unsafe-once": span(from_usual.values())})
 
 
 def long_price(found: Mapping) -> Facts:
-    """Section 5 and the abstract: solves as long as in the tables of worth cost more than they
-    save. And how little training makes a weak blueprint."""
+    """Section 5: solves as long as in the tables of worth cost more than they save. And how little
+    training makes a weak blueprint."""
     price, training = found["prices"], sorted(found["training_of_weak_bots"].values())
     solving = [
         one

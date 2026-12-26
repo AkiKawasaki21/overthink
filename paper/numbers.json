@@ -156,14 +156,6 @@
    "text": "20 to 142",
    "source": "results/runs, results/new_decks/runs"
   },
-  "unsafe-once": {
-   "text": "1.04 to 2.19",
-   "source": "results/thinking_kinds.json"
-  },
-  "resolving-once": {
-   "text": "1.02 to 1.24",
-   "source": "results/thinking_kinds.json"
-  },
   "usual-unsafe-once": {
    "text": "0.860 to 2.33",
    "source": "results/usual_start.json"
@@ -907,6 +899,42 @@
   "early-folds-before": {
    "text": "39% to 40%",
    "source": "results/why_early.json, results/bluffs.json"
+  },
+  "second-agree": {
+   "text": "5",
+   "source": "results/second_solver.json"
+  },
+  "second-measured": {
+   "text": "6",
+   "source": "results/second_solver.json"
+  },
+  "second-repairs": {
+   "text": "6, 10, 14, 15 and 18",
+   "source": "results/second_solver.json"
+  },
+  "second-curve": {
+   "text": "15 and 18",
+   "source": "results/second_solver.json"
+  },
+  "second-usual": {
+   "text": "6, 10 and 14",
+   "source": "results/second_solver.json"
+  },
+  "second-starts": {
+   "text": "105",
+   "source": "results/second_solver.json"
+  },
+  "alike-gone": {
+   "text": "40% to 71%",
+   "source": "results/in_step.json"
+  },
+  "repository": {
+   "text": "github.com/AkiKawasaki21/overthink",
+   "source": "scripts/paper_release.py"
+  },
+  "license": {
+   "text": "CC BY 4.0",
+   "source": "paper/LICENSE.md"
   }
  },
  "tables": {

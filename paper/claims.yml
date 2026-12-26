@@ -103,6 +103,20 @@ schmid2023:
   we_say: It plots exploitability in Leduc poker against training, for several amounts of search.
   where: figure 3
   look_for: [Exploitability of, number of training steps]
+lisy2016:
+  pdf: https://arxiv.org/pdf/1612.07547
+  title_in_the_pdf: Eqilibrium Approximation Quality of Current No-Limit Poker Bots  # a letter is missing there
+  we_say: >-
+    It gives a lower bound on what four no-limit poker programs of 2013 to 2016 lose to a perfect
+    opponent. Two of them were the second and third best of the 2016 competition. Each loses at
+    least four times as much as a player who always folds. The paper puts most of this down to card
+    abstraction.
+  where: sections "Experimental evaluation" and "ACPC agents", table 3 (the title in the PDF lacks a letter)
+  look_for:
+    - is over 3180 mBB/h
+    - 4 times less money
+    - would loose 750 mBB/h
+    - is caused by card abstraction
 sokota2023:
   pdf: https://proceedings.mlr.press/v202/sokota23a/sokota23a.pdf
   we_say: >-

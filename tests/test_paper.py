@@ -66,7 +66,8 @@ def changed(monkeypatch, name, change):
             change(found)
         return found
 
-    for module in (paper_numbers, paper_numbers.advance, paper_numbers.patterns):
+    modules = (paper_numbers.advance, paper_numbers.patterns, paper_numbers.release)
+    for module in (paper_numbers, *modules):
         monkeypatch.setattr(module, "read", read)
 
 
@@ -156,6 +157,23 @@ def many_hands_in_a_new_deck(found):
 
 def usual_decks_as_before(found):
     found["near"]["usual_decks"] = 9
+
+
+def a_second_solver_that_disagrees(found):
+    found["numbers"][1]["agrees"] = False
+
+
+def another_doubt_of_the_second_solver(found):
+    first, second = found["numbers"][:2]
+    first["agrees"], second["agrees"] = True, False
+
+
+def amounts_that_help(found):
+    found["right"]["own_amount"] = 1
+
+
+def a_deck_without_the_reason(found):
+    found["right"]["shared_mix"] -= 1
 
 
 def an_early_usual_start(found):
@@ -294,6 +312,10 @@ def unsafe(found):
         ),
         ("usual_start", a_repair_that_does_nothing, "the repair works from the usual"),
         ("usual_start", an_early_usual_start, "from the usual start it stops later there"),
+        ("second_solver", a_second_solver_that_disagrees, "all but one of the numbers"),
+        ("second_solver", another_doubt_of_the_second_solver, "the other one is the shaky one"),
+        ("in_step", amounts_that_help, "random sizes of the regrets bring nothing"),
+        ("in_step", a_deck_without_the_reason, "loses part of the gain in every deck"),
         ("other_training", rates_that_fit_after_sampling, "hardly any rate fits"),
         ("other_training", usual_decks_as_before, "fewer decks keep to it"),
         ("price", many_hands_in_a_new_deck, "the most hands are those of the plan's games"),
@@ -339,6 +361,19 @@ def test_spans_and_shares_are_written_like_in_the_reports():
 def test_a_missing_typst_is_named(tmp_path):
     with pytest.raises(FileNotFoundError, match="get_typst"):
         paper.typst(tmp_path)
+
+
+def test_the_text_that_stands_in_for_the_introduction():
+    points = "// a comment\n- *One.* Two three @a2017 @b2020c.\n- Four @a2017.\n"
+    text = paper.stand_in(points, 250)
+    assert len(text.split()) == 250 + 2 and text.split()[-2:] == ["@a2017", "@b2020c"]
+    assert text.count("\n\n") == 2 and "comment" not in text and "*" not in text
+
+
+@pytest.mark.skipif(not (paper.ROOT / ".cache" / "typst").exists(), reason="Typst is not here")
+def test_a_long_introduction_needs_another_page():
+    assert paper.pages_with_introduction(400) <= paper.MOST_PAGES
+    assert paper.pages_with_introduction(900) > paper.MOST_PAGES
 
 
 @pytest.mark.skipif(not (paper.ROOT / ".cache" / "typst").exists(), reason="Typst is not here")

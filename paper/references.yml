@@ -146,6 +146,16 @@ schmid2023:
     title: Science Advances
     volume: 9
 
+lisy2016:
+  type: article
+  title: Equilibrium Approximation Quality of Current No-Limit Poker Bots
+  author: ["Lisý, Viliam", "Bowling, Michael"]
+  date: 2016
+  url: https://arxiv.org/abs/1612.07547
+  parent:
+    type: repository
+    title: arXiv:1612.07547
+
 sokota2023:
   type: article
   title: Abstracting Imperfect Information Away from Two-Player Zero-Sum Games

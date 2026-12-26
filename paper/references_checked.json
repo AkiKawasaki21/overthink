@@ -369,6 +369,34 @@
    "number of training steps": true
   }
  },
+ "lisy2016": {
+  "title": "Equilibrium Approximation Quality of Current No-Limit Poker Bots",
+  "url": "https://arxiv.org/abs/1612.07547",
+  "opened": "2026-12-26T20:30:41+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/1612.07547",
+   "kind": "text/html",
+   "bytes": 39775,
+   "sha256": "3fba9ca27194ae3ea3af6637329be995064ce5a446953caee22000cb1d8b057f"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/1612.07547",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/1612.07547",
+   "kind": "application/pdf",
+   "bytes": 103539,
+   "sha256": "b66fb63b4c6b0ec408f98dc7c83abf8effbfc922686db32b529541cf83af5e1b"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "is over 3180 mBB/h": true,
+   "4 times less money": true,
+   "would loose 750 mBB/h": true,
+   "is caused by card abstraction": true
+  }
+ },
  "sokota2023": {
   "title": "Abstracting Imperfect Information Away from Two-Player Zero-Sum Games",
   "url": "https://proceedings.mlr.press/v202/sokota23a.html",

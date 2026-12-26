@@ -126,7 +126,7 @@ def seen(page: Page) -> dict[str, object]:
 
 def check(entry: Mapping, claim: Mapping, fetch: Fetch) -> dict[str, object]:
     """Opens the link and the PDF of one work, and says what was found there."""
-    title = letters(entry["title"])
+    title = letters(claim.get("title_in_the_pdf", entry["title"]))
     title_there = letters(claim.get("title_at_the_link", entry["title"]))
     link = fetch(entry["url"])
     pdf = link if claim["pdf"] == entry["url"] else fetch(claim["pdf"])
