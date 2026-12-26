@@ -13,6 +13,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "mypy",
+    "pandas>=3.1.2",
     "pypdf>=7.4.2",
     "pytest",
     "pytest-cov",
@@ -32,6 +33,7 @@ addopts = "-q --basetemp=.cache/pytest-tmp"
 [tool.ruff]
 line-length = 100
 cache-dir = ".cache/ruff"
+extend-exclude = ["second_solver"]  # not ours, so it stays exactly as it came
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
