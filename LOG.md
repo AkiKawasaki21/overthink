@@ -287,3 +287,45 @@ Everything tried, including what failed. Newest entries at the bottom.
   separately, also finds it: thinking once stops helping after about 70 passes, against about 118
   with 10 ranks (10 random starts each). Ours says 61.1 (55.5 to 67.3) and 135 (118 to 154), from 20
   starts each.
+- Opened them with the tag `locked-games-approved` on commit 2eaab4f. Both locks, in Python and in
+  the C++, first checked that the prediction is the same here, on GitHub and in the tag.
+- Wrote the report that puts the prediction next to the truth (`scripts/locked_games.py`) on
+  made-up numbers, and committed it (c5a3f40) before looking at any locked result.
+- **Tests 6 and 9 are a yes, for both ways of thinking** (`results/locked_games.md`). All eight
+  numbers for 20 ranks count as right. In PREDICTION.md I had warned that test 6 may well fail,
+  because 16 ranks lies far off the curve. 20 ranks is back on it, and 16 is still far off.
+- **The yes for thinking once needed some luck.** Its stopping point is hard to measure: 117 passes
+  (88.0 to 155). I drew the 20 random starts again 1,000 times and asked the same frozen code.
+  Test 6 then says yes in 70.1% of the draws, against 99.9% for thinking every move. This check was
+  not in the plan.
+- **A stricter reading would change one answer.** The plan does not say if the middle value or the
+  whole 95% interval must be within the factor. The frozen code takes the middle value. With the
+  whole interval, test 6 would be a no for thinking once. The report says so.
+- **The guesses for the other two games were often wrong.** Within a factor of 1.25 were 5 of 8 for
+  Liar's Dice with 6 sides and 3 of 8 for Goofspiel with 5 cards. For Goofspiel I had only copied
+  the 4-card numbers, and the game changes a lot: thinking once helped strong bots with 4 cards and
+  hurts them with 5.
+- **I had to take back "safe thinking never hurts".** In Goofspiel with 5 cards, resolving makes
+  strong bots about twice as bad after 1,024 steps. In Liar's Dice with 6 sides it is 6% worse when
+  thinking once. In theory only too few steps can cause that, so I let three bots think for longer:
+  with more steps the harm shrinks towards nothing. Max-margin and resolving with a prior hold up
+  better: with 4,096 steps they beat extra training for strong bots in all 15 games.
+- The table in the README used to cover the 8 scored games only. That hid the bad case above, so it
+  now covers all 15.
+- Another sentence of mine was wrong. `results/bluffs.md` said that bluffing pays more and more in
+  bigger decks. Against bots with 96 passes it pays most with 16 ranks and less again with 20. I
+  still do not know why 16 stands out.
+- A fresh reviewer (another Claude) worked out the eight numbers and their intervals from the raw
+  files with its own code. They are the same, and so are the answers. It redrew the starts too and
+  got a yes in 68% of the draws for thinking once. It also found mistakes in my new code and
+  reports, all fixed:
+  - My second opinion on 20 ranks only compared losses after 1,024 steps. Break-even hands come from
+    8 steps and from the costs, and nothing checked those. The package's own Python now repeats
+    everything that the eight numbers are read from, for all 20 starts.
+  - The same script printed large differences without complaint. Now it stops.
+  - A few sentences claimed too much, for example that the plan says to compare middle values.
+- One measurement used a fifth core for 19 seconds, because my script looked up the wrong process to
+  pause. Fixed.
+- Searched for new papers once more. Nobody has published this map.
+- The Mac ran on battery and was busy with other work, so the runs took longer than the 1.8 to 3.1
+  hours I had estimated. At 4% I froze my programs and waited for the charger.
