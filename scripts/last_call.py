@@ -174,6 +174,8 @@ def main() -> int:
     if words != ["report"]:
         wanted = [*known_decks(), *(NEW_DECKS if words == ["all"] else ())]
         runs = run_decks(wanted, runs)
+    elif not runs:  # an empty report would replace the saved runs
+        raise ValueError("no saved runs of this solver")
     print(save("last_call", *report(runs)))
     return 0
 

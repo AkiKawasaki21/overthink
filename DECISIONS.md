@@ -176,3 +176,39 @@ on with my pick until you write something.
   at once. A solver in the page would only manage the smallest deck, and it would be a second program
   that has to be checked.
 - **Your answer:** your pick, saved results.
+
+## 20. Which deck does the demo page show?
+
+- **The issue:** the page has two sliders. But we have 14 decks and two other games.
+- **Options:** one deck; or a menu with every game.
+- **My pick:** one deck, with 6 ranks. Long thinking hurts weak bots most there, and the real hand
+  comes from the same deck. The page says that we picked it for that reason, and that other games
+  behave differently.
+- **Your answer:**
+
+## 21. One more guess, (d)
+
+- **The issue:** you asked for three guesses. While I looked for a real hand for the page, I saw
+  which decision does the harm: the last fold or call.
+- **Options:** leave it out; report it as something seen afterwards; or write it down as a guess
+  before the new decks run.
+- **My pick:** the last one. It has its own file ([GUESS_D.md](GUESS_D.md)), was pushed before the
+  runs, and is counted on its own.
+- **Your answer:**
+
+## 22. Whose name is on the paper?
+
+- **The issue:** page 1 needs an author. I do not decide how your name appears in public.
+- **Options:** your full name; your GitHub name; or no name, for a journal that reviews blind.
+- **My pick:** a placeholder until you tell me. The name is one line in `paper/paper.typ`.
+- **Your answer:**
+
+## 23. What happens after STOP 3?
+
+- **The issue:** everything is private. The paper and the page could stay that way or go public.
+- **Options:** (a) keep both private; (b) publish the page and the repository; (c) also send the
+  paper to arXiv or a workshop.
+- **My pick:** (a) until you decide. If you publish, make the repository public at the same time.
+  Then anyone can check that the prediction and the guesses came first. Before (c), a person who
+  knows this field should read the paper, because so far only AI models have reviewed it.
+- **Your answer:**

@@ -78,10 +78,13 @@ moravcik2017:
   title: "DeepStack: Expert-Level Artificial Intelligence in Heads-Up No-Limit Poker"
   author: ["Moravčík, Matej", "Schmid, Martin", "Burch, Neil", "Lisý, Viliam", "Morrill, Dustin", "Bard, Nolan", "others"]
   date: 2017
+  page-range: 508-513
   url: https://arxiv.org/abs/1701.01724
   parent:
-    type: repository
-    title: arXiv:1701.01724
+    type: periodical
+    title: Science
+    volume: 356
+    issue: 6337
 
 lisy2015:
   type: article

@@ -50,24 +50,47 @@ def test_new_decks_look_different_from_known_ones():
     assert figures.games([14])[-1] == "leduc-14" and len(figures.games([14])) == 16
 
 
-def test_every_figure_fits_its_numbers(tmp_path, monkeypatch):
-    monkeypatch.setattr(figures, "FOLDER", tmp_path)
+def test_every_figure_fits_its_numbers(tmp_path):
     figures.set_style()
     names = figures.games([])
     ratios = json.loads((RESULTS / "last_call.json").read_text())["ratios"]
     drawn = {
+        "map": figures.map_figure(figures.load),
         "rate": figures.rate_figure(figures.load, names),
         "worth": figures.worth_figure(figures.load, names),
         "last_call": figures.last_call_figure(ratios),
     }
     for name, figure in drawn.items():
-        for axes in figure.axes:
-            low, high = axes.get_ylim()
-            for line in axes.lines:
-                if line.get_transform() == axes.transData:
-                    assert all(low <= y <= high for y in line.get_ydata()), name
-        text = figures.save(figure, name, "what it shows").read_text()
+        assert not figures.cut_off(figure), name
+        text = figures.save(figure, name, "what it shows", tmp_path).read_text()
         assert "what it shows" in text and figures.FONT in text
+
+
+def test_a_line_that_leaves_its_panel_is_noticed():
+    figure = figures.last_call_figure(
+        json.loads((RESULTS / "last_call.json").read_text())["ratios"]
+    )
+    figure.axes[0].set_ylim(0.9, 1.5)
+    assert figures.cut_off(figure)
+
+
+def test_the_map_shows_the_numbers_of_the_raw_results():
+    levels, budgets, found = figures.change(figures.load, "leduc-6", "simple")
+    curves = figures.load("leduc-6", "simple", "every_move").typical
+    row, column = budgets.index(10), levels.index(3)  # 1,024 steps after 8 passes
+    place = curves.budgets.index(1024)
+    level = curves.levels.index(8)
+    assert found.shape == (len(budgets), len(levels)) == (11, 20)
+    assert 2 ** found[row, column] == pytest.approx(
+        curves.thinking[level][place] / curves.trained[level]
+    )
+
+
+def test_every_cell_of_the_map_holds_its_own_place():
+    places = [0.0, 1.0, 1.6, 2.0, 3.0]
+    ends = figures.edges(places)
+    assert len(ends) == len(places) + 1
+    assert all(low < place < high for low, place, high in zip(ends, places, ends[1:], strict=False))
 
 
 def test_the_third_figure_shows_both_ways():

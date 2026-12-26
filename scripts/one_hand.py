@@ -83,7 +83,10 @@ def first_weak_level(ranks: int, levels: Sequence[int]) -> int:
     game = open_game("leduc", ranks)
     losses = [[game.loss(b) for b in game.train(levels, first_regrets(game, s))] for s in SEEDS]
     typical = np.exp(np.log(losses).mean(axis=0))
-    return levels[int(np.argmax(typical <= WEAK_SHARE * game.loss(game.random_play())))]
+    weak = np.flatnonzero(typical <= WEAK_SHARE * game.loss(game.random_play()))
+    if not len(weak):
+        raise ValueError(f"no weak bot with {ranks} ranks after {levels[-1]} passes")
+    return levels[int(weak[0])]
 
 
 def meet(ranks: int, passes: int, seed: int) -> Player:

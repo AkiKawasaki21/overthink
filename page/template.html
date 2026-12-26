@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="[[csp]]">
+<meta name="description" content="Two sliders show when a poker bot plays worse because it thinks longer.">
+<meta name="color-scheme" content="light dark">
+<title>Can a poker bot think too much?</title>
+<style>[[css]]</style>
+</head>
+<body>
+<svg class="shapes" aria-hidden="true" focusable="false">
+  <symbol id="heart" viewBox="-1 -1 2 2"><path d="M0 .92C-.62 .42-1 .02-1-.38-1-.7-.76-.9-.5-.9-.27-.9-.09-.77 0-.56 .09-.77 .27-.9 .5-.9 .76-.9 1-.7 1-.38 1 .02 .62 .42 0 .92Z"/></symbol>
+  <symbol id="spade" viewBox="-1 -1 2 2"><path d="M0-.95C.5-.5 1-.14 1 .26 1 .55 .78 .74 .52 .74 .34 .74 .2 .66 .12 .53 .13 .72 .2 .87 .32 .95H-.32C-.2 .87-.13 .72-.12 .53-.2 .66-.34 .74-.52 .74-.78 .74-1 .55-1 .26-1-.14-.5-.5 0-.95Z"/></symbol>
+  <symbol id="club" viewBox="-1 -1 2 2"><path d="M.12 .3C.13 .62 .2 .84 .34 .95H-.34C-.2 .84-.13 .62-.12 .3-.22 .44-.38 .52-.54 .52-.8 .52-1 .32-1 .06-1-.2-.8-.4-.54-.4-.49-.4-.44-.39-.4-.38-.45-.45-.47-.53-.47-.6-.47-.8-.26-.95 0-.95 .26-.95 .47-.8 .47-.6 .47-.53 .45-.45 .4-.38 .44-.39 .49-.4 .54-.4 .8-.4 1-.2 1 .06 1 .32 .8 .52 .54 .52 .38 .52 .22 .44 .12 .3Z"/></symbol>
+  <symbol id="diamond" viewBox="-1 -1 2 2"><path d="M0-.98 .74 0 0 .98-.74 0Z"/></symbol>
+</svg>
+
+<main>
+<div class="desk">
+  <header class="opening">
+    <h1>Can a poker bot think <em>too much?</em></h1>
+    <p>Yes. Here are two bots with the same practice. <b class="quick">The quick bot</b> plays at
+    once. <b class="thinker">The thinker</b> stops before each move and works out a new plan. Move
+    the sliders and see who does better.</p>
+  </header>
+
+  <section class="duel" aria-labelledby="verdict">
+    <h2 id="verdict"><svg aria-hidden="true"><use id="verdict-pip"/></svg><span id="verdict-words" role="status"></span></h2>
+    <p class="explain" id="explain"></p>
+    <dl class="racks">
+      <div class="rack thinker"><dt><svg aria-hidden="true"><use href="#heart"/></svg>The thinker</dt>
+        <dd id="thinker-chips"></dd><dd class="chips" aria-hidden="true"><i id="thinker-bar"></i></dd></div>
+      <div class="rack quick"><dt><svg aria-hidden="true"><use href="#spade"/></svg>The quick bot</dt>
+        <dd id="quick-chips"></dd><dd class="chips" aria-hidden="true"><i id="quick-bar"></i></dd></div>
+    </dl>
+    <p class="small">Chips lost in [[hundred]] hands against a perfect opponent. A hand is one deal of
+    cards, played to its end. The perfect opponent knows how the bot plays and never makes a mistake,
+    so nobody beats it. The better bot is the one that loses less.</p>
+  </section>
+
+  <section class="knobs" aria-label="The two sliders">
+    <div class="knob">
+      <label for="training">Practice</label><output id="training-value" for="training"></output>
+      <input type="range" id="training" min="0" step="1" aria-describedby="training-help">
+      <p class="small" id="training-help">Before the game. In one round, the bot plays every possible hand once and corrects itself.</p>
+    </div>
+    <div class="knob">
+      <label for="steps">Thinking per move</label><output id="steps-value" for="steps"></output>
+      <input type="range" id="steps" min="0" step="1" aria-describedby="steps-help">
+      <p class="small" id="steps-help">During the game. In one step, the thinker plays every way this hand can still go once.</p>
+    </div>
+    <fieldset class="kind">
+      <legend>How it thinks</legend>
+      <label><input type="radio" name="kind" value="simple" checked><span>Simple</span></label>
+      <label><input type="radio" name="kind" value="resolving"><span>Safe</span></label>
+      <p class="small" id="kind-help"></p>
+    </fieldset>
+  </section>
+
+  <figure class="field" aria-labelledby="field-title">
+    <h2 id="field-title">Every setting at once</h2>
+    <p class="now" id="now"></p>
+    <svg id="field" role="img" aria-label="A map of who wins at every setting of the two sliders."></svg>
+    <figcaption>
+      <span class="key"><svg aria-hidden="true" class="thinker"><use href="#heart"/></svg>the thinker wins</span>
+      <span class="key"><svg aria-hidden="true" class="quick"><use href="#spade"/></svg>the quick bot wins</span>
+      <span class="key"><svg aria-hidden="true" class="close"><use href="#diamond"/></svg>too close to call</span>
+      <span class="hint">The bigger the mark, the clearer the win. Tap one to try it.</span>
+    </figcaption>
+  </figure>
+
+  <nav class="tries" aria-label="Three things to try">
+    <h2>Three things to try</h2>
+    <button type="button" data-training="[[begin]]" data-steps="[[few]]" data-kind="simple"><b>Think less.</b> With [[few]] steps instead of [[many]], the same bot gets better, not worse.</button>
+    <button type="button" data-training="[[strong]]" data-steps="[[many-plain]]" data-kind="simple"><b>Practise more.</b> After [[strong]] rounds the quick bot is good, and long thinking ruins it.</button>
+    <button type="button" data-training="[[begin]]" data-steps="[[many-plain]]" data-kind="resolving"><b>Think safely.</b> The same long thinking now helps.</button>
+  </nav>
+</div>
+
+<section class="felt" aria-labelledby="why">
+  <div class="felt-inner">
+    <h2 id="why">Why? One real hand</h2>
+    <div class="scene">
+      <div class="deal">
+        <figure><div class="card club" role="img" aria-label="King of clubs"><b>K</b><svg aria-hidden="true"><use href="#club"/></svg></div><figcaption>The bot holds a king</figcaption></figure>
+        <figure><div class="card diamond" role="img" aria-label="Ace of diamonds"><b>A</b><svg aria-hidden="true"><use href="#diamond"/></svg></div><figcaption>An ace is on the table, for both</figcaption></figure>
+        <figure><div class="card back" role="img" aria-label="A hidden card"></div><figcaption>The opponent's card is hidden</figcaption></figure>
+      </div>
+      <div class="story">
+        <p>Every card is in the deck twice. The higher card wins, but a pair with the card on the
+        table beats everything. So here only the other ace beats the king, and the other king ties.</p>
+        <p>The bot <b>raises</b>, so staying in the game costs more chips. The opponent raises again.
+        Does it have the ace, or is it a <b>bluff</b>, a raise with a worse card?</p>
+        <p>The bot can <b>fold</b>: give up and lose [[fold]] chips. Or it can <b>call</b>: pay,
+        compare the cards, and win or lose [[call]] chips. A tie costs nothing.</p>
+      </div>
+    </div>
+    <ol class="minds" id="minds"></ol>
+    <p class="moral">This is not a rare case. We tested [[bots]] such bots, and in all of them the most
+    costly new move was a fold like this one.</p>
+  </div>
+</section>
+
+<section class="limits" aria-labelledby="limits">
+  <h2 id="limits">What this shows, and what it does not</h2>
+  <ul>
+    <li><b>More thinking is not always better.</b> A little simple thinking helps a weak bot, and a lot
+    can hurt it. A strong bot is hurt by any amount of it.</li>
+    <li><b>Safe thinking works, but only if it is long enough.</b> Before it plans, the bot notes how
+    much each card of the opponent could win, and the new plan may not allow more. The better the
+    bot, the more steps that takes. With too few steps, safe thinking hurts too.</li>
+    <li><b>This is a tiny poker game.</b> It has [[ranks]] kinds of cards. We show it because long
+    thinking hurts most here. Weak bots lost more with [[many]] steps in all [[decks]] sizes of this
+    game that we tried. In two other games the picture is mixed.</li>
+    <li><b>The perfect opponent is the hardest test.</b> This does not say how the bots do against
+    ordinary players.</li>
+    <li><b>Where the numbers come from.</b> Each is an average over [[starts]] bots that started
+    differently. If those disagree about the winner, the page says so.</li>
+    <li><b>AI made most of this.</b> Claude, an AI model, wrote the code and this page, and ran the
+    experiments. The author asked the question, set the rules and checked each stage.</li>
+  </ul>
+  <p><a href="../paper/paper.pdf">Read the paper (PDF)</a></p>
+</section>
+</main>
+
+<noscript><p class="noscript">The sliders need JavaScript. In short: after [[begin]] rounds of practice, this
+bot loses [[plain-loss]] chips in [[hundred]] hands. With [[few]] steps of thinking it loses [[few-loss]], and with
+[[many]] steps [[many-loss]].</p></noscript>
+<script type="application/json" id="data">[[data]]</script>
+<script>[[js]]</script>
+</body>
+</html>

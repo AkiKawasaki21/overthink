@@ -1,4 +1,4 @@
-"""Draws the three figures of the paper from the results files.
+"""Draws the figures of the paper from the results files.
 
 Usage: ./run python scripts/figures.py    (after scripts/new_decks.py and scripts/last_call.py all)
 Reads results/runs, results/new_decks and results/last_call.json. Writes paper/figures/*.svg.
@@ -10,10 +10,13 @@ from pathlib import Path
 from typing import NamedTuple
 
 import matplotlib
+import numpy as np
 
 matplotlib.use("svg")
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
+from matplotlib.collections import QuadMesh
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
@@ -30,6 +33,11 @@ FOLDER = ROOT / "paper" / "figures"
 WIDTH = 6.5  # inches, the width of the text
 FONT = "Libertinus Serif"  # comes with Typst, which draws the words
 INK, SOFT_INK, HAIRLINE, WASH = "#191919", "#666666", "#d9d9d9", "#f1f1f1"
+# The map: blue where solving helps, red where it hurts, nearly white where it changes nothing.
+GAIN_TO_LOSS = ("#0f4a96", "#84b9f3", "#f4f4f2", "#e79a8f", "#b3372c")
+SOME_GAIN = "#9dc6f3"  # the blue around the words "solving helps"
+MAP_DECK = "leduc-20"  # the largest deck
+MOST_CHANGE = 2  # the map's colours end at twice and at half the exploitability
 SHORT = {"leduc": "", "liars_dice": "LD", "goofspiel": "GS"}
 KEEPS = "keeps the blueprint's last fold or call"
 FIRST_STEPS = 4  # shorter solves are far worse than none, and would squeeze the rest
@@ -145,7 +153,7 @@ def spread(places: Sequence[float], gap: float) -> list[float]:
     ]
 
 
-def name_ends(axes: Axes, lines: Mapping[str, Line], gap: float = 0.066) -> None:
+def name_ends(axes: Axes, lines: Mapping[str, Line], gap: float = 0.055) -> None:
     """Writes the names of the games beside the ends of their lines, never on top of each other."""
     to_axes = axes.transAxes.inverted()
     ends = sorted((line[max(line)], game) for game, line in lines.items())
@@ -165,11 +173,13 @@ def name_ends(axes: Axes, lines: Mapping[str, Line], gap: float = 0.066) -> None
         )
 
 
-def four_panels(height: float) -> tuple[Figure, Sequence[Axes]]:
+def four_panels(height: float, words: str) -> tuple[Figure, Sequence[Axes]]:
+    """Four small charts side by side that share their height, which measures `words`."""
     figure, panels = plt.subplots(
         1, 4, figsize=(WIDTH, height), sharey=True, width_ratios=[1, 1, 1, 1]
     )
-    figure.subplots_adjust(left=0.065, right=0.955, top=0.83, bottom=0.2, wspace=0.16)
+    figure.subplots_adjust(left=0.08, right=0.955, top=0.86, bottom=0.165, wspace=0.16)
+    panels[0].set_ylabel(words, fontsize=7.5, color=INK, labelpad=3)
     # The games of the last two panels have their names beside the lines, so they need more room.
     for panel, shift in zip(panels, (0, -0.012, -0.012, 0.012), strict=True):
         box = panel.get_position()
@@ -178,14 +188,14 @@ def four_panels(height: float) -> tuple[Figure, Sequence[Axes]]:
 
 
 def heading(axes: Axes, first: str, second: str) -> None:
-    axes.text(0, 1.13, first, transform=axes.transAxes, fontsize=8, color=INK, weight="bold")
-    axes.text(0, 1.04, second, transform=axes.transAxes, fontsize=7, color=SOFT_INK)
+    axes.text(0, 1.105, first, transform=axes.transAxes, fontsize=8, color=INK, weight="bold")
+    axes.text(0, 1.03, second, transform=axes.transAxes, fontsize=7, color=SOFT_INK)
 
 
 def key(axes: Axes, place: tuple[float, float]) -> None:
     """Which lines are the known decks and which the new ones."""
     for row, (look, words) in enumerate(((KNOWN, "known decks"), (NEW, "new decks"))):
-        height = place[1] - 0.085 * row
+        height = place[1] - 0.07 * row
         axes.plot(
             [place[0], place[0] + 0.1],
             [height, height],
@@ -198,9 +208,84 @@ def key(axes: Axes, place: tuple[float, float]) -> None:
         )
 
 
+def edges(places: Sequence[float]) -> np.ndarray:
+    """Where the cells of a map begin and end, so that each place is inside its own cell."""
+    middles = (np.asarray(places[1:]) + np.asarray(places[:-1])) / 2
+    first, last = 2 * places[0] - middles[0], 2 * places[-1] - middles[-1]
+    return np.concatenate([[first], middles, [last]])
+
+
+def change(load: Load, game: str, kind: str) -> tuple[list[float], list[float], np.ndarray]:
+    """Levels, budgets, and exploitability with nested solving divided by that without, all in
+    powers of two. A row for each budget."""
+    curves = load(game, kind, "every_move").typical
+    shown = [place for place, budget in enumerate(curves.budgets) if budget <= MANY_STEPS]
+    ratio = np.array([[row[place] for place in shown] for row in curves.thinking])
+    ratio = ratio / np.array(curves.trained)[:, None]
+    budgets = [curves.budgets[place] for place in shown]
+    return list(np.log2(curves.levels)), list(np.log2(budgets)), np.log2(ratio).T
+
+
+def one_map(axes: Axes, load: Load, game: str, kind: str) -> QuadMesh:
+    levels, budgets, found = change(load, game, kind)
+    most = np.log2(MOST_CHANGE)
+    shades = axes.pcolormesh(
+        edges(levels),
+        edges(budgets),
+        np.clip(found, -most, most),
+        cmap=LinearSegmentedColormap.from_list("gain to loss", GAIN_TO_LOSS),
+        vmin=-most,
+        vmax=most,
+        edgecolors="white",
+        linewidth=0.4,
+    )
+    axes.contour(levels, budgets, found, levels=[0], colors=[INK], linewidths=1.3)
+    ticks = (1, 4, 16, 64, 256, 1024)
+    axes.set_xticks(np.log2(ticks), [plain(tick) for tick in ticks])
+    axes.set_yticks(np.log2(ticks), [plain(tick) for tick in ticks])
+    axes.tick_params(colors=SOFT_INK, labelsize=7, length=0, pad=3)
+    for side in axes.spines.values():
+        side.set_visible(False)
+    return shades
+
+
+def write_on(axes: Axes, place: tuple[float, float], words: str, ink: str, paper: str) -> None:
+    """Writes into the map, on a plain ground so that the lines between cells do not cross it."""
+    axes.text(
+        *place,
+        words,
+        transform=axes.transAxes,
+        fontsize=8.5,
+        color=ink,
+        ha="center",
+        va="center",
+        bbox={"facecolor": paper, "edgecolor": "none", "pad": 2.5},
+    )
+
+
+def map_figure(load: Load, game: str = MAP_DECK) -> Figure:
+    """Figure 1: where nested solving helps and where it hurts, for one deck."""
+    figure, panels = plt.subplots(1, 2, figsize=(WIDTH, 2.45), sharey=True)
+    figure.subplots_adjust(left=0.085, right=0.875, top=0.9, bottom=0.175, wspace=0.07)
+    words = {"simple": ("Unsafe", (0.68, 0.5)), "resolving": ("Resolving", (0.7, 0.23))}
+    for axes, (kind, (name, place)) in zip(panels, words.items(), strict=True):
+        shades = one_map(axes, load, game, kind)
+        axes.text(0, 1.035, name, transform=axes.transAxes, fontsize=8, weight="bold")
+        write_on(axes, place, "solving hurts", "white", GAIN_TO_LOSS[-1])
+    write_on(panels[1], (0.33, 0.77), "solving helps", INK, SOME_GAIN)
+    panels[0].set_ylabel("Iterations per solve", fontsize=7.5, color=INK, labelpad=3)
+    figure.supxlabel("Training iterations of the blueprint", fontsize=7.5, color=INK, y=0.01)
+    bar = figure.colorbar(shades, cax=figure.add_axes((0.892, 0.175, 0.013, 0.725)))
+    most = np.log2(MOST_CHANGE)
+    bar.set_ticks([-most, 0, most], labels=["half or less", "the same", "double or more"])
+    bar.ax.tick_params(labelsize=6.5, length=0, pad=3)
+    bar.outline.set_visible(False)
+    return figure
+
+
 def rate_figure(load: Load, names: Sequence[str]) -> Figure:
-    """Figure 1: training after which resolving stops helping, for each step of thinking."""
-    figure, panels = four_panels(2.0)
+    """Figure 2: training after which resolving stops helping, for each step of thinking."""
+    figure, panels = four_panels(2.6, "Break-even training per iteration")
     leduc = [game for game in names if family_of(game) == "leduc"]
     others = [game for game in names if family_of(game) != "leduc"]
     parts = [
@@ -222,13 +307,13 @@ def rate_figure(load: Load, names: Sequence[str]) -> Figure:
         if some is others:
             name_ends(axes, lines)
     key(panels[0], (0.05, 0.2))
-    figure.supxlabel("Iterations per solve", fontsize=7.5, color=INK, y=0.02)
+    figure.supxlabel("Iterations per solve", fontsize=7.5, color=INK, y=0.015)
     return figure
 
 
 def worth_figure(load: Load, names: Sequence[str]) -> Figure:
-    """Figure 2: what nested solving is worth to a weak bot, by the number of steps."""
-    figure, panels = four_panels(2.0)
+    """Figure 3: what nested solving is worth to a weak bot, by the number of steps."""
+    figure, panels = four_panels(2.6, "Worth, times the training")
     leduc = [game for game in names if family_of(game) == "leduc"]
     others = [game for game in names if family_of(game) != "leduc"]
     parts = [
@@ -249,14 +334,15 @@ def worth_figure(load: Load, names: Sequence[str]) -> Figure:
         if some is others:
             name_ends(axes, lines)
     key(panels[0], (0.42, 0.2))
-    figure.supxlabel("Iterations per solve", fontsize=7.5, color=INK, y=0.02)
+    figure.supxlabel("Iterations per solve", fontsize=7.5, color=INK, y=0.015)
     return figure
 
 
 def last_call_figure(ratios: Mapping[str, Mapping]) -> Figure:
-    """Figure 3: long nested solving, everywhere and everywhere but at the last fold or call."""
-    figure, axes = plt.subplots(figsize=(WIDTH * 0.5, 2.1))
-    figure.subplots_adjust(left=0.1, right=0.98, top=0.86, bottom=0.18)
+    """Figure 4: long nested solving, everywhere and everywhere but at the last fold or call."""
+    figure, axes = plt.subplots(figsize=(WIDTH * 0.5, 2.3))
+    figure.subplots_adjust(left=0.14, right=0.985, top=0.88, bottom=0.165)
+    axes.set_ylabel("Ratio of exploitability", fontsize=7.5, color=INK, labelpad=2)
     for left, words, filled in ((0, "solves everywhere", False), (0.4, KEEPS, True)):
         axes.plot(
             left + 0.015,
@@ -297,9 +383,9 @@ def last_call_figure(ratios: Mapping[str, Mapping]) -> Figure:
     return figure
 
 
-def save(figure: Figure, name: str, words: str) -> Path:
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    path = FOLDER / f"{name}.svg"
+def save(figure: Figure, name: str, words: str, folder: Path = FOLDER) -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{name}.svg"
     figure.savefig(path, metadata={"Date": None, "Title": words})
     plt.close(figure)
     return path
@@ -317,13 +403,34 @@ def set_style() -> None:
     )
 
 
-def main() -> int:
+def cut_off(figure: Figure) -> bool:
+    """Whether a line of a chart leaves its panel."""
+    for axes in figure.axes:
+        low, high = axes.get_ylim()
+        lines = [line for line in axes.lines if line.get_transform() == axes.transData]
+        if any(not low <= place <= high for line in lines for place in np.array(line.get_ydata())):
+            return True
+    return False
+
+
+def draw_all(folder: Path = FOLDER) -> list[Path]:
     set_style()
     names = games()
     ratios = json.loads((RESULTS / "last_call.json").read_text())["ratios"]
-    print(save(rate_figure(load, names), "rate", "Where safe solving stops helping"))
-    print(save(worth_figure(load, names), "worth", "What nested solving is worth"))
-    print(save(last_call_figure(ratios), "last_call", "Where the harm of long solves sits"))
+    drawn = {
+        "map": (map_figure(load), "Where nested solving helps and where it hurts"),
+        "rate": (rate_figure(load, names), "Where safe solving stops helping"),
+        "worth": (worth_figure(load, names), "What nested solving is worth"),
+        "last_call": (last_call_figure(ratios), "Where the harm of long solves sits"),
+    }
+    if wrong := [name for name, (figure, _) in drawn.items() if cut_off(figure)]:
+        raise ValueError(f"numbers lie outside the figure: {', '.join(wrong)}")
+    return [save(figure, name, words, folder) for name, (figure, words) in drawn.items()]
+
+
+def main() -> int:
+    for path in draw_all():
+        print(path.relative_to(ROOT))
     return 0
 
 

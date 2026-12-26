@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RpEwknyiHu9VstshNGLfvD5CPRSA1e+Vs9zyJFO3Ngg='; script-src 'sha256-AbFVlgGITjw6n3te2TMNoz1d34lER0nRiuxSt88Do/E='; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Two sliders show when a poker bot plays worse because it thinks longer.">
+<meta name="color-scheme" content="light dark">
+<title>Can a poker bot think too much?</title>
+<style>/* Printed like playing cards: two inks on cool white stock, one green table. No web fonts, because
+   the page may not load anything: a wood-type slab where the system has one, and Charter to read. */
+:root {
+  --display: Superclarendon, Rockwell, "Rockwell Nova", "Roboto Slab", "Bookman Old Style", Georgia, serif;
+  --text: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", Georgia, serif;
+
+  --stock: oklch(96.6% .007 245);
+  --ink: oklch(26% .045 262);
+  --ink-soft: oklch(44% .03 262);
+  --line: oklch(84% .014 255);
+  --quick: oklch(33% .075 262);
+  --thinker: oklch(54% .205 24);
+  --thinker-text: oklch(50% .195 24);
+  --quick-wash: oklch(91% .018 262);
+  --felt: oklch(35% .055 168);
+  --felt-ink: oklch(95% .014 160);
+  --felt-soft: oklch(84% .03 160);
+  --felt-line: oklch(47% .05 167);
+  --card: oklch(98.6% .003 245);
+
+  --step-0: 1.0625rem;
+  --step--1: .9rem;
+  --step-1: 1.3rem;
+  --step-2: clamp(1.55rem, 1.35rem + .9vw, 2.1rem);
+  --step-4: clamp(2.35rem, 1.5rem + 3.2vw, 3.9rem);
+  --edge: clamp(1rem, 4.5vw, 3.5rem);
+  --thumb: 1.9rem;
+  --out: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stock: oklch(20.5% .022 262);
+    --ink: oklch(93% .012 250);
+    --ink-soft: oklch(76% .02 255);
+    --line: oklch(38% .025 262);
+    --quick: oklch(80% .06 255);
+    --thinker: oklch(66% .19 25);
+    --thinker-text: oklch(73% .16 25);
+    --quick-wash: oklch(30% .03 262);
+    --felt: oklch(29% .042 168);
+    --felt-line: oklch(42% .04 167);
+    --card: oklch(93% .006 245);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--stock); color: var(--ink); font: 400 var(--step-0)/1.5 var(--text);
+  -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.08; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+svg { display: block; }
+.shapes { position: absolute; width: 0; height: 0; }
+.small { font-size: var(--step--1); line-height: 1.42; color: var(--ink-soft); }
+b.quick { color: var(--quick); }
+b.thinker { color: var(--thinker-text); }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .2em; }
+a:hover { color: var(--thinker-text); }
+:focus-visible { outline: 3px solid var(--thinker); outline-offset: 3px; border-radius: 3px; }
+
+/* The desk: words, duel, sliders, map */
+.desk { display: grid; gap: 1.6rem; max-width: 76rem; margin-inline: auto;
+  padding: clamp(1.4rem, 4vw, 3.6rem) var(--edge) clamp(2.5rem, 6vw, 5rem); }
+.desk > * { min-width: 0; }
+.opening h1 { font-size: var(--step-4); letter-spacing: -.022em; line-height: .98; }
+.opening em { font-style: normal; color: var(--thinker-text); }
+.opening p { margin-top: .9rem; max-width: 34rem; }
+
+.duel { border-top: 3px solid var(--ink); padding-top: .8rem; }
+.duel h2 { font-size: var(--step-2); min-height: 1.08em; display: flex; align-items: center; gap: .55rem; }
+.duel h2 svg { width: .82em; height: .82em; fill: var(--bot); flex: none; }
+.duel h2.thinker { --bot: var(--thinker); }
+.duel h2.quick { --bot: var(--quick); }
+.duel h2.close { --bot: var(--ink-soft); }
+.explain { min-height: 1.5em; margin-top: .25rem; }
+.racks { margin: .9rem 0 .8rem; display: grid; gap: .8rem; }
+.rack { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 1rem; }
+.rack dt { display: flex; align-items: center; gap: .5rem; font-family: var(--display); font-weight: 700; }
+.rack dt svg { width: 1.05rem; height: 1.05rem; }
+.rack.thinker { --bot: var(--thinker); }
+.rack.quick { --bot: var(--quick); }
+.rack svg, .key svg { fill: var(--bot); }
+.rack dd { margin: 0; font: 700 clamp(1.8rem, 1.5rem + 1.4vw, 2.6rem)/1 var(--display); font-variant-numeric: tabular-nums lining-nums; }
+/* a rack of poker chips, seen from the side: the longer, the more was lost */
+.rack .chips { grid-column: 1 / -1; height: 1.05rem; margin-top: .35rem; background: var(--quick-wash); border-radius: 2px; overflow: hidden; }
+.chips i { display: block; height: 100%; clip-path: inset(0 calc(100% - var(--share, 0%)) 0 0);
+  background: repeating-linear-gradient(90deg, var(--bot) 0 6px, transparent 6px 7.5px),
+    linear-gradient(var(--card) 0 0) center / 100% 24% no-repeat, var(--bot);
+  transition: clip-path .45s var(--out); }
+
+.knobs { display: grid; gap: 1.25rem; align-content: start; }
+.knob { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .1rem 1rem; }
+.knob label, .kind legend { font-family: var(--display); font-weight: 700; }
+.knob output { font: 700 var(--step-1)/1 var(--display); font-variant-numeric: tabular-nums; }
+.knob input, .knob p { grid-column: 1 / -1; }
+
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--fill) var(--at, 50%), var(--line) 0); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--fill) var(--at, 50%), var(--line) 0); }
+/* the thumb is a poker chip */
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc(3px - var(--thumb) / 2); border: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--card) 0 34%, var(--fill) 35% 48%, transparent 49%), repeating-conic-gradient(var(--card) 0 20deg, var(--fill) 0 60deg);
+  box-shadow: 0 0 0 1.5px var(--fill), 0 1px 5px oklch(20% .05 262 / .35); transition: scale .18s var(--out); }
+input[type=range]::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--card) 0 34%, var(--fill) 35% 48%, transparent 49%), repeating-conic-gradient(var(--card) 0 20deg, var(--fill) 0 60deg);
+  box-shadow: 0 0 0 1.5px var(--fill), 0 1px 5px oklch(20% .05 262 / .35); }
+input[type=range]:active::-webkit-slider-thumb { scale: 1.12; }
+#training { --fill: var(--quick); }
+#steps { --fill: var(--thinker); }
+
+.kind { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: auto auto 1fr; gap: .5rem; align-items: center; }
+.kind legend { padding: 0 0 .45rem; }
+.kind input { position: absolute; opacity: 0; }
+.kind span { display: block; padding: .55rem 1.15rem; min-height: 2.75rem; line-height: 1.6; border: 2px solid var(--line); border-radius: .35rem; cursor: pointer; font-weight: 600; transition: border-color .15s, background-color .15s; }
+.kind span:hover { border-color: var(--ink-soft); }
+.kind input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--stock); }
+.kind input:focus-visible + span { outline: 3px solid var(--thinker); outline-offset: 3px; }
+.kind p { grid-column: 1 / -1; min-height: 2.84em; }
+
+.field { margin: 0; }
+.field h2, .tries h2 { font-size: var(--step-1); margin-bottom: .55rem; }
+.now { margin-bottom: .55rem; font-size: var(--step--1); color: var(--ink-soft); min-height: 1.5em; }
+#field { width: 100%; height: auto; overflow: visible; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#field .band { fill: var(--quick-wash); transition: transform .3s var(--out); }
+#field .here { fill: none; stroke: var(--ink); stroke-width: 1.6; transition: transform .3s var(--out); }
+#field text { font: 400 11px var(--text); fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
+#field .axis { font: 700 11.5px var(--display); fill: var(--ink); }
+#field .thinker { fill: var(--thinker); }
+#field .quick { fill: var(--quick); }
+#field .close { fill: var(--ink-soft); opacity: .65; }
+.field figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1.15rem; margin-top: .6rem; font-size: var(--step--1); }
+.key { display: inline-flex; align-items: center; gap: .4rem; }
+.key svg { width: .95rem; height: .95rem; }
+.key .thinker { --bot: var(--thinker); }
+.key .quick { --bot: var(--quick); }
+.key .close { --bot: var(--ink-soft); width: .5rem; height: .5rem; }
+.hint { flex-basis: 100%; color: var(--ink-soft); }
+
+.tries { display: grid; gap: .55rem; align-items: start; }
+.tries button { font: inherit; color: inherit; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: .8rem 0 .75rem 1.7rem; cursor: pointer; position: relative; }
+.tries button::before { content: "→"; position: absolute; left: .1rem; color: var(--thinker-text); font-weight: 700; transition: transform .2s var(--out); }
+.tries button:hover::before, .tries button:focus-visible::before { transform: translateX(.3rem); }
+.tries button:active { opacity: .7; }
+.tries b { font-family: var(--display); }
+
+/* The table: one real hand */
+.felt { background: var(--felt); color: var(--felt-ink); }
+.felt-inner { max-width: 76rem; margin-inline: auto; padding: clamp(2.6rem, 7vw, 5.5rem) var(--edge); }
+.felt h2 { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3.1rem); letter-spacing: -.015em; }
+.scene { display: grid; gap: 1.6rem; margin-top: 1.5rem; }
+.deal { display: flex; gap: clamp(.7rem, 3vw, 1.6rem); }
+.deal figure { margin: 0; width: clamp(5.6rem, 27vw, 8.2rem); }
+.deal figcaption { margin-top: .55rem; font-size: var(--step--1); line-height: 1.3; color: var(--felt-soft); }
+.card { aspect-ratio: 5 / 7; border-radius: .5rem; background: var(--card); color: oklch(30% .06 262); position: relative; box-shadow: 0 2px 0 oklch(20% .04 168 / .5), 0 10px 24px oklch(16% .03 168 / .35); }
+.card.diamond { color: oklch(54% .205 24); }
+.card b { position: absolute; top: .4rem; left: .6rem; font: 700 clamp(1.7rem, 7.5vw, 2.4rem)/1 var(--display); }
+.card svg { position: absolute; right: 14%; bottom: 11%; width: 50%; aspect-ratio: 1; fill: currentColor; }
+.card.back { background: repeating-conic-gradient(from 45deg, var(--card) 0 25%, oklch(54% .205 24) 0 50%) center / .85rem .85rem; border: .42rem solid var(--card); }
+.story { display: grid; gap: .8rem; max-width: 36rem; align-content: center; }
+
+.minds { list-style: none; margin: clamp(2rem, 5vw, 3.4rem) 0 0; padding: 0; display: grid; gap: 2.6rem; }
+.mind { border-top: 2px solid var(--felt-line); padding-top: .9rem; display: grid; gap: .6rem; align-content: start; }
+.mind h3 { font-size: var(--step-1); }
+.mind .what { color: var(--felt-soft); font-size: var(--step--1); }
+.guess { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; height: 8.2rem; }
+.guess div { display: grid; grid-template-rows: 1fr auto; justify-items: center; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.guess .pole { width: 100%; max-width: 2.3rem; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+.guess .pole::after { content: ""; display: block; height: calc(var(--share) * .82); min-height: 2px; margin-top: .15rem; background: var(--felt-soft); border-radius: 3px 3px 0 0; }
+.guess .ace .pole::after { background: oklch(70% .175 25); }
+.mini { display: inline-grid; place-items: center; width: 1.75rem; height: 2.15rem; margin-top: .3rem; border-radius: .22rem; background: var(--card); color: oklch(30% .06 262); font: 700 .95rem/1 var(--display); }
+.answer { font: 700 var(--step-1)/1.15 var(--display); }
+.raises { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.raises .mini { margin: 0; }
+.raises .off { background: none; color: var(--felt-soft); box-shadow: inset 0 0 0 1.5px var(--felt-line); opacity: .75; }
+.moral { margin-top: 2.2rem; max-width: 40rem; }
+
+.limits { max-width: 76rem; margin-inline: auto; padding: clamp(2.4rem, 6vw, 4.5rem) var(--edge) 4rem; }
+.limits h2 { font-size: var(--step-2); }
+.limits ul { list-style: none; padding: 0; margin: 1.4rem 0 1.8rem; display: grid; gap: 1.1rem 3rem; }
+.limits li { max-width: 34rem; }
+.noscript { padding: 1rem var(--edge); }
+
+@media (min-width: 44rem) {
+  .scene { grid-template-columns: auto 1fr; gap: 3rem; align-items: start; }
+  .limits ul { grid-template-columns: 1fr 1fr; }
+  .tries { grid-template-columns: repeat(3, 1fr); gap: 0 1.6rem; }
+  .tries h2 { grid-column: 1 / -1; }
+}
+@media (min-width: 58rem) {
+  .desk { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr auto; gap: 2.2rem clamp(2.5rem, 5vw, 5rem); }
+  .opening { grid-area: 1 / 1 / span 2; }
+  .duel { grid-area: 1 / 2; }
+  .field { grid-area: 2 / 2 / span 2; }
+  .knobs { grid-area: 3 / 1; }
+  .tries { grid-area: 4 / 1 / auto / span 2; }
+  /* the same parts of the three pictures stand side by side */
+  .minds { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(7, auto); gap: 0 2.6rem; }
+  .mind { grid-row: span 7; grid-template-rows: subgrid; row-gap: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg class="shapes" aria-hidden="true" focusable="false">
+  <symbol id="heart" viewBox="-1 -1 2 2"><path d="M0 .92C-.62 .42-1 .02-1-.38-1-.7-.76-.9-.5-.9-.27-.9-.09-.77 0-.56 .09-.77 .27-.9 .5-.9 .76-.9 1-.7 1-.38 1 .02 .62 .42 0 .92Z"/></symbol>
+  <symbol id="spade" viewBox="-1 -1 2 2"><path d="M0-.95C.5-.5 1-.14 1 .26 1 .55 .78 .74 .52 .74 .34 .74 .2 .66 .12 .53 .13 .72 .2 .87 .32 .95H-.32C-.2 .87-.13 .72-.12 .53-.2 .66-.34 .74-.52 .74-.78 .74-1 .55-1 .26-1-.14-.5-.5 0-.95Z"/></symbol>
+  <symbol id="club" viewBox="-1 -1 2 2"><path d="M.12 .3C.13 .62 .2 .84 .34 .95H-.34C-.2 .84-.13 .62-.12 .3-.22 .44-.38 .52-.54 .52-.8 .52-1 .32-1 .06-1-.2-.8-.4-.54-.4-.49-.4-.44-.39-.4-.38-.45-.45-.47-.53-.47-.6-.47-.8-.26-.95 0-.95 .26-.95 .47-.8 .47-.6 .47-.53 .45-.45 .4-.38 .44-.39 .49-.4 .54-.4 .8-.4 1-.2 1 .06 1 .32 .8 .52 .54 .52 .38 .52 .22 .44 .12 .3Z"/></symbol>
+  <symbol id="diamond" viewBox="-1 -1 2 2"><path d="M0-.98 .74 0 0 .98-.74 0Z"/></symbol>
+</svg>
+
+<main>
+<div class="desk">
+  <header class="opening">
+    <h1>Can a poker bot think <em>too much?</em></h1>
+    <p>Yes. Here are two bots with the same practice. <b class="quick">The quick bot</b> plays at
+    once. <b class="thinker">The thinker</b> stops before each move and works out a new plan. Move
+    the sliders and see who does better.</p>
+  </header>
+
+  <section class="duel" aria-labelledby="verdict">
+    <h2 id="verdict"><svg aria-hidden="true"><use id="verdict-pip"/></svg><span id="verdict-words" role="status"></span></h2>
+    <p class="explain" id="explain"></p>
+    <dl class="racks">
+      <div class="rack thinker"><dt><svg aria-hidden="true"><use href="#heart"/></svg>The thinker</dt>
+        <dd id="thinker-chips"></dd><dd class="chips" aria-hidden="true"><i id="thinker-bar"></i></dd></div>
+      <div class="rack quick"><dt><svg aria-hidden="true"><use href="#spade"/></svg>The quick bot</dt>
+        <dd id="quick-chips"></dd><dd class="chips" aria-hidden="true"><i id="quick-bar"></i></dd></div>
+    </dl>
+    <p class="small">Chips lost in 100 hands against a perfect opponent. A hand is one deal of
+    cards, played to its end. The perfect opponent knows how the bot plays and never makes a mistake,
+    so nobody beats it. The better bot is the one that loses less.</p>
+  </section>
+
+  <section class="knobs" aria-label="The two sliders">
+    <div class="knob">
+      <label for="training">Practice</label><output id="training-value" for="training"></output>
+      <input type="range" id="training" min="0" step="1" aria-describedby="training-help">
+      <p class="small" id="training-help">Before the game. In one round, the bot plays every possible hand once and corrects itself.</p>
+    </div>
+    <div class="knob">
+      <label for="steps">Thinking per move</label><output id="steps-value" for="steps"></output>
+      <input type="range" id="steps" min="0" step="1" aria-describedby="steps-help">
+      <p class="small" id="steps-help">During the game. In one step, the thinker plays every way this hand can still go once.</p>
+    </div>
+    <fieldset class="kind">
+      <legend>How it thinks</legend>
+      <label><input type="radio" name="kind" value="simple" checked><span>Simple</span></label>
+      <label><input type="radio" name="kind" value="resolving"><span>Safe</span></label>
+      <p class="small" id="kind-help"></p>
+    </fieldset>
+  </section>
+
+  <figure class="field" aria-labelledby="field-title">
+    <h2 id="field-title">Every setting at once</h2>
+    <p class="now" id="now"></p>
+    <svg id="field" role="img" aria-label="A map of who wins at every setting of the two sliders."></svg>
+    <figcaption>
+      <span class="key"><svg aria-hidden="true" class="thinker"><use href="#heart"/></svg>the thinker wins</span>
+      <span class="key"><svg aria-hidden="true" class="quick"><use href="#spade"/></svg>the quick bot wins</span>
+      <span class="key"><svg aria-hidden="true" class="close"><use href="#diamond"/></svg>too close to call</span>
+      <span class="hint">The bigger the mark, the clearer the win. Tap one to try it.</span>
+    </figcaption>
+  </figure>
+
+  <nav class="tries" aria-label="Three things to try">
+    <h2>Three things to try</h2>
+    <button type="button" data-training="8" data-steps="16" data-kind="simple"><b>Think less.</b> With 16 steps instead of 1,024, the same bot gets better, not worse.</button>
+    <button type="button" data-training="64" data-steps="1024" data-kind="simple"><b>Practise more.</b> After 64 rounds the quick bot is good, and long thinking ruins it.</button>
+    <button type="button" data-training="8" data-steps="1024" data-kind="resolving"><b>Think safely.</b> The same long thinking now helps.</button>
+  </nav>
+</div>
+
+<section class="felt" aria-labelledby="why">
+  <div class="felt-inner">
+    <h2 id="why">Why? One real hand</h2>
+    <div class="scene">
+      <div class="deal">
+        <figure><div class="card club" role="img" aria-label="King of clubs"><b>K</b><svg aria-hidden="true"><use href="#club"/></svg></div><figcaption>The bot holds a king</figcaption></figure>
+        <figure><div class="card diamond" role="img" aria-label="Ace of diamonds"><b>A</b><svg aria-hidden="true"><use href="#diamond"/></svg></div><figcaption>An ace is on the table, for both</figcaption></figure>
+        <figure><div class="card back" role="img" aria-label="A hidden card"></div><figcaption>The opponent's card is hidden</figcaption></figure>
+      </div>
+      <div class="story">
+        <p>Every card is in the deck twice. The higher card wins, but a pair with the card on the
+        table beats everything. So here only the other ace beats the king, and the other king ties.</p>
+        <p>The bot <b>raises</b>, so staying in the game costs more chips. The opponent raises again.
+        Does it have the ace, or is it a <b>bluff</b>, a raise with a worse card?</p>
+        <p>The bot can <b>fold</b>: give up and lose 7 chips. Or it can <b>call</b>: pay,
+        compare the cards, and win or lose 11 chips. A tie costs nothing.</p>
+      </div>
+    </div>
+    <ol class="minds" id="minds"></ol>
+    <p class="moral">This is not a rare case. We tested 20 such bots, and in all of them the most
+    costly new move was a fold like this one.</p>
+  </div>
+</section>
+
+<section class="limits" aria-labelledby="limits">
+  <h2 id="limits">What this shows, and what it does not</h2>
+  <ul>
+    <li><b>More thinking is not always better.</b> A little simple thinking helps a weak bot, and a lot
+    can hurt it. A strong bot is hurt by any amount of it.</li>
+    <li><b>Safe thinking works, but only if it is long enough.</b> Before it plans, the bot notes how
+    much each card of the opponent could win, and the new plan may not allow more. The better the
+    bot, the more steps that takes. With too few steps, safe thinking hurts too.</li>
+    <li><b>This is a tiny poker game.</b> It has 6 kinds of cards. We show it because long
+    thinking hurts most here. Weak bots lost more with 1,024 steps in all 9 sizes of this
+    game that we tried. In two other games the picture is mixed.</li>
+    <li><b>The perfect opponent is the hardest test.</b> This does not say how the bots do against
+    ordinary players.</li>
+    <li><b>Where the numbers come from.</b> Each is an average over 20 bots that started
+    differently. If those disagree about the winner, the page says so.</li>
+    <li><b>AI made most of this.</b> Claude, an AI model, wrote the code and this page, and ran the
+    experiments. The author asked the question, set the rules and checked each stage.</li>
+  </ul>
+  <p><a href="../paper/paper.pdf">Read the paper (PDF)</a></p>
+</section>
+</main>
+
+<noscript><p class="noscript">The sliders need JavaScript. In short: after 8 rounds of practice, this
+bot loses 48 chips in 100 hands. With 16 steps of thinking it loses 34, and with
+1,024 steps 73.</p></noscript>
+<script type="application/json" id="data">{"sliders":{"training":[1,2,3,4,6,8,12,16,24,32,48,64,96,128,192,256,384,512,768,1024],"steps":[1,2,4,8,16,32,64,128,256,512,1024],"trained":[2.7667227145770728,2.178540223574846,1.5453007696948204,1.1505714365378354,0.7179536972764384,0.47687129337885015,0.2707215421918652,0.18376661814730288,0.10497869512854724,0.06997342295066981,0.038471546476399325,0.02551244530664911,0.012801310598228102,0.007863436710221125,0.0039316622396482525,0.00252951990993345,0.0012812180145777268,0.0007815054274640617,0.00039743704779528736,0.0002424687178402195],"begin":{"training":8,"steps":1024},"kinds":{"simple":{"loss":[[2.536112750485444,1.966492527766688,1.6494255449549533,1.4746079252062259,1.3794632775091813,1.385692347480112,1.4037201663435244,1.4326451141531111,1.4557059077701242,1.4873126934133956,1.4838947915393765],[2.3547586991443037,1.8211051018724977,1.4575176130369678,1.2389171252500168,1.1681087623503326,1.1742801543929813,1.2204772514076812,1.2559373001149792,1.2684239710175007,1.3241430498165605,1.3062034218481071],[2.1835924200783166,1.4082932464347284,0.986130042288032,0.8094479081941127,0.7726489189736471,0.7882546398427351,0.8253427114669738,0.8842410638846355,0.9176477337121363,0.9243308158671731,0.9412823506885118],[2.072033479944367,1.2697984361919206,0.8650107353659409,0.7028161418555671,0.6742282191565478,0.7023885010632734,0.7303744593133308,0.7649853559316419,0.7889730846417774,0.8240812478257942,0.8252334796775112],[1.9488199339217671,1.0982716523319795,0.683657850848968,0.5254358356544371,0.4850258061607176,0.5307700293983025,0.5867521666261336,0.6457922768760381,0.70619956622844,0.7478811330071435,0.7713609541102462],[1.9251574811763905,1.0402403217133136,0.5917328803873654,0.41771046686251806,0.3449109238071617,0.391975469386896,0.46172786779204494,0.5130807503471732,0.5974736788915271,0.6550799258477611,0.7265883865914627],[1.907743618527378,1.0138012966949081,0.5543722350353983,0.37063073170852695,0.2843903331025978,0.308069857905975,0.3469742644704166,0.4554384333717821,0.4975628206627742,0.542672661116638,0.6350682514269121],[1.8936804340219655,0.993273701716952,0.5508422627065239,0.3474752875690713,0.2557309611790574,0.2832975483662499,0.3041585693530887,0.39255757462823115,0.4583241684039411,0.5753435264880967,0.6215801700929372],[1.8730496201236662,0.9838608257481528,0.5770274203608232,0.34544837065501144,0.2523585349735704,0.2987122769143104,0.3356532230101828,0.3766290182830825,0.44247720665859114,0.5137217050521867,0.5463700138895227],[1.8607980498124752,0.9904863264158604,0.5997991654593454,0.3518126888226446,0.24440016200961745,0.3216359264928035,0.36745508834414475,0.40846086431536965,0.44900964007971017,0.5119543425167372,0.5301419567976922],[1.8491344917801962,1.0081714193154092,0.6281631810310241,0.3492536024336781,0.24835513515701702,0.33700354979675223,0.41049928101580463,0.4514670487078873,0.4937506609251299,0.49171942647668504,0.5615705309835864],[1.8422574685031803,1.0132688169465731,0.6429904303472017,0.3563322247394112,0.25693308607273035,0.35127153627457125,0.4292565354305646,0.4913261279793898,0.5171519567143709,0.5797176332033273,0.5760529733777955],[1.8335767485296046,1.0083859092453944,0.6572138947761967,0.365711890114555,0.2613187631779583,0.36614066150235525,0.42494387303810244,0.42549592473596337,0.6130080790171913,0.6542118444323275,0.6200382946382148],[1.8301941552231613,1.005976854790174,0.6626969434140538,0.36907378872921986,0.269265967275786,0.3228608024723283,0.4356071174225155,0.41194222465970864,0.518872072242356,0.6102607110443963,0.6548632427601396],[1.8272133619872104,1.0053211525002572,0.6579637721043848,0.36444340527653246,0.2678534646686668,0.31549487259428644,0.46354511632420914,0.4040251002524593,0.4593136323900419,0.5451372302494388,0.6021734153056888],[1.8259592464389498,1.0030735021603756,0.6565828681966763,0.36256921850614715,0.26523336827513566,0.29314149472850215,0.4388604255778834,0.43365165839855285,0.5031760718025855,0.5329121450283713,0.5936479090471416],[1.8251302488638947,0.9994463626269381,0.6550899180968304,0.360617010500361,0.26191488536058927,0.3108532526029872,0.44166148551980217,0.4254847780410203,0.5013575119806967,0.5180858551055186,0.5868114606659053],[1.8250834808028915,0.9989564230579389,0.6549983212672675,0.36137519493588816,0.2606949287351676,0.3359165010446413,0.46848175032498374,0.43305621132838146,0.47068600153417056,0.5338462291652707,0.5970644676982491],[1.8247338065405776,0.9997231167350172,0.654463769862734,0.3611759506445627,0.2605038438498291,0.36466950615430627,0.5018721404609333,0.4517983200393116,0.4470871841548748,0.5086643467830266,0.5799810738202367],[1.8244793947740972,1.0019475589584503,0.6542969816698141,0.3616497592196354,0.2607458547957644,0.3659724342008708,0.563606494803176,0.49409557047190944,0.4646881570827002,0.5549958811591093,0.6078668214212858]],"ratio":[[0.9166486894849959,0.7107660328249737,0.5961658305202038,0.5329800190806753,0.4985910840436531,0.500842509507474,0.507358456612845,0.5178130452339559,0.5261481029885738,0.537572010948972,0.536336649755741],[1.080888327726304,0.8359290694592638,0.6690340610949446,0.5686914163177729,0.53618875139865,0.5390215620926485,0.5602270906914703,0.5765040675053802,0.5822357362473196,0.6078120731889567,0.5995773719085665],[1.413053343984001,0.9113392512661794,0.6381476419524347,0.5238125315591279,0.4999990513990597,0.5100978756377677,0.5340984277319487,0.5722129188217924,0.5938311503548668,0.5981559279555125,0.6091256596438533],[1.8008733870356517,1.1036241608890005,0.75180967291247,0.6108409434970843,0.5859942266473747,0.6104692666253028,0.6347927961005949,0.6648742804128234,0.6857228152785216,0.7162364905437969,0.7172379336659938],[2.7144089393433406,1.5297249063529856,0.9522311166338834,0.7318519810507015,0.6755669731915385,0.739281699379475,0.8172562782975857,0.8994901472418834,0.9836282881575961,1.0416843535234026,1.0743881632428505],[4.03705886243597,2.1813859130473916,1.2408649642017002,0.8759396354157729,0.7232788565722018,0.8219732972592487,0.9682442080346101,1.075931299432521,1.2529034294728756,1.3737038377928386,1.5236572145982061],[7.046885161341633,3.7448120621904883,2.0477581153941005,1.369047799845401,1.0504902225366508,1.1379584181285447,1.2816647750348205,1.682313234788699,1.8379136607833833,2.0045418503564676,2.3458356741216693],[10.30481190280183,5.405082336122483,2.997509930040624,1.8908509666894098,1.3916072666368038,1.541615943213176,1.6551350425858224,2.136174559808063,2.4940556289530207,3.1308380830457208,3.382443320552885],[17.842188053777022,9.372004715274917,5.496614524063655,3.290652167394605,2.4039023790927807,2.8454561808806527,3.1973461148395184,3.5876709824016886,4.214923857805379,4.893580591977548,5.2045799694927455],[26.592925875933055,14.155178990087968,8.571813985464088,5.027804471858796,3.492756988348502,4.596544129612637,5.25135219700764,5.837371491792367,6.416859732533808,7.3164113020118675,7.576333048212233],[48.06498987282881,26.205637975428935,16.327994025828303,9.07823143132368,6.45555372486449,8.75981291793117,10.67020482962983,11.73508969765079,12.834177623403448,12.781379266319181,14.597035534510843],[72.21014866901238,39.71664827763464,25.203010633387777,13.966996125085,10.070892185539263,13.768634564520637,16.825377978123118,19.2582922598697,20.270575811076387,22.722934874934943,22.57929282959259],[143.2335177293018,78.77208364782355,51.33957884493212,28.568316291394037,20.413438231404907,28.601810626564653,33.19534119396502,33.23846581730925,47.88635306622753,51.105067673530264,48.43553243087764],[232.74736259328202,127.93094061310063,84.27573945532762,46.93543069399758,34.24278431920056,41.05848554140004,55.3965312464842,52.38704650909878,65.98540706354397,77.60737874969628,83.27952101514714],[464.7432181637968,255.6987582407889,167.3500244932662,92.69448468928945,68.12728264588428,80.24465311712846,117.90054385894558,102.76190466671564,116.82428560575805,138.65311845765515,153.1600067862296],[721.860001681896,396.54698831240495,259.56817561240325,143.33519063531946,104.85522064228935,115.88819426853787,173.49554113192553,171.4363491252228,198.9215699890751,210.6771893494967,234.68797644797363],[1424.5274637864297,780.0751716376255,511.3024564462902,281.4642054648409,204.42647728998185,242.6232296659053,344.72000900281466,332.093970893201,391.31319281827115,404.3697865708462,458.0106226958655],[2335.3433215751015,1278.2463025234424,838.1238290215048,462.4090661897626,333.58044560369456,429.83258879553824,599.4606484630298,554.1307790191848,602.2811678500028,683.0998357843393,763.9927334038968],[4591.252417616749,2515.4250774576913,1646.7105255870272,908.7626647996792,655.4593873292105,917.5528758007005,1262.7714080631924,1136.779579421656,1124.9257879581505,1279.8614261170494,1459.3029941158743],[7524.5970326629185,4132.275568919814,2698.479983306458,1491.5316187630972,1075.3793607618659,1509.359382359736,2324.450344867076,2037.7703766203176,1916.4870471617596,2288.938078704392,2506.99070311352]],"winner":[["thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","thinker","thinker","thinker","thinker","thinker","thinker","close","close","player"],["player","player","player","thinker","thinker","thinker","close","close","player","player","player"],["player","player","player","player","close","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"],["player","player","player","player","player","player","player","player","player","player","player"]]},"resolving":{"loss":[[2.536112750485444,2.1945470851662536,2.053241856977631,1.789233583029851,1.6205041049397237,1.6183927240384655,1.6303406902153532,1.6361740549742323,1.6381346547315552,1.6389089230541756,1.6393435537516479],[2.3547586991443037,1.9406487239365602,1.79468987330765,1.660486012817575,1.555781218305744,1.5365055463175026,1.533976967190141,1.5339481897641876,1.5344467272660893,1.5347089590687977,1.5351648800692852],[2.1835924200783166,1.5516913687701106,1.3835485055852454,1.2562865224041357,1.162763164177396,1.140208344676951,1.1367676013731662,1.136060434048069,1.1360129201799565,1.1361980782887016,1.1364735662181695],[2.072033479944367,1.4102655171228593,1.2483011346542139,1.0380852879254885,0.9241026920175147,0.8982192299632191,0.8930976286967276,0.8923620414854528,0.8923974842264473,0.8926079154079035,0.8928399336236652],[1.9488199339217671,1.265745310736725,1.0324230475064426,0.7359837481942383,0.5836120816966308,0.5498864149664515,0.5428947068510502,0.5416798441793467,0.5415627096581747,0.541498578726433,0.5415450161289894],[1.9251574811763905,1.2038285265922268,0.9436262387763076,0.5760514385108996,0.3955155979373944,0.3564850790505993,0.3477205742016691,0.34676778226901234,0.34660366528223047,0.3465668819357762,0.3465792025577157],[1.907743618527378,1.1380540243190738,0.8572286227447051,0.4459982639997952,0.2509635789803615,0.20163314153619313,0.1905230511555693,0.18933636831980052,0.18933188238288623,0.1893803939109132,0.1894392574525093],[1.8936804340219655,1.1165601444318378,0.8299349017366537,0.4010762058585551,0.20211747182909354,0.1448626427968931,0.13119788357134649,0.12858292250129608,0.12880567467299955,0.12895034549368758,0.1290025568707989],[1.8730496201236662,1.1031775150517904,0.8089150962962601,0.3690833006612857,0.16543967138847732,0.09853184913700026,0.07847383888486574,0.07487259866030874,0.07465275963292864,0.07474726214239766,0.07479941988134775],[1.8607980498124752,1.095601697909507,0.8022044477005819,0.35699794810943175,0.1537031228246047,0.08125387647411142,0.05551002940332066,0.0505447152571223,0.0503670047608276,0.0505009239564599,0.05059984797595271],[1.8491344917801962,1.090274256069305,0.794154226219298,0.35154063617023384,0.14633086072593188,0.06564685163883358,0.036353221498033765,0.02950493717897424,0.028317511815049587,0.028421555487339736,0.028531853794601537],[1.8422574685031803,1.087018016541741,0.7897855623169149,0.348733262494912,0.1443972741821692,0.05954742291223519,0.029264340270251807,0.020958022930043514,0.019430337081068793,0.019311344111291505,0.019394046607592835],[1.8335767485296046,1.0802683524590624,0.7834313184300206,0.3415396899335579,0.14119331814148794,0.053733325004936,0.02257410294696607,0.012376668898800779,0.010236706558723871,0.00990257549885234,0.009851704488732384],[1.8301941552231613,1.0761511819140213,0.7805618163027183,0.3388444881069883,0.13958857340526515,0.051938956138550464,0.02024995656190062,0.009181924302548026,0.0065135965580119205,0.006085808370962718,0.006019233890294235],[1.8272133619872104,1.073280490365137,0.7786057733875807,0.3358543513684069,0.13742145407862774,0.05054024019626479,0.018388858745658862,0.006957507335519216,0.003701077075346106,0.0031125257494471646,0.003016562824775125],[1.8259592464389498,1.0720704945849968,0.7774964375172813,0.33381159943863536,0.13680356797549892,0.050163507031616254,0.017685519094769037,0.0062064704396846875,0.002758528987182135,0.002081231141914232,0.00196750393733396],[1.8251302488638947,1.0710751336141198,0.7766530353131924,0.3311813449191223,0.13657619543350796,0.05027318873205827,0.01710176145059351,0.005569117753960589,0.0019769770225966763,0.0011917263730245233,0.0010242256252415616],[1.8250834808028915,1.070905305299309,0.776575590910733,0.3305068652113751,0.13664145994471558,0.05033928896696376,0.0169669607407311,0.0053763173058638735,0.0017050192096093322,0.0008392196008945473,0.0006587853718858743],[1.8247338065405776,1.0706726043260857,0.7764302214520579,0.33037245851334307,0.13673419597671643,0.05037033492092045,0.01691587994200047,0.005229436933377085,0.001508984528773946,0.0005875069638573797,0.00038405917745082066],[1.8244793947740972,1.0705478713341867,0.7763493982755496,0.33028771808018914,0.13675101315271962,0.05039206242290559,0.016923338629786792,0.00518835910270548,0.0014417412037875195,0.0004978199937669083,0.0002743485453662038]],"ratio":[[0.9166486894849959,0.7931937210779422,0.7421205768686848,0.6466978326389159,0.5857125097508868,0.5849493754873287,0.5892678299945106,0.5913762323754737,0.5920848685344183,0.5923647188853556,0.592521811135758],[1.080888327726304,0.8908023377011965,0.8238038728349381,0.762201218434619,0.714139312861897,0.7052913366897557,0.7041306607931169,0.7041174512936356,0.7043462914575704,0.704466661878034,0.7046759400889909],[1.413053343984001,1.0041355050101686,0.8953263550489791,0.8129721715289369,0.752451035410426,0.7378552881340565,0.73562870327028,0.7351710788783391,0.7351403315513175,0.7352601516616651,0.7354384262958792],[1.8008733870356517,1.2257087846422339,1.0849401393193414,0.9022345375174382,0.8031684627929023,0.7806722828667075,0.7762209284319904,0.7755816050593468,0.7756124095273432,0.7757953022837369,0.7759969570514408],[2.7144089393433406,1.7629901698930408,1.4380078428775358,1.0251131110351503,0.8128826189078302,0.7659079088978146,0.7561695258489851,0.7544774074347863,0.7543142569118259,0.7542249323049816,0.7542896125242389],[4.03705886243597,2.524430686658771,1.9787859992374173,1.2079809510639925,0.8293969534944877,0.747549881907842,0.7291706987390886,0.7271726922625281,0.7268285386322707,0.7267514038855057,0.7267772402529082],[7.046885161341633,4.203780811474967,3.1664588484693685,1.6474428314378773,0.9270173956178894,0.7447990281958874,0.7037602165421405,0.6993768090520645,0.6993602387530111,0.699539432206307,0.6997568642625798],[10.30481190280183,6.075968288956757,4.516244082325104,2.182530265301297,1.0998595602770522,0.7882968313688762,0.7139375197413789,0.6997077260148908,0.7009198731063987,0.7017071261023267,0.7019912439559265],[17.842188053777022,10.508584753324861,7.705516774672586,3.5157924206367803,1.5759356809102565,0.9385890062392873,0.747521568912377,0.7132170824625573,0.7111229525335188,0.7120231590883184,0.712520000270105],[26.592925875933055,15.657397504791057,11.464416257957303,5.101907739472883,2.1965928826000556,1.161210543200011,0.7933016145637805,0.7223416137975063,0.7198019281740092,0.7217157861787363,0.7231295232137611],[48.06498987282881,28.339756415514582,20.642638494048533,9.137678839759904,3.8036126469649383,1.7063741297508057,0.9449378781883628,0.7669288053464208,0.7360637772235433,0.7387682089872619,0.741635218956031],[72.21014866901238,42.607362935078584,30.956874295035885,13.669142973293287,5.65987589376766,2.3340539174704595,1.1470613623471393,0.8214823266894525,0.7616023022303086,0.7569381875855914,0.7601798406418657],[143.2335177293018,84.38732457664047,61.19930552567483,26.680056492093257,11.0295986538309,4.197486233352819,1.7634212351734262,0.9668282637024602,0.799660822239622,0.7735595057136578,0.7695856149366465],[232.74736259328202,136.85507006309447,99.26471656955299,43.091144571246865,17.751598766455878,6.605121660232694,2.5752043677771495,1.167673199507423,0.8283396685250047,0.7739374773694314,0.7654711434849165],[464.7432181637968,272.98389967017056,198.03475627581852,85.4229918281216,34.95250754065848,12.854674973500876,4.677120674359868,1.7696096234710312,0.9413517361748817,0.791656444457352,0.7672487210002563],[721.860001681896,423.8237028200351,307.3691709102762,131.96638545035913,54.082819209396206,19.83123628899842,6.991650480914512,2.4536159669318343,1.090534601585607,0.8227771340091914,0.7778171381879827],[1424.5274637864297,835.9819495412983,606.1833555854016,258.4894539031872,106.59871612757622,39.238590278975806,13.34804947792592,4.346737003847155,1.5430449775936554,0.9301511214055956,0.7994155667403204],[2335.3433215751015,1370.3107715762542,993.6918716363554,422.91051808027754,174.84390401242496,64.41323015543445,21.710611525485977,6.879436939177379,2.1817112840047925,1.0738499969446977,0.8429696694795752],[4591.252417616749,2693.9426262988186,1953.5929671357233,831.2573282889118,344.039884392322,126.73789522225238,42.562413433368526,13.157900005514014,3.7967887924509656,1.478239049722395,0.9663396494647942],[7524.5970326629185,4415.199951853788,3201.8538522859794,1362.1869287808086,563.9944582163996,207.82912893576898,69.79596700362323,21.39805558803867,5.946091589173944,2.0531308046713,1.1314801670498058]],"winner":[["thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","close","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","player","thinker","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","player","player","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","player","player","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","player","player","thinker","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","player","player","player","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","player","player","player","thinker","thinker","thinker","thinker","thinker","thinker"],["player","player","player","player","player","player","thinker","thinker","thinker","thinker","thinker"],["player","player","player","player","player","player","thinker","thinker","thinker","thinker","thinker"],["player","player","player","player","player","player","player","thinker","thinker","thinker","thinker"],["player","player","player","player","player","player","player","thinker","thinker","thinker","thinker"],["player","player","player","player","player","player","player","player","thinker","thinker","thinker"],["player","player","player","player","player","player","player","player","thinker","thinker","thinker"],["player","player","player","player","player","player","player","player","player","thinker","thinker"],["player","player","player","player","player","player","player","player","player","thinker","thinker"],["player","player","player","player","player","player","player","player","player","player","thinker"],["player","player","player","player","player","player","player","player","player","player","close"],["player","player","player","player","player","player","player","player","player","player","player"]]}}},"hand":{"cards":["9","10","J","Q","K","A"],"table":"A","minds":[{"title":"Without thinking","story":"It plays what it learned. A bluff would nearly always be called, so bluffing does not pay.","view":{"believes":[0.08905472722328397,0.19547887848238596,0.2038756332703507,0.11291624846190848,0.3729119914708524,0.025762521091218668],"calls":0.9136310843536501,"raises":[false,false,false,false,false,true]}},{"title":"After 16 steps","story":"It now takes the ace more seriously, but calling still looks better than giving up.","view":{"believes":[0.03180191941395842,0.05360695430723499,0.15560725539758113,0.18571091283705585,0.3453029836722296,0.22796997437193992],"calls":0.9963235294117647,"raises":[false,false,false,false,false,true]}},{"title":"After 1,024 steps","story":"In its head, the opponent has become almost perfect and bluffs just often enough. So folding and calling both look like losing 7 chips, and the bot picks folding every time. That is a gift: now every bluff works.","view":{"believes":[2.8931141038201308e-05,0.01889579176576945,0.0722343971344362,0.089797078601379,0.0003141322758383007,0.8187296690815388],"calls":9.527439024390244e-07,"raises":[true,true,true,true,true,true]}}]}}</script>
+<script>"use strict";
+// Two sliders, one winner. Every number comes from the results files in the block #data.
+(() => {
+  const data = JSON.parse(document.getElementById("data").textContent);
+  const get = (id) => document.getElementById(id);
+  const { sliders, hand } = data;
+  const WINS = { thinker: "The thinker wins", player: "The quick bot wins", close: "Too close to call" };
+  const PIPS = { thinker: "#heart", player: "#spade", close: "#diamond" };
+  const COLOURS = { thinker: "thinker", player: "quick", close: "close" };
+  const KIND_HELP = {
+    simple: "It guesses the opponent's cards from how a trained player would have played, and plans against that.",
+    resolving: "It may not promise any card of the opponent more than before. With enough steps, that cannot hurt.",
+  };
+  const HANDS = 100;
+  const FULL_SIZE_AT = 8; // a loss this many times smaller gets the biggest mark
+  const state = { row: 0, column: 0, kind: "simple" };
+
+  const whole = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  const counted = (n, one, many) => `${whole.format(n)} ${n === 1 ? one : many}`;
+  // chips lost in 100 hands: whole chips, or two digits if there are fewer than ten
+  const shown = (loss) => {
+    const lost = HANDS * loss;
+    return lost >= 9.95 ? Math.round(lost) : Number(lost.toPrecision(2));
+  };
+  const chips = (loss) => String(shown(loss));
+  // the difference of the numbers as they are shown, so that a reader gets the same
+  const apart = (more, less) => chips((shown(more) - shown(less)) / HANDS);
+
+  // ---- the map -------------------------------------------------------------------------------
+  const SVG = "http://www.w3.org/2000/svg";
+  const make = (name, attributes, parent) => {
+    const node = document.createElementNS(SVG, name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (parent) parent.append(node);
+    return node;
+  };
+  const CELL = 26, LEFT = 42, TOP = 4, BELOW = 40;
+  const columns = sliders.training.length, rows = sliders.steps.length;
+  const x = (column) => LEFT + CELL * (column + 0.5);
+  const y = (row) => TOP + CELL * (rows - row - 0.5);
+  const field = get("field");
+  const marks = [];
+
+  function drawField() {
+    field.setAttribute("viewBox", `0 0 ${LEFT + CELL * columns + 4} ${TOP + CELL * rows + BELOW}`);
+    make("rect", { class: "band", id: "band-column", x: LEFT, y: TOP, width: CELL, height: CELL * rows, rx: 4 }, field);
+    make("rect", { class: "band", id: "band-row", x: LEFT, y: TOP, width: CELL * columns, height: CELL, rx: 4 }, field);
+    const label = (text, place, name = "") => {
+      make("text", { ...place, class: name }, field).textContent = text;
+    };
+    sliders.training.forEach((rounds, column) => {
+      if (Number.isInteger(Math.log2(rounds) / 2)) {
+        label(whole.format(rounds), { x: x(column), y: TOP + CELL * rows + 16, "text-anchor": "middle" });
+      }
+    });
+    sliders.steps.forEach((steps, row) => {
+      if (row % 2 === 0) label(whole.format(steps), { x: LEFT - 7, y: y(row) + 4, "text-anchor": "end" });
+    });
+    label("more practice →", { x: LEFT + CELL * columns, y: TOP + CELL * rows + 34, "text-anchor": "end" }, "axis");
+    label("↑ more thinking", { x: 0, y: TOP + CELL * rows + 34 }, "axis");
+    for (let column = 0; column < columns; column += 1) {
+      for (let row = 0; row < rows; row += 1) {
+        marks.push({ column, row, node: make("use", {}, field) });
+      }
+    }
+    make("rect", { class: "here", id: "here", x: LEFT, y: TOP, width: CELL, height: CELL, rx: 5 }, field);
+  }
+
+  function paintField() {
+    const { winner, ratio } = sliders.kinds[state.kind];
+    for (const { column, row, node } of marks) {
+      const who = winner[column][row];
+      const clear = Math.min(1, Math.abs(Math.log(ratio[column][row])) / Math.log(FULL_SIZE_AT));
+      const size = who === "close" ? 5 : CELL * (0.42 + 0.44 * clear);
+      node.setAttribute("href", PIPS[who]);
+      node.setAttribute("class", COLOURS[who]);
+      node.setAttribute("x", x(column) - size / 2);
+      node.setAttribute("y", y(row) - size / 2);
+      node.setAttribute("width", size);
+      node.setAttribute("height", size);
+    }
+  }
+
+  // ---- the duel ------------------------------------------------------------------------------
+  function explain(who, quick, thinker) {
+    if (who === "thinker") return `Thinking saves it ${apart(quick, thinker)} chips in ${HANDS} hands.`;
+    if (who === "player") return `Thinking costs the thinker ${apart(thinker, quick)} more chips in ${HANDS} hands.`;
+    return "The test bots disagree about who loses less.";
+  }
+
+  function show() {
+    const { row, column, kind } = state;
+    const found = sliders.kinds[kind];
+    const quick = sliders.trained[column], thinker = found.loss[column][row];
+    const who = found.winner[column][row];
+    const most = Math.max(quick, thinker);
+    get("verdict-words").textContent = WINS[who];
+    get("verdict-pip").setAttribute("href", PIPS[who]);
+    get("verdict").className = COLOURS[who];
+    get("explain").textContent = explain(who, quick, thinker);
+    for (const [name, loss] of [["quick", quick], ["thinker", thinker]]) {
+      get(`${name}-chips`).textContent = chips(loss);
+      get(`${name}-bar`).style.setProperty("--share", `${Math.max(1.2, (100 * loss) / most)}%`);
+    }
+    const rounds = counted(sliders.training[column], "round", "rounds");
+    const steps = counted(sliders.steps[row], "step", "steps");
+    const score = who === "close" ? `${chips(thinker)} and ${chips(quick)} chips lost` : `${chips(Math.min(quick, thinker))} chips lost against ${chips(most)}`;
+    get("now").textContent = `${rounds}, ${steps}: ${WINS[who].toLowerCase()}, ${score}.`;
+    get("training-value").textContent = rounds;
+    get("steps-value").textContent = steps;
+    for (const [id, place, count, words] of [["training", column, columns, rounds], ["steps", row, rows, steps]]) {
+      const slider = get(id);
+      slider.value = place;
+      slider.setAttribute("aria-valuetext", words);
+      slider.style.setProperty("--at", `${(100 * place) / (count - 1)}%`);
+    }
+    get("kind-help").textContent = KIND_HELP[kind];
+    document.querySelector(`input[name=kind][value=${kind}]`).checked = true;
+    get("band-column").style.transform = `translateX(${CELL * column}px)`;
+    get("band-row").style.transform = `translateY(${CELL * (rows - 1 - row)}px)`;
+    get("here").style.transform = `translate(${CELL * column}px, ${CELL * (rows - 1 - row)}px)`;
+  }
+
+  function move(change) {
+    const repaint = change.kind && change.kind !== state.kind;
+    Object.assign(state, change);
+    if (repaint) paintField();
+    show();
+  }
+
+  // ---- the hand ------------------------------------------------------------------------------
+  const element = (name, className, text) => {
+    const node = document.createElement(name);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const NAMES = { J: "jack", Q: "queen", K: "king", A: "ace" };
+
+  function answerOf(calls) {
+    if (calls > 0.995) return "It always calls.";
+    if (calls < 0.005) return "It always folds.";
+    return `It calls ${whole.format(HANDS * calls)} times in ${HANDS}.`;
+  }
+
+  function drawMind({ title, story, view }) {
+    const mind = element("li", "mind");
+    mind.append(element("h3", "", title), element("p", "what", "What it thinks the opponent holds, in percent"));
+    const guess = element("div", "guess");
+    guess.setAttribute("role", "img");
+    guess.setAttribute("aria-label", hand.cards.map((card, i) => `${NAMES[card] || card}: ${whole.format(HANDS * view.believes[i])} percent`).join(", "));
+    hand.cards.forEach((card, i) => {
+      const column = element("div", card === hand.table ? "ace" : "");
+      const pole = element("span", "pole", whole.format(HANDS * view.believes[i]));
+      pole.style.setProperty("--share", `${HANDS * view.believes[i]}%`);
+      column.append(pole, element("span", "mini", card));
+      guess.append(column);
+    });
+    const raises = element("div", "raises");
+    const which = hand.cards.filter((_, i) => view.raises[i]);
+    raises.setAttribute("role", "img");
+    raises.setAttribute("aria-label", which.length === hand.cards.length ? "every card" : which.map((card) => NAMES[card] || card).join(", "));
+    hand.cards.forEach((card, i) => raises.append(element("span", view.raises[i] ? "mini" : "mini off", card)));
+    mind.append(guess, element("p", "answer", answerOf(view.calls)), element("p", "", story),
+      element("p", "what", "A perfect opponent now raises again with"), raises);
+    return mind;
+  }
+
+  // ---- start ---------------------------------------------------------------------------------
+  const indexOf = (list, value) => {
+    const place = list.indexOf(Number(value));
+    if (place < 0) throw new RangeError(`no such setting: ${value}`);
+    return place;
+  };
+  drawField();
+  get("training").max = columns - 1;
+  get("steps").max = rows - 1;
+  state.column = indexOf(sliders.training, sliders.begin.training);
+  state.row = indexOf(sliders.steps, sliders.begin.steps);
+  paintField();
+  show();
+  get("minds").append(...hand.minds.map(drawMind));
+
+  get("training").addEventListener("input", (event) => move({ column: Number(event.target.value) }));
+  get("steps").addEventListener("input", (event) => move({ row: Number(event.target.value) }));
+  document.querySelectorAll("input[name=kind]").forEach((choice) => {
+    choice.addEventListener("change", () => move({ kind: choice.value }));
+  });
+  document.querySelectorAll(".tries button").forEach((button) => {
+    button.addEventListener("click", () => {
+      move({
+        column: indexOf(sliders.training, button.dataset.training),
+        row: indexOf(sliders.steps, button.dataset.steps),
+        kind: button.dataset.kind,
+      });
+      document.querySelector(".duel").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  });
+  field.addEventListener("click", (event) => {
+    const box = field.getBoundingClientRect(), scale = field.viewBox.baseVal.width / box.width;
+    const column = Math.floor(((event.clientX - box.left) * scale - LEFT) / CELL);
+    const row = rows - 1 - Math.floor(((event.clientY - box.top) * scale - TOP) / CELL);
+    if (column >= 0 && column < columns && row >= 0 && row < rows) move({ column, row });
+  });
+})();
+</script>
+</body>
+</html>
