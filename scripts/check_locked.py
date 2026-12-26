@@ -449,7 +449,9 @@ def report(
         "what rounding alone can do, Python ran twice, the second time with starts nudged by about "
         f"one part in 10^15. Its single losses then moved by up to {percent(worst['nudge'])}. The "
         "last column is the gap between the programs, as a share of the way to the nearer end of "
-        f"the 95% interval. The script stops above {CLOSE_ENOUGH:.0%}.",
+        f"the 95% interval. The script stops above {CLOSE_ENOUGH:.0%}. My first limit was a guess, "
+        "0.1% of each number. The first row missed it, so I looked for the cause, found rounding, "
+        "and tied the limit to the interval instead.",
         "**Real bots of the other two games**, scored by OpenSpiel: the first random start, "
         f"{BUDGET:,} steps per plan. The difference is a share of the loss in the results files.",
         openspiel_table(others),

@@ -4,6 +4,8 @@
 - Where does safe thinking start to raise the loss, and does more thinking move that point?
 - Does thinking backfire because there is too little of it, or because of a wrong belief?
 - What if a bot in a tiny game remembers every plan it ever made?
+- What does planning again cost with safe thinking? Like question 8, but for every game, and for
+  strong bots after 1,024 steps too.
 Why the backfire fades in bigger decks has its own script, why_fade.py.
 
 Usage: ./run python scripts/side_questions.py
@@ -18,7 +20,9 @@ from pathlib import Path
 from overthink.intervals import Interval
 from overthink.measures import (
     LONG_BUDGET,
+    STRONG_SHARE,
     WEAK_SHARE,
+    planning_again,
     stopping_level,
     strong_ratio,
     weak_hands,
@@ -37,6 +41,7 @@ from overthink.tables import (
     game_words,
     load_group,
     measure,
+    number,
     save,
     share_kept,
     show,
@@ -51,6 +56,11 @@ STOPPING_BUDGETS = (256, 512, 1024)
 CAUSE_BUDGETS = (256, BUDGET, LONG_BUDGET)
 STORED = ("simple", "resolving")
 NO_SHARE = "no share"
+AGAIN = {  # which bots, and how many steps for each plan
+    f"Weak bots, {BUDGET:,} steps": (WEAK_SHARE, BUDGET),
+    f"Strong bots, {BUDGET:,} steps": (STRONG_SHARE, BUDGET),
+    f"Strong bots, {LONG_BUDGET:,} steps": (STRONG_SHARE, LONG_BUDGET),
+}
 
 Load = Callable[[str, str, str], Group]  # game, kind of thinking, timing
 
@@ -105,6 +115,12 @@ def stored(load: Load, game: str, timing: str) -> dict:
     return found
 
 
+def again(load: Load, game: str) -> dict[str, Interval | None]:
+    """With resolving: loss when planning before every move, divided by loss when planning once."""
+    once, every = (load(game, "resolving", timing).seeds for timing in WAYS)
+    return {words: planning_again(once, every, *bot) for words, bot in AGAIN.items()}
+
+
 QUESTIONS = {"safety": safety, "safe_stops": safe_stops, "causes": causes, "stored": stored}
 
 
@@ -131,6 +147,18 @@ def safety_table(rows: Mapping, plan: Mapping) -> str:
             for game, found in rows.items()
         ],
     )
+
+
+def worst_again(rows: Mapping[str, Mapping[str, Interval | None]]) -> str:
+    """The game where planning again costs most, for each column."""
+    parts = []
+    for words in next(iter(rows.values())):
+        real = [(ratio.centre, game) for game, x in rows.items() if (ratio := x[words])]
+        if not real:
+            raise ValueError(f"nothing to compare: {words}")
+        cost, game = max(real)
+        parts.append(f"{words[0].lower()}{words[1:]}: {number(cost)} in {game_words(game)}")
+    return f"The highest middle value for {'; for '.join(parts)}."
 
 
 def report(found: Mapping, plan: Mapping) -> list[str]:
@@ -186,6 +214,13 @@ def report(found: Mapping, plan: Mapping) -> list[str]:
             f"**Thinking {words}**",
             by_game(rows, twice, lambda x: [v for k in STORED for v in x[k]["words"]], plan),
         ]
+    parts += [
+        "## What does planning again cost when it is safe?",
+        "Resolving: loss when planning before every move, divided by loss when planning once. "
+        "Question 8 allows 1.10, and asks about the first and the last column. "
+        + worst_again(found["again"]),
+        by_game(found["again"], list(AGAIN), lambda x: [show(v) for v in x.values()], plan),
+    ]
     parts.append(
         "Why the backfire fades in bigger decks: see [why_fade.md](why_fade.md). Why 16 ranks "
         "breaks the pattern: see [bluffs.md](bluffs.md)."
@@ -199,10 +234,11 @@ def main() -> None:
     def load(game: str, kind: str, timing: str) -> Group:
         return load_group(ROOT / RUNS, Run(game, "full", kind), timing)
 
-    found = {
+    found: dict[str, dict] = {
         name: {t: {game: work(load, game, t) for game in every_game(plan)} for t in WAYS}
         for name, work in QUESTIONS.items()
     }
+    found["again"] = {game: again(load, game) for game in every_game(plan)}
     print(save("side_questions", found, report(found, plan)))
 
 

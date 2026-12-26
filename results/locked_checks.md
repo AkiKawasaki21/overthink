@@ -15,7 +15,7 @@ Made by `scripts/check_locked.py` for solver version `a47e4da07627`. Before the 
 | Worth of resolving for a weak bot | once | 1.1569 (1.14 to 1.17) | 1.1569 | 1.1569 | 4.8e-05% |
 | Worth of resolving for a weak bot | every move | 1.1892 (1.17 to 1.21) | 1.1892 | 1.1892 | 0.013% |
 
-The two programs round differently, and such errors grow in long runs ([rounding.md](rounding.md)). So they agree closely, not exactly: single losses differ by at most 2.1%, costs by at most 0.013%. To see what rounding alone can do, Python ran twice, the second time with starts nudged by about one part in 10^15. Its single losses then moved by up to 1.5%. The last column is the gap between the programs, as a share of the way to the nearer end of the 95% interval. The script stops above 10%.
+The two programs round differently, and such errors grow in long runs ([rounding.md](rounding.md)). So they agree closely, not exactly: single losses differ by at most 2.1%, costs by at most 0.013%. To see what rounding alone can do, Python ran twice, the second time with starts nudged by about one part in 10^15. Its single losses then moved by up to 1.5%. The last column is the gap between the programs, as a share of the way to the nearer end of the 95% interval. The script stops above 10%. My first limit was a guess, 0.1% of each number. The first row missed it, so I looked for the cause, found rounding, and tied the limit to the interval instead.
 
 **Real bots of the other two games**, scored by OpenSpiel: the first random start, 1,024 steps per plan. The difference is a share of the loss in the results files.
 

@@ -111,10 +111,23 @@ def test_the_summary_counts_the_games_and_shows_the_ranges():
     assert "**no** (6 of 7)" in text
     six = next(line for line in text.splitlines() if line.startswith("| 6 "))
     assert six.count("**no** (1 of 3)") == 2  # of the three numbers, one was right
-    assert "question 6 is a yes in 70.1% of the draws for thinking once" in text
+    assert "†" not in text  # a no needs no luck
     assert "highest of all 11 games" in text  # the locked ones too, and one of them is worse
     assert "| Simple | once | 1.50 to 1.50 | never | 0.900 to 2.00 | 9 of 11 |" in text
     assert "costs at most 0.400 of what the plans cost" in text
+
+
+def test_a_yes_that_needed_luck_is_marked():
+    found, kinds, side, locked = small_reports(stored=0.4)
+    found["answers"]["6"] = {timing: {"answer": "yes"} for timing in answers.WAYS}
+    luck = [{**row, "yes": 0.701 if row["timing"] == "once" else 0.99} for row in locked["luck"]]
+    numbers = [{**row, "right": True, "low": 0.7} for row in locked["numbers"]]
+    locked = {"numbers": numbers, "luck": luck}
+    text = "\n".join(summary.report(found, kinds, side, locked, PLAN))
+    six = next(line for line in text.splitlines() if line.startswith("| 6 "))
+    assert "| **yes** (3 of 3) † | **yes** (3 of 3) |" in six
+    assert "† Question 6, thinking once: this yes needed some luck" in text
+    assert "yes in 70.1% of the draws" in text and "it would be a no" in text
 
 
 def test_the_summary_refuses_a_sentence_that_is_no_longer_true():

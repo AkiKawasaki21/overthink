@@ -309,7 +309,7 @@ Everything tried, including what failed. Newest entries at the bottom.
   strong bots about twice as bad after 1,024 steps. In Liar's Dice with 6 sides it is 6% worse when
   thinking once. In theory only too few steps can cause that, so I let three bots think for longer:
   with more steps the harm shrinks towards nothing. Max-margin and resolving with a prior hold up
-  better: with 4,096 steps they beat extra training for strong bots in all 15 games.
+  better: with 4,096 steps they made strong bots better in all 15 games.
 - The table in the README used to cover the 8 scored games only. That hid the bad case above, so it
   now covers all 15.
 - Another sentence of mine was wrong. `results/bluffs.md` said that bluffing pays more and more in
@@ -331,6 +331,18 @@ Everything tried, including what failed. Newest entries at the bottom.
   agree to about five digits. I changed the limit after seeing this. Now a gap may cover a tenth of
   the way to the nearer end of the 95% interval (this one covers 1.5%), and the frozen code must
   give the same answers with Python's numbers. It does (`results/locked_checks.md`).
+- **The same reviewer read the new documents and found four sentences that were wrong.** All fixed:
+  - "With safe thinking, planning again does no extra harm in any game." With 1,024 steps, strong
+    bots in Goofspiel with 5 cards pay 1.14 times the loss. `results/side_questions.md` now has this
+    for all 15 games.
+  - "A yes needs the whole 95% interval." Not for questions 6 and 9, which compare middle values.
+    The tables now mark the yes that needed luck.
+  - "Bluffs work best with 16 ranks." Only against bots with 96 passes. Against strong bots, 20
+    ranks leads.
+  - "Max-margin beats extra training." It makes the bot better, which is worth some extra training.
+    That does not make it cheaper than training.
+- The reviewer also nudged the starts of the fast solver itself. Its stopping point for thinking
+  once moved to 116.83 and 116.36. So rounding explains the gap to Python.
 - One measurement used a fifth core for 19 seconds, because my script looked up the wrong process to
   pause. Fixed.
 - Searched for new papers once more. Nobody has published this map.

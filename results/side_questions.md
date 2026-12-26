@@ -176,4 +176,26 @@ Break-even hands suppose that the bot forgets its plans after each hand. A bot i
 | Goofspiel, 4 cards * | 1.32 (1.16 to 1.50) | 0.280 (0.185 to 0.424) | 0.0602 (0.0398 to 0.0909) | 1.17 (1.09 to 1.25) | 0.0733 (0.0420 to 0.128) | 0.00740 (0.00424 to 0.0129) |
 | Goofspiel, 5 cards (locked) | 1.20 (1.16 to 1.23) | 0.587 (0.495 to 0.696) | 0.0949 (0.0807 to 0.112) | 1.11 (1.10 to 1.13) | 0.0297 (0.0228 to 0.0387) | 0.00221 (0.00171 to 0.00286) |
 
+## What does planning again cost when it is safe?
+
+Resolving: loss when planning before every move, divided by loss when planning once. Question 8 allows 1.10, and asks about the first and the last column. The highest middle value for weak bots, 1,024 steps: 1.04 in Liar's Dice, 3 sides; for strong bots, 1,024 steps: 1.14 in Goofspiel, 5 cards; for strong bots, 4,096 steps: 1.03 in Liar's Dice, 3 sides.
+
+| Game | Weak bots, 1,024 steps | Strong bots, 1,024 steps | Strong bots, 4,096 steps |
+|---|---|---|---|
+| Leduc, 3 ranks | 0.952 (0.936 to 0.969) | 0.946 (0.930 to 0.963) | 0.951 (0.937 to 0.966) |
+| Leduc, 4 ranks * | 0.968 (0.955 to 0.981) | 0.965 (0.956 to 0.975) | 0.964 (0.955 to 0.972) |
+| Leduc, 5 ranks | 0.974 (0.964 to 0.984) | 0.985 (0.973 to 0.999) | 0.973 (0.961 to 0.985) |
+| Leduc, 6 ranks * | 0.968 (0.954 to 0.983) | 0.987 (0.980 to 0.994) | 0.981 (0.976 to 0.986) |
+| Leduc, 8 ranks | 0.963 (0.954 to 0.971) | 0.960 (0.954 to 0.967) | 0.974 (0.967 to 0.981) |
+| Leduc, 10 ranks * | 0.964 (0.950 to 0.979) | 0.976 (0.972 to 0.981) | 0.971 (0.968 to 0.975) |
+| Leduc, 13 ranks | 0.954 (0.943 to 0.965) | 0.956 (0.951 to 0.962) | 0.978 (0.974 to 0.982) |
+| Leduc, 16 ranks * | 0.960 (0.948 to 0.973) | 0.980 (0.974 to 0.986) | 0.987 (0.981 to 0.993) |
+| Leduc, 20 ranks (locked) | 0.961 (0.950 to 0.972) | 0.987 (0.984 to 0.990) | 0.996 (0.994 to 0.999) |
+| Liar's Dice, 3 sides * | 1.04 (1.02 to 1.05) | 1.02 (1.01 to 1.04) | 1.03 (1.02 to 1.04) |
+| Liar's Dice, 4 sides * | 0.934 (0.924 to 0.944) | 1.01 (0.981 to 1.04) | 1.01 (0.998 to 1.02) |
+| Liar's Dice, 5 sides * | 0.935 (0.927 to 0.944) | 0.863 (0.826 to 0.901) | 0.930 (0.898 to 0.963) |
+| Liar's Dice, 6 sides (locked) | 0.952 (0.942 to 0.963) | 0.816 (0.803 to 0.828) | 0.922 (0.914 to 0.929) |
+| Goofspiel, 4 cards * | 0.999 (0.996 to 1.00) | 0.997 (0.982 to 1.01) | 1.00 (0.994 to 1.01) |
+| Goofspiel, 5 cards (locked) | 0.863 (0.851 to 0.875) | 1.14 (1.09 to 1.19) | 0.984 (0.963 to 1.01) |
+
 Why the backfire fades in bigger decks: see [why_fade.md](why_fade.md). Why 16 ranks breaks the pattern: see [bluffs.md](bluffs.md).

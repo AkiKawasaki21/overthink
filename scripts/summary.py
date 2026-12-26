@@ -10,9 +10,9 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 from overthink.answers import BUDGET, LOCKED_QUESTIONS, LONG_BUDGET, YES
-from overthink.tables import KINDS, RESULTS, WAYS, every_game, number, save, table
+from overthink.tables import KINDS, RESULTS, SHAKY, WAYS, every_game, number, save, table
 from scripts.answers import WORDS
-from scripts.locked_games import Row, numbers_of
+from scripts.locked_games import Row, numbers_of, surely_right
 
 ROOT = Path(__file__).resolve().parent.parent
 COLUMNS = {
@@ -20,8 +20,9 @@ COLUMNS = {
     "break_even_hands": "Weak bots: break-even hands",
     "strong_ratio": "Strong bots: loss with thinking ÷ loss without",
 }
-BEATS = "Strong bots: thinking for longer beats training in"
+HELPS = "Strong bots: thinking for longer helps in"
 NEVER = "never"
+SURE = 0.95  # a yes that fewer redraws of the random starts repeat gets a mark
 
 
 def read(name: str) -> dict:
@@ -36,7 +37,7 @@ def span(centres: Iterable[float | None]) -> str:
     return f"{low} to {number(real[-1])}" if real else NEVER
 
 
-def beats_training(found: Iterable[Mapping]) -> str:
+def helps(found: Iterable[Mapping]) -> str:
     """In how many games the whole interval of a strong bot's worth is above 1."""
     worths = [game["strong_worth"] for game in found]
     return f"{sum(worth is not None and worth[1] > 1 for worth in worths)} of {len(worths)}"
@@ -50,7 +51,7 @@ def spans(kinds: Mapping, games: list[str]) -> list[list[str]]:
             if kind in kinds[timing]:
                 found = [kinds[timing][kind][game] for game in games]
                 centres = ([x[name] and x[name][0] for x in found] for name in COLUMNS)
-                row = [words.capitalize(), way, *map(span, centres), beats_training(found)]
+                row = [words.capitalize(), way, *map(span, centres), helps(found)]
                 rows.append(row)
     return rows
 
@@ -61,6 +62,15 @@ def says_yes(answers: Mapping, locked: Mapping, key: str, timing: str) -> list[b
         rows = [Row(**row) for row in locked["numbers"]]
         return [row.right for row in numbers_of(rows, key, timing)]
     return [answer == YES for answer in answers["game_by_game"][key][timing].values()]
+
+
+def lucky(answers: Mapping, locked: Mapping) -> dict[tuple[str, str], float]:
+    """Each yes that other random starts would often turn into a no, and how often it stays."""
+    return {
+        (luck["test"], luck["timing"]): luck["yes"]
+        for luck in locked["luck"]
+        if luck["yes"] < SURE and answers["answers"][luck["test"]][luck["timing"]]["answer"] == YES
+    }
 
 
 def answers_table(answers: Mapping, locked: Mapping) -> str:
@@ -74,7 +84,8 @@ def answers_table(answers: Mapping, locked: Mapping) -> str:
                 continue
             alone = says_yes(answers, locked, key, timing)
             answer = answers["answers"][key][timing]["answer"]
-            cells.append(f"**{answer}** ({sum(alone)} of {len(alone)})")
+            mark = SHAKY if (key, timing) in lucky(answers, locked) else ""
+            cells.append(f"**{answer}** ({sum(alone)} of {len(alone)}){mark}")
         rows.append([key, words, *cells])
     return table(["#", "Question", *(f"Thinking {way}" for way in WAYS.values())], rows)
 
@@ -91,17 +102,26 @@ def best_stored(side: Mapping) -> float:
     return max(values)
 
 
-def luck_of_question_6(locked: Mapping) -> str:
-    """How sure the answer about the rule is, in one sentence."""
-    shares = [
-        f"{luck['yes']:.1%} of the draws for thinking {WAYS[luck['timing']]}"
-        for luck in locked["luck"]
-        if luck["test"] == "6"
-    ]
-    return (
-        f"If the random starts are drawn again, question 6 is a yes in {' and '.join(shares)} "
-        "([locked_games.md](locked_games.md))."
-    )
+def doubts(answers: Mapping, locked: Mapping) -> list[str]:
+    """One sentence for each yes that needed some luck."""
+    rows = [Row(**row) for row in locked["numbers"]]
+    parts = []
+    for (key, timing), share in lucky(answers, locked).items():
+        strict = all(surely_right(numbers_of(rows, key, timing)))
+        end = (
+            ""
+            if strict
+            else (
+                " If the whole 95% interval had to be close to the prediction, and not just its "
+                "middle, it would be a no."
+            )
+        )
+        parts.append(
+            f"{SHAKY.strip()} Question {key}, thinking {WAYS[timing]}: this yes needed some luck. "
+            f"With the random starts drawn again, it is a yes in {share:.1%} of the draws.{end} "
+            "See [locked_games.md](locked_games.md)."
+        )
+    return parts
 
 
 def report(
@@ -120,12 +140,12 @@ def report(
         "how many families, for 6 and 9 how many of the predicted numbers were right. The plan "
         "asks for all of them.",
         answers_table(answers, locked),
-        luck_of_question_6(locked),
+        *doubts(answers, locked),
         f"**What each kind of thinking does**, from the lowest to the highest of all {len(games)} "
         f"games, the locked ones too. {BUDGET:,} steps per plan, the best budget for break-even "
-        f"hands, and {LONG_BUDGET:,} steps in the last column. It counts the games where the whole "
-        "95% interval says that thinking is worth more than 1 times the training.",
-        table(["Kind", "Thinking", *COLUMNS.values(), BEATS], spans(kinds, games)),
+        f"hands, and {LONG_BUDGET:,} steps in the last column. It counts the games where thinking "
+        "clearly makes strong bots better: worth above 1, with the whole 95% interval.",
+        table(["Kind", "Thinking", *COLUMNS.values(), HELPS], spans(kinds, games)),
         "A bot in such a small game could also remember every plan. With simple thinking or "
         f"resolving, the matching extra training then costs at most {number(best)} of what the "
         "plans cost, so training is the cheaper way in every game.",

@@ -27,20 +27,19 @@ repeat everything 20 times. "1.84 (1.74 to 1.95)" means a middle value and its 9
   only if every game agrees, so most of our answers are "no".
 - **Thinking again before every move makes simple thinking worse.** In poker a strong bot then
   loses about 200 to 300 times as much, and weak bots gain nothing.
-- **Safe thinking works if the bot thinks long enough.** It helped weak bots in all 15 games. But
-  in Goofspiel with 5 cards, strong bots lost 1.96 (1.86 to 2.07) times as much with the
-  resolving gadget. A safe plan is only safe once it is worked out well, and 1,024 steps were too
-  few there. We let three bots think 64 times longer, and almost nothing of the harm was left.
-- **Two other safe kinds are better still.** Max-margin and "resolving with a prior" beat extra
-  training in all 15 games: for weak bots, and with 4,096 steps for strong ones too.
+- **Safe thinking works if the bot thinks long enough.** The resolving gadget helped weak bots in
+  all 15 games. But in Goofspiel with 5 cards, strong bots lost 1.96 (1.86 to 2.07) times as much
+  with it. A safe plan is only safe once it is worked out well, and 1,024 steps were too few
+  there. We let three bots think 64 times longer, and almost nothing of the harm was left.
+- **Two other safe kinds are better still.** Max-margin and "resolving with a prior" made weak bots
+  better in all 15 games, and with 4,096 steps strong ones too.
 - **Thinking is expensive.** You train once, but you think again every hand. In poker, simple
-  thinking is the cheaper choice for 30.0 (26.0 to 34.7) hands at most, in the other
-  games for about one. After that, more training would have been cheaper.
+  thinking is the cheaper choice for a weak bot for 30.0 (26.0 to 34.7) hands at most,
+  in the other games for about one. After that, more training would have been cheaper.
 - **Slow learners gain more from thinking.** The numbers above are for thorough training. We also
-  trained bots by sampling, and with small neural networks. Safe thinking once is then worth
-  1.34 to 3.68 times the training, instead of 1.10 to 1.24. The networks get stuck
-  early. In poker even simple thinking once always helped them, and it paid off for over 100
-  hands.
+  trained bots by sampling, and with small neural networks. Thinking once with the resolving gadget
+  is then worth 1.34 to 3.68 times the training, instead of 1.10 to 1.24 in the same
+  games. The networks get stuck early, so in poker even simple thinking once always helped them.
 
 **Why would thinking ever hurt?** The simple kind guesses what the opponent is holding by
 asking "how would a trained player have bet to get here?" Then it finds a great answer to
@@ -56,8 +55,8 @@ had not moved yet. For the new plan that move is in the past, so it sees no dang
 any of the tied plans.
 
 **The safe way.** Before planning again, the bot writes down the most each hand of the opponent
-could win against its last plan. The new plan may not give any hand more. With that promise
-kept, planning again does no harm.
+could win against its last plan. The new plan may not give any hand more. If the bot thinks long
+enough to keep that promise, planning again does almost no harm.
 
 **What is new here.** Others have shown that thinking can hurt, explained why, and measured it
 in tiny games. We put a price on it: how much training it is worth, for how many hands, where
@@ -92,8 +91,9 @@ guesses for the other two games were often wrong. So the rule describes a trend 
 does not promise every deck, and it does not carry over to other games.
 
 **4. In a tiny game the bot could remember its thinking. Isn't your comparison rigged?**
-It would be if we hid that. If the bot remembers everything, training was cheaper in every
-case we tried. Thinking pays only when a bot sees a small share of the game's situations.
+It would be if we hid that. If the bot remembers everything, training was cheaper in every game,
+for both kinds of thinking we checked this with (simple and the resolving gadget).
+Thinking pays only when a bot sees a small share of the game's situations.
 That is false in our smallest games and true in real poker, and we report both.
 
 **5. An AI wrote the code. How do you know it is right, and what did you do?**

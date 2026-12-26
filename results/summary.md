@@ -11,16 +11,16 @@ Made by `scripts/summary.py` from [answers.md](answers.md), [locked_games.md](lo
 | 3 | Does simple thinking backfire for strong bots? | **no** (6 of 8) | **no** (6 of 8) |
 | 4 | Does the backfire point move as the game grows? | **not reached** (1 of 2) | **no** (0 of 2) |
 | 5 | Do the safer kinds fix it? | **no** (7 of 8) | **no** (7 of 8) |
-| 6 | Does a simple rule predict the locked game? | **yes** (3 of 3) | **yes** (3 of 3) |
+| 6 | Does a simple rule predict the locked game? | **yes** (3 of 3) † | **yes** (3 of 3) |
 | 7 | Is safe thinking worth extra training? | **no** (6 of 8) | **no** (7 of 8) |
 | 8 | Is planning again harmless once it is safe? |  | **yes** (8 of 8) |
 | 9 | Does the safe rate hold in a bigger game? | **yes** (1 of 1) | **yes** (1 of 1) |
 
-If the random starts are drawn again, question 6 is a yes in 70.1% of the draws for thinking once and 99.9% of the draws for thinking every move ([locked_games.md](locked_games.md)).
+† Question 6, thinking once: this yes needed some luck. With the random starts drawn again, it is a yes in 70.1% of the draws. If the whole 95% interval had to be close to the prediction, and not just its middle, it would be a no. See [locked_games.md](locked_games.md).
 
-**What each kind of thinking does**, from the lowest to the highest of all 15 games, the locked ones too. 1,024 steps per plan, the best budget for break-even hands, and 4,096 steps in the last column. It counts the games where the whole 95% interval says that thinking is worth more than 1 times the training.
+**What each kind of thinking does**, from the lowest to the highest of all 15 games, the locked ones too. 1,024 steps per plan, the best budget for break-even hands, and 4,096 steps in the last column. It counts the games where thinking clearly makes strong bots better: worth above 1, with the whole 95% interval.
 
-| Kind | Thinking | Weak bots: worth, times the training | Weak bots: break-even hands | Strong bots: loss with thinking ÷ loss without | Strong bots: thinking for longer beats training in |
+| Kind | Thinking | Weak bots: worth, times the training | Weak bots: break-even hands | Strong bots: loss with thinking ÷ loss without | Strong bots: thinking for longer helps in |
 |---|---|---|---|---|---|
 | Simple | once | 1.04 to 2.19 | 0.223 to 23.6 | 0.254 to 102 | 1 of 15 |
 | Simple | every move | 0.685 to 1.32 | never to 30.0 | 1.21 to 336 | 0 of 15 |
