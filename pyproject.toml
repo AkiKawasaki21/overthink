@@ -13,9 +13,11 @@ dependencies = [
 [dependency-groups]
 dev = [
     "mypy",
+    "pypdf>=7.4.2",
     "pytest",
     "pytest-cov",
     "pytest-xdist",
+    "pyyaml>=6.0.5",
     "ruff",
 ]
 

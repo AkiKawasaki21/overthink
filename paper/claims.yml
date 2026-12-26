@@ -1,0 +1,129 @@
+# What the paper says about each work, and where that work says it. I read each of these places.
+# scripts/references.py opens the PDF and looks for the words, so that no claim points to nothing.
+
+zinkevich2007:
+  pdf: https://papers.nips.cc/paper_files/paper/2007/file/08d98638c6fcd194a4b1e6992063e944-Paper.pdf
+  we_say: It introduced counterfactual regret minimization.
+  where: abstract
+  look_for: [counterfactual regret]
+tammelin2014:
+  pdf: https://arxiv.org/pdf/1407.5042
+  we_say: It introduced CFR+, which updates the players in turns and gives later iterations more weight.
+  where: section 2
+  look_for: [alternating updat, weighted averaging]
+southey2005:
+  pdf: https://arxiv.org/pdf/1207.1411
+  we_say: It introduced Leduc poker, a small game with two suits.
+  where: section 2
+  look_for: [Leduc hold, two suits]
+lanctot2019:
+  pdf: https://arxiv.org/pdf/1908.09453
+  we_say: A library with many small games, Leduc poker, Liar's Dice and Goofspiel among them.
+  where: table of games
+  look_for: [Leduc, Liar, Goofspiel]
+burch2014:
+  pdf: https://arxiv.org/pdf/1303.4441
+  we_say: >-
+    It introduced safe re-solving. Its figure 5 follows the exploitability of one re-solved Leduc
+    strategy as the number of iterations grows.
+  where: sections 4 and 5, figure 5
+  look_for: [re-solving game, re-solving iterations]
+moravcik2016:
+  pdf: https://cdn.aaai.org/ojs/10033/10033-13-13561-1-2-20201228.pdf
+  we_say: It introduced max-margin, which makes the smallest improvement as large as it can.
+  where: abstract
+  look_for: [subgame margin, max-margin]
+brown2017:
+  pdf: https://arxiv.org/pdf/1705.02955
+  we_say: >-
+    It names unsafe solving, says that it has no guarantee, and introduces nested subgame solving.
+    In one large game unsafe solving raised the exploitability of its best blueprint about tenfold.
+  where: sections 4.1 and 7, table 2
+  look_for: [Unsafe subgame solving, nested, "396.8", "41.41"]
+moravcik2017:
+  pdf: https://arxiv.org/pdf/1701.01724
+  title_at_the_link: "DeepStack: Expert-Level Artificial Intelligence in No-Limit Poker"
+  we_say: >-
+    It re-solves before each decision. Its theorem 1 bounds the exploitability by one part from the
+    learned values and one part that shrinks as the number of iterations grows.
+  where: theorem 1
+  look_for: [continual re-solving, Theorem 1]
+lisy2015:
+  pdf: https://mlanctot.info/files/papers/aamas15-iioos.pdf
+  we_say: >-
+    With more time for each move, tree search becomes more exploitable in Goofspiel, but not in
+    Liar's Dice.
+  where: section 4.4.2, figure 3
+  look_for: [more exploitable strategy, more computation time per move]
+brown2020:
+  pdf: https://arxiv.org/pdf/2007.13544
+  we_say: It gives the strength of one bot as that of about 125 iterations of CFR in the full game.
+  where: section 8
+  look_for: [125 iterations]
+jones2021:
+  pdf: https://arxiv.org/pdf/2104.03113
+  we_say: >-
+    In the board game Hex, ten times more training replaces about fifteen times more search during
+    play.
+  where: section V, figure 9
+  look_for: [train-time compute, test-time compute can be eliminated]
+sustr2021:
+  pdf: https://arxiv.org/pdf/2006.08740
+  we_say: >-
+    In tiny games, search that is nearly optimal at each decision alone gives an exploitable
+    strategy as a whole.
+  where: section 5, figure 2
+  look_for: [Coordinated Matching Pennies, locally consistent]
+schmid2021:
+  pdf: https://arxiv.org/pdf/2111.05884
+  we_say: >-
+    Its figure 20.12 varies both the iterations behind the value function and the search iterations
+    in Leduc poker.
+  where: figure 20.12
+  look_for: [search iterations]
+schmid2023:
+  pdf: https://arxiv.org/pdf/2112.03178
+  we_say: It plots exploitability in Leduc poker against training, for several amounts of search.
+  where: figure 3
+  look_for: [Exploitability of, number of training steps]
+sokota2023:
+  pdf: https://proceedings.mlr.press/v202/sokota23a/sokota23a.pdf
+  we_say: >-
+    It names the non-correspondence problem. The later player's best plan need not be part of an
+    equilibrium, because the earlier player has already moved.
+  where: section 4
+  look_for: [non-correspondence problem]
+liu2023:
+  pdf: https://proceedings.mlr.press/v202/liu23k/liu23k.pdf
+  we_say: >-
+    Unsafe solving did well in large Leduc decks and hurt in the smallest one. Safe solving needs
+    more iterations as the game grows.
+  where: section 6, figures 4 and 5
+  look_for: [Unsafe solving increases the exploitability, number of iterations needed]
+sokota2024:
+  pdf: https://arxiv.org/pdf/2304.13138
+  we_say: It plans with one update of a learning rule at the current decision.
+  where: sections 3 and 4
+  look_for: [update equivalen, magnetic mirror descent]
+kubicek2024:
+  pdf: https://arxiv.org/pdf/2312.15220
+  we_say: >-
+    It scores search on top of trained networks in Leduc poker and Goofspiel at many points of
+    their training.
+  where: section on experiments
+  look_for: [Leduc, Goofspiel, exploitability]
+kubicek2026a:
+  pdf: https://arxiv.org/pdf/2601.17131
+  we_say: >-
+    It solves once, from 25 CFR checkpoints in each of three games. Unsafe solving is good for poor
+    blueprints and gets worse as they improve. A resolving gadget that starts from the blueprint
+    does as well and is safe.
+  where: section 8, figure 2
+  look_for: [25 blueprints, performance degrades]
+kubicek2026b:
+  pdf: https://arxiv.org/pdf/2608.30635
+  we_say: >-
+    It thinks at every decision for 2, 5 and 10 seconds, from three blueprints in each of three
+    games. In one of them longer unsafe search makes the two better blueprints worse.
+  where: section 5.2, figure 3
+  look_for: [three distinct blueprints, at every decision point]

@@ -1,0 +1,522 @@
+{
+ "zinkevich2007": {
+  "title": "Regret Minimization in Games with Incomplete Information",
+  "url": "https://papers.nips.cc/paper_files/paper/2007/hash/08d98638c6fcd194a4b1e6992063e944-Abstract.html",
+  "opened": "2026-12-26T10:26:38+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://papers.nips.cc/paper_files/paper/2007/hash/08d98638c6fcd194a4b1e6992063e944-Abstract.html",
+   "kind": "text/html",
+   "bytes": 9506,
+   "sha256": "790f58be5c006895b1d754dbb4d7d5a97dfabca44a4c88c32213339cd8ec9df5"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://papers.nips.cc/paper_files/paper/2007/file/08d98638c6fcd194a4b1e6992063e944-Paper.pdf",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://papers.nips.cc/paper_files/paper/2007/file/08d98638c6fcd194a4b1e6992063e944-Paper.pdf",
+   "kind": "application/pdf",
+   "bytes": 177180,
+   "sha256": "e02fcf7572fa1dae50547aee346465960ad4a85c39d48e3ce7b12089b7ecd022"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "counterfactual regret": true
+  }
+ },
+ "tammelin2014": {
+  "title": "Solving Large Imperfect Information Games Using CFR+",
+  "url": "https://arxiv.org/abs/1407.5042",
+  "opened": "2026-12-26T10:26:41+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/1407.5042",
+   "kind": "text/html",
+   "bytes": 38012,
+   "sha256": "b454e72f1ee91620d77fca8267458fd07c63e4ebdf6ea8887b66b54d4edbf96f"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/1407.5042",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/1407.5042",
+   "kind": "application/pdf",
+   "bytes": 287759,
+   "sha256": "f236121ccc12a0695a57fed7b77a26b600e1d66a500c7cd5212b48d76e065ae2"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "alternating updat": true,
+   "weighted averaging": true
+  }
+ },
+ "southey2005": {
+  "title": "Bayes' Bluff: Opponent Modelling in Poker",
+  "url": "https://arxiv.org/abs/1207.1411",
+  "opened": "2026-12-26T10:26:48+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/1207.1411",
+   "kind": "text/html",
+   "bytes": 41489,
+   "sha256": "1b2c44684740165d6be6b7fa010447920d08742eddd8ecebd1db1200a8314b23"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/1207.1411",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/1207.1411",
+   "kind": "application/pdf",
+   "bytes": 159612,
+   "sha256": "0f4f845805c2d7e4869aecd233079837ac4da813ef2150bfe6ad1decd3242d1b"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Leduc hold": true,
+   "two suits": true
+  }
+ },
+ "lanctot2019": {
+  "title": "OpenSpiel: A Framework for Reinforcement Learning in Games",
+  "url": "https://arxiv.org/abs/1908.09453",
+  "opened": "2026-12-26T10:26:55+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/1908.09453",
+   "kind": "text/html",
+   "bytes": 46103,
+   "sha256": "522730e1bf9cb2fe7502a74a528f8d510707ed871bc23fcdf9c3685ceb89e281"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/1908.09453",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/1908.09453",
+   "kind": "application/pdf",
+   "bytes": 5003395,
+   "sha256": "503801fde0d598bd22c092e102b029878af857903da6688ac5861393c2428218"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Leduc": true,
+   "Liar": true,
+   "Goofspiel": true
+  }
+ },
+ "burch2014": {
+  "title": "Solving Imperfect Information Games Using Decomposition",
+  "url": "https://arxiv.org/abs/1303.4441",
+  "opened": "2026-12-26T10:27:00+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/1303.4441",
+   "kind": "text/html",
+   "bytes": 41390,
+   "sha256": "bf9e9f8acd55301a48ca03ad6a2980a63f479b41ce001a40be878317f9bfba69"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/1303.4441",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/1303.4441",
+   "kind": "application/pdf",
+   "bytes": 360446,
+   "sha256": "73d317f9257e5a0ebeecb672f64941a2c0e427acd15c5f427e0ab988346da811"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "re-solving game": true,
+   "re-solving iterations": true
+  }
+ },
+ "moravcik2016": {
+  "title": "Refining Subgames in Large Imperfect Information Games",
+  "url": "https://cdn.aaai.org/ojs/10033/10033-13-13561-1-2-20201228.pdf",
+  "opened": "2026-12-26T10:27:01+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://cdn.aaai.org/ojs/10033/10033-13-13561-1-2-20201228.pdf",
+   "kind": "application/pdf",
+   "bytes": 722956,
+   "sha256": "d934b0f34377a9bc974fa215bba5e8f2dfb5a09b81f2e385bd33eb6b75b5ac7a"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://cdn.aaai.org/ojs/10033/10033-13-13561-1-2-20201228.pdf",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://cdn.aaai.org/ojs/10033/10033-13-13561-1-2-20201228.pdf",
+   "kind": "application/pdf",
+   "bytes": 722956,
+   "sha256": "d934b0f34377a9bc974fa215bba5e8f2dfb5a09b81f2e385bd33eb6b75b5ac7a"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "subgame margin": true,
+   "max-margin": true
+  }
+ },
+ "brown2017": {
+  "title": "Safe and Nested Subgame Solving for Imperfect-Information Games",
+  "url": "https://papers.nips.cc/paper_files/paper/2017/hash/7fe1f8abaad094e0b5cb1b01d712f708-Abstract.html",
+  "opened": "2026-12-26T10:27:03+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://papers.nips.cc/paper_files/paper/2017/hash/7fe1f8abaad094e0b5cb1b01d712f708-Abstract.html",
+   "kind": "text/html",
+   "bytes": 9709,
+   "sha256": "a41f56d70cc73d5c8c2e730982f89e7a50bcca8586fbc2516e22a1a5956fdfc9"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/1705.02955",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/1705.02955",
+   "kind": "application/pdf",
+   "bytes": 1021588,
+   "sha256": "f70b5cf6be537a6b010052a4c6b3581ed4777e0194a7a4548b82f4c88a62fbfb"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Unsafe subgame solving": true,
+   "nested": true,
+   "396.8": true,
+   "41.41": true
+  }
+ },
+ "moravcik2017": {
+  "title": "DeepStack: Expert-Level Artificial Intelligence in Heads-Up No-Limit Poker",
+  "url": "https://arxiv.org/abs/1701.01724",
+  "opened": "2026-12-26T10:28:45+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/1701.01724",
+   "kind": "text/html",
+   "bytes": 43789,
+   "sha256": "c3ef550dc5d5a56906a61e6e7fe882684d012134a597a792bc104d9d6bc2082d"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/1701.01724",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/1701.01724",
+   "kind": "application/pdf",
+   "bytes": 699891,
+   "sha256": "603e3975b29edd9034b4fdd6f2c0a70eeb5058259680bb7444f1727315dd3b2d"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "continual re-solving": true,
+   "Theorem 1": true
+  }
+ },
+ "lisy2015": {
+  "title": "Online Monte Carlo Counterfactual Regret Minimization for Search in Imperfect Information Games",
+  "url": "https://mlanctot.info/files/papers/aamas15-iioos.pdf",
+  "opened": "2026-12-26T10:27:11+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://mlanctot.info/files/papers/aamas15-iioos.pdf",
+   "kind": "application/pdf",
+   "bytes": 267832,
+   "sha256": "42f5557af2382b6c1c34a2eee6ad04bb9ed79f961fd0487e07eef9754b43b2ec"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://mlanctot.info/files/papers/aamas15-iioos.pdf",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://mlanctot.info/files/papers/aamas15-iioos.pdf",
+   "kind": "application/pdf",
+   "bytes": 267832,
+   "sha256": "42f5557af2382b6c1c34a2eee6ad04bb9ed79f961fd0487e07eef9754b43b2ec"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "more exploitable strategy": true,
+   "more computation time per move": true
+  }
+ },
+ "brown2020": {
+  "title": "Combining Deep Reinforcement Learning and Search for Imperfect-Information Games",
+  "url": "https://arxiv.org/abs/2007.13544",
+  "opened": "2026-12-26T10:27:16+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2007.13544",
+   "kind": "text/html",
+   "bytes": 40978,
+   "sha256": "e692f30a5f675347355e7d87197dce9789c76b5e92d4d9f4715e393312de434b"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2007.13544",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2007.13544",
+   "kind": "application/pdf",
+   "bytes": 1918684,
+   "sha256": "69322b213028142bccd9fa5531623cca0b19666bab56015b589e84a43913eb44"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "125 iterations": true
+  }
+ },
+ "jones2021": {
+  "title": "Scaling Scaling Laws with Board Games",
+  "url": "https://arxiv.org/abs/2104.03113",
+  "opened": "2026-12-26T10:27:22+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2104.03113",
+   "kind": "text/html",
+   "bytes": 40322,
+   "sha256": "6c91647a5d4c41bfb7b18e35d02c27e67ec25404f93ed8972a3d95f788de47fc"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2104.03113",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2104.03113",
+   "kind": "application/pdf",
+   "bytes": 465709,
+   "sha256": "08332f49fc82b57daedf7193c6f832ed3aa83a72472002da9db225e2439f7478"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "train-time compute": true,
+   "test-time compute can be eliminated": true
+  }
+ },
+ "sustr2021": {
+  "title": "Sound Algorithms in Imperfect Information Games",
+  "url": "https://arxiv.org/abs/2006.08740",
+  "opened": "2026-12-26T10:27:28+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2006.08740",
+   "kind": "text/html",
+   "bytes": 43304,
+   "sha256": "bb2e8073c3f1835ed3b250c4658cfad84a74603478e51a426a4e3d29fb8a16d0"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2006.08740",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2006.08740",
+   "kind": "application/pdf",
+   "bytes": 526636,
+   "sha256": "8b24b4c65b36b4208fcd8bb3dfae7462fc9b9fa849a22de10aba226f22bd7db7"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Coordinated Matching Pennies": true,
+   "locally consistent": true
+  }
+ },
+ "schmid2021": {
+  "title": "Search in Imperfect Information Games",
+  "url": "https://arxiv.org/abs/2111.05884",
+  "opened": "2026-12-26T10:27:39+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2111.05884",
+   "kind": "text/html",
+   "bytes": 40332,
+   "sha256": "2845f5804a26edaa64ec76d75841bb64b77aad651fd225f2b8ae3ee57e57883b"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2111.05884",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2111.05884",
+   "kind": "application/pdf",
+   "bytes": 6947078,
+   "sha256": "cfa2b2bc3dab58f7021dfe9c92faeaf83d739c53f8a5a75cbf79057bc9f7b372"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "search iterations": true
+  }
+ },
+ "schmid2023": {
+  "title": "Student of Games: A Unified Learning Algorithm for Both Perfect and Imperfect Information Games",
+  "url": "https://arxiv.org/abs/2112.03178",
+  "opened": "2026-12-26T10:27:45+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2112.03178",
+   "kind": "text/html",
+   "bytes": 45830,
+   "sha256": "b7934fcd0615edf6b6ca978d6eee8ed62da0c42ce1f722c8b440bbe068f90513"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2112.03178",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2112.03178",
+   "kind": "application/pdf",
+   "bytes": 3784663,
+   "sha256": "8f702803e5d9bf09fb8b1171166984742737837b67975869c7e464a382dd4dc2"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Exploitability of": true,
+   "number of training steps": true
+  }
+ },
+ "sokota2023": {
+  "title": "Abstracting Imperfect Information Away from Two-Player Zero-Sum Games",
+  "url": "https://proceedings.mlr.press/v202/sokota23a.html",
+  "opened": "2026-12-26T10:27:49+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://proceedings.mlr.press/v202/sokota23a.html",
+   "kind": "text/html",
+   "bytes": 16182,
+   "sha256": "9716b771d6105ecb5b311b301600f32b9007f387ff9917df295fbf8c0174add6"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://proceedings.mlr.press/v202/sokota23a/sokota23a.pdf",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://proceedings.mlr.press/v202/sokota23a/sokota23a.pdf",
+   "kind": "application/pdf",
+   "bytes": 593620,
+   "sha256": "5c32e4ab83b9ac8f8e82011619dddfb6deda06619e3baf0b85fad12fa662c388"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "non-correspondence problem": true
+  }
+ },
+ "liu2023": {
+  "title": "Opponent-Limited Online Search for Imperfect Information Games",
+  "url": "https://proceedings.mlr.press/v202/liu23k.html",
+  "opened": "2026-12-26T10:27:56+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://proceedings.mlr.press/v202/liu23k.html",
+   "kind": "text/html",
+   "bytes": 15908,
+   "sha256": "9fa44824aca1d0864b3467cef9bef9c3e7ba6444a77655b3af85542b7a66184d"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://proceedings.mlr.press/v202/liu23k/liu23k.pdf",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://proceedings.mlr.press/v202/liu23k/liu23k.pdf",
+   "kind": "application/pdf",
+   "bytes": 1647638,
+   "sha256": "8470cf73e0a614990ba13d30b7b16a679eac63898a28dc4f31294c152002a214"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Unsafe solving increases the exploitability": true,
+   "number of iterations needed": true
+  }
+ },
+ "sokota2024": {
+  "title": "The Update-Equivalence Framework for Decision-Time Planning",
+  "url": "https://arxiv.org/abs/2304.13138",
+  "opened": "2026-12-26T10:28:00+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2304.13138",
+   "kind": "text/html",
+   "bytes": 42720,
+   "sha256": "3df0cb3a5a0fb8d51e4f17f4f23c65d1604b660dfab4f588d30ed1beed3051f0"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2304.13138",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2304.13138",
+   "kind": "application/pdf",
+   "bytes": 728330,
+   "sha256": "d2302c59cb39dbac8e8ee7b80c1f7a0d65ea3b48f667bf13cc85e62a0ad6f8b5"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "update equivalen": true,
+   "magnetic mirror descent": true
+  }
+ },
+ "kubicek2024": {
+  "title": "Look-ahead Search on Top of Policy Networks in Imperfect Information Games",
+  "url": "https://arxiv.org/abs/2312.15220",
+  "opened": "2026-12-26T10:28:06+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2312.15220",
+   "kind": "text/html",
+   "bytes": 41107,
+   "sha256": "e9e06d9649efd8ba213f2a941cfca2431e62aa0001f638c47e06c1d483e3222a"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2312.15220",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2312.15220",
+   "kind": "application/pdf",
+   "bytes": 663646,
+   "sha256": "39b786c63e688b7fefee70b2d930bb1925717b71065a3ca333409fd16e8b68ab"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Leduc": true,
+   "Goofspiel": true,
+   "exploitability": true
+  }
+ },
+ "kubicek2026a": {
+  "title": "Equilibrium Refinements Improve Subgame Solving in Imperfect-Information Games",
+  "url": "https://arxiv.org/abs/2601.17131",
+  "opened": "2026-12-26T10:28:12+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2601.17131",
+   "kind": "text/html",
+   "bytes": 41252,
+   "sha256": "8d4f0e8491ccc28884823fc6e11ed80b3b4ff59eba44638e8a7f717125ba81a6"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2601.17131",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2601.17131",
+   "kind": "application/pdf",
+   "bytes": 964626,
+   "sha256": "57a8644c0df1fc561acbe5a418d72690d30f334a32e10ba02726c001dfbdfdf7"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "25 blueprints": true,
+   "performance degrades": true
+  }
+ },
+ "kubicek2026b": {
+  "title": "Test-time Reinforcement Learning in Imperfect Information Games",
+  "url": "https://arxiv.org/abs/2608.30635",
+  "opened": "2026-12-26T10:28:19+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2608.30635",
+   "kind": "text/html",
+   "bytes": 40292,
+   "sha256": "50b824c35adef4c9b1b6d6adf44ea6df179a9a6b5ee1f5d00d7a2caa90e9a545"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2608.30635",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2608.30635",
+   "kind": "application/pdf",
+   "bytes": 739360,
+   "sha256": "4582a2ee4f51458cf469b41da64497aa9d92e8ddf7184123cbf6d3d24d4102da"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "three distinct blueprints": true,
+   "at every decision point": true
+  }
+ }
+}

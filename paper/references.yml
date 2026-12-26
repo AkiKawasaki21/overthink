@@ -1,0 +1,206 @@
+# Every work that the paper cites. scripts/references.py opens each link and checks the title.
+
+zinkevich2007:
+  type: article
+  title: Regret Minimization in Games with Incomplete Information
+  author: ["Zinkevich, Martin", "Johanson, Michael", "Bowling, Michael", "Piccione, Carmelo"]
+  date: 2007
+  url: https://papers.nips.cc/paper_files/paper/2007/hash/08d98638c6fcd194a4b1e6992063e944-Abstract.html
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems
+    volume: 20
+
+tammelin2014:
+  type: article
+  title: Solving Large Imperfect Information Games Using CFR+
+  author: ["Tammelin, Oskari"]
+  date: 2014
+  url: https://arxiv.org/abs/1407.5042
+  parent:
+    type: repository
+    title: arXiv:1407.5042
+
+southey2005:
+  type: article
+  title: "Bayes' Bluff: Opponent Modelling in Poker"
+  author: ["Southey, Finnegan", "Bowling, Michael", "Larson, Bryce", "Piccione, Carmelo", "Burch, Neil", "Billings, Darse", "Rayner, Chris"]
+  date: 2005
+  url: https://arxiv.org/abs/1207.1411
+  parent:
+    type: proceedings
+    title: Conference on Uncertainty in Artificial Intelligence
+
+lanctot2019:
+  type: article
+  title: "OpenSpiel: A Framework for Reinforcement Learning in Games"
+  author: ["Lanctot, Marc", "Lockhart, Edward", "Lespiau, Jean-Baptiste", "Zambaldi, Vinicius", "Upadhyay, Satyaki", "Pérolat, Julien", "others"]
+  date: 2019
+  url: https://arxiv.org/abs/1908.09453
+  parent:
+    type: repository
+    title: arXiv:1908.09453
+
+burch2014:
+  type: article
+  title: Solving Imperfect Information Games Using Decomposition
+  author: ["Burch, Neil", "Johanson, Michael", "Bowling, Michael"]
+  date: 2014
+  page-range: 602-608
+  url: https://arxiv.org/abs/1303.4441
+  parent:
+    type: proceedings
+    title: AAAI Conference on Artificial Intelligence
+
+moravcik2016:
+  type: article
+  title: Refining Subgames in Large Imperfect Information Games
+  author: ["Moravčík, Matej", "Schmid, Martin", "Ha, Karel", "Hladík, Milan", "Gaukrodger, Stephen J."]
+  date: 2016
+  url: https://cdn.aaai.org/ojs/10033/10033-13-13561-1-2-20201228.pdf
+  parent:
+    type: proceedings
+    title: AAAI Conference on Artificial Intelligence
+
+brown2017:
+  type: article
+  title: Safe and Nested Subgame Solving for Imperfect-Information Games
+  author: ["Brown, Noam", "Sandholm, Tuomas"]
+  date: 2017
+  url: https://papers.nips.cc/paper_files/paper/2017/hash/7fe1f8abaad094e0b5cb1b01d712f708-Abstract.html
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems
+    volume: 30
+
+moravcik2017:
+  type: article
+  title: "DeepStack: Expert-Level Artificial Intelligence in Heads-Up No-Limit Poker"
+  author: ["Moravčík, Matej", "Schmid, Martin", "Burch, Neil", "Lisý, Viliam", "Morrill, Dustin", "Bard, Nolan", "others"]
+  date: 2017
+  url: https://arxiv.org/abs/1701.01724
+  parent:
+    type: repository
+    title: arXiv:1701.01724
+
+lisy2015:
+  type: article
+  title: Online Monte Carlo Counterfactual Regret Minimization for Search in Imperfect Information Games
+  author: ["Lisý, Viliam", "Lanctot, Marc", "Bowling, Michael"]
+  date: 2015
+  url: https://mlanctot.info/files/papers/aamas15-iioos.pdf
+  parent:
+    type: proceedings
+    title: International Conference on Autonomous Agents and Multiagent Systems
+
+brown2020:
+  type: article
+  title: Combining Deep Reinforcement Learning and Search for Imperfect-Information Games
+  author: ["Brown, Noam", "Bakhtin, Anton", "Lerer, Adam", "Gong, Qucheng"]
+  date: 2020
+  url: https://arxiv.org/abs/2007.13544
+  parent:
+    type: repository
+    title: arXiv:2007.13544
+
+jones2021:
+  type: article
+  title: Scaling Scaling Laws with Board Games
+  author: ["Jones, Andy L."]
+  date: 2021
+  url: https://arxiv.org/abs/2104.03113
+  parent:
+    type: repository
+    title: arXiv:2104.03113
+
+sustr2021:
+  type: article
+  title: Sound Algorithms in Imperfect Information Games
+  author: ["Šustr, Michal", "Schmid, Martin", "Moravčík, Matej", "Burch, Neil", "Lanctot, Marc", "Bowling, Michael"]
+  date: 2021
+  url: https://arxiv.org/abs/2006.08740
+  parent:
+    type: repository
+    title: arXiv:2006.08740
+
+schmid2021:
+  type: thesis
+  genre: Doctoral thesis
+  title: Search in Imperfect Information Games
+  author: ["Schmid, Martin"]
+  date: 2021
+  organization: Charles University, Prague
+  url: https://arxiv.org/abs/2111.05884
+
+schmid2023:
+  type: article
+  title: "Student of Games: A Unified Learning Algorithm for Both Perfect and Imperfect Information Games"
+  author: ["Schmid, Martin", "Moravčík, Matej", "Burch, Neil", "Kadlec, Rudolf", "Davidson, Josh", "Waugh, Kevin", "others"]
+  date: 2023
+  url: https://arxiv.org/abs/2112.03178
+  parent:
+    type: periodical
+    title: Science Advances
+    volume: 9
+
+sokota2023:
+  type: article
+  title: Abstracting Imperfect Information Away from Two-Player Zero-Sum Games
+  author: ["Sokota, Samuel", "D'Orazio, Ryan", "Ling, Chun Kai", "Wu, David J.", "Kolter, J. Zico", "Brown, Noam"]
+  date: 2023
+  page-range: 32169-32193
+  url: https://proceedings.mlr.press/v202/sokota23a.html
+  parent:
+    type: proceedings
+    title: International Conference on Machine Learning
+
+liu2023:
+  type: article
+  title: Opponent-Limited Online Search for Imperfect Information Games
+  author: ["Liu, Weiming", "Fu, Haobo", "Fu, Qiang", "Yang, Wei"]
+  date: 2023
+  page-range: 21567-21585
+  url: https://proceedings.mlr.press/v202/liu23k.html
+  parent:
+    type: proceedings
+    title: International Conference on Machine Learning
+
+sokota2024:
+  type: article
+  title: The Update-Equivalence Framework for Decision-Time Planning
+  author: ["Sokota, Samuel", "Farina, Gabriele", "Wu, David J.", "Hu, Hengyuan", "Wang, Kevin A.", "Kolter, J. Zico", "Brown, Noam"]
+  date: 2024
+  url: https://arxiv.org/abs/2304.13138
+  parent:
+    type: proceedings
+    title: International Conference on Learning Representations
+
+kubicek2024:
+  type: article
+  title: Look-ahead Search on Top of Policy Networks in Imperfect Information Games
+  author: ["Kubíček, Ondřej", "Burch, Neil", "Lisý, Viliam"]
+  date: 2023
+  url: https://arxiv.org/abs/2312.15220
+  parent:
+    type: repository
+    title: arXiv:2312.15220
+
+kubicek2026a:
+  type: article
+  title: Equilibrium Refinements Improve Subgame Solving in Imperfect-Information Games
+  author: ["Kubíček, Ondřej", "Lisý, Viliam", "Sandholm, Tuomas"]
+  date: 2026
+  url: https://arxiv.org/abs/2601.17131
+  parent:
+    type: repository
+    title: arXiv:2601.17131
+
+kubicek2026b:
+  type: article
+  title: Test-time Reinforcement Learning in Imperfect Information Games
+  author: ["Kubíček, Ondřej", "Lisý, Viliam", "Sandholm, Tuomas"]
+  date: 2026
+  url: https://arxiv.org/abs/2608.30635
+  parent:
+    type: repository
+    title: arXiv:2608.30635
