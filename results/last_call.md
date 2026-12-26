@@ -1,0 +1,21 @@
+# Why do many steps of simple thinking hurt weak bots?
+
+Made by `scripts/last_call.py`. The bot thinks before every move. The numbers are its loss divided by its loss without thinking, so below 1 thinking helps. Each column keeps the trained answer at one kind of decision in round two and uses the new plan everywhere else. "Last fold or call": the bot raised, and was raised again. 20 random starts, 95% intervals in brackets.
+
+## The nine known decks
+
+I looked at these first, after seeing the results. So here this is an explanation that fits, not a test.
+
+| Game | 16 steps, keeps: nowhere | 16 steps, keeps: last fold or call | 1,024 steps, keeps: nowhere | 1,024 steps, keeps: last fold or call | 1,024 steps, keeps: first answer to a raise | 1,024 steps, keeps: check or raise |
+|---|---|---|---|---|---|---|
+| Leduc, 3 ranks | 0.820 (0.759 to 0.886) | 0.807 (0.745 to 0.873) | 1.05 (0.949 to 1.16) | 0.771 (0.707 to 0.840) | 1.28 (1.20 to 1.37) | 2.04 (1.92 to 2.16) |
+| Leduc, 4 ranks | 0.758 (0.705 to 0.814) | 0.702 (0.672 to 0.733) | 1.02 (0.925 to 1.13) | 0.714 (0.678 to 0.753) | 1.33 (1.22 to 1.46) | 2.62 (2.47 to 2.79) |
+| Leduc, 5 ranks | 0.712 (0.691 to 0.733) | 0.678 (0.654 to 0.703) | 1.14 (1.04 to 1.26) | 0.672 (0.643 to 0.702) | 1.40 (1.28 to 1.53) | 2.21 (2.13 to 2.30) |
+| Leduc, 6 ranks | 0.694 (0.664 to 0.726) | 0.660 (0.624 to 0.699) | 1.24 (1.16 to 1.32) | 0.666 (0.627 to 0.707) | 1.49 (1.43 to 1.56) | 2.18 (2.08 to 2.28) |
+| Leduc, 8 ranks | 0.675 (0.643 to 0.710) | 0.646 (0.619 to 0.674) | 1.07 (0.995 to 1.14) | 0.641 (0.604 to 0.679) | 1.32 (1.26 to 1.38) | 2.02 (1.94 to 2.11) |
+| Leduc, 10 ranks | 0.714 (0.675 to 0.755) | 0.653 (0.624 to 0.683) | 1.07 (1.01 to 1.13) | 0.627 (0.594 to 0.662) | 1.33 (1.28 to 1.38) | 1.99 (1.91 to 2.06) |
+| Leduc, 13 ranks | 0.702 (0.667 to 0.740) | 0.686 (0.653 to 0.721) | 1.14 (1.09 to 1.19) | 0.669 (0.635 to 0.706) | 1.36 (1.31 to 1.40) | 2.27 (2.20 to 2.35) |
+| Leduc, 16 ranks | 0.703 (0.664 to 0.743) | 0.676 (0.644 to 0.709) | 1.15 (1.10 to 1.20) | 0.669 (0.634 to 0.706) | 1.36 (1.31 to 1.41) | 2.21 (2.11 to 2.32) |
+| Leduc, 20 ranks | 0.693 (0.656 to 0.733) | 0.676 (0.641 to 0.713) | 1.16 (1.12 to 1.21) | 0.674 (0.637 to 0.714) | 1.37 (1.33 to 1.41) | 2.26 (2.18 to 2.35) |
+
+With 1,024 steps, thinking makes a weak bot worse in 9 of 9 decks. If the bot keeps its trained answer at its last fold or call, thinking makes it better in 9 of 9, and in 9 with the whole 95% interval.

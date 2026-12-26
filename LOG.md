@@ -380,3 +380,19 @@ Everything tried, including what failed. Newest entries at the bottom.
   the guesses. And the rival used a weaker measurement than the truth it was compared with.
 - The Mac was very busy with an iOS simulator and another project (load above 300), so I ran on 2
   cores instead of 4 for a while.
+- **200 new random starts** for 10, 13, 16 and 20 ranks ([results/more_starts.md](results/more_starts.md)).
+  With 20 ranks, thinking once stops helping after 109 passes (94.7 to 126), not 117. The frozen
+  rule says yes from 107 to 155, so the yes for question 6 stands, but only just. The second
+  reviewer's 102 would be a no. If the 200 starts are drawn again, it is a yes in 61.4% of the draws.
+  So I call it close to a coin toss, wherever the answer appears. I had expected a clear no and had
+  first written the report that way.
+- **16 ranks is really odd.** With the new starts its stopping point is 69.6 (65.4 to 74.0), between
+  145 with 13 ranks and 109 with 20. It was not bad luck with 20 starts.
+- **Found where the harm in (c) sits** ([results/last_call.md](results/last_call.md)). A weak bot that
+  keeps its trained answer at its last fold or call, and uses the new plan everywhere else, is no
+  longer hurt by 1,024 steps, in all nine known decks. I had looked for one real hand for the demo
+  page and saw that in all 20 bots with 6 ranks the most harmful change was the same: they fold
+  their best card after a second raise. For strong bots this decision is not the main cause, as the
+  pilot showed.
+- **Wrote that down as an extra guess (d)** in its own file, [GUESS_D.md](GUESS_D.md), before the new
+  decks were run. The author asked for three guesses. This one is mine, and is counted on its own.
