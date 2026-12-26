@@ -546,3 +546,17 @@ Everything tried, including what failed. Newest entries at the bottom.
   of the locked games). Nobody had changed them since STOP 2, and now the proof makes sure of that. A
   new test asks, for every results file behind the paper and the page, that the proof makes it again or
   protects it. Four checks of single sentences became stricter.
+
+## Getting ready for strangers (after STOP 3)
+
+- The author approved STOP 3 and answered the open questions. `main` is at the tag `stop-3-approved`,
+  and the work goes on in the branch `release`. Nothing is published.
+- **The second reviewer's solver is here now**, in [second_solver](second_solver). I read all of its
+  code before I ran it, and committed it unchanged. It compiles on this Mac. Training gives its saved
+  runs to the last digit. With long plans a single start can differ, as its README says, because many
+  answers are almost equally good and rounding decides.
+- **Why does the usual start train worse poker bots?** The reviewer has an idea: from the usual start
+  all hands of a spot move in step. I wrote down two tests of it and what counts as right
+  (`scripts/in_step.py`), and pushed them before I ran them. While testing the code I saw one thing
+  that fits: after the usual first pass every hand opens the same way in small decks, so one branch of
+  the game learns nothing in the second pass.
