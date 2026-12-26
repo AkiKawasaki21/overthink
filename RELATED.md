@@ -154,6 +154,40 @@ games ([Nau, 1982](https://www.cs.umd.edu/~nau/papers/nau1982investigation.pdf);
 lower a language model's accuracy ([Gema et al., 2025](https://arxiv.org/abs/2507.14417)).
 Those have different causes from ours.
 
+## Have others shown the two patterns that my second reviewer saw?
+
+Both were seen after the locked games had opened ([results/patterns.md](results/patterns.md)). So
+on 26 December 2026 I searched for each of them, and read the pages and figures themselves.
+
+**(b) Safe thinking stops helping after about 0.8 passes of training per step. The direction is
+known. I found nobody who measured the rate.**
+- [DeepStack](https://arxiv.org/abs/1701.01724) proves a bound on the loss with two parts: one from
+  what was trained, and one that shrinks as the steps grow (its Theorem 1). So a better bot must
+  need more steps.
+- [Schmid's thesis (2021)](https://arxiv.org/abs/2111.05884), figure 20.12, varies both in Leduc:
+  10, 20 or 40 passes behind the trained values, and up to 150 steps. More of either lowers the
+  loss towards a limit. It has no bot that does not think, so no point where thinking stops paying.
+- [Opponent-limited online search](https://proceedings.mlr.press/v202/liu23k.html), figures 4 to 6:
+  safe kinds first lose more than the trained bot and need many steps to beat it. Bigger games need
+  more. Each game has one trained bot.
+- [Burch, Johanson and Bowling](https://arxiv.org/abs/1303.4441), figure 5, do the same for one bot.
+
+**(c) With simple thinking before every move, a few steps are best for a weak bot and many are
+worse than none. The shape is known from other kinds of search. I found nobody who shows it for
+this one, or who shows that it ends up worse than not thinking.**
+- [Lisý, Lanctot and Bowling (2015)](https://mlanctot.info/files/papers/aamas15-iioos.pdf) show it
+  for tree search with hidden cards. In three small games the plan first gets better and then
+  always starts to get worse. In Goofspiel, more time per move also makes the bot worse. In Liar's
+  Dice it does not.
+- In figure 20.12 of Schmid's thesis the bot with the weakest trained values is best at about 20
+  steps and then slowly gets worse. The text does not mention it.
+- In figure 3 of [2601.17131](https://arxiv.org/abs/2601.17131) simple thinking, once per hand, is
+  best after about ten steps in Goofspiel and Liar's Dice and then slightly worse. It stays far
+  better than no thinking. The text does not mention that either.
+
+So I will not call either shape a discovery. What I add is the measured rate in (b) over many
+decks, and for (c) the price of too many steps, compared with not thinking at all.
+
 ## How others compare a one-time cost with a repeated one
 
 - **[Sardana et al.](https://arxiv.org/abs/2401.00448) (2024)** add training cost to

@@ -363,3 +363,20 @@ Everything tried, including what failed. Newest entries at the bottom.
   Then the frozen code would say no to question 6 for thinking once: the curve from small decks says
   134, and copying 8 ranks would be good enough. Twenty starts are too few for this number, so I
   measure it again with 200 new ones. The answer stays as the plan scored it.
+- **Checked the reviewer's two patterns** in our own results ([results/patterns.md](results/patterns.md)).
+  Both are there in poker. (b) Resolving stops helping after about 0.8 passes of training for each
+  step of thinking: 118 of 126 rates are within a factor of 1.5. (c) With simple thinking before
+  every move, weak bots do best with 16 steps in all nine decks (worth 1.16 to 1.32) and lose more
+  than without thinking after 1,024 (worth 0.856 to 0.983).
+- **They do not carry over to the other games.** (b) fails in Goofspiel with 5 cards and in most of
+  Liar's Dice. (c) fails in both sizes of Goofspiel and in Liar's Dice with 3 sides.
+- **Searched whether others have shown them**, and read the pages and figures myself, because the
+  helpers cannot see pictures (RELATED.md). The direction of (b) follows from DeepStack's theorem.
+  The shape of (c) is known from other kinds of search, and three papers show a hint of it in a
+  figure without saying so. Nobody we found gives the rate, or a price against not thinking.
+- **Wrote three guesses for five new decks** ([GUESSES.md](GUESSES.md)) and the code that judges
+  them. A helper reviewed both before the push and found ten problems, all fixed. The worst: guess (b)
+  was not counted by its middle value, as the text promised. The rules were not locked together with
+  the guesses. And the rival used a weaker measurement than the truth it was compared with.
+- The Mac was very busy with an iOS simulator and another project (load above 300), so I ran on 2
+  cores instead of 4 for a while.
