@@ -1,0 +1,568 @@
+{
+ "solver": "a47e4da07627",
+ "eight_numbers": [
+  {
+   "name": "stopping_point",
+   "timing": "once",
+   "fast": 116.70856839290919,
+   "low": 87.96856781077194,
+   "high": 154.83814588890525,
+   "python": 116.221913650539,
+   "nudged": 116.39064682263016
+  },
+  {
+   "name": "worth",
+   "timing": "once",
+   "fast": 1.4782489797240592,
+   "low": 1.4160597637374177,
+   "high": 1.5431693647503646,
+   "python": 1.478248983967877,
+   "nudged": 1.478248999840796
+  },
+  {
+   "name": "break_even_hands",
+   "timing": "once",
+   "fast": 23.61741698571149,
+   "low": 21.447091519346184,
+   "high": 26.007367226172846,
+   "python": 23.617416987000894,
+   "nudged": 23.61741698700086
+  },
+  {
+   "name": "safe_worth",
+   "timing": "once",
+   "fast": 1.1569488194334427,
+   "low": 1.1412594391671043,
+   "high": 1.1728538883019464,
+   "python": 1.1569488270155295,
+   "nudged": 1.156948823943317
+  },
+  {
+   "name": "stopping_point",
+   "timing": "every_move",
+   "fast": 5.066369163807466,
+   "low": 4.853480130976668,
+   "high": 5.288596184860442,
+   "python": 5.0663693670334045,
+   "nudged": 5.06636832876947
+  },
+  {
+   "name": "worth",
+   "timing": "every_move",
+   "fast": 0.8927605685992442,
+   "low": 0.8649927189205182,
+   "high": 0.92141981708274,
+   "python": 0.8927605427962115,
+   "nudged": 0.8927603377700808
+  },
+  {
+   "name": "break_even_hands",
+   "timing": "every_move",
+   "fast": 30.041946915161315,
+   "low": 25.98716895259265,
+   "high": 34.72939188180901,
+   "python": 30.041946916206076,
+   "nudged": 30.041946916206076
+  },
+  {
+   "name": "safe_worth",
+   "timing": "every_move",
+   "fast": 1.1892261711509484,
+   "low": 1.1724249708077579,
+   "high": 1.2062681377179918,
+   "python": 1.1892283037759346,
+   "nudged": 1.1892253421223644
+  }
+ ],
+ "largest_differences": {
+  "losses": 0.021123952819408265,
+  "costs": 0.00013203716289011957,
+  "nudge": 0.015247281223331854
+ },
+ "openspiel": [
+  {
+   "game": "liars_dice-6",
+   "kind": "",
+   "timing": "",
+   "passes": 4,
+   "share": 1.1567702351555909e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "simple",
+   "timing": "once",
+   "passes": 4,
+   "share": 1.6588841411646627e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "simple",
+   "timing": "every_move",
+   "passes": 4,
+   "share": 1.7542878261167516e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "resolving",
+   "timing": "once",
+   "passes": 4,
+   "share": 1.8605117446668373e-12
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "resolving",
+   "timing": "every_move",
+   "passes": 4,
+   "share": 1.1175504965876826e-12
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "",
+   "timing": "",
+   "passes": 48,
+   "share": 2.7457014439846716e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "simple",
+   "timing": "once",
+   "passes": 48,
+   "share": 2.3362201062582244e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "simple",
+   "timing": "every_move",
+   "passes": 48,
+   "share": 1.6996992702189573e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "resolving",
+   "timing": "once",
+   "passes": 48,
+   "share": 1.9932167028002823e-11
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "resolving",
+   "timing": "every_move",
+   "passes": 48,
+   "share": 1.0482725798510728e-11
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "",
+   "timing": "",
+   "passes": 1024,
+   "share": 7.615463815113799e-12
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "simple",
+   "timing": "once",
+   "passes": 1024,
+   "share": 3.52209150733529e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "simple",
+   "timing": "every_move",
+   "passes": 1024,
+   "share": 1.5765455607663625e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "resolving",
+   "timing": "once",
+   "passes": 1024,
+   "share": 2.3784141323091035e-10
+  },
+  {
+   "game": "liars_dice-6",
+   "kind": "resolving",
+   "timing": "every_move",
+   "passes": 1024,
+   "share": 3.5632941042251787e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "",
+   "timing": "",
+   "passes": 4,
+   "share": 4.937539266336444e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "simple",
+   "timing": "once",
+   "passes": 4,
+   "share": 6.636202698473426e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "simple",
+   "timing": "every_move",
+   "passes": 4,
+   "share": 1.3120771136243548e-10
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "resolving",
+   "timing": "once",
+   "passes": 4,
+   "share": 7.88904497284193e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "resolving",
+   "timing": "every_move",
+   "passes": 4,
+   "share": 4.53779236408991e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "",
+   "timing": "",
+   "passes": 48,
+   "share": 2.119859843219274e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "simple",
+   "timing": "once",
+   "passes": 48,
+   "share": 5.1096016306928504e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "simple",
+   "timing": "every_move",
+   "passes": 48,
+   "share": 5.0724313638284e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "resolving",
+   "timing": "once",
+   "passes": 48,
+   "share": 1.0765122127054383e-10
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "resolving",
+   "timing": "every_move",
+   "passes": 48,
+   "share": 1.6123724577710163e-10
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "",
+   "timing": "",
+   "passes": 1024,
+   "share": 1.3822498701188124e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "simple",
+   "timing": "once",
+   "passes": 1024,
+   "share": 4.602718206569989e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "simple",
+   "timing": "every_move",
+   "passes": 1024,
+   "share": 3.295874684283717e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "resolving",
+   "timing": "once",
+   "passes": 1024,
+   "share": 4.6824433219683215e-11
+  },
+  {
+   "game": "goofspiel-5",
+   "kind": "resolving",
+   "timing": "every_move",
+   "passes": 1024,
+   "share": 2.9448310456814397e-10
+  }
+ ],
+ "longer": [
+  {
+   "passes": 64,
+   "kind": "resolving",
+   "ratios": {
+    "1024": 1.0466115935518008,
+    "4096": 1.008551067728977,
+    "16384": 1.0005019767475811,
+    "65536": 0.9998701793915276
+   }
+  },
+  {
+   "passes": 64,
+   "kind": "max_margin",
+   "ratios": {
+    "1024": 0.7174993840940449,
+    "4096": 0.7106155701878851,
+    "16384": 0.7156794412736754,
+    "65536": 0.7159938125718514
+   }
+  },
+  {
+   "passes": 256,
+   "kind": "resolving",
+   "ratios": {
+    "1024": 1.3272396758370035,
+    "4096": 1.098423569102351,
+    "16384": 1.0120931872801437,
+    "65536": 1.002059752727621
+   }
+  },
+  {
+   "passes": 256,
+   "kind": "max_margin",
+   "ratios": {
+    "1024": 0.603363586321571,
+    "4096": 0.457148036678044,
+    "16384": 0.4399370194686501,
+    "65536": 0.43211381518148273
+   }
+  },
+  {
+   "passes": 1024,
+   "kind": "resolving",
+   "ratios": {
+    "1024": 2.8343535667677378,
+    "4096": 1.5927995336277703,
+    "16384": 1.123657534173387,
+    "65536": 1.0120972674968818
+   }
+  },
+  {
+   "passes": 1024,
+   "kind": "max_margin",
+   "ratios": {
+    "1024": 1.5480328211545817,
+    "4096": 0.8434893094273046,
+    "16384": 0.6279743395967987,
+    "65536": 0.5804932723867167
+   }
+  }
+ ],
+ "short": [
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python training",
+   "difference": 1.1102230246251565e-16,
+   "details": "1 bot, loss, chances to 7e-16"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python thinking once",
+   "difference": 0.0,
+   "details": "1 bot, loss, chances to 1e-15 (simple)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "cost of thinking",
+   "difference": 4.440892098500626e-16,
+   "details": "1 bot, cost per hand (simple)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python thinking every move",
+   "difference": 0.0,
+   "details": "1 bot, loss, chances to 5e-16 (simple)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python thinking once",
+   "difference": 0.0,
+   "details": "1 bot, loss, chances to 4e-15 (resolving)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "cost of thinking",
+   "difference": 4.440892098500626e-16,
+   "details": "1 bot, cost per hand (resolving)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python thinking every move",
+   "difference": 0.0,
+   "details": "1 bot, loss, chances to 1e-14 (resolving)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python thinking once",
+   "difference": 1.1102230246251565e-16,
+   "details": "1 bot, loss, chances to 2e-14 (max margin)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "cost of thinking",
+   "difference": 4.440892098500626e-16,
+   "details": "1 bot, cost per hand (max margin)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python thinking every move",
+   "difference": 0.0,
+   "details": "1 bot, loss, chances to 4e-12 (max margin)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python thinking once",
+   "difference": 2.220446049250313e-16,
+   "details": "1 bot, loss, chances to 4e-15 (resolving with prior)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "cost of thinking",
+   "difference": 6.661338147750939e-16,
+   "details": "1 bot, cost per hand (resolving with prior)"
+  },
+  {
+   "family": "liars_dice",
+   "size": 6,
+   "method": "python thinking every move",
+   "difference": 1.1102230246251565e-16,
+   "details": "1 bot, loss, chances to 6e-13 (resolving with prior)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python training",
+   "difference": 3.3306690738754696e-16,
+   "details": "2 bots, loss, chances to 4e-14"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python thinking once",
+   "difference": 8.881784197001252e-16,
+   "details": "2 bots, loss, chances to 5e-12 (simple)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "cost of thinking",
+   "difference": 5.551115123125783e-16,
+   "details": "2 bots, cost per hand (simple)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python thinking every move",
+   "difference": 4.440892098500626e-16,
+   "details": "2 bots, loss, chances to 9e-13 (simple)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python thinking once",
+   "difference": 3.3306690738754696e-16,
+   "details": "2 bots, loss, chances to 1e-13 (resolving)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "cost of thinking",
+   "difference": 1.9984014443252818e-15,
+   "details": "2 bots, cost per hand (resolving)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python thinking every move",
+   "difference": 8.881784197001252e-16,
+   "details": "2 bots, loss, chances to 7e-13 (resolving)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python thinking once",
+   "difference": 9.992007221626409e-16,
+   "details": "2 bots, loss, chances to 8e-12 (max margin)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "cost of thinking",
+   "difference": 8.881784197001252e-16,
+   "details": "2 bots, cost per hand (max margin)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python thinking every move",
+   "difference": 6.106226635438361e-15,
+   "details": "2 bots, loss, chances to 5e-10 (max margin)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python thinking once",
+   "difference": 3.3306690738754696e-16,
+   "details": "2 bots, loss, chances to 3e-13 (resolving with prior)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "cost of thinking",
+   "difference": 2.220446049250313e-15,
+   "details": "2 bots, cost per hand (resolving with prior)"
+  },
+  {
+   "family": "goofspiel",
+   "size": 5,
+   "method": "python thinking every move",
+   "difference": 2.55351295663786e-15,
+   "details": "2 bots, loss, chances to 8e-13 (resolving with prior)"
+  },
+  {
+   "family": "leduc",
+   "size": 20,
+   "method": "python training",
+   "difference": 1.1102230246251565e-16,
+   "details": "3 bots, loss, chances to 2e-14"
+  },
+  {
+   "family": "leduc",
+   "size": 20,
+   "method": "python thinking once",
+   "difference": 6.661338147750939e-16,
+   "details": "3 bots, loss, chances to 3e-12 (simple, resolving)"
+  },
+  {
+   "family": "leduc",
+   "size": 20,
+   "method": "cost of thinking",
+   "difference": 3.219646771412954e-15,
+   "details": "3 bots, cost per hand (simple, resolving)"
+  },
+  {
+   "family": "leduc",
+   "size": 20,
+   "method": "python thinking every move",
+   "difference": 7.50944306737722e-11,
+   "details": "3 bots, loss, chances to 2e-07 (simple, resolving)"
+  }
+ ]
+}

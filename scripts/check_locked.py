@@ -4,18 +4,22 @@ Before they were opened, only random and perfect play could be compared with oth
 report on that (scripts/check_solver.py) stays as it was, because it also shows that the solver
 refused.
 - The main test: the package's own Python repeats, for every random start, all the training and
-  thinking that decides tests 6 and 9. The eight numbers are then read from its results.
+  thinking that decides tests 6 and 9. The eight numbers and the answers are then read from its
+  results. It does so twice, the second time with starts nudged by a rounding error.
 - The other two games: OpenSpiel scores real bots. It has no Leduc with 20 ranks.
 - Short runs: the package's Python for Leduc, and the plain solver for the other two games.
 - Goofspiel: safe thinking hurts strong bots there after 1,024 steps. In theory only too few steps
   can cause that, so three bots think for up to 64 times longer.
 
-Usage: ./run python scripts/check_locked.py    (a few minutes)
+Usage: ./run python scripts/check_locked.py           (about 10 minutes on 4 cores)
+       ./run python scripts/check_locked.py report    (writes the text again from saved numbers)
 Writes results/locked_checks.json and results/locked_checks.md.
 """
 
 import json
+import math
 import os
+import sys
 from collections.abc import Iterable, Mapping, Sequence
 from concurrent.futures import Executor, ProcessPoolExecutor
 from functools import cache
@@ -26,9 +30,10 @@ from typing import NamedTuple
 import numpy as np
 
 from overthink import proof, solver
-from overthink.answers import SAFER, TARGET, safe_rate, three_numbers
+from overthink.answers import SAFER, TARGET, read_prediction, safe_rate, three_numbers
 from overthink.fast import KINDS, TIMINGS, FastGame, built_version
 from overthink.leduc import Strategy, make_leduc
+from overthink.locks import PREDICTION
 from overthink.matching import Matching
 from overthink.measures import LONG_BUDGET, WEAK_SHARE, Curves, stopping_level
 from overthink.plain_games import first_spot, load_game, openspiel_loss
@@ -37,7 +42,17 @@ from overthink.runs import EVEN_START, RUNS, Run
 from overthink.score import loss_per_hand
 from overthink.sweep import Group as Trainees
 from overthink.sweep import first_regrets, levels_near, seeds_of, train
-from overthink.tables import BUDGET, WAYS, Group, game_words, load_group, number, save, table
+from overthink.tables import (
+    BUDGET,
+    RESULTS,
+    WAYS,
+    Group,
+    game_words,
+    load_group,
+    number,
+    save,
+    table,
+)
 from overthink.tables import KINDS as KIND_WORDS
 from overthink.thinking import think_every_move, think_simple_many
 from scripts.check_solver import (
@@ -48,7 +63,9 @@ from scripts.check_solver import (
     with_python_leduc,
 )
 from scripts.check_solver import table as short_table
-from scripts.predict import NAMES, SAFE
+from scripts.locked_games import Verdicts, frozen_verdicts, limits
+from scripts.predict import NAMES, SAFE, Load
+from scripts.rounding import nudged
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_CORES = 4
@@ -56,7 +73,7 @@ CORES = min(MAX_CORES, int(os.environ.get("CORES", MAX_CORES)))
 PLAIN_RUNS = {"goofspiel": ((2, 2), (4, 4)), "liars_dice": ((2, 2),)}  # passes and steps, few
 SCORED_KINDS = ("simple", "resolving")  # that tests 6 and 9 are about
 SCORED_PLACES = (3, 10, 19)  # training levels whose bots OpenSpiel scores: 4, 48, 1,024 passes
-SAME_NUMBER = 1e-3  # how far apart the eight numbers may be. Rounding grows in long runs.
+CLOSE_ENOUGH = 0.1  # the eight numbers may differ by this share of the way to the interval's end
 SAME_LOSS = 1e-6  # how far OpenSpiel's loss may be from the saved one, as a share of it
 LONGER_GAME = ("goofspiel", 5)
 LONGER_PASSES = (64, 256, 1024)
@@ -81,7 +98,16 @@ class Pair(NamedTuple):
     name: str
     timing: str
     fast: float
+    low: float  # its 95% interval
+    high: float
     python: float
+    nudged: float  # Python again, after a rounding error in its starts
+
+    @property
+    def gap(self) -> float:
+        """Between the programs, as a share of the way to the nearer end of the interval."""
+        way = min(math.log(self.fast / self.low), math.log(self.high / self.fast))
+        return abs(math.log(self.python / self.fast)) / way
 
 
 class Gap(NamedTuple):
@@ -120,10 +146,12 @@ def deciding(kind: str, group: Group) -> dict[int, list[int]]:
     return dict(sorted(found.items()))
 
 
-def train_again(ranks: int, seed: int, levels: Sequence[int]) -> list[Strategy]:
-    """One random start's bots, one for each training level."""
+def train_again(ranks: int, seed: int, levels: Sequence[int], shake: bool) -> list[Strategy]:
+    """One random start's bots, one for each training level. A shake is one rounding error."""
     game = make_leduc(ranks)
     state, bots = solver.start_training(game, seed), []
+    if shake:
+        state = state._replace(regrets=nudged(state.regrets, np.random.default_rng(seed)))
     for level in levels:
         state = solver.train(game, state, level - state.passes)
         bots.append(solver.average_strategy(state))
@@ -155,11 +183,16 @@ def think_again(
 
 
 def repeat_all(
-    pool: Executor, ranks: int, seeds: Sequence[int], levels: Sequence[int], wanted: Wanted
+    pool: Executor,
+    ranks: int,
+    seeds: Sequence[int],
+    levels: Sequence[int],
+    wanted: Wanted,
+    shake: bool = False,
 ) -> list[Repeat]:
     """Train every random start again, and repeat the thinking that is wanted."""
     levels = levels[: max(place for places in wanted.values() for place in places) + 1]
-    bots = list(pool.map(train_again, repeat(ranks), seeds, repeat(levels)))
+    bots = list(pool.map(train_again, repeat(ranks), seeds, repeat(levels), repeat(shake)))
     jobs = {}
     for (kind, timing), places in wanted.items():
         for place, budgets in places.items():
@@ -207,13 +240,29 @@ def with_python(curves: Curves, again: Repeat, kind: str, timing: str) -> Curves
     )
 
 
-def eight_numbers(groups: Mapping[tuple[str, str], Sequence[Curves]]) -> dict:
+def load_saved(family: str, size: int, kind: str, timing: str) -> Group:
+    """What the fast solver found, with full training passes."""
+    return load_group(ROOT / RUNS, Run(f"{family}-{size}", "full", kind), timing)
+
+
+def load_with(python: Mapping[tuple[str, str], Group]) -> Load:
+    """Python's numbers for 20 ranks, and the saved ones for smaller decks."""
+
+    def load(family: str, size: int, kind: str, timing: str) -> Group:
+        if (family, size) == TARGET:
+            return python[kind, timing]
+        return load_saved(family, size, kind, timing)
+
+    return load
+
+
+def eight_numbers(groups: Mapping[tuple[str, str], Group]) -> dict:
     """What tests 6 and 9 read: [number, timing]."""
     found: dict[tuple[str, str], float | None] = {}
     for timing in TIMINGS:
-        simple = three_numbers(list(groups["simple", timing]))
+        simple = three_numbers(list(groups["simple", timing].seeds))
         found |= {(name, timing): value for name, value in simple.items()}
-        found[SAFE, timing] = safe_rate(list(groups["resolving", timing]))
+        found[SAFE, timing] = safe_rate(list(groups["resolving", timing].seeds))
     return found
 
 
@@ -233,6 +282,17 @@ def furthest(groups: Mapping[tuple[str, str], Group], repeats: Sequence[Repeat])
                 losses.append(abs(again.losses[key] / (loss or np.nan) - 1))
                 costs.append(abs(again.costs[key] / (cost or np.nan) - 1))
     return {"losses": largest(*losses), "costs": largest(*costs)}
+
+
+def moved_by_nudge(plain: Sequence[Repeat], shaken: Sequence[Repeat]) -> float:
+    """The largest change of a single loss in Python after the nudge, as a share."""
+    return largest(
+        *(
+            abs(again.losses[key] / loss - 1)
+            for one, again in zip(plain, shaken, strict=True)
+            for key, loss in one.losses.items()
+        )
+    )
 
 
 @cache
@@ -297,8 +357,16 @@ def check_shares(gaps: Iterable[Gap]) -> None:
 
 def check_pairs(pairs: Iterable[Pair]) -> None:
     for pair in pairs:
-        if not abs(pair.python / pair.fast - 1) <= SAME_NUMBER:
+        if not pair.gap <= CLOSE_ENOUGH:
             raise ValueError(f"the two programs disagree about {pair.name} ({pair.timing}): {pair}")
+
+
+def check_answers(fast: Verdicts, python: Verdicts) -> None:
+    """The frozen code must say the same with Python's numbers."""
+    for test, by_timing in fast.items():
+        for timing, verdict in by_timing.items():
+            if python[test][timing].answer != verdict.answer:
+                raise ValueError(f"Python's numbers change the answer: test {test}, {timing}")
 
 
 def check_longer(rows: Iterable[Longer]) -> None:
@@ -313,12 +381,20 @@ def percent(share: float) -> str:
 
 def pairs_table(pairs: Sequence[Pair]) -> str:
     rows = [
-        [NAMES[pair.name], WAYS[pair.timing], f"{pair.fast:.5g}", f"{pair.python:.5g}"]
+        [
+            NAMES[pair.name],
+            WAYS[pair.timing],
+            f"{pair.fast:.5g} ({number(pair.low)} to {number(pair.high)})",
+            f"{pair.python:.5g}",
+            f"{pair.nudged:.5g}",
+            percent(pair.gap),
+        ]
         for name in NAMES
         for pair in pairs
         if pair.name == name
     ]
-    return table(["Number", "Thinking", "Fast solver", "Package's Python"], rows)
+    head = ["Number", "Thinking", "Fast solver", "Python", "Python, nudged", "Gap"]
+    return table(head, rows)
 
 
 def openspiel_table(gaps: Sequence[Gap]) -> str:
@@ -364,10 +440,16 @@ def report(
         "**The eight numbers of tests 6 and 9.** The package's own Python shares no code with the "
         "fast solver. For all 20 random starts of Leduc with 20 ranks it repeated the training, "
         "and the thinking that these numbers are read from: every budget for the weak bot, and "
-        f"{BUDGET:,} steps around the stopping point. Single losses differ by at most "
-        f"{percent(worst['losses'])} and costs by at most {percent(worst['costs'])}. Rounding "
-        "errors grow in long runs ([rounding.md](rounding.md)).",
+        f"{BUDGET:,} steps around the stopping point. **With Python's numbers, the frozen code "
+        "gives the same answers to both tests.**",
         pairs_table(pairs),
+        "The two programs round differently, and such errors grow in long runs "
+        "([rounding.md](rounding.md)). So they agree closely, not exactly: single losses differ by "
+        f"at most {percent(worst['losses'])}, costs by at most {percent(worst['costs'])}. To see "
+        "what rounding alone can do, Python ran twice, the second time with starts nudged by about "
+        f"one part in 10^15. Its single losses then moved by up to {percent(worst['nudge'])}. The "
+        "last column is the gap between the programs, as a share of the way to the nearer end of "
+        f"the 95% interval. The script stops above {CLOSE_ENOUGH:.0%}.",
         "**Real bots of the other two games**, scored by OpenSpiel: the first random start, "
         f"{BUDGET:,} steps per plan. The difference is a share of the loss in the results files.",
         openspiel_table(others),
@@ -393,17 +475,81 @@ def all_short_runs(pool: ProcessPoolExecutor, plan: Mapping) -> list:
     return [*jobs, pool.submit(with_python_leduc, TARGET[1])]
 
 
-def main() -> None:
+def interval_of(name: str, timing: str) -> tuple[float, float]:
+    """The 95% interval of one of the eight numbers, from the fast solver's results."""
+    low, high = limits(load_saved, "{}-{}".format(*TARGET), name, timing)
+    if low is None or high is None:
+        raise ValueError(f"{name} ({timing}) has no interval to compare with")
+    return low, high
+
+
+def compare(groups: Mapping[tuple[str, str], Group], runs: Sequence[list[Repeat]]) -> list[Pair]:
+    """The eight numbers from the fast solver, from Python, and from Python after a nudge."""
+    python, shaken = (
+        {
+            key: Group([with_python(*both, *key) for both in zip(group.seeds, run, strict=True)])
+            for key, group in groups.items()
+        }
+        for run in runs
+    )
+    prediction = read_prediction((ROOT / PREDICTION).read_text())
+    check_answers(*(frozen_verdicts(load, prediction) for load in (load_saved, load_with(python))))
+    fast, second, third = (eight_numbers(found) for found in (groups, python, shaken))
+    return [
+        Pair(name, way, fast[name, way], *ends, second[name, way], third[name, way])
+        for name, way in fast
+        for ends in [interval_of(name, way)]
+    ]
+
+
+def as_content(
+    short: Sequence[Found],
+    pairs: Sequence[Pair],
+    worst: Mapping,
+    others: Sequence[Gap],
+    longer: Sequence[Longer],
+) -> dict:
+    """Everything the report says, for the results file."""
+    return {
+        "solver": built_version(),
+        "eight_numbers": [pair._asdict() for pair in pairs],
+        "largest_differences": worst,
+        "openspiel": [gap._asdict() for gap in others],
+        "longer": [row._asdict() for row in longer],
+        "short": [one._asdict() for one in short],
+    }
+
+
+def from_content(content: Mapping) -> tuple:
+    """The same, read back from the results file."""
+    if content["solver"] != built_version():
+        raise ValueError("these checks were made with another version of the solver")
+    longer = [
+        Longer(row["passes"], row["kind"], {int(n): ratio for n, ratio in row["ratios"].items()})
+        for row in content["longer"]
+    ]
+    return (
+        [Found(**row) for row in content["short"]],
+        [Pair(**row) for row in content["eight_numbers"]],
+        content["largest_differences"],
+        [Gap(**row) for row in content["openspiel"]],
+        longer,
+    )
+
+
+def measure() -> dict:
+    """Run every check."""
     plan = json.loads((ROOT / "plan.json").read_text())
     family, ranks = TARGET
     groups = {
-        (kind, timing): load_group(ROOT / RUNS, Run(f"{family}-{ranks}", "full", kind), timing)
+        (kind, timing): load_saved(family, ranks, kind, timing)
         for kind in SCORED_KINDS
         for timing in TIMINGS
     }
     wanted = {key: deciding(key[0], group) for key, group in groups.items()}
     others = [(f, n) for f, setup in plan["games"].items() for n in setup["locked"] if f != family]
     seeds = [seed for seed in seeds_of(plan, "full") if seed != EVEN_START]
+    levels = plan["training"]["full"]["levels"]
     with ProcessPoolExecutor(CORES) as pool:
         short = all_short_runs(pool, plan)
         scored = [pool.submit(score_with_openspiel, *game, SCORED_PLACES) for game in others]
@@ -412,28 +558,21 @@ def main() -> None:
             for passes in LONGER_PASSES
             for kind in SAFER
         ]
-        levels = plan["training"]["full"]["levels"]
-        repeats = repeat_all(pool, ranks, seeds, levels, wanted)
+        plain, shaken = (
+            repeat_all(pool, ranks, seeds, levels, wanted, shake) for shake in (False, True)
+        )
         # each job of the plain solver checks the training again, which gives the very same row
         found = list(dict.fromkeys(one for job in short for one in job.result()))
         gaps = [gap for job in scored for gap in job.result()]
         longer = [job.result() for job in thinks]
-    again = {
-        key: [with_python(c, r, *key) for c, r in zip(group.seeds, repeats, strict=True)]
-        for key, group in groups.items()
-    }
-    fast, python = eight_numbers({key: x.seeds for key, x in groups.items()}), eight_numbers(again)
-    pairs = [Pair(name, way, fast[name, way], python[name, way]) for name, way in fast]
-    worst = furthest(groups, repeats)
-    content = {
-        "solver": built_version(),
-        "eight_numbers": [pair._asdict() for pair in pairs],
-        "largest_differences": worst,
-        "openspiel": [gap._asdict() for gap in gaps],
-        "longer": [row._asdict() for row in longer],
-        "short": [one._asdict() for one in found],
-    }
-    print(save("locked_checks", content, report(found, pairs, worst, gaps, longer)))
+    worst = {**furthest(groups, plain), "nudge": moved_by_nudge(plain, shaken)}
+    return as_content(found, compare(groups, [plain, shaken]), worst, gaps, longer)
+
+
+def main() -> None:
+    again = sys.argv[1:] == ["report"]
+    content = json.loads((RESULTS / "locked_checks.json").read_text()) if again else measure()
+    print(save("locked_checks", content, report(*from_content(content))))
 
 
 if __name__ == "__main__":

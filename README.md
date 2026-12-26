@@ -36,7 +36,10 @@ how many of the two game families, for 6 and 9: how many of the predicted number
   thinking, strong bots then lose up to 336 (310 to 364) times as much. With the resolving gadget,
   planning again does no extra harm in any of the 15 games.
 - **Safe thinking is only safe with enough steps.** In Goofspiel with 5 cards, 1,024 steps of
-  resolving made strong bots lose 1.96 (1.86 to 2.07) times as much.
+  resolving made strong bots lose 1.96 (1.86 to 2.07) times as much. We let three bots think for 64
+  times as many steps, and almost nothing of that harm was left
+  ([results/locked_checks.md](results/locked_checks.md)). The better the bot, the more steps a safe
+  plan needs.
 - **Max-margin and resolving with a prior are the most reliable kinds.** For weak bots they beat
   extra training in all 15 games. For strong bots they do too, once they think for 4,096 steps.
 - **Thinking is expensive.** After full training passes it pays only if the bot plays few hands.
@@ -124,6 +127,7 @@ Results, all written by scripts:
 | [results/why_fade.md](results/why_fade.md) | Why the harm shrinks in bigger decks |
 | [results/bluffs.md](results/bluffs.md) | Why 16 ranks breaks that pattern |
 | [results/solver_checks.md](results/solver_checks.md) | The solver against OpenSpiel, linear programming and other code |
+| [results/locked_checks.md](results/locked_checks.md) | The same for the locked games, once they were open |
 | [results/game_sizes.md](results/game_sizes.md) | How big each game is |
 | [results/recipes.md](results/recipes.md) | How the settings of the training methods were chosen |
 | [results/rounding.md](results/rounding.md) | How far rounding errors can grow |

@@ -3623,6 +3623,459 @@
      }
     ]
    }
+  },
+  {
+   "ranks": 20,
+   "passes": {
+    "same": 96,
+    "strong": 256
+   },
+   "bots": {
+    "same": [
+     {
+      "thinks": 1.0127683029833463,
+      "old_after_reraise": 1.019730847944223,
+      "old_after_checks": 0.890075191597152,
+      "bluffs_itself": 0.037024632605039534,
+      "bluffed": 0.0,
+      "traps_itself": 0.40696093072981865,
+      "trapped": 0.8,
+      "folds_without": 0.39120282845773874,
+      "folds_thinking": 0.3505068970000554
+     },
+     {
+      "thinks": 0.706340589637426,
+      "old_after_reraise": 0.7016383889860826,
+      "old_after_checks": 0.7369524283640838,
+      "bluffs_itself": 0.03748713074739586,
+      "bluffed": 0.0,
+      "traps_itself": 0.40535432373604047,
+      "trapped": 0.0,
+      "folds_without": 0.40220584682265575,
+      "folds_thinking": 0.3638207334463589
+     },
+     {
+      "thinks": 1.0487150595361114,
+      "old_after_reraise": 0.8994748524613657,
+      "old_after_checks": 1.0269708019172479,
+      "bluffs_itself": 0.03199481039994485,
+      "bluffed": 1.0,
+      "traps_itself": 0.3958833287041752,
+      "trapped": 0.2,
+      "folds_without": 0.403963666926574,
+      "folds_thinking": 0.4606467337151181
+     },
+     {
+      "thinks": 1.044744601452479,
+      "old_after_reraise": 0.9533031830720806,
+      "old_after_checks": 0.9554500571143827,
+      "bluffs_itself": 0.03157169581894663,
+      "bluffed": 1.0,
+      "traps_itself": 0.41100110763243036,
+      "trapped": 0.0,
+      "folds_without": 0.3985413722280077,
+      "folds_thinking": 0.47543871475220906
+     },
+     {
+      "thinks": 1.1863542457907796,
+      "old_after_reraise": 1.1908865805512108,
+      "old_after_checks": 0.8215415908290502,
+      "bluffs_itself": 0.027507348515954554,
+      "bluffed": 1.0,
+      "traps_itself": 0.4141464727670715,
+      "trapped": 0.8,
+      "folds_without": 0.39441716299082447,
+      "folds_thinking": 0.43480846663979617
+     },
+     {
+      "thinks": 1.24680561621786,
+      "old_after_reraise": 0.9816916528375034,
+      "old_after_checks": 1.1858279098672315,
+      "bluffs_itself": 0.02641729157678473,
+      "bluffed": 1.0,
+      "traps_itself": 0.4030567320606583,
+      "trapped": 0.2,
+      "folds_without": 0.38196074350699516,
+      "folds_thinking": 0.5034662269985298
+     },
+     {
+      "thinks": 0.8016131558023548,
+      "old_after_reraise": 0.7885258853650471,
+      "old_after_checks": 0.9210585426314116,
+      "bluffs_itself": 0.03140492879476024,
+      "bluffed": 0.8,
+      "traps_itself": 0.3951752272226519,
+      "trapped": 0.0,
+      "folds_without": 0.39352164133546885,
+      "folds_thinking": 0.44224740885240205
+     },
+     {
+      "thinks": 0.8819330997206283,
+      "old_after_reraise": 0.7900364801871,
+      "old_after_checks": 0.9358972419922992,
+      "bluffs_itself": 0.02902715906371085,
+      "bluffed": 1.0,
+      "traps_itself": 0.402907402517791,
+      "trapped": 0.2,
+      "folds_without": 0.394193717655882,
+      "folds_thinking": 0.4662910915748211
+     },
+     {
+      "thinks": 0.6276989940146166,
+      "old_after_reraise": 0.6432953611266498,
+      "old_after_checks": 0.8672090479116705,
+      "bluffs_itself": 0.03882719879520459,
+      "bluffed": 0.4,
+      "traps_itself": 0.41056297283236065,
+      "trapped": 0.4,
+      "folds_without": 0.40211829980189717,
+      "folds_thinking": 0.4118465358143033
+     },
+     {
+      "thinks": 0.7114444375484141,
+      "old_after_reraise": 0.7136225348210271,
+      "old_after_checks": 0.7590002252559102,
+      "bluffs_itself": 0.03765463458949209,
+      "bluffed": 0.0,
+      "traps_itself": 0.4063493809989712,
+      "trapped": 0.8,
+      "folds_without": 0.40354519402721967,
+      "folds_thinking": 0.39276662724988637
+     },
+     {
+      "thinks": 1.0301401848825158,
+      "old_after_reraise": 1.0428538449530198,
+      "old_after_checks": 1.0166636086921395,
+      "bluffs_itself": 0.036793269922062416,
+      "bluffed": 0.0,
+      "traps_itself": 0.42339477365449507,
+      "trapped": 0.8,
+      "folds_without": 0.39549923520531677,
+      "folds_thinking": 0.384260464697049
+     },
+     {
+      "thinks": 0.9203103430169677,
+      "old_after_reraise": 0.9378730266421128,
+      "old_after_checks": 0.9910049196869949,
+      "bluffs_itself": 0.038786347514455574,
+      "bluffed": 0.2,
+      "traps_itself": 0.43151504959245324,
+      "trapped": 0.4,
+      "folds_without": 0.40377912396213134,
+      "folds_thinking": 0.43948274554354194
+     },
+     {
+      "thinks": 0.7523333322642303,
+      "old_after_reraise": 0.7889592207660446,
+      "old_after_checks": 0.8849518973777947,
+      "bluffs_itself": 0.03125623325649667,
+      "bluffed": 0.0,
+      "traps_itself": 0.4062186290853954,
+      "trapped": 0.0,
+      "folds_without": 0.38597664162140344,
+      "folds_thinking": 0.42738287730573515
+     },
+     {
+      "thinks": 1.0484723652641281,
+      "old_after_reraise": 0.9645748690058024,
+      "old_after_checks": 0.9124964847135758,
+      "bluffs_itself": 0.038644674954072276,
+      "bluffed": 1.0,
+      "traps_itself": 0.406018059087049,
+      "trapped": 0.8,
+      "folds_without": 0.40291433147402145,
+      "folds_thinking": 0.46078712004646316
+     },
+     {
+      "thinks": 1.1361771531972764,
+      "old_after_reraise": 0.9770676108548803,
+      "old_after_checks": 1.1332755252280398,
+      "bluffs_itself": 0.03206284411346638,
+      "bluffed": 1.0,
+      "traps_itself": 0.4013325890884027,
+      "trapped": 0.8,
+      "folds_without": 0.40088879991015963,
+      "folds_thinking": 0.45146170230516924
+     },
+     {
+      "thinks": 1.2050689431055144,
+      "old_after_reraise": 1.1050609051018887,
+      "old_after_checks": 0.8756624422656842,
+      "bluffs_itself": 0.0324077584772583,
+      "bluffed": 0.8,
+      "traps_itself": 0.4008353551650595,
+      "trapped": 0.8,
+      "folds_without": 0.4006939896356606,
+      "folds_thinking": 0.44520446457377205
+     },
+     {
+      "thinks": 0.8269669747528667,
+      "old_after_reraise": 0.7295582927372593,
+      "old_after_checks": 0.9031629071727876,
+      "bluffs_itself": 0.025161771608259515,
+      "bluffed": 0.8,
+      "traps_itself": 0.4096362187340265,
+      "trapped": 0.2,
+      "folds_without": 0.38106555347750015,
+      "folds_thinking": 0.48504413974436356
+     },
+     {
+      "thinks": 0.824757118972776,
+      "old_after_reraise": 0.7817354730143402,
+      "old_after_checks": 0.928288052068468,
+      "bluffs_itself": 0.03446880858999191,
+      "bluffed": 0.8,
+      "traps_itself": 0.39929373006286606,
+      "trapped": 0.2,
+      "folds_without": 0.3969244960333023,
+      "folds_thinking": 0.44891735176374675
+     },
+     {
+      "thinks": 1.3329067098942797,
+      "old_after_reraise": 1.2375964642873292,
+      "old_after_checks": 0.9561284304045545,
+      "bluffs_itself": 0.03315624561973441,
+      "bluffed": 1.0,
+      "traps_itself": 0.40955284807892756,
+      "trapped": 0.8,
+      "folds_without": 0.4058768378901206,
+      "folds_thinking": 0.4416307112357603
+     },
+     {
+      "thinks": 0.9372665625468085,
+      "old_after_reraise": 0.9227545860889601,
+      "old_after_checks": 0.9003408265968502,
+      "bluffs_itself": 0.02269554247161751,
+      "bluffed": 1.0,
+      "traps_itself": 0.4200214690444179,
+      "trapped": 0.8,
+      "folds_without": 0.38427202962479107,
+      "folds_thinking": 0.43451906602123186
+     }
+    ],
+    "strong": [
+     {
+      "thinks": 1.6490253948798577,
+      "old_after_reraise": 1.4922379576986957,
+      "old_after_checks": 1.1644742337817233,
+      "bluffs_itself": 0.03825261863595167,
+      "bluffed": 0.8,
+      "traps_itself": 0.3872744579325563,
+      "trapped": 1.0,
+      "folds_without": 0.3912028284577387,
+      "folds_thinking": 0.5226860958507836
+     },
+     {
+      "thinks": 2.1157976901303566,
+      "old_after_reraise": 1.708577397631331,
+      "old_after_checks": 1.6527722396771525,
+      "bluffs_itself": 0.041036097676047836,
+      "bluffed": 1.0,
+      "traps_itself": 0.38536592430417466,
+      "trapped": 0.4,
+      "folds_without": 0.4022058468226558,
+      "folds_thinking": 0.513410397111554
+     },
+     {
+      "thinks": 1.9491093039192806,
+      "old_after_reraise": 1.5382395853095197,
+      "old_after_checks": 1.4821413827174732,
+      "bluffs_itself": 0.03207834160412379,
+      "bluffed": 1.0,
+      "traps_itself": 0.3889664791923434,
+      "trapped": 0.2,
+      "folds_without": 0.40396366692657404,
+      "folds_thinking": 0.5599250679507842
+     },
+     {
+      "thinks": 1.723311534953187,
+      "old_after_reraise": 1.510923151336366,
+      "old_after_checks": 1.4293363932119723,
+      "bluffs_itself": 0.030166291407641495,
+      "bluffed": 0.8,
+      "traps_itself": 0.387246515888343,
+      "trapped": 0.6,
+      "folds_without": 0.3985413722280076,
+      "folds_thinking": 0.5697728901012244
+     },
+     {
+      "thinks": 1.692712719190964,
+      "old_after_reraise": 1.2539041387321517,
+      "old_after_checks": 1.2730615871062618,
+      "bluffs_itself": 0.029628514756377393,
+      "bluffed": 1.0,
+      "traps_itself": 0.38631067113823586,
+      "trapped": 0.8,
+      "folds_without": 0.3944171629908244,
+      "folds_thinking": 0.5705368507344314
+     },
+     {
+      "thinks": 1.5720450623000843,
+      "old_after_reraise": 1.2596077348065025,
+      "old_after_checks": 1.2223018390672487,
+      "bluffs_itself": 0.024447414239661108,
+      "bluffed": 1.0,
+      "traps_itself": 0.38139125028346504,
+      "trapped": 0.6,
+      "folds_without": 0.3819607435069951,
+      "folds_thinking": 0.6060078689187761
+     },
+     {
+      "thinks": 2.396936426188249,
+      "old_after_reraise": 2.1522822741979426,
+      "old_after_checks": 1.3294626178682127,
+      "bluffs_itself": 0.028998520652978144,
+      "bluffed": 1.0,
+      "traps_itself": 0.39197871506355353,
+      "trapped": 1.0,
+      "folds_without": 0.3935216413354689,
+      "folds_thinking": 0.5736254720673488
+     },
+     {
+      "thinks": 2.447307074609541,
+      "old_after_reraise": 2.282298524548905,
+      "old_after_checks": 1.3609867034514482,
+      "bluffs_itself": 0.031496230324142005,
+      "bluffed": 1.0,
+      "traps_itself": 0.3856157642785337,
+      "trapped": 1.0,
+      "folds_without": 0.39419371765588207,
+      "folds_thinking": 0.5761973674606693
+     },
+     {
+      "thinks": 2.108150163967794,
+      "old_after_reraise": 1.985448856376554,
+      "old_after_checks": 1.3097797920440275,
+      "bluffs_itself": 0.044386572279975466,
+      "bluffed": 0.8,
+      "traps_itself": 0.38312722227281765,
+      "trapped": 1.0,
+      "folds_without": 0.4003583087568183,
+      "folds_thinking": 0.5202779379445971
+     },
+     {
+      "thinks": 2.0865957683361,
+      "old_after_reraise": 1.361080371627414,
+      "old_after_checks": 1.8098585231315396,
+      "bluffs_itself": 0.03166854848940358,
+      "bluffed": 1.0,
+      "traps_itself": 0.37879179687157527,
+      "trapped": 0.6,
+      "folds_without": 0.40354519402721967,
+      "folds_thinking": 0.5791748073094812
+     },
+     {
+      "thinks": 1.2836158947956118,
+      "old_after_reraise": 1.0401034417850121,
+      "old_after_checks": 1.1296366669319313,
+      "bluffs_itself": 0.03548359691617402,
+      "bluffed": 0.8,
+      "traps_itself": 0.39271079832790357,
+      "trapped": 0.8,
+      "folds_without": 0.39549923520531677,
+      "folds_thinking": 0.5523557070039209
+     },
+     {
+      "thinks": 1.6334072374423771,
+      "old_after_reraise": 1.48062036053286,
+      "old_after_checks": 1.2529041253680504,
+      "bluffs_itself": 0.04287733419421581,
+      "bluffed": 0.8,
+      "traps_itself": 0.396558299859669,
+      "trapped": 0.8,
+      "folds_without": 0.4031075639367049,
+      "folds_thinking": 0.5213055305580422
+     },
+     {
+      "thinks": 1.8862594875256866,
+      "old_after_reraise": 1.7782965939297755,
+      "old_after_checks": 1.338249716698736,
+      "bluffs_itself": 0.0326970407171889,
+      "bluffed": 0.8,
+      "traps_itself": 0.3831787075091723,
+      "trapped": 1.0,
+      "folds_without": 0.3859766416214035,
+      "folds_thinking": 0.5704469470789771
+     },
+     {
+      "thinks": 1.9638719996213876,
+      "old_after_reraise": 1.7376770231845904,
+      "old_after_checks": 1.2203710528559597,
+      "bluffs_itself": 0.04440435501147027,
+      "bluffed": 1.0,
+      "traps_itself": 0.3878631742298684,
+      "trapped": 0.8,
+      "folds_without": 0.40291433147402156,
+      "folds_thinking": 0.518195885583023
+     },
+     {
+      "thinks": 1.731851324893784,
+      "old_after_reraise": 1.284319240204348,
+      "old_after_checks": 1.5635534411523113,
+      "bluffs_itself": 0.031092853895648247,
+      "bluffed": 1.0,
+      "traps_itself": 0.39519826837925526,
+      "trapped": 0.4,
+      "folds_without": 0.4008887999101596,
+      "folds_thinking": 0.5288641217706656
+     },
+     {
+      "thinks": 2.046485042287022,
+      "old_after_reraise": 1.5072899231023091,
+      "old_after_checks": 1.673097876701582,
+      "bluffs_itself": 0.033482944416570744,
+      "bluffed": 1.0,
+      "traps_itself": 0.3822908093598386,
+      "trapped": 0.6,
+      "folds_without": 0.40069398963566055,
+      "folds_thinking": 0.5465362276654452
+     },
+     {
+      "thinks": 3.154768370267287,
+      "old_after_reraise": 3.040823933136808,
+      "old_after_checks": 1.2770356704333226,
+      "bluffs_itself": 0.027963848471068604,
+      "bluffed": 0.6,
+      "traps_itself": 0.3841678848296649,
+      "trapped": 1.0,
+      "folds_without": 0.3810655534775002,
+      "folds_thinking": 0.5458645803901052
+     },
+     {
+      "thinks": 1.87392067304525,
+      "old_after_reraise": 1.9055487265755866,
+      "old_after_checks": 1.5301001024853333,
+      "bluffs_itself": 0.035674864794073884,
+      "bluffed": 0.4,
+      "traps_itself": 0.3866845133694107,
+      "trapped": 0.4,
+      "folds_without": 0.3969244960333023,
+      "folds_thinking": 0.5221695759641838
+     },
+     {
+      "thinks": 3.4127683696413866,
+      "old_after_reraise": 2.8705772768277584,
+      "old_after_checks": 1.469281736296629,
+      "bluffs_itself": 0.035039294954040276,
+      "bluffed": 1.0,
+      "traps_itself": 0.3841986099771292,
+      "trapped": 0.8,
+      "folds_without": 0.4058768378901205,
+      "folds_thinking": 0.5526488463579594
+     },
+     {
+      "thinks": 1.2179055958445322,
+      "old_after_reraise": 1.0346305909448212,
+      "old_after_checks": 0.9990920395604107,
+      "bluffs_itself": 0.02326286762232797,
+      "bluffed": 1.0,
+      "traps_itself": 0.3849223802466393,
+      "trapped": 0.8,
+      "folds_without": 0.3842720296247911,
+      "folds_thinking": 0.5747144520664885
+     }
+    ]
+   }
   }
  ]
 }

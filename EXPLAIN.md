@@ -30,7 +30,7 @@ repeat everything 20 times. "1.84 (1.74 to 1.95)" means a middle value and its 9
 - **Safe thinking works if the bot thinks long enough.** It helped weak bots in all 15 games. But
   in Goofspiel with 5 cards, strong bots lost 1.96 (1.86 to 2.07) times as much with the
   resolving gadget. A safe plan is only safe once it is worked out well, and 1,024 steps were too
-  few there.
+  few there. We let three bots think 64 times longer, and almost nothing of the harm was left.
 - **Two other safe kinds are better still.** Max-margin and "resolving with a prior" beat extra
   training in all 15 games: for weak bots, and with 4,096 steps for strong ones too.
 - **Thinking is expensive.** You train once, but you think again every hand. In poker, simple

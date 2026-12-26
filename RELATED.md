@@ -177,7 +177,7 @@ Our break-even hands (see PLAN.md) follows the same idea for a game.
 4. **Where thinking starts to hurt**, and how that point moves as the game grows.
 5. **Three kinds of training** under the same test: full passes, sampled passes and small
    neural networks.
-6. **A rule** fitted on small games and tested on a bigger game nobody has looked at.
+6. **A rule** fitted on small poker decks and tested on a bigger one nobody had looked at.
 
 ## How I searched, and what I could have missed
 
