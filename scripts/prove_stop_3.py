@@ -121,7 +121,7 @@ def reports_made_again() -> Finding:
 
 def runs_made_again() -> Finding:
     """The runs of the new decks agree with each other and with the solver."""
-    if wrong := [*made_again.runs_that_disagree(), *made_again.all_repeats()]:
+    if wrong := [*made_again.all_that_disagree(), *made_again.all_repeats()]:
         return False, f"different: {', '.join(wrong)}"
     return True, f"{len(made_again.repeats())} random starts run again, all the same"
 
@@ -294,6 +294,7 @@ CHECKS: tuple[tuple[str, Callable[[], Finding]], ...] = (
         lambda: stop_3.guesses_came_first(ROOT, stop_3.pushes(ROOT)),
     ),
     ("All runs of the five new decks are complete", all_new_runs),
+    ("No raw value was edited after its run", lambda: stop_3.raw_never_edited(ROOT)),
     ("The solver gives these runs again", runs_made_again),
     ("Every report comes from the raw runs", reports_made_again),
     ("The guesses were counted by the pushed rules", guesses_counted),

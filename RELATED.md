@@ -159,8 +159,12 @@ Those have different causes from ours.
 Both were seen after the locked games had opened ([results/patterns.md](results/patterns.md)). So
 on 26 December 2026 I searched for each of them, and read the pages and figures themselves.
 
-**(b) Safe thinking stops helping after about 0.8 passes of training per step. The direction is
-known. I found nobody who measured the rate.**
+**(b) Safe thinking stops helping after about 0.8 passes of training per step (1.0 from the usual
+start of CFR+). The direction is known. I found nobody who measured the rate.**
+- [Burch's thesis (2017)](https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf)
+  comes closest in theory. Its theorem 12 bounds the loss of planning again before every move. There,
+  the training and every plan get the same number of passes. That is a rate of 1. It measures no
+  rate. I had missed this until a strict reviewer of the paper pointed to it.
 - [DeepStack](https://arxiv.org/abs/1701.01724) proves a bound on the loss with two parts: one from
   what was trained, and one that shrinks as the steps grow (its Theorem 1). So a better bot must
   need more steps.
@@ -171,6 +175,9 @@ known. I found nobody who measured the rate.**
   safe kinds first lose more than the trained bot and need many steps to beat it. Bigger games need
   more. Each game has one trained bot.
 - [Burch, Johanson and Bowling](https://arxiv.org/abs/1303.4441), figure 5, do the same for one bot.
+  Their figure 4 varies two things inside the training: passes over the first part of the game, and
+  steps for each later part. Every line flattens out, so too few in one place cannot be made up for
+  in the other.
 - [2608.30635](https://arxiv.org/abs/2608.30635) saw safe thinking add a little loss for its best
   bots in Goofspiel and Leduc, and suspects that the time was too short.
 

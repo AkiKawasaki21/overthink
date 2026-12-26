@@ -21,9 +21,18 @@
 <div class="desk">
   <header class="opening">
     <h1>Can a poker bot think <em>too much?</em></h1>
-    <p>Yes. Here are two bots with the same practice. <b class="quick">The quick bot</b> plays at
-    once. <b class="thinker">The thinker</b> stops before each move and works out a new plan. Move
-    the sliders and see who does better.</p>
+    <p>Yes. Here are two bots with the same practice. <b class="quick">The quick bot</b> plays right
+    away. <b class="thinker">The thinker</b> stops before each move and works out a new plan. They do
+    not play each other. Each one plays a perfect opponent, and always loses some chips. The bot that
+    loses less wins.</p>
+    <details class="lesson">
+      <summary>New to poker? Start here</summary>
+      <p>Each player puts in one chip and gets a secret card. Then they take turns. A player can
+      <b>raise</b>: put in more chips. The other one must <b>call</b>, which means to put in the same,
+      or <b>fold</b>, which means to give up and lose what is already in.</p>
+      <p>Then one card is laid on the table for both, and they take turns again. At the end, the higher
+      card wins all the chips. But a card that matches the one on the table beats everything.</p>
+    </details>
   </header>
 
   <section class="duel" aria-labelledby="verdict">
@@ -35,21 +44,21 @@
       <div class="rack quick"><dt><svg aria-hidden="true"><use href="#spade"/></svg>The quick bot</dt>
         <dd id="quick-chips"></dd><dd class="chips" aria-hidden="true"><i id="quick-bar"></i></dd></div>
     </dl>
-    <p class="small">Chips lost in [[hundred]] hands against a perfect opponent. A hand is one deal of
-    cards, played to its end. The perfect opponent knows how the bot plays and never makes a mistake,
-    so nobody beats it. The better bot is the one that loses less.</p>
+    <p class="small">Chips lost in [[hundred]] hands, so a shorter bar is better. Chips are the money
+    of the game. A hand is one deal of cards, played to its end. The perfect opponent knows how the
+    bot plays and never makes a mistake.</p>
   </section>
 
   <section class="knobs" aria-label="The two sliders">
     <div class="knob">
       <label for="training">Practice</label><output id="training-value" for="training"></output>
       <input type="range" id="training" min="0" step="1" aria-describedby="training-help">
-      <p class="small" id="training-help">Before the game. In one round, the bot plays every possible hand once and corrects itself.</p>
+      <p class="small" id="training-help">Before the game. In one round, the bot goes through every possible hand and improves its plan a little. A plan says how often to raise, call or fold with each card.</p>
     </div>
     <div class="knob">
       <label for="steps">Thinking per move</label><output id="steps-value" for="steps"></output>
       <input type="range" id="steps" min="0" step="1" aria-describedby="steps-help">
-      <p class="small" id="steps-help">During the game. In one step, the thinker plays every way this hand can still go once.</p>
+      <p class="small" id="steps-help">During the game. It is like practice, but only for this one hand. In one step, the thinker goes through every card the opponent can have and every next move, and improves its new plan a little.</p>
     </div>
     <fieldset class="kind">
       <legend>How it thinks</legend>
@@ -66,16 +75,16 @@
     <figcaption>
       <span class="key"><svg aria-hidden="true" class="thinker"><use href="#heart"/></svg>the thinker wins</span>
       <span class="key"><svg aria-hidden="true" class="quick"><use href="#spade"/></svg>the quick bot wins</span>
-      <span class="key"><svg aria-hidden="true" class="close"><use href="#diamond"/></svg>too close to call</span>
-      <span class="hint">The bigger the mark, the clearer the win. Tap one to try it.</span>
+      <span class="key"><svg aria-hidden="true" class="close"><use href="#diamond"/></svg>no clear winner</span>
+      <span class="hint">The bigger the mark, the clearer the win. No clear winner: our [[starts]] test bots do not agree. Tap a mark to try it.</span>
     </figcaption>
   </figure>
 
   <nav class="tries" aria-label="Three things to try">
     <h2>Three things to try</h2>
-    <button type="button" data-training="[[begin]]" data-steps="[[few]]" data-kind="simple"><b>Think less.</b> With [[few]] steps instead of [[many]], the same bot gets better, not worse.</button>
-    <button type="button" data-training="[[strong]]" data-steps="[[many-plain]]" data-kind="simple"><b>Practise more.</b> After [[strong]] rounds the quick bot is good, and long thinking ruins it.</button>
-    <button type="button" data-training="[[begin]]" data-steps="[[many-plain]]" data-kind="resolving"><b>Think safely.</b> The same long thinking now helps.</button>
+    <button type="button" data-training="[[begin]]" data-steps="[[few]]" data-kind="simple"><b>Think less.</b> With [[few]] steps instead of [[many]], thinking helps.</button>
+    <button type="button" data-training="[[strong]]" data-steps="[[many-plain]]" data-kind="simple"><b>Give more practice.</b> After [[strong]] rounds both bots have learned a lot. Long thinking destroys that.</button>
+    <button type="button" data-training="[[begin]]" data-steps="[[many-plain]]" data-kind="resolving"><b>Think safely.</b> There is a careful way to think. With it, [[many]] steps help.</button>
   </nav>
 </div>
 
@@ -89,35 +98,43 @@
         <figure><div class="card back" role="img" aria-label="A hidden card"></div><figcaption>The opponent's card is hidden</figcaption></figure>
       </div>
       <div class="story">
-        <p>Every card is in the deck twice. The higher card wins, but a pair with the card on the
-        table beats everything. So here only the other ace beats the king, and the other king ties.</p>
-        <p>The bot <b>raises</b>, so staying in the game costs more chips. The opponent raises again.
-        Does it have the ace, or is it a <b>bluff</b>, a raise with a worse card?</p>
-        <p>The bot can <b>fold</b>: give up and lose [[fold]] chips. Or it can <b>call</b>: pay,
-        compare the cards, and win or lose [[call]] chips. A tie costs nothing.</p>
+        <p>The deck has two of each: [[cards]]. The higher card wins, and the ace is the highest. But
+        a card that matches the one on the table beats everything. So here only the other ace beats
+        the king, and that is one of the [[left]] cards that are left.</p>
+        <p>The bot <b>raises</b>: it puts in more chips, and the opponent must do the same or give up.
+        The opponent raises back. Does it have the ace? Or is it a <b>bluff</b>, a raise with a
+        worse card?</p>
+        <p>The bot can <b>fold</b>: give up and lose the [[fold]] chips that it has put in so far. Or
+        it can <b>call</b>: put in [[more]] more and compare the cards. Then it wins or loses
+        [[call]]. If both have a king, nobody loses.</p>
       </div>
     </div>
     <ol class="minds" id="minds"></ol>
-    <p class="moral">This is not a rare case. We tested [[bots]] such bots, and in all of them the most
-    costly new move was a fold like this one.</p>
+    <p class="moral"><b>A bot that calls loses [[call]] chips, but only in the rare case that the ace
+    is there. A bot that always folds loses [[fold]] chips every time, even with the better card.</b>
+    This is not one unlucky bot. We tested [[bots]] of them. In every one, the most expensive mistake
+    that thinking added was a fold like this.</p>
   </div>
 </section>
 
 <section class="limits" aria-labelledby="limits">
   <h2 id="limits">What this shows, and what it does not</h2>
   <ul>
-    <li><b>More thinking is not always better.</b> A little simple thinking helps a weak bot, and a lot
-    can hurt it. A strong bot is hurt by any amount of it.</li>
-    <li><b>Safe thinking works, but only if it is long enough.</b> Before it plans, the bot notes how
-    much each card of the opponent could win, and the new plan may not allow more. The better the
-    bot, the more steps that takes. With too few steps, safe thinking hurts too.</li>
-    <li><b>This is a tiny poker game.</b> It has [[ranks]] kinds of cards. We show it because long
-    thinking hurts most here. Weak bots lost more with [[many]] steps in all [[decks]] sizes of this
-    game that we tried. In two other games the picture is mixed.</li>
+    <li><b>More thinking is not always better.</b> After [[begin]] rounds of practice, [[helps-from]] to
+    [[helps-to]] steps of simple thinking help. With fewer the new plan is too rough, and with many
+    more thinking hurts again. After [[strong]] rounds, any amount hurts.</li>
+    <li><b>Safe thinking works, but only if it is long enough.</b> First, the bot writes down how much
+    the opponent can win with each card. The new plan must not let any card win more. The more the bot
+    has learned, the longer it takes to find such a plan: [[safe-begin]] steps after [[begin]] rounds,
+    and [[safe-strong]] after [[strong]]. With fewer steps, safe thinking hurts too.</li>
+    <li><b>This is a tiny poker game.</b> It has [[ranks]] kinds of cards, and we show it because long
+    thinking hurts most here. We tried [[decks]] sizes, from [[low]] to [[high]] kinds of cards. In all
+    of them, long simple thinking hurt a bot with a similar amount of practice. The picture is mixed
+    in two other games, and for bots that learned in another way, such as from random hands.</li>
     <li><b>The perfect opponent is the hardest test.</b> This does not say how the bots do against
     ordinary players.</li>
-    <li><b>Where the numbers come from.</b> Each is an average over [[starts]] bots that started
-    differently. If those disagree about the winner, the page says so.</li>
+    <li><b>Where the numbers come from.</b> Each is an average over [[starts]] bots that began their
+    practice in different random ways. If these do not agree on a winner, the page says so.</li>
     <li><b>AI made most of this.</b> Claude, an AI model, wrote the code and this page, and ran the
     experiments. The author asked the question, set the rules and checked each stage.</li>
   </ul>

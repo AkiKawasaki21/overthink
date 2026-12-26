@@ -12,6 +12,10 @@
 #let body-size = 10pt
 #let small-size = 8.6pt
 #let wide = 1fr // a table column that takes the room that is left
+#let half = 50%
+
+// Where solving stops helping in the simple model: a T^(-p) = r a T^(-p) + c N^(-q), solved for T.
+#let break-even = $T = ((1 - r) a \/ c)^(1 \/ p) N^(q \/ p)$
 
 // A figure that a script drew. `words` describe it for people who cannot see it. With the place
 // `auto` it moves to the top or the end of a page, so that no page stays half empty.
@@ -70,9 +74,9 @@
   show bibliography: set par(leading: 0.48em, spacing: 0.55em)
 
   align(center, {
-    block(below: 0.45em, text(size: 17pt, weight: "bold", title))
+    block(below: 0.9em, text(size: 17pt, weight: "bold", title))
     block(below: 1.1em, text(size: 12pt, subtitle))
-    block(below: 0.4em, author)
+    block(below: 0.6em, author)
     block(below: 1.5em, text(size: small-size, fill: soft, notice))
   })
   pad(x: 0.45in, {

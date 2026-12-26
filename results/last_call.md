@@ -33,3 +33,7 @@ With 1,024 steps, thinking makes a weak bot worse in 9 of 9 decks. If the bot ke
 | Leduc, 19 ranks | 0.736 (0.701 to 0.771) | 0.697 (0.666 to 0.729) | 1.18 (1.13 to 1.23) | 0.692 (0.659 to 0.726) | 1.37 (1.32 to 1.42) | 2.22 (2.15 to 2.29) |
 
 With 1,024 steps, thinking makes a weak bot worse in 5 of 5 decks. If the bot keeps its trained answer at its last fold or call, thinking makes it better in 5 of 5, and in 5 with the whole 95% interval.
+
+## This decision is not the whole story
+
+A strict reviewer asked for two more bots. One takes its last fold or call from its first plan of the round and does nearly as well, so thinking *again* does the harm there. The other thinks only once per hand, and it does better still. For strong bots this one decision explains much less. See [last_call_control.md](last_call_control.md).

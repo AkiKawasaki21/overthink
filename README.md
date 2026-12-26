@@ -1,13 +1,70 @@
 # overthink
 
-In poker-like games, how much extra training is thinking before each move worth? When does
-thinking backfire? How do both change as the game grows?
+In poker-like games, how much extra training is thinking before each move worth? When does thinking
+backfire? How do both change as the game grows?
 
 We use games small enough to score exactly, by the loss per hand to a perfect opponent.
 
-**Status:** Stages 1 to 6 of 7 are done. A rule fitted on small poker decks predicted a bigger
-deck, and the prediction was on GitHub before anyone ran that deck. Next come the paper and a
-demo page.
+**Status:** All seven stages are done, and the author looks at the result at STOP 3. The paper still
+needs its introduction, which the author writes. Nothing is published.
+
+- **The paper**, for researchers: [paper/paper.pdf](paper/paper.pdf)
+- **The demo page**, for everyone: open [page/index.html](page/index.html) in a browser. Two
+  sliders, training and thinking, show which bot wins. It needs no internet.
+- **The project in simple English:** [EXPLAIN.md](EXPLAIN.md)
+
+## What we found in poker
+
+A weak bot here loses 25% of what random play loses.
+
+- **The right amount of simple thinking helps a weak bot, too much hurts it.** The bot thinks before
+  every move. In our 14 decks, 16 steps are worth 1.16 to 1.32 times the training. 1,024 steps are
+  worth 0.856 to 0.983 times, so the bot would do better without thinking. With only 1 or 2 steps
+  the new plan is too rough, and that hurts as well.
+- **One decision turns the harm into help: the last fold or call.** If a weak bot keeps its trained
+  answer there and thinks everywhere else, 1,024 steps help it in all 14 decks
+  ([results/last_call.md](results/last_call.md)). What hurts there is thinking *again*: with the
+  answer from the first plan of the round, the harm is gone too. Thinking only once is better still.
+  Its loss is 0.324 to 0.600 times the loss without thinking. For strong bots that one decision is
+  not enough. They lose 189 to 336 times as much, and still 85.5 to 203 times if they keep it
+  ([results/last_call_control.md](results/last_call_control.md)).
+- **Safe thinking has to keep up with training.** As a rule of thumb, the resolving gadget needs
+  about as many steps as the bot had passes of training. It stops helping after 0.994 passes for
+  each step on average if training starts the usual way, and after 0.789 from our random starts
+  ([results/other_training.md](results/other_training.md)). A simple model explains why, but not the
+  exact number ([results/speeds.md](results/speeds.md)).
+
+Three limits belong to these patterns:
+
+- **They need full training passes.** After sampled passes, 1,024 steps still help weak bots in 4 of
+  5 decks, and with small neural networks the resolving gadget never stopped helping
+  ([results/other_training.md](results/other_training.md)).
+- **They need poker.** Liar's Dice and Goofspiel mostly do not follow
+  ([results/patterns.md](results/patterns.md)).
+- **The first one needs weak bots.** Much weaker ones gain with 16 and with 1,024 steps, much
+  stronger ones lose with both ([results/strengths.md](results/strengths.md)).
+
+## Were these patterns luck?
+
+We saw them after the runs. So we wrote them down as guesses ([GUESSES.md](GUESSES.md),
+[GUESS_D.md](GUESS_D.md)), pushed them to GitHub, and only then ran five new decks with 14, 15, 17,
+18 and 19 ranks. A guess holds if at least 90% of its parts are right.
+
+| Guess | In short | Parts right | Right with the whole 95% interval | Holds? |
+|---|---|---|---|---|
+| (a) | The curves in PREDICTION.md also hold here | 36 of 40 | 35 of 40 | **yes** |
+| (b) | Resolving stops helping after about 0.8 passes of training per step | 69 of 70 | 67 of 70 | **yes** |
+| (c) | With simple thinking before every move, a few steps are best, many are worse than none | 5 of 5 | 5 of 5 | **yes** |
+
+- **One curve of guess (a) fails.** All its misses are the same number: after how much training
+  simple thinking *once* stops helping. With 15, 17, 18 and 19 ranks the curve says 115 to 123
+  passes, and we measured 54.3 to 90.6. The guess as a whole still counts as right, because the
+  other seven curves fit. But copying the nearest smaller deck does better: 38 of 40.
+- **The fourth guess, (d), was an extra one from the coding agent:** the harm of (c) sits in the
+  last fold or call. It was right in 5 of 5 decks ([results/last_call.md](results/last_call.md)).
+- **What this shows:** the patterns are not noise. **What it does not show:** that they reach other
+  games, or bigger ones. The new decks lie between decks that we knew, so this was an easy test: for
+  (b), copying the nearest smaller deck gets 70 of 70 right.
 
 ## The nine answers
 
@@ -29,39 +86,43 @@ were right).
 | 8 | Is planning again harmless once it is safe? |  | **yes** (8 of 8) |
 | 9 | Does the safe rate hold in a bigger game? | **yes** (1 of 1) | **yes** (1 of 1) |
 
-† This yes needed some luck, see [below](#was-the-prediction-right).
+† **Close to a coin toss.** This yes leans on one number, and 20 random starts cannot pin it down.
+With 200 new starts, thinking once stops helping after 109 (94.7 to 126) passes with 20 ranks. The
+rule needs at least 107. Draw the 200 starts again, and it says yes in 61.4% of the draws. The
+answer stays as the plan scored it ([results/more_starts.md](results/more_starts.md)).
 
-- **The games disagree, so most answers are "no".** In Leduc poker, simple thinking once per hand
-  is worth 1.84 (1.74 to 1.95) times the training for a weak bot with 4 ranks and 1.48 (1.42 to
-  1.54) times with 20. It makes strong bots worse. In Liar's Dice it is worth less, and strong
-  bots then lose up to 102 (87.2 to 119) times as much. In Goofspiel it helps strong bots with 4
-  cards and hurts them with 5.
-- **Planning again before every move is only a good idea with safe thinking.** With simple
-  thinking, strong bots then lose up to 336 (310 to 364) times as much. With the resolving gadget it
-  costs almost nothing extra: at most 1.04 times the loss for weak bots, and 1.03 times for strong
-  ones that think for 4,096 steps. With 1,024 steps, strong bots in Goofspiel with 5 cards still pay
-  1.14 (1.09 to 1.19) times ([results/side_questions.md](results/side_questions.md)).
+- **The games disagree, so most answers are "no".** In Leduc poker, simple thinking once per hand is
+  worth 1.84 (1.74 to 1.95) times the training for a weak bot with 4 ranks and 1.48 (1.42 to 1.54)
+  times with 20. It makes strong bots worse. In Liar's Dice it is worth less, and strong bots then
+  lose up to 102 (87.2 to 119) times as much. In Goofspiel it helps strong bots with 4 cards and
+  hurts them with 5.
+- **Strong bots should plan again before every move only with safe thinking.** With simple thinking
+  they then lose up to 336 (310 to 364) times as much. With the resolving gadget it costs almost
+  nothing extra: at most 1.04 times the loss for weak bots, and 1.03 times for strong ones that
+  think for 4,096 steps. With 1,024 steps, strong bots in Goofspiel with 5 cards still pay 1.14
+  (1.09 to 1.19) times ([results/side_questions.md](results/side_questions.md)).
 - **Safe thinking is only safe with enough steps.** In Goofspiel with 5 cards, 1,024 steps of
   resolving, once per hand, made strong bots lose 1.96 (1.86 to 2.07) times as much. With 4,096
   steps it was still 1.26 (1.22 to 1.29) times. We let three bots think for 65,536 steps, and almost
-  nothing of the harm was left ([results/locked_checks.md](results/locked_checks.md)). The better
-  the bot, the more steps a safe plan needs.
+  nothing of the harm was left ([results/locked_checks.md](results/locked_checks.md)).
 - **Max-margin and resolving with a prior are the most reliable kinds.** They made weak bots better
-  in all 15 games, and strong ones too once these had 4,096 steps.
-- **Thinking is expensive.** After full training passes it pays only if the bot plays few hands.
-  The one-step update is the exception: it gains little, but it is so cheap that it pays for a
-  long time.
-- **Safe thinking is worth more when training is slow.** Thinking once with the resolving gadget
-  is worth 1.09 to 2.06 times the training after sampled passes and 1.60 to 3.68 times with small
+  in all 15 games of the plan, and strong ones too once these had 4,096 steps.
+- **Thinking is expensive.** After full training passes it pays only if the bot plays few hands. The
+  one-step update is the exception: it gains little, but it is so cheap that it pays for a long
+  time.
+- **Safe thinking is worth more when training is slow.** Thinking once with the resolving gadget is
+  worth 1.09 to 2.06 times the training after sampled passes and 1.60 to 3.68 times with small
   neural networks. After full passes it is 1.02 to 1.24 times in the same games
   ([results/training_kinds.md](results/training_kinds.md)). In Liar's Dice with 5 sides and
-  Goofspiel with 5 cards, the networks never got good enough to compare.
+  Goofspiel with 5 cards, the networks never got good enough to compare. With networks, question 8
+  would be a "no": in the smallest deck, planning again costs 1.08 (1.02 to 1.14) times the loss,
+  and that interval goes past the mark of 1.10.
 
 ## Was the prediction right?
 
-**Yes, for poker.** We fitted a rule on Leduc with 3 to 16 ranks, pushed what it says about 20
-ranks ([PREDICTION.md](PREDICTION.md)), and only then ran that deck. All eight numbers count as
-right:
+**Yes, for poker, but most of it was easy.** We fitted a rule on Leduc with 3 to 16 ranks, pushed
+what it says about 20 ranks ([PREDICTION.md](PREDICTION.md)), and only then ran that deck. All eight
+numbers count as right:
 
 | Number | Thinking | Predicted | The truth | Off by a factor of | Right? |
 |---|---|---|---|---|---|
@@ -74,31 +135,33 @@ right:
 | Worth of resolving for a weak bot | once | 1.20 | 1.16 (1.14 to 1.17) | 1.04 (too high) | **yes** |
 | Worth of resolving for a weak bot | every move | 1.19 | 1.19 (1.17 to 1.21) | 1.00 | **yes** |
 
-- **The yes for thinking once needed some luck.** Its stopping point is hard to measure. If the
-  random starts are drawn again, question 6 is still a yes in 70.1% of the draws, against 99.9%
-  for thinking every move. If the whole 95% interval had to be close, and not just its middle, the
-  answer for thinking once would be a no.
-- **16 ranks stays the odd one out.** There, thinking once stops helping after 61.1 passes, far
-  below the curve. With 20 ranks it is back on the curve. Against bots with 96 passes of training, a
-  perfect opponent's bluffs work best with 16 ranks ([results/bluffs.md](results/bluffs.md)), and we
-  do not know why.
-- **For the other two games we only guessed, and many guesses were wrong.** They have too few
-  sizes to fit a rule. Within a factor of 1.25 were 5 of 8 guesses for Liar's Dice with 6 sides,
-  and 3 of 8 for Goofspiel with 5 cards, where we had simply copied the numbers for 4 cards. The
-  worst one: with simple thinking before every move, we guessed that thinking helps for 146 passes
-  of training. It stopped after 17.5 (16.5 to 18.7).
+- **Simply copying 16 ranks gets 6 of the 8 numbers right as well.** So most of them are easy to
+  guess from a neighbouring deck.
+- **The first number is shaky.** With 200 new random starts it is 109 (94.7 to 126), not 117. The
+  author's second reviewer, with its own solver and 105 other starts, found 102 (88.9 to 117), and
+  then the answer to question 6 for thinking once would be a no.
+- **The curve for that number does not hold in between.** It fits 20 ranks, but not 16 ranks, and
+  not most of the new decks above. One line of play seems to be behind it: a raise, a re-raise and a
+  call in round one, then a raise in round two. There the thinking bot folds too often, and a
+  perfect opponent bluffs. With the old plan in that one line, thinking helps again in 4 of the 5
+  decks that stop early ([results/why_early.md](results/why_early.md)).
+- **For the other two games we only guessed, and many guesses were wrong.** They have too few sizes
+  to fit a rule. Within a factor of 1.25 were 5 of 8 guesses for Liar's Dice with 6 sides, and 3 of
+  8 for Goofspiel with 5 cards, where we had simply copied the numbers for 4 cards. The worst one:
+  with simple thinking before every move, we guessed that thinking helps for 146 passes of training.
+  It stopped after 17.5 (16.5 to 18.7).
 
 Every number, and the other questions repeated on the three locked games, are in
 [results/locked_games.md](results/locked_games.md).
 
 ## What each kind of thinking does
 
-From the lowest to the highest of all 15 games, with 1,024 steps per plan. Worth 1.5 means "as good
-as 1.5 times the training", so anything above 1 makes the bot better. Break-even hands: play fewer
-hands than this and thinking is the cheaper way to get there, play more and training is. The last
-column gives strong bots 4,096 steps, and counts the games where thinking then clearly helps. If the
-bot could remember every plan, training would be cheaper in every game, both with simple thinking
-and with resolving ([results/side_questions.md](results/side_questions.md)).
+From the lowest to the highest of the 15 games of the plan, with 1,024 steps per plan. Worth 1.5
+means "as good as 1.5 times the training", so anything above 1 makes the bot better. Break-even
+hands: play fewer hands than this and thinking is the cheaper way to get there, play more and
+training is. The last column gives strong bots 4,096 steps, and counts the games where thinking then
+clearly helps. If the bot could remember every plan, training would be cheaper in every game, both
+with simple thinking and with resolving ([results/side_questions.md](results/side_questions.md)).
 
 | Kind | Thinking | Weak bots: worth, times the training | Weak bots: break-even hands | Strong bots: loss with thinking ÷ loss without | Strong bots: thinking for longer helps in |
 |---|---|---|---|---|---|
@@ -116,10 +179,13 @@ and with resolving ([results/side_questions.md](results/side_questions.md)).
 
 | File | What it is |
 |---|---|
+| [paper/paper.pdf](paper/paper.pdf) | The paper. Its text is in [paper/paper.typ](paper/paper.typ), and [paper/REFERENCES.md](paper/REFERENCES.md) says how each cited work was checked |
+| [page/index.html](page/index.html) | The demo page |
 | [EXPLAIN.md](EXPLAIN.md) | The project in simple English, with five hard interview questions |
 | [BRIEF.md](BRIEF.md) | The author's brief, word for word: stages, stops and rules |
 | [PLAN.md](PLAN.md) | The exact tests and pass marks, written before the full runs |
 | [PREDICTION.md](PREDICTION.md) | What the rule said about the locked games, and where it might fail |
+| [GUESSES.md](GUESSES.md), [GUESS_D.md](GUESS_D.md) | The guesses about the five new decks, written before their runs |
 | [DECISIONS.md](DECISIONS.md) | Choices and the author's answers |
 | [RELATED.md](RELATED.md) | What others did and what is new here |
 | [LOG.md](LOG.md) | Everything tried, including what failed |
@@ -130,11 +196,22 @@ Results, all written by scripts:
 |---|---|
 | [results/answers.md](results/answers.md) | Every question, with the numbers behind it |
 | [results/locked_games.md](results/locked_games.md) | Was the prediction right? |
+| [results/more_starts.md](results/more_starts.md) | One shaky number, measured again with 200 new random starts |
+| [results/new_decks.md](results/new_decks.md) | Which guesses about the five new decks were right? |
+| [results/patterns.md](results/patterns.md) | The two patterns in all games of the plan |
+| [results/last_call.md](results/last_call.md) | Which decision makes long thinking harmful? |
+| [results/last_call_control.md](results/last_call_control.md) | Is it that decision, or thinking again there? And for strong bots? |
+| [results/strengths.md](results/strengths.md) | For which bots do a few steps help and many hurt? |
+| [results/one_hand.md](results/one_hand.md) | One real hand, before and after thinking |
+| [results/two_sliders.md](results/two_sliders.md) | Who wins at every setting of the demo page |
 | [results/thinking_kinds.md](results/thinking_kinds.md) | Five kinds of thinking in all fifteen games |
 | [results/training_kinds.md](results/training_kinds.md) | Do the answers hold for sampled training and neural networks? |
 | [results/side_questions.md](results/side_questions.md) | What safety costs, how many steps it needs, and bots that remember |
 | [results/why_fade.md](results/why_fade.md) | Why the harm shrinks in bigger decks |
-| [results/bluffs.md](results/bluffs.md) | Why 16 ranks breaks that pattern |
+| [results/bluffs.md](results/bluffs.md) | Why thinking once stops helping so early with 16 ranks |
+| [results/why_early.md](results/why_early.md) | The same check on the new decks |
+| [results/speeds.md](results/speeds.md) | Why does safe thinking have to keep up with training? |
+| [results/other_training.md](results/other_training.md) | Do the patterns hold for bots that start or train in another way? |
 | [results/solver_checks.md](results/solver_checks.md) | The solver against OpenSpiel, linear programming and other code |
 | [results/locked_checks.md](results/locked_checks.md) | The same for the locked games, once they were open |
 | [results/game_sizes.md](results/game_sizes.md) | How big each game is |
@@ -143,14 +220,13 @@ Results, all written by scripts:
 | [results/locked_time.md](results/locked_time.md) | How long the locked games should take, estimated beforehand |
 
 From stage 1, on four decks only: [the first test, reproduced](results/quick_test.md),
-[units](results/unit_options.md), and three pilots:
-[once or every move](results/pilot.md), [why planning again goes wrong](results/pilot_why.md),
-[safe thinking](results/pilot_safe.md).
+[units](results/unit_options.md), and three pilots: [once or every move](results/pilot.md), [why
+planning again goes wrong](results/pilot_why.md), [safe thinking](results/pilot_safe.md).
 
 ## Run it
 
-You need a Mac with Apple Silicon and [uv](https://docs.astral.sh/uv/). Python, packages and
-caches all stay inside this folder.
+You need a Mac with Apple Silicon and [uv](https://docs.astral.sh/uv/). Python, packages and caches
+all stay inside this folder.
 
 ```bash
 ./run uv python install 3.12 && ./run uv sync
@@ -169,11 +245,28 @@ you stop it:
 ./run python scripts/sweep.py open
 ```
 
-The locked games (2 to 3 hours on 4 free cores). This refuses to run unless the approved
-prediction is in place:
+The locked games (2 to 3 hours on 4 free cores). This refuses to run unless the approved prediction
+is in place:
 
 ```bash
 ./run python scripts/sweep.py locked
+```
+
+The five new decks, with the 200 extra starts (about two hours). This refuses to run unless the
+guesses are on GitHub:
+
+```bash
+./run python scripts/new_decks.py
+```
+
+The runs around the last fold or call (about 40 minutes for both):
+
+```bash
+./run python scripts/last_call.py all
+```
+
+```bash
+./run python scripts/last_call_control.py
 ```
 
 The answers, from the results files:
@@ -182,19 +275,36 @@ The answers, from the results files:
 ./run python scripts/answers.py
 ```
 
+The paper. The first line downloads [Typst](https://typst.app/) into this folder:
+
+```bash
+paper/get_typst.sh
+```
+
+```bash
+./run python scripts/paper.py
+```
+
+The demo page:
+
+```bash
+./run python scripts/page.py
+```
+
 ## How AI was used
 
 Nearly everything here was made with Claude, an AI model.
 
-- **Code, experiments and drafts:** written and run by Claude Code, working from the author's
-  brief ([BRIEF.md](BRIEF.md)).
+- **Code, experiments, the paper's draft and the demo page:** written and run by Claude Code,
+  working from the author's brief ([BRIEF.md](BRIEF.md)).
 - **The quick-test numbers in that brief:** these also came from Claude.
-- **The reviews between stops:** these are Claude too. Some are helpers started by the coding
-  agent. One is a second Claude, which the author runs in a separate chat with its own solver.
+- **The reviews between stops:** these are Claude too. Some are helpers started by the coding agent.
+  One is a second Claude, which the author runs in a separate chat with its own solver. It noticed
+  the first two patterns, and that one number was shaky.
 
-The author chose the question, set the rules and the stops, decides at every stop, opened the
-locked games, and writes the paper's introduction.
+The author chose the question, set the rules and the stops, decides at every stop, opened the locked
+games, asked for the test on new decks, and writes the paper's introduction.
 
 One AI checking another can miss the same mistake twice. So the code is also checked against
-OpenSpiel and linear programming, which Claude did not write, and the pass marks were set
-before the full experiments.
+OpenSpiel and linear programming, which Claude did not write, and the pass marks were set before the
+full experiments.

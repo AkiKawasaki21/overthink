@@ -142,6 +142,12 @@ def report(runs: Decks) -> tuple[dict, list[str]]:
             f"[{GUESS}](../{GUESS}) was on GitHub before anyone ran these.",
             ratios_table(ratios, new),
             count_words(ratios, new),
+            "## This decision is not the whole story",
+            "A strict reviewer asked for two more bots. One takes its last fold or call from its "
+            "first plan of the round and does nearly as well, so thinking *again* does the harm "
+            "there. The other thinks only once per hand, and it does better still. For strong "
+            "bots this one decision explains much less. See "
+            "[last_call_control.md](last_call_control.md).",
         ]
     content = {
         "solver": built_version(),

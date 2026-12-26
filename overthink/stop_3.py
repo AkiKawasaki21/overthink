@@ -24,6 +24,14 @@ BEFORE = "stop-2-approved"
 # What STOP 2 rests on: the prediction, the solver, every raw result and the checks of the solver.
 UNTOUCHED = ("PREDICTION.md", "solver", "results/runs", "results/solver_checks.json")
 LAST_CALLS = "results/last_call.json"  # known and new decks together
+# Raw values that a run wrote once: whole folders, and a part of some reports' files.
+RAW_FOLDERS = ("results/new_decks/runs", "results/more_starts")
+RAW_PARTS = {
+    "results/bluffs.json": "decks",
+    "results/why_early.json": "decks",
+    "results/last_call.json": "runs",
+    "results/last_call_control.json": "runs",
+}
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 # Words in a page, in small letters, that would load something, send something or leave the page.
 CONNECTIONS = (
@@ -82,6 +90,41 @@ def nothing_touched(repo: Path) -> tuple[bool, str]:
         return False, f"changed: {', '.join((changed + extra)[:3])}"
     count = len(git(repo, "ls-files", "--", *UNTOUCHED).split("\n")) - 1
     return True, f"{count} files, all as they were at {BEFORE}"
+
+
+def raw_values(text: str, part: str) -> dict[str, object]:
+    """The raw values in one version of a results file, for each deck."""
+    found = json.loads(text)[part]
+    return found if isinstance(found, dict) else {str(deck["ranks"]): deck for deck in found}
+
+
+def versions(repo: Path, name: str) -> list[str]:
+    """What a file held at STOP 2, if it was there, and after every later commit that changed it."""
+    then = git(repo, "ls-tree", "--name-only", BEFORE, "--", name).split()
+    later = git(repo, "log", "--reverse", "--format=%H", f"{BEFORE}..HEAD", "--", name).split()
+    return [git(repo, "show", f"{commit}:{name}") for commit in ([BEFORE] if then else []) + later]
+
+
+def raw_never_edited(repo: Path) -> tuple[bool, str]:
+    """No raw value was changed or taken away after the commit that first kept it. The runs that
+    made them can be repeated, but only a few of them are. More decks may follow later."""
+    since = f"{BEFORE}..HEAD"
+    options = ("log", "--format=", "--name-only", "--diff-filter=a", since, "--")
+    changed = git(repo, *options, *RAW_FOLDERS).split()
+    waiting = git(repo, "status", "--porcelain", "--", *RAW_FOLDERS, *RAW_PARTS).split("\n")[:-1]
+    if changed or waiting:
+        return False, f"changed: {', '.join((changed + waiting)[:3])}"
+    for name, part in RAW_PARTS.items():
+        kept: dict[str, object] = {}
+        for text in versions(repo, name):
+            found = raw_values(text, part)
+            if wrong := [deck for deck, values in kept.items() if found.get(deck) != values]:
+                return False, f"{name}: raw values of {', '.join(wrong[:3])} were changed"
+            kept = found
+        if not kept:
+            return False, f"{name} was never committed"
+    files = git(repo, "ls-files", "--", *RAW_FOLDERS).split("\n")[:-1]
+    return True, f"{len(files)} files and {len(RAW_PARTS)} parts, none changed since its run"
 
 
 def answers_of(content: Mapping) -> dict[str, dict[str, str]]:

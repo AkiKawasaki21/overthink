@@ -396,3 +396,84 @@ Everything tried, including what failed. Newest entries at the bottom.
   pilot showed.
 - **Wrote that down as an extra guess (d)** in its own file, [GUESS_D.md](GUESS_D.md), before the new
   decks were run. The author asked for three guesses. This one is mine, and is counted on its own.
+- **Drew the paper's figures with the paper's own font** and opened every cited work at its source
+  ([paper/REFERENCES.md](paper/REFERENCES.md)): 20 of 20 exist and say what we say. After the reviews
+  there are 25, all opened too. arXiv shortens the title of the DeepStack paper, and AAAI's web page
+  shows a check for robots, which I did not work around. I link the PDF on AAAI's own server instead.
+- **Ran the five new decks**, first with simple and safe thinking and 20 starts, then 200 starts for
+  the shaky number, then guess (d). GitHub got the guesses at 10:09:54 UTC. Our own record says that
+  the first run began at 10:10:04.
+- **Counted the guesses** ([results/new_decks.md](results/new_decks.md)). All four hold by the rules
+  that were pushed. (b): 69 of 70 rates. (c): 5 of 5 decks. (d): 5 of 5. (a): 36 of 40, exactly the
+  90% it needed, and copying the nearest smaller deck gets 38. All four misses of (a) are the same
+  curve: where thinking once stops helping.
+- **I was wrong about 16 ranks.** I had called it the odd one out. With 15, 17, 18 and 19 ranks
+  thinking once stops early too. So the smooth curve is wrong for that whole stretch, and its hit at 20
+  ranks was partly luck.
+- **Why so early?** Before STOP 2 I had blamed one line of play in the deck with 16 ranks. I wrote down
+  what this reason says about the new decks, and then ran the same check there
+  ([results/why_early.md](results/why_early.md)). It fits four of the five early decks. With 15 ranks it
+  explains most of the harm, but not all.
+- **For which bots the turn from help to harm holds** ([results/strengths.md](results/strengths.md)).
+  I had only ever looked at bots at 25% of random play's loss. The turn is there from 25% down to 20%
+  in every deck. Bots at 40% and 50% gain with 16 and with 1,024 steps, bots at 5% and 1% lose with
+  both. So (c) is a statement about weak bots and nothing else, and the paper says so.
+- **A helper reviewed all code since the last review and found 16 things**, all fixed. The worst:
+  - The abstract said that neither pattern holds in the other games. In truth 3 of 6 games show the
+    turn. Now it gives the counts.
+  - A number for strong bots had the wrong label. It came from an early pilot in which the last
+    decision keeps the *once-per-hand* plan, not the trained answer. I measured the right one with a
+    new script ([results/last_call_control.md](results/last_call_control.md)).
+  - The proof for STOP 3 could be fooled in many ways. For example, it never counted guess (d) again,
+    and it would have accepted a results file that someone had edited. Now it works out every report
+    again from the raw runs, lets the solver repeat some random starts, and has a test for each trick.
+- **The demo page:** the first version had a broken button (it asked for "1,024" instead of 1024),
+  found by clicking. After that I tried all 440 settings by script: no error, no empty text, no
+  network request. Looked at it at 320, 375, 768, 1024 and 1440 pixels, light and dark.
+- **A helper read the page as someone who never played poker** and found the hole in my story:
+  folding loses 7 chips and calling 11, so why is always folding bad? Now the page says it: calling
+  loses only when the ace is there, always folding loses every time. It also did not know that the two
+  bots never play each other, that a shorter bar is better, or what a chip is. All of that is on the
+  page now.
+- **A second newcomer read the new version** and was still lost at one point: if the opponent raises
+  back only with the ace, why is calling good? Because it is rare. The page says so now, and it explains
+  one whole hand before the sliders. The newcomer also caught a wrong sentence. I had written that "a
+  little" thinking helps, but one step is far worse than none. It is a medium amount that helps.
+- **A helper attacked the paper like a strict reviewer.** It worked out nearly every number again from
+  the raw runs and found them right. But it would have rejected the paper, because sentences were
+  stronger than the evidence. I checked its points with my own code, and it was right. What changed:
+  - **The two patterns need CFR+.** With bots from sampled passes, 1,024 steps still help in 4 of 5
+    decks. The results were in our own files, and I had not told them
+    ([results/other_training.md](results/other_training.md)).
+  - **0.8 passes per step belongs to our random starts.** From the usual start of CFR+ it is 0.994. The
+    plan had promised to report that start, and I had forgotten it.
+  - **I had described the rule for a yes wrongly.** Questions 6 and 9 compare a prediction with the
+    middle value, not with the whole interval, and question 6 has a second part. That part is where
+    the limit of 107 passes comes from.
+  - **My reason for the steady rate missed a condition**: even perfect thinking must take away a fixed
+    share of the loss. In Goofspiel with 5 cards it takes away almost nothing, and that is why the
+    pattern breaks there ([results/speeds.md](results/speeds.md)).
+  - **The test on new decks was easy.** Copying the nearest smaller deck gets all 70 rates right. The
+    paper and [results/new_decks.md](results/new_decks.md) say so now.
+  - **Credit.** Burch's thesis (2017) already gives the training and every safe solve the same number
+    of steps. Others had seen the rise and the fall of longer thinking. The paper cites five more
+    works, all opened at their source.
+  - **"The harm comes from one decision" was too strong.** The reviewer asked for two more bots, and I
+    ran them in all 14 decks ([results/last_call_control.md](results/last_call_control.md)). A weak
+    bot that takes its last fold or call from its first plan of the round does as well as one that
+    keeps the trained answer. So it is thinking *again* there that hurts. But a bot that thinks only
+    once does better still, so that decision is not the whole cost of thinking again.
+- **One of my tests could never fail.** It looked for code hidden in the page, with a typing error in
+  its pattern. Fixed, and the page passes it.
+- **A helper reviewed the new code** and found no wrong number, but holes through which one could slip:
+  - It edited raw values inside four of my side files by hand, and the proof did not notice. Now git has
+    to show that no raw value was changed after the commit that first kept it, and the solver repeats
+    29 random starts instead of ten. All 29 came out the same.
+  - Three sentences of the paper had no check behind them, or only half of one. One of them was the
+    claim that perfect safe thinking takes away a *fixed* share of the loss. I had measured that only
+    for weak bots. For bots at 5% and 1% of random play's loss it holds as well: 0.655 to 0.815 of the
+    loss is left ([results/speeds.md](results/speeds.md)).
+- The thesis sits on a server that sends only a part of its certificate, and Python refused it. I did
+  not switch the check off. The script now asks `curl`, which checks the certificate with the Mac's own
+  list.
+- The app's preview tool cannot start a program from this drive, so I opened the page as a file.

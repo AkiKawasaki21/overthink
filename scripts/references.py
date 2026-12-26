@@ -16,9 +16,13 @@ import io
 import json
 import logging
 import re
+import ssl
+import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
+import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
@@ -39,6 +43,7 @@ CHECKED, FOR_READERS = PAPER / "references_checked.json", PAPER / "REFERENCES.md
 READER = "Mozilla/5.0 (compatible; reference check)"
 PAUSE = 3.0  # seconds between two requests to the same site, as arXiv asks
 PATIENCE = 90  # seconds for one request
+CURL = "/usr/bin/curl"  # the one that comes with the Mac, not another one that was installed
 TITLE_PAGES = 3  # a PDF names its title on one of its first pages
 
 
@@ -68,8 +73,31 @@ class PoliteReader:
             with urllib.request.urlopen(request, timeout=PATIENCE) as answer:
                 kind = answer.headers.get_content_type()
                 return Page(answer.status, answer.geturl(), kind, answer.read())
+        except urllib.error.URLError as error:
+            if not isinstance(error.reason, ssl.SSLCertVerificationError):
+                raise
+            return with_curl(address)
         finally:
             self._last[site] = time.monotonic()
+
+
+def with_curl(address: str) -> Page:
+    """For servers that send only a part of their certificate. Python cannot check those, but curl
+    of the Mac can. It still refuses a certificate that is wrong, and -q keeps it from reading a
+    settings file that could change that."""
+    with tempfile.TemporaryDirectory(dir=ROOT / ".cache") as folder:
+        saved = Path(folder) / "page"
+        shown = r"%{http_code}\n%{url_effective}\n%{content_type}"
+        command = [CURL, "-q", "-sSL", "--fail", "--proto", "=https", "--proto-redir", "=https"]
+        command += ["-A", READER, "--max-time", str(PATIENCE)]
+        done = subprocess.run(
+            [*command, "-o", str(saved), "-w", shown, address],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        status, end, kind = done.stdout.split("\n")
+        return Page(int(status), end, kind.split(";")[0], saved.read_bytes())
 
 
 def letters(text: str) -> str:

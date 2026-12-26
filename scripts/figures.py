@@ -20,8 +20,9 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
-from overthink.guesses import NEW_DECKS
+from overthink.guesses import NEW_DECKS, curves_in
 from overthink.last_call import LAST_CALL
+from overthink.locks import PREDICTION
 from overthink.new_decks import RUNS as NEW_RUNS
 from overthink.patterns import MANY_STEPS, RATE, RATE_KIND, RATE_STEPS, RATE_WITHIN, rate_of, worths
 from overthink.runs import RUNS, Run
@@ -38,9 +39,11 @@ GAIN_TO_LOSS = ("#0f4a96", "#84b9f3", "#f4f4f2", "#e79a8f", "#b3372c")
 SOME_GAIN = "#9dc6f3"  # the blue around the words "solving helps"
 MAP_DECK = "leduc-20"  # the largest deck
 MOST_CHANGE = 2  # the map's colours end at twice and at half the exploitability
+FEW_NAMES = 3  # more lines than this may share one name
 SHORT = {"leduc": "", "liars_dice": "LD", "goofspiel": "GS"}
 KEEPS = "keeps the blueprint's last fold or call"
 FIRST_STEPS = 4  # shorter solves are far worse than none, and would squeeze the rest
+FAR_WORSE = 0.7  # worth less than this share of the training
 
 
 class Look(NamedTuple):
@@ -92,11 +95,16 @@ def rate_line(load: Load, game: str, timing: str) -> Line:
 
 
 def worth_line(load: Load, game: str, kind: str) -> Line:
-    """What thinking before every move is worth to a weak bot, for each number of steps shown."""
-    found = worths(load(game, kind, "every_move").typical)
-    return {
-        steps: value for steps, value in found.items() if value is not None and steps >= FIRST_STEPS
+    """What thinking before every move is worth to a weak bot, for each number of steps shown.
+    Stops if a number of steps that is not shown does better than the caption says."""
+    found = {
+        steps: value
+        for steps, value in worths(load(game, kind, "every_move").typical).items()
+        if value is not None
     }
+    if any(value > FAR_WORSE for steps, value in found.items() if steps < FIRST_STEPS):
+        raise ValueError(f"{game}, {kind}: short solves are not far worse than none")
+    return {steps: value for steps, value in found.items() if steps >= FIRST_STEPS}
 
 
 def plain(value: float, _place: int = 0) -> str:
@@ -158,6 +166,10 @@ def name_ends(axes: Axes, lines: Mapping[str, Line], gap: float = 0.055) -> None
     to_axes = axes.transAxes.inverted()
     ends = sorted((line[max(line)], game) for game, line in lines.items())
     places = [to_axes.transform(axes.transData.transform((1, value)))[1] for value, _ in ends]
+    if len(ends) > FEW_NAMES and places[-1] - places[0] < gap * 1.5:  # one name for the bundle
+        middle = (places[0] + places[-1]) / 2
+        axes.text(1.03, middle, "all", transform=axes.transAxes, fontsize=6.5, va="center")
+        return
     for (value, game), place in zip(ends, spread(places, gap), strict=True):
         family, size = game.rsplit("-", 1)
         axes.annotate(
@@ -285,7 +297,7 @@ def map_figure(load: Load, game: str = MAP_DECK) -> Figure:
 
 def rate_figure(load: Load, names: Sequence[str]) -> Figure:
     """Figure 2: training after which resolving stops helping, for each step of thinking."""
-    figure, panels = four_panels(2.6, "Break-even training per iteration")
+    figure, panels = four_panels(2.6, "Break-even training, per solve iteration")
     leduc = [game for game in names if family_of(game) == "leduc"]
     others = [game for game in names if family_of(game) != "leduc"]
     parts = [
@@ -318,8 +330,8 @@ def worth_figure(load: Load, names: Sequence[str]) -> Figure:
     others = [game for game in names if family_of(game) != "leduc"]
     parts = [
         (leduc, "simple", "Leduc", "unsafe"),
-        (others, "simple", "Other games", "unsafe"),
         (leduc, "resolving", "Leduc", "resolving"),
+        (others, "simple", "Other games", "unsafe"),
         (others, "resolving", "Other games", "resolving"),
     ]
     for axes, (some, kind, first, second) in zip(panels, parts, strict=True):
@@ -383,6 +395,48 @@ def last_call_figure(ratios: Mapping[str, Mapping]) -> Figure:
     return figure
 
 
+def stops_found(starts: Mapping, kinds: Mapping) -> dict[int, tuple[float, float, float]]:
+    """Training after which unsafe solving once stops helping: middle, low and high for each deck.
+    From the 200 new starts where there are any, and from the 20 of the plan elsewhere."""
+    few = {
+        int(game.removeprefix("leduc-")): tuple(row["stopping_point"])
+        for game, row in kinds["once"]["simple"].items()
+        if game.startswith("leduc")
+    }
+    many = {
+        int(game.removeprefix("leduc-")): (
+            one["new"]["centre"],
+            one["new"]["low"],
+            one["new"]["high"],
+        )
+        for game, one in starts["stops"].items()
+    }
+    return dict(sorted({**few, **many}.items()))
+
+
+def stops_figure(starts: Mapping, kinds: Mapping, curve: Callable[[float], float]) -> Figure:
+    """Figure 5: the curve that was fitted on small decks, and what was measured."""
+    figure, axes = plt.subplots(figsize=(WIDTH * 0.5, 2.3))
+    figure.subplots_adjust(left=0.14, right=0.985, top=0.95, bottom=0.165)
+    tidy(axes)
+    found = stops_found(starts, kinds)
+    places = np.linspace(min(found), max(found), 100)
+    axes.plot(places, [curve(n) for n in places], color=SOFT_INK, linewidth=0.9, dashes=(5, 3))
+    for ranks, (middle, low, high) in found.items():
+        look = look_of(f"leduc-{ranks}")
+        axes.plot([ranks] * 2, [low, high], color=look.colour, linewidth=1)
+        axes.plot(ranks, middle, marker="o", markersize=4.5, color=look.colour, zorder=3)
+    axes.text(8.6, 104, "predicted", fontsize=7, color=SOFT_INK, ha="right", va="bottom")
+    axes.set_yscale("log")
+    axes.set(ylim=(24, 190), xlim=(2.4, 20.6), xticks=list(found))
+    axes.yaxis.set_major_locator(FixedLocator((30, 50, 80, 120)))
+    axes.yaxis.set_major_formatter(FuncFormatter(plain))
+    axes.yaxis.set_minor_locator(NullLocator())
+    axes.set_xlabel("Ranks in the deck", fontsize=7.5, color=INK)
+    axes.set_ylabel("Break-even training", fontsize=7.5, color=INK, labelpad=2)
+    return figure
+
+
 def save(figure: Figure, name: str, words: str, folder: Path = FOLDER) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{name}.svg"
@@ -417,11 +471,17 @@ def draw_all(folder: Path = FOLDER) -> list[Path]:
     set_style()
     names = games()
     ratios = json.loads((RESULTS / "last_call.json").read_text())["ratios"]
+    starts, kinds = (
+        json.loads((RESULTS / f"{name}.json").read_text())
+        for name in ("more_starts", "thinking_kinds")
+    )
+    curve = curves_in((ROOT / PREDICTION).read_text())["stopping_point", "once"]
     drawn = {
         "map": (map_figure(load), "Where nested solving helps and where it hurts"),
         "rate": (rate_figure(load, names), "Where safe solving stops helping"),
         "worth": (worth_figure(load, names), "What nested solving is worth"),
-        "last_call": (last_call_figure(ratios), "Where the harm of long solves sits"),
+        "last_call": (last_call_figure(ratios), "One decision turns the loss into a gain"),
+        "stops": (stops_figure(starts, kinds, curve), "Where a predicted curve fails"),
     }
     if wrong := [name for name, (figure, _) in drawn.items() if cut_off(figure)]:
         raise ValueError(f"numbers lie outside the figure: {', '.join(wrong)}")

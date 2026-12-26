@@ -317,3 +317,58 @@ def test_words_must_stand_together():
     assert not stop_3.stand_together(near, ["109 (94.7 to 126)", "6 of the 8"])
     far = near + " word" * stop_3.TOGETHER + " 6 of the 8"
     assert not stop_3.stand_together(far, ["coin toss", "6 of the 8"])
+
+
+RUNS = {"runs": {"3": [1.0, 2.0]}}
+
+
+@pytest.fixture
+def kept(tmp_path):
+    """A repository with raw values, as the runs of stage 7 left them."""
+    git(tmp_path, "init", "-b", "main")
+    commit(tmp_path, "results/bluffs.json", json.dumps({"decks": [{"ranks": 3, "same": [1.0]}]}))
+    git(tmp_path, "tag", stop_3.BEFORE)
+    commit(tmp_path, "results/why_early.json", json.dumps({"decks": [{"ranks": 14, "same": [2]}]}))
+    commit(tmp_path, "results/last_call.json", json.dumps(RUNS))
+    commit(tmp_path, "results/last_call_control.json", json.dumps(RUNS))
+    commit(tmp_path, "results/more_starts/leduc-10.json", "{}")
+    commit(tmp_path, "results/new_decks/runs/leduc-14/full-simple.json", "{}")
+    return tmp_path
+
+
+def test_more_decks_and_other_words_around_the_raw_values_are_fine(kept):
+    more = {"solver": "a", "runs": {**RUNS["runs"], "4": [3.0]}}
+    commit(kept, "results/last_call.json", json.dumps(more))
+    commit(kept, "results/more_starts/leduc-13.json", "{}")
+    assert stop_3.raw_never_edited(kept) == (
+        True,
+        "3 files and 4 parts, none changed since its run",
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "content"),
+    [
+        ("results/last_call.json", {"runs": {"3": [1.0, 2.5]}}),
+        ("results/last_call_control.json", {"runs": {"4": [1.0, 2.0]}}),  # a deck is gone
+        ("results/bluffs.json", {"decks": [{"ranks": 3, "same": [1.5]}]}),
+        ("results/why_early.json", {"decks": [{"ranks": 14, "same": [2.5]}]}),
+        ("results/more_starts/leduc-10.json", {"a": 1}),
+        ("results/new_decks/runs/leduc-14/full-simple.json", {"a": 1}),
+    ],
+)
+def test_a_raw_value_that_was_edited_is_seen(kept, name, content):
+    before = (kept / name).read_text()
+    (kept / name).write_text(json.dumps(content))
+    assert not stop_3.raw_never_edited(kept)[0]  # not even committed
+    commit(kept, name, json.dumps(content))
+    assert not stop_3.raw_never_edited(kept)[0]
+    commit(kept, name, before)  # taking it back leaves a trace
+    assert not stop_3.raw_never_edited(kept)[0]
+
+
+def test_raw_values_must_be_committed(kept):
+    git(kept, "rm", "-q", "results/why_early.json")
+    git(kept, "commit", "-m", "m")
+    with pytest.raises(RuntimeError, match="why_early"):
+        stop_3.raw_never_edited(kept)

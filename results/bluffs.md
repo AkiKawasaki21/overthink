@@ -12,6 +12,8 @@ Made by `scripts/bluffs.py`. Leduc, simple thinking, once per hand, 1,024 steps,
 
 **What we do not know:** why such lies pay most with 16 ranks. Before 20 ranks was run, this report said that bluffing pays more and more in bigger decks. That was wrong: against bots with 96 passes it pays less again there. A smooth rule cannot tell which deck is the odd one.
 
+**Added at STOP 3: 16 ranks is not alone.** Some of the five new decks stop early too. [why_early.md](why_early.md) makes the same check on them.
+
 ## Bots with 96 passes of training
 
 |  | 3 ranks | 4 ranks | 5 ranks | 6 ranks | 8 ranks | 10 ranks | 13 ranks | 16 ranks | 20 ranks |

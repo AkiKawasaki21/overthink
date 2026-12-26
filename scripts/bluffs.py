@@ -249,6 +249,8 @@ def report(decks: Sequence[Mapping]) -> list[str]:
         f"{in_a_row([str(deck['ranks']) for deck in after])} ranks was run, this report said that "
         f"bluffing pays more and more in bigger decks. That was wrong: against bots with {PASSES} "
         "passes it pays less again there. A smooth rule cannot tell which deck is the odd one.",
+        f"**Added at STOP 3: {ranks} ranks is not alone.** Some of the five new decks stop early "
+        "too. [why_early.md](why_early.md) makes the same check on them.",
     ]
     for name, words in BOTS.items():
         parts += [f"## {words}", deck_table(decks, name)]

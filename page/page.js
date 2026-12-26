@@ -4,12 +4,12 @@
   const data = JSON.parse(document.getElementById("data").textContent);
   const get = (id) => document.getElementById(id);
   const { sliders, hand } = data;
-  const WINS = { thinker: "The thinker wins", player: "The quick bot wins", close: "Too close to call" };
+  const WINS = { thinker: "The thinker wins", player: "The quick bot wins", close: "No clear winner" };
   const PIPS = { thinker: "#heart", player: "#spade", close: "#diamond" };
   const COLOURS = { thinker: "thinker", player: "quick", close: "close" };
   const KIND_HELP = {
-    simple: "It guesses the opponent's cards from how a trained player would have played, and plans against that.",
-    resolving: "It may not promise any card of the opponent more than before. With enough steps, that cannot hurt.",
+    simple: "It guesses the opponent's card from what happened so far, and looks for the best plan against that guess.",
+    resolving: "It also makes sure that no card of the opponent can win more against the new plan than against the old plan.",
   };
   const HANDS = 100;
   const FULL_SIZE_AT = 8; // a loss this many times smaller gets the biggest mark
@@ -34,7 +34,7 @@
     if (parent) parent.append(node);
     return node;
   };
-  const CELL = 26, LEFT = 42, TOP = 4, BELOW = 40;
+  const CELL = 26, LEFT = 52, TOP = 24, BELOW = 46;
   const columns = sliders.training.length, rows = sliders.steps.length;
   const x = (column) => LEFT + CELL * (column + 0.5);
   const y = (row) => TOP + CELL * (rows - row - 0.5);
@@ -50,14 +50,14 @@
     };
     sliders.training.forEach((rounds, column) => {
       if (Number.isInteger(Math.log2(rounds) / 2)) {
-        label(whole.format(rounds), { x: x(column), y: TOP + CELL * rows + 16, "text-anchor": "middle" });
+        label(whole.format(rounds), { x: x(column), y: TOP + CELL * rows, dy: "1.3em", "text-anchor": "middle" });
       }
     });
     sliders.steps.forEach((steps, row) => {
-      if (row % 2 === 0) label(whole.format(steps), { x: LEFT - 7, y: y(row) + 4, "text-anchor": "end" });
+      if (row % 2 === 0) label(whole.format(steps), { x: LEFT - 7, y: y(row), dy: ".34em", "text-anchor": "end" });
     });
-    label("more practice →", { x: LEFT + CELL * columns, y: TOP + CELL * rows + 34, "text-anchor": "end" }, "axis");
-    label("↑ more thinking", { x: 0, y: TOP + CELL * rows + 34 }, "axis");
+    label("more practice →", { x: LEFT + CELL * columns, y: TOP + CELL * rows, dy: "2.55em", "text-anchor": "end" }, "axis");
+    label("↑ more thinking", { x: 0, y: TOP - 9 }, "axis");
     for (let column = 0; column < columns; column += 1) {
       for (let row = 0; row < rows; row += 1) {
         marks.push({ column, row, node: make("use", {}, field) });
@@ -83,9 +83,9 @@
 
   // ---- the duel ------------------------------------------------------------------------------
   function explain(who, quick, thinker) {
-    if (who === "thinker") return `Thinking saves it ${apart(quick, thinker)} chips in ${HANDS} hands.`;
-    if (who === "player") return `Thinking costs the thinker ${apart(thinker, quick)} more chips in ${HANDS} hands.`;
-    return "The test bots disagree about who loses less.";
+    if (who === "thinker") return `Thinking helps. It saves ${apart(quick, thinker)} chips in ${HANDS} hands.`;
+    if (who === "player") return `Thinking hurts. It costs ${apart(thinker, quick)} more chips in ${HANDS} hands.`;
+    return "Our test bots do not agree on who loses less.";
   }
 
   function show() {
@@ -104,8 +104,7 @@
     }
     const rounds = counted(sliders.training[column], "round", "rounds");
     const steps = counted(sliders.steps[row], "step", "steps");
-    const score = who === "close" ? `${chips(thinker)} and ${chips(quick)} chips lost` : `${chips(Math.min(quick, thinker))} chips lost against ${chips(most)}`;
-    get("now").textContent = `${rounds}, ${steps}: ${WINS[who].toLowerCase()}, ${score}.`;
+    get("now").textContent = `${rounds}, ${steps}. Chips lost: the thinker ${chips(thinker)}, the quick bot ${chips(quick)}.`;
     get("training-value").textContent = rounds;
     get("steps-value").textContent = steps;
     for (const [id, place, count, words] of [["training", column, columns, rounds], ["steps", row, rows, steps]]) {
@@ -145,7 +144,7 @@
 
   function drawMind({ title, story, view }) {
     const mind = element("li", "mind");
-    mind.append(element("h3", "", title), element("p", "what", "What it thinks the opponent holds, in percent"));
+    mind.append(element("h3", "", title), element("p", "what", "The card it expects after that raise, in percent (rounded)"));
     const guess = element("div", "guess");
     guess.setAttribute("role", "img");
     guess.setAttribute("aria-label", hand.cards.map((card, i) => `${NAMES[card] || card}: ${whole.format(HANDS * view.believes[i])} percent`).join(", "));
@@ -162,7 +161,7 @@
     raises.setAttribute("aria-label", which.length === hand.cards.length ? "every card" : which.map((card) => NAMES[card] || card).join(", "));
     hand.cards.forEach((card, i) => raises.append(element("span", view.raises[i] ? "mini" : "mini off", card)));
     mind.append(guess, element("p", "answer", answerOf(view.calls)), element("p", "", story),
-      element("p", "what", "A perfect opponent now raises again with"), raises);
+      element("p", "what", "So a perfect opponent raises back with"), raises);
     return mind;
   }
 

@@ -66,6 +66,13 @@ a:hover { color: var(--thinker-text); }
 .opening h1 { font-size: var(--step-4); letter-spacing: -.022em; line-height: .98; }
 .opening em { font-style: normal; color: var(--thinker-text); }
 .opening p { margin-top: .9rem; max-width: 34rem; }
+.lesson { margin-top: 1.1rem; max-width: 34rem; border-block: 1px solid var(--line); }
+.lesson summary { list-style: none; cursor: pointer; position: relative; padding: .7rem 0 .7rem 1.7rem; font: 700 var(--step-0)/1.3 var(--display); }
+.lesson summary::-webkit-details-marker { display: none; }
+.lesson summary::before { content: "→"; position: absolute; left: .1rem; color: var(--thinker-text); transition: transform .2s var(--out); }
+.lesson summary:hover::before { transform: translateX(.3rem); }
+.lesson[open] summary::before { transform: rotate(90deg); }
+.lesson p { margin: 0 0 .9rem 1.7rem; }
 
 .duel { border-top: 3px solid var(--ink); padding-top: .8rem; }
 .duel h2 { font-size: var(--step-2); min-height: 1.08em; display: flex; align-items: center; gap: .55rem; }
@@ -126,6 +133,8 @@ input[type=range]:active::-webkit-slider-thumb { scale: 1.12; }
 #field .here { fill: none; stroke: var(--ink); stroke-width: 1.6; transition: transform .3s var(--out); }
 #field text { font: 400 11px var(--text); fill: var(--ink-soft); font-variant-numeric: tabular-nums; }
 #field .axis { font: 700 11.5px var(--display); fill: var(--ink); }
+/* the map shrinks on a phone, but its words must stay readable */
+@media (max-width: 36rem) { #field text, #field .axis { font-size: 18px; } }
 #field .thinker { fill: var(--thinker); }
 #field .quick { fill: var(--quick); }
 #field .close { fill: var(--ink-soft); opacity: .65; }
@@ -190,6 +199,7 @@ input[type=range]:active::-webkit-slider-thumb { scale: 1.12; }
 @media (min-width: 58rem) {
   .desk { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr auto; gap: 2.2rem clamp(2.5rem, 5vw, 5rem); }
   .opening { grid-area: 1 / 1 / span 2; }
+  .opening h1 { font-size: clamp(2.5rem, 4.5vw, 3.9rem); }
   .duel { grid-area: 1 / 2; }
   .field { grid-area: 2 / 2 / span 2; }
   .knobs { grid-area: 3 / 1; }

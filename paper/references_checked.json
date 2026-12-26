@@ -106,7 +106,7 @@
  "burch2014": {
   "title": "Solving Imperfect Information Games Using Decomposition",
   "url": "https://arxiv.org/abs/1303.4441",
-  "opened": "2026-12-26T10:27:00+00:00",
+  "opened": "2026-12-26T12:07:35+00:00",
   "link": {
    "status": 200,
    "address": "https://arxiv.org/abs/1303.4441",
@@ -126,7 +126,8 @@
   "title_in_the_pdf": true,
   "words_found": {
    "re-solving game": true,
-   "re-solving iterations": true
+   "re-solving iterations": true,
+   "numbers of subgame iterations": true
   }
  },
  "moravcik2016": {
@@ -158,7 +159,7 @@
  "brown2017": {
   "title": "Safe and Nested Subgame Solving for Imperfect-Information Games",
   "url": "https://papers.nips.cc/paper_files/paper/2017/hash/7fe1f8abaad094e0b5cb1b01d712f708-Abstract.html",
-  "opened": "2026-12-26T10:27:03+00:00",
+  "opened": "2026-12-26T11:55:52+00:00",
   "link": {
    "status": 200,
    "address": "https://papers.nips.cc/paper_files/paper/2017/hash/7fe1f8abaad094e0b5cb1b01d712f708-Abstract.html",
@@ -179,6 +180,7 @@
   "words_found": {
    "Unsafe subgame solving": true,
    "nested": true,
+   "Coin Toss": true,
    "396.8": true,
    "41.41": true
   }
@@ -212,7 +214,7 @@
  "lisy2015": {
   "title": "Online Monte Carlo Counterfactual Regret Minimization for Search in Imperfect Information Games",
   "url": "https://mlanctot.info/files/papers/aamas15-iioos.pdf",
-  "opened": "2026-12-26T10:27:11+00:00",
+  "opened": "2026-12-26T11:55:54+00:00",
   "link": {
    "status": 200,
    "address": "https://mlanctot.info/files/papers/aamas15-iioos.pdf",
@@ -231,6 +233,7 @@
   },
   "title_in_the_pdf": true,
   "words_found": {
+   "always start to become more exploitable": true,
    "more exploitable strategy": true,
    "more computation time per move": true
   }
@@ -315,7 +318,7 @@
  "schmid2021": {
   "title": "Search in Imperfect Information Games",
   "url": "https://arxiv.org/abs/2111.05884",
-  "opened": "2026-12-26T10:27:39+00:00",
+  "opened": "2026-12-26T11:56:06+00:00",
   "link": {
    "status": 200,
    "address": "https://arxiv.org/abs/2111.05884",
@@ -470,7 +473,7 @@
  "kubicek2026a": {
   "title": "Equilibrium Refinements Improve Subgame Solving in Imperfect-Information Games",
   "url": "https://arxiv.org/abs/2601.17131",
-  "opened": "2026-12-26T10:28:12+00:00",
+  "opened": "2026-12-26T11:56:12+00:00",
   "link": {
    "status": 200,
    "address": "https://arxiv.org/abs/2601.17131",
@@ -496,7 +499,7 @@
  "kubicek2026b": {
   "title": "Test-time Reinforcement Learning in Imperfect Information Games",
   "url": "https://arxiv.org/abs/2608.30635",
-  "opened": "2026-12-26T10:28:19+00:00",
+  "opened": "2026-12-26T11:56:17+00:00",
   "link": {
    "status": 200,
    "address": "https://arxiv.org/abs/2608.30635",
@@ -516,7 +519,138 @@
   "title_in_the_pdf": true,
   "words_found": {
    "three distinct blueprints": true,
-   "at every decision point": true
+   "at every decision point": true,
+   "computation time was insufficient": true
+  }
+ },
+ "burch2017": {
+  "title": "Time and Space: Why Imperfect Information Games are Hard",
+  "url": "https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf",
+  "opened": "2026-12-26T12:34:15+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf",
+   "kind": "application/pdf",
+   "bytes": 2488771,
+   "sha256": "475cebf887c20afcfd4bbd30ca86654d7a9077cc3d0461c0c7a30996c05255b2"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf",
+   "kind": "application/pdf",
+   "bytes": 2488771,
+   "sha256": "475cebf887c20afcfd4bbd30ca86654d7a9077cc3d0461c0c7a30996c05255b2"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Theorem 12": true,
+   "to solve each re-solving game": true
+  }
+ },
+ "brown2019": {
+  "title": "Superhuman AI for Multiplayer Poker",
+  "url": "https://noambrown.com/papers/19-Science-Superhuman.pdf",
+  "opened": "2026-12-26T11:55:34+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://noambrown.com/papers/19-Science-Superhuman.pdf",
+   "kind": "application/pdf",
+   "bytes": 526902,
+   "sha256": "04e3d2bf9baf601feebd703cd27838f0eb89310fdf02324c68fcc4fe842cd4c5"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://noambrown.com/papers/19-Science-Superhuman_Supp.pdf",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://noambrown.com/papers/19-Science-Superhuman_Supp.pdf",
+   "kind": "application/pdf",
+   "bytes": 577404,
+   "sha256": "c135897c574faad6fa70e943ae9d61ae0d4c189a6e0ed3e74fff596aba8d7535"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Nested unsafe search": true,
+   "beginning of the current betting round": true
+  }
+ },
+ "sokota2025": {
+  "title": "Scalable Decision Making for Games of Imperfect Information",
+  "url": "https://arxiv.org/abs/2511.07312",
+  "opened": "2026-12-26T11:55:44+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/2511.07312",
+   "kind": "text/html",
+   "bytes": 43725,
+   "sha256": "ec61cb24040d9c1e13ca61ad8cc39d4a30850964cfad943d95146b072cbc834c"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/2511.07312",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/2511.07312",
+   "kind": "application/pdf",
+   "bytes": 1802953,
+   "sha256": "ee133e8e5237e56dfdc8aef0386092f14812b472604b9f9c8c26792745f367a8"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "reverse KL": true,
+   "well below that of the move network": true
+  }
+ },
+ "lanctot2009": {
+  "title": "Monte Carlo Sampling for Regret Minimization in Extensive Games",
+  "url": "https://papers.nips.cc/paper_files/paper/2009/hash/00411460f7c92d2124a67ea0f4cb5f85-Abstract.html",
+  "opened": "2026-12-26T12:02:57+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://papers.nips.cc/paper_files/paper/2009/hash/00411460f7c92d2124a67ea0f4cb5f85-Abstract.html",
+   "kind": "text/html",
+   "bytes": 9968,
+   "sha256": "390263dbd60e61524955ee435ee3061dadfbb5db732413f56afa886c001e8e3e"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://papers.nips.cc/paper_files/paper/2009/file/00411460f7c92d2124a67ea0f4cb5f85-Paper.pdf",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://papers.nips.cc/paper_files/paper/2009/file/00411460f7c92d2124a67ea0f4cb5f85-Paper.pdf",
+   "kind": "application/pdf",
+   "bytes": 222840,
+   "sha256": "c6ac5e6bf35111c9bd30f19282952e5b9ef7424174b8c5b473ce52102805ff43"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "external-sampling": true,
+   "only the actions of the opponent": true
+  }
+ },
+ "brown2019deep": {
+  "title": "Deep Counterfactual Regret Minimization",
+  "url": "https://arxiv.org/abs/1811.00164",
+  "opened": "2026-12-26T12:03:02+00:00",
+  "link": {
+   "status": 200,
+   "address": "https://arxiv.org/abs/1811.00164",
+   "kind": "text/html",
+   "bytes": 41446,
+   "sha256": "5419d1ca4eb7d59689ec42975e65baded85fac4645c6366a2aef1efb3f2431f2"
+  },
+  "title_on_the_page": true,
+  "pdf": "https://arxiv.org/pdf/1811.00164",
+  "pdf_opened": {
+   "status": 200,
+   "address": "https://arxiv.org/pdf/1811.00164",
+   "kind": "application/pdf",
+   "bytes": 3476173,
+   "sha256": "37e3d17e0aa04869139e7cc8a98cb028369fea7862f49f9bdc4d18655883c1fb"
+  },
+  "title_in_the_pdf": true,
+  "words_found": {
+   "Deep CFR": true,
+   "external sampling": true
   }
  }
 }

@@ -17,15 +17,18 @@ from pathlib import Path
 from typing import Any
 
 from overthink.last_call import FEW
+from overthink.leduc import SUITS
 from overthink.patterns import MANY_STEPS
 from overthink.tables import RESULTS
-from scripts.paper_numbers import Fact, from_file, true
+from scripts.paper_facts import Fact, from_file, true
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "page"
-READS = ("two_sliders", "one_hand", "last_call")  # results files, in the order `build` wants them
+# results files, in the order that `build` wants them
+READS = ("two_sliders", "one_hand", "last_call", "other_training", "patterns")
 HANDS = 100  # losses are shown for this many hands
 STRONG = 64  # rounds of practice in the second thing to try
+CARD_NAMES = {"J": "jack", "Q": "queen", "K": "king", "A": "ace"}
 
 
 def read(name: str) -> Any:
@@ -45,51 +48,96 @@ def loss_at(sliders: Mapping, training: int, steps: int, kind: str) -> tuple[flo
     return found["loss"][row][column], found["winner"][row][column]
 
 
+def winners(sliders: Mapping, training: int, kind: str) -> list[str]:
+    """Who wins after this much practice, from the fewest steps of thinking to the most."""
+    found: list[str] = sliders["kinds"][kind]["winner"][sliders["training"].index(training)]
+    return found
+
+
+def helping_steps(sliders: Mapping, training: int, kind: str) -> list[int]:
+    """The numbers of steps with which this kind of thinking helps, after this much practice."""
+    row = winners(sliders, training, kind)
+    return [steps for steps, who in zip(sliders["steps"], row, strict=True) if who == "thinker"]
+
+
 def least_safe_steps(sliders: Mapping) -> list[float]:
     """For each amount of practice, the fewest steps of safe thinking that help. Endless if none."""
     return [
-        next(
-            (s for s, who in zip(sliders["steps"], row, strict=True) if who == "thinker"), math.inf
-        )
-        for row in sliders["kinds"]["resolving"]["winner"]
+        min(helping_steps(sliders, training, "resolving"), default=math.inf)
+        for training in sliders["training"]
     ]
 
 
-def facts(sliders: Mapping, hand: Mapping, calls: Mapping) -> dict[str, Fact]:
-    """Every number in the words of the page. Stops if a sentence is no longer true."""
-    begin = sliders["begin"]["training"]
-    plain = sliders["trained"][sliders["training"].index(begin)]
-    few, few_wins = loss_at(sliders, begin, FEW, "simple")
-    many, many_wins = loss_at(sliders, begin, MANY_STEPS, "simple")
-    _, strong_wins = loss_at(sliders, STRONG, MANY_STEPS, "simple")
-    _, safe_wins = loss_at(sliders, begin, MANY_STEPS, "resolving")
-    _, strong_safe = loss_at(sliders, STRONG, MANY_STEPS, "resolving")
-    _, strong_short = loss_at(sliders, STRONG, FEW, "resolving")
+def check_sliders(sliders: Mapping) -> None:
+    """Stops if a sentence about the two sliders is no longer true."""
+    steps, begin = sliders["steps"], sliders["begin"]["training"]
+    helping = helping_steps(sliders, begin, "simple")
+    first, last = steps.index(helping[0]), steps.index(helping[-1])
+    row = winners(sliders, begin, "simple")
+
+    def cost(training: int) -> float:
+        """What long simple thinking adds to the loss."""
+        plain = sliders["trained"][sliders["training"].index(training)]
+        return loss_at(sliders, training, MANY_STEPS, "simple")[0] - plain
+
     needed = least_safe_steps(sliders)
-    long = [row["nowhere"][str(MANY_STEPS)]["centre"] for row in calls["ratios"].values()]
-    strong_rows = [
-        row
-        for level, row in zip(
-            sliders["training"], sliders["kinds"]["simple"]["winner"], strict=True
-        )
-        if level >= STRONG
-    ]
     true(
         {
-            "long thinking hurts at the start": many_wins == "player",
-            "short thinking helps there": few_wins == "thinker",
-            "long thinking ruins a strong bot": strong_wins == "player",
-            "long safe thinking helps": safe_wins == "thinker",
-            "a strong bot too": strong_safe == "thinker",
-            "but a little hurts it": strong_short == "player",
-            "a better bot needs more safe steps": needed == sorted(needed),
+            "long thinking hurts at the start": row[-1] == "player",
+            "short thinking helps there": FEW in helping,
+            "a few numbers of steps in a row help": steps[first : last + 1] == helping,
+            "fewer hurt": first > 0 and set(row[:first]) == {"player"},
+            "after more practice long thinking costs more": cost(STRONG) > cost(begin),
             "simple thinking always hurts a strong bot": all(
-                who == "player" for row in strong_rows for who in row
+                set(winners(sliders, training, "simple")) == {"player"}
+                for training in sliders["training"]
+                if training >= STRONG
             ),
+            "a better bot needs more safe steps": needed == sorted(needed),
+            "with that many or more, safe thinking helps, with fewer it hurts": all(
+                set(winners(sliders, training, "resolving")[:place]) == {"player"}
+                and set(winners(sliders, training, "resolving")[place:]) == {"thinker"}
+                for training in (begin, STRONG)
+                for place in [steps.index(helping_steps(sliders, training, "resolving")[0])]
+            ),
+        }
+    )
+
+
+def check_the_rest(hand: Mapping, calls: Mapping, other: Mapping, old: Mapping) -> None:
+    """Stops if a sentence about the hand, other decks, games or practice is no longer true."""
+    long = [row["nowhere"][str(MANY_STEPS)]["centre"] for row in calls["ratios"].values()]
+    sampled = [one["many"]["centre"] for one in other["other_turns"]["sampled"].values()]
+    games = {
+        family: [
+            row[str(MANY_STEPS)]["centre"]
+            for game, row in old["worth_every_move"].items()
+            if game.startswith(family)
+        ]
+        for family in ("liars_dice", "goofspiel")
+    }
+    dice, bids = games.values()
+    true(
+        {
             "long thinking hurt weak bots in every deck": min(long) > 1,
+            "after practice with random hands the picture is mixed": min(sampled)
+            < 1
+            < max(sampled),
+            "in the two other games too": min(dice + bids) < 1 < max(dice + bids),
             "all bots fold there": hand["bots_that_fold_there_and_called_before"] == hand["bots"],
         }
     )
+
+
+def facts(sliders: Mapping, hand: Mapping, *rest: Mapping) -> dict[str, Fact]:
+    """Every number in the words of the page. Stops if a sentence is no longer true."""
+    check_sliders(sliders)
+    check_the_rest(hand, *rest)
+    calls = rest[0]
+    begin = sliders["begin"]["training"]
+    helping = helping_steps(sliders, begin, "simple")
+    sizes = [int(deck.removeprefix("leduc-")) for deck in calls["ratios"]]
+    names = [CARD_NAMES.get(card, card) for card in hand["cards"]]
     return {
         **from_file(
             "results/two_sliders.json",
@@ -102,9 +150,13 @@ def facts(sliders: Mapping, hand: Mapping, calls: Mapping) -> dict[str, Fact]:
                 "many-plain": str(MANY_STEPS),  # for the page's script, never shown
                 "ranks": str(sliders["ranks"]),
                 "starts": str(sliders["starts"]),
-                "plain-loss": chips(plain),
-                "few-loss": chips(few),
-                "many-loss": chips(many),
+                "plain-loss": chips(sliders["trained"][sliders["training"].index(begin)]),
+                "few-loss": chips(loss_at(sliders, begin, FEW, "simple")[0]),
+                "many-loss": chips(loss_at(sliders, begin, MANY_STEPS, "simple")[0]),
+                "helps-from": str(helping[0]),
+                "helps-to": str(helping[-1]),
+                "safe-begin": str(helping_steps(sliders, begin, "resolving")[0]),
+                "safe-strong": str(helping_steps(sliders, STRONG, "resolving")[0]),
             },
         ),
         **from_file(
@@ -112,50 +164,70 @@ def facts(sliders: Mapping, hand: Mapping, calls: Mapping) -> dict[str, Fact]:
             {
                 "fold": str(hand["fold_costs"]),
                 "call": str(hand["call_wins_or_loses"]),
+                "more": str(hand["call_wins_or_loses"] - hand["fold_costs"]),
+                "left": str(SUITS * len(hand["cards"]) - 2),  # without the king and the table card
+                "cards": f"{', '.join(names[:-1])} and {names[-1]}",
                 "bots": str(hand["bots"]),
             },
         ),
-        **from_file("results/last_call.json", {"decks": str(len(long))}),
+        **from_file(
+            "results/last_call.json",
+            {"decks": str(len(sizes)), "low": str(min(sizes)), "high": str(max(sizes))},
+        ),
     }
 
 
-def minds(hand: Mapping) -> list[dict]:
-    """The three pictures of the hand: before thinking, after a little, after a lot."""
-    fold = hand["fold_costs"]
+def check_minds(hand: Mapping) -> None:
+    """Stops if a sentence under the three pictures of the hand is no longer true."""
+    fold, cards = hand["fold_costs"], hand["cards"]
     before, few, many = (hand["views"][key] for key in ("0", str(FEW), str(MANY_STEPS)))
-    ace = hand["cards"].index("A")
-    only_ace = [card == "A" for card in hand["cards"]]
+    ace, king = cards.index("A"), cards.index("K")
+    worse = sum(share for card, share in enumerate(before["believes"]) if card not in (ace, king))
+    only_ace = [card == "A" for card in cards]
     true(
         {
+            "it expects a bluff before thinking": worse > 0.5 > 0.1 > before["believes"][ace],
             "a bluff would nearly always be called": before["calls"] > 0.9,
             "bluffs do not pay before thinking": before["perfect_opponent_raises_with"] == only_ace,
             "nor after a little": few["perfect_opponent_raises_with"] == only_ace,
             "but always after a lot": all(many["perfect_opponent_raises_with"]),
             "a little makes the ace more likely": few["believes"][ace] > before["believes"][ace],
             "calling looks right after a little": few["calling_is_worth"] > -fold,
+            "and then it always calls": few["calls"] > 0.995,
             "after a lot it folds every time": many["calls"] < 0.005,
             "folding and calling look the same after a lot": abs(many["calling_is_worth"] + fold)
             < 0.1,
         }
     )
+
+
+def minds(hand: Mapping) -> list[dict]:
+    """The three pictures of the hand: before thinking, after a little, after a lot."""
+    check_minds(hand)
+    before, few, many = (hand["views"][key] for key in ("0", str(FEW), str(MANY_STEPS)))
+    left = SUITS * len(hand["cards"]) - 2
     told = (
         (
             "Without thinking",
             before,
-            "It plays what it learned. A bluff would nearly always be called, so bluffing does "
-            "not pay.",
+            "It plays what it learned. During practice the opponent bluffed a lot, so the bot "
+            "nearly always calls. A perfect opponent knows that. A bluff would lose, so it raises "
+            f"back only with the ace. Then the bot loses {hand['call_wins_or_loses']} chips, but "
+            f"that is rare: the ace is one card of {left}.",
         ),
         (
             f"After {FEW} steps",
             few,
-            "It now takes the ace more seriously, but calling still looks better than giving up.",
+            "It fears the ace more now, but calling still looks better than giving up. So it "
+            "always calls. That is good: a bluff would still lose.",
         ),
         (
             f"After {MANY_STEPS:,} steps",
             many,
-            "In its head, the opponent has become almost perfect and bluffs just often enough. So "
-            f"folding and calling both look like losing {fold} chips, and the bot picks folding "
-            "every time. That is a gift: now every bluff works.",
+            "Now it imagines an opponent who plays almost perfectly. That one bluffs just so often "
+            f"that calling and folding cost the same, about {hand['fold_costs']} chips. So the bot "
+            "sees no difference, and always folds. But the real opponent knows that too. Every "
+            "bluff works now, so it raises back with every card.",
         ),
     )
     return [
@@ -219,11 +291,12 @@ def fill(template: str, parts: Mapping[str, str]) -> str:
     return re.sub(r"\[\[([a-z-]+)\]\]", lambda found: parts[found[1]], template)
 
 
-def build(sliders: Mapping, hand: Mapping, calls: Mapping) -> str:
+def build(sliders: Mapping, hand: Mapping, *rest: Mapping) -> str:
+    """The whole page. The rest are the other results files of READS, in their order."""
     css, js = ((PAGE / name).read_text() for name in ("page.css", "page.js"))
     # "<" could end the block early, so it is written as an escape
     block = json.dumps(data(sliders, hand), separators=(",", ":")).replace("<", "\\u003c")
-    words = {key: fact.text for key, fact in facts(sliders, hand, calls).items()}
+    words = {key: fact.text for key, fact in facts(sliders, hand, *rest).items()}
     return fill(
         (PAGE / "template.html").read_text(),
         {**words, "css": css, "js": js, "csp": policy(css, js), "data": block},

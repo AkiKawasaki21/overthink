@@ -207,3 +207,56 @@ kubicek2026b:
   parent:
     type: repository
     title: arXiv:2608.30635
+
+burch2017:
+  type: thesis
+  title: "Time and Space: Why Imperfect Information Games are Hard"
+  author: ["Burch, Neil"]
+  date: 2017
+  genre: Doctoral thesis
+  organization: University of Alberta
+  url: https://poker.cs.ualberta.ca/publications/Burch_Neil_E_201712_PhD.pdf
+
+brown2019:
+  type: article
+  title: Superhuman AI for Multiplayer Poker
+  author: ["Brown, Noam", "Sandholm, Tuomas"]
+  date: 2019
+  page-range: 885-890
+  url: https://noambrown.com/papers/19-Science-Superhuman.pdf
+  parent:
+    type: periodical
+    title: Science
+    volume: 365
+    issue: 6456
+
+sokota2025:
+  type: article
+  title: Scalable Decision Making for Games of Imperfect Information
+  author: ["Sokota, Samuel", "Vinitsky, Eugene", "Hu, Hengyuan", "Fan, Zhiyuan", "Kolter, J. Zico", "Farina, Gabriele"]
+  date: 2025
+  url: https://arxiv.org/abs/2511.07312
+  parent:
+    type: repository
+    title: arXiv:2511.07312
+
+lanctot2009:
+  type: article
+  title: Monte Carlo Sampling for Regret Minimization in Extensive Games
+  author: ["Lanctot, Marc", "Waugh, Kevin", "Zinkevich, Martin", "Bowling, Michael"]
+  date: 2009
+  url: https://papers.nips.cc/paper_files/paper/2009/hash/00411460f7c92d2124a67ea0f4cb5f85-Abstract.html
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems
+    volume: 22
+
+brown2019deep:
+  type: article
+  title: Deep Counterfactual Regret Minimization
+  author: ["Brown, Noam", "Lerer, Adam", "Gross, Sam", "Sandholm, Tuomas"]
+  date: 2019
+  url: https://arxiv.org/abs/1811.00164
+  parent:
+    type: proceedings
+    title: International Conference on Machine Learning

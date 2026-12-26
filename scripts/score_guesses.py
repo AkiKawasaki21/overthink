@@ -11,6 +11,7 @@ Writes results/new_decks.json and results/new_decks.md.
 import json
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from typing import NamedTuple
 
 from overthink import judge, more_starts, patterns
 from overthink.guesses import GUESSES, HOLDS, NAMES, RIVALS, TIMINGS, numbers_from, read
@@ -86,8 +87,56 @@ def rival_words(found: Sequence[Number]) -> str:
     )
 
 
+class Copied(NamedTuple):
+    """Guess (b) against its rival: the same rate in the nearest smaller deck of the plan."""
+
+    near: int  # copies within the same factor of the truth
+    closer: int  # copies that are closer to the truth than the guess is
+    asked: int
+
+
+def copied_rates(speeds: Sequence[Speed], old: Load) -> Copied:
+    pairs = []
+    for one in speeds:
+        rival = f"leduc-{RIVALS[int(one.game.removeprefix('leduc-'))]}"
+        copy = patterns.rate_of(old(rival, patterns.RATE_KIND, one.timing), one.steps).middle
+        if copy is not None and one.rate.middle is not None:
+            pairs.append((off_by(copy, one.rate.middle), off_by(patterns.RATE, one.rate.middle)))
+    return Copied(
+        near=sum(copy <= patterns.RATE_WITHIN for copy, _ in pairs),
+        closer=sum(copy < guess for copy, guess in pairs),
+        asked=len(speeds),
+    )
+
+
+def off_by(guess: float, truth: float) -> float:
+    return max(guess / truth, truth / guess)
+
+
+def whole_decks(speeds: Sequence[Speed]) -> Count:
+    """Decks in which every rate is right. The rates of one deck are not independent."""
+    games = {one.game for one in speeds}
+    right = [game for game in games if all(one.right for one in speeds if one.game == game)]
+    return Count(len(right), len(games))
+
+
+def rate_words(speeds: Sequence[Speed], copies: Copied) -> str:
+    decks = whole_decks(speeds)
+    return (
+        "**Two warnings.** The rates of one deck go up and down together, so they are not "
+        f"{copies.asked} separate tests. Counted by decks, all rates are right in {decks.right} of "
+        f"{decks.asked}. And the new decks lie between known ones: copying the nearest smaller "
+        f"deck of the plan gets {copies.near} of {copies.asked} right, and it is closer to the "
+        f"truth than {patterns.RATE} in {copies.closer}."
+    )
+
+
 def report(
-    found: Sequence[Number], speeds: Sequence[Speed], decks: Sequence[Deck], load: Load
+    found: Sequence[Number],
+    speeds: Sequence[Speed],
+    decks: Sequence[Deck],
+    load: Load,
+    copies: Copied,
 ) -> list[str]:
     few = f"{FEW_STEPS[0]} to {FEW_STEPS[-1]}"
     return [
@@ -105,6 +154,7 @@ def report(
         "## (b) Passes of training per step at which resolving stops helping",
         rates_table(by_game(speeds)),
         f"Bold: more than a factor of {patterns.RATE_WITHIN} away from {patterns.RATE}.",
+        rate_words(speeds, copies),
         "## (c) Worth of simple thinking before every move for a weak bot, by number of steps",
         f"(c) holds if the best number of steps is {few} and the bot loses more with "
         f"{MANY_STEPS:,} steps than without thinking, so that they are worth less than 1.",
@@ -113,7 +163,11 @@ def report(
 
 
 def content_of(
-    found: Sequence[Number], speeds: Sequence[Speed], decks: Sequence[Deck], load: Load
+    found: Sequence[Number],
+    speeds: Sequence[Speed],
+    decks: Sequence[Deck],
+    load: Load,
+    copies: Copied,
 ) -> dict[str, object]:
     """Every number, for other scripts."""
     parts: dict[str, Sequence[judge.Part]] = {"a": found, "b": speeds, "c": decks}
@@ -127,6 +181,8 @@ def content_of(
             for letter, some in parts.items()
         },
         "copies_right": sum(one.copy_right for one in found),
+        "copied_rates": copies._asdict(),
+        "whole_decks": whole_decks(speeds)._asdict(),
         "rivals": {f"leduc-{new}": f"leduc-{old}" for new, old in RIVALS.items()},
         "a": [
             {**one._asdict(), "interval": one.interval and one.interval._asdict()} for one in found
@@ -182,10 +238,11 @@ def main() -> int:
     numbers = read((ROOT / GUESSES).read_text())
     if numbers != numbers_from((ROOT / PREDICTION).read_text()):
         raise ValueError(f"{GUESSES} does not say what the rules judge")
-    new = loader(ROOT / NEW_RUNS)
-    parts = judged(numbers, new, many_starts, loader(ROOT / RUNS))
-    content = {**content_of(*parts, new), "started": started}
-    print(save("new_decks", content, report(*parts, new)))
+    new, old = loader(ROOT / NEW_RUNS), loader(ROOT / RUNS)
+    parts = judged(numbers, new, many_starts, old)
+    copies = copied_rates(parts[1], old)
+    content = {**content_of(*parts, new, copies), "started": started}
+    print(save("new_decks", content, report(*parts, new, copies)))
     return 0
 
 

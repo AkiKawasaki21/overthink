@@ -44,11 +44,11 @@ def test_only_this_style_and_this_script_may_run(built):
     assert rule.startswith("default-src 'none'")
     assert page.checksum(css) in rule and page.checksum(js) in rule
     assert "unsafe" not in rule and "http" not in rule
-    assert not re.search(r"\\son[a-z]+=|\\sstyle=", re.sub(r"(?s)<script.*?</script>", "", built))
+    assert not re.search(r"\son[a-z]+=|\sstyle=", re.sub(r"(?s)<script.*?</script>", "", built))
 
 
 def test_the_data_are_the_results_files(built, results):
-    sliders, hand, _ = results
+    sliders, hand, *_ = results
     block = json.loads(between(built, 'id="data">', "</script>"))
     assert block["sliders"]["trained"] == sliders["trained"]
     for kind, found in block["sliders"]["kinds"].items():
@@ -73,23 +73,44 @@ def test_every_suggestion_names_a_real_setting(built, results):
 
 
 def test_a_sentence_that_is_no_longer_true_stops_the_page(results):
-    sliders, hand, calls = deepcopy(results)
+    sliders, hand, *rest = deepcopy(results)
     row = sliders["training"].index(sliders["begin"]["training"])
     sliders["kinds"]["simple"]["winner"][row][-1] = "close"
     with pytest.raises(ValueError, match="long thinking hurts at the start"):
-        page.facts(sliders, hand, calls)
+        page.facts(sliders, hand, *rest)
     hand["views"]["1024"]["calling_is_worth"] = 3.0
-    with pytest.raises(ValueError, match="look the same"):
+    hand["views"]["0"]["believes"][-1] = 0.3
+    with pytest.raises(ValueError, match="expects a bluff before thinking; .* look the same"):
         page.minds(hand)
 
 
 def test_the_words_about_safe_thinking_are_checked(results):
-    sliders, hand, calls = deepcopy(results)
+    sliders, hand, *rest = deepcopy(results)
     assert page.least_safe_steps(sliders) == sorted(page.least_safe_steps(sliders))
     place = sliders["training"].index(page.STRONG)
     sliders["kinds"]["resolving"]["winner"][place] = ["thinker"] * len(sliders["steps"])
-    with pytest.raises(ValueError, match="a little hurts it; a better bot needs more"):
-        page.facts(sliders, hand, calls)
+    with pytest.raises(ValueError, match="a better bot needs more safe steps; with that many"):
+        page.facts(sliders, hand, *rest)
+
+
+def test_the_words_about_too_few_steps_are_checked(results):
+    sliders, hand, *rest = deepcopy(results)
+    begin = sliders["begin"]["training"]
+    assert page.helping_steps(sliders, begin, "simple") == [8, 16, 32]
+    row = sliders["kinds"]["simple"]["winner"][sliders["training"].index(begin)]
+    row[0] = "thinker"  # one step helps, two and four do not
+    with pytest.raises(ValueError, match="in a row help; fewer hurt"):
+        page.facts(sliders, hand, *rest)
+
+
+def test_the_words_about_other_practice_are_checked(results):
+    sliders, hand, calls, other, old = deepcopy(results)
+    for turn in other["other_turns"]["sampled"].values():
+        turn["many"]["centre"] = 0.9  # long thinking always helps
+    for row in old["worth_every_move"].values():
+        row["1024"]["centre"] = 0.9  # and always hurts in the other games
+    with pytest.raises(ValueError, match="random hands the picture is mixed; in the two other"):
+        page.facts(sliders, hand, calls, other, old)
 
 
 def test_every_place_must_be_filled_and_every_part_used():
