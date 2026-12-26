@@ -47,8 +47,9 @@ training in poker, and 5 to 13 in all our games ([results/price.md](results/pric
   Its loss is 0.324 to 0.600 times the loss without thinking
   ([results/last_call_control.md](results/last_call_control.md)).
 - **That repair is for weak bots only.** For bots that lose 10% of what random play loses, it works
-  in 3 of 14 decks ([results/last_call_strengths.md](results/last_call_strengths.md)). Strong bots
-  lose 189 to 336 times as much with long thinking, and still 85.5 to 203 times with the repair.
+  in 3 of 14 decks ([results/last_call_strengths.md](results/last_call_strengths.md)). Strong bots,
+  which lose 0.1% of what random play loses, then lose 189 to 336 times as much with long thinking,
+  and still 85.5 to 203 times with the repair.
 - **Safe thinking has to keep up with training.** The resolving gadget stops helping after 0.994
   passes of training for each step on average if training starts the usual way, and after 0.789 from
   our random starts ([results/other_training.md](results/other_training.md)). So a plan with as many
@@ -194,8 +195,9 @@ Every number, and the other questions repeated on the three locked games, are in
 
 On nearly all that it measured. The copy of Claude that reviewed the work at each stop (see [How AI
 was used](#how-ai-was-used)) wrote its own solver, which shares no code with ours:
-[second_solver](second_solver). All its runs think for 1,024 steps in Leduc, so it did not check the
-gain from 16 steps, or the rate of passes per step. With other random starts it agrees with us on
+[second_solver](second_solver). All its saved runs think for 1,024 steps in Leduc, so they do not
+check the gain from 16 steps, or the rate of passes per step. With other random starts it agrees
+with us on
 
 - five of the eight numbers for 20 ranks. It measured six, and the last one is the shaky number
   above.
@@ -385,8 +387,8 @@ Nearly everything here was made with Claude, an AI model. Several copies of it h
   and writes the paper's introduction.
 
 So far nobody but copies of this one AI model has reviewed the work, and one copy can miss the same
-mistake as another. So the solver is also checked against OpenSpiel and linear programming, which
-Claude did not write. The pass marks were set before the full experiments.
+mistake as another. So the solver is also checked against OpenSpiel and a standard solver for linear
+programs, which Claude did not write. The pass marks were set before the full experiments.
 
 ## License
 

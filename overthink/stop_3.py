@@ -259,7 +259,8 @@ def starts_complete(
 
 
 def without_comments(source: str) -> str:
-    return re.sub(r"(?m)(?<!:)//.*$", "", source)
+    """The text of the paper that gets printed. The // of an address begins no comment."""
+    return re.sub(r"(?s)/\*.*?\*/|(?<!:)//[^\n]*", "", source)
 
 
 def typed_digits(source: str) -> list[str]:

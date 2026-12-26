@@ -8,7 +8,7 @@ import pytest
 from overthink import stop_3
 from scripts import page
 from scripts import prove_stop_3 as prove
-from tests import needs
+from tests import changing, needs
 
 
 @pytest.fixture
@@ -21,10 +21,7 @@ def copied(tmp_path, monkeypatch):
 
 
 def change(folder, name, old, new):
-    path = folder / name
-    text = path.read_text()
-    assert old in text
-    path.write_text(text.replace(old, new, 1))
+    changing.change(folder / name, old, new)
 
 
 def build(folder):
@@ -88,8 +85,14 @@ def paper_text(tmp_path, monkeypatch):
 
 def test_a_paper_that_hides_the_coin_toss_fails(paper_text):
     assert prove.told_next_to_the_answer()[0]
-    change(paper_text, "paper.typ", "close to a coin toss", "a yes")
+    hidden = "/* The prediction and its luck. */"
+    text = (paper_text / "paper.typ").read_text()
+    begin, end = text.index("*The prediction and its luck.*"), text.index("coin toss.") + 10
+    (paper_text / "paper.typ").write_text(f"{text[:begin]}/* {text[begin:end]} */{text[end:]}")
     assert prove.told_next_to_the_answer()[1].startswith("the paper does not say together")
+    (paper_text / "paper.typ").write_text(text)
+    change(paper_text, "paper.typ", "close to a coin toss", hidden)
+    assert not prove.told_next_to_the_answer()[0]
 
 
 def test_prose_around_the_introduction_fails(paper_text):

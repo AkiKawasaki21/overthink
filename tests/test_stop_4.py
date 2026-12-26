@@ -105,13 +105,30 @@ def test_who_did_what():
     assert stop_4.wrong_credits(CREDITS.replace("suggested", "liked")) == [stop_4.THE_AI_DID]
     assert stop_4.wrong_credits(CREDITS.replace("approved", "saw")) == [stop_4.THE_AUTHOR_DID]
     old = CREDITS + " The author chose the question."
-    assert stop_4.wrong_credits(old) == ["still says 'the author chose the question'"]
+    assert stop_4.wrong_credits(old) == [stop_4.TOO_MUCH]
+    assert stop_4.wrong_credits(CREDITS + " We do not know why.") == [
+        "still says 'do not know why'"
+    ]
 
 
 def test_all_the_right_words_about_the_wrong_one():
     everything = CREDITS.replace("One copy of Claude", "The author").replace(". The author", ", ")
-    assert stop_4.wrong_credits(everything) == [stop_4.THE_AI_DID]
+    assert stop_4.wrong_credits(everything) == [stop_4.THE_AI_DID, stop_4.TOO_MUCH]
     assert stop_4.wrong_credits(CREDITS + " The author set the rules.") != []
+    more = " The author also asked the research question and wrote all the rules."
+    assert stop_4.wrong_credits(CREDITS + more) != []
+    swapped = "A copy of the AI helped. " + CREDITS.replace("One copy of Claude", "The author")
+    assert stop_4.wrong_credits(swapped) == [stop_4.THE_AI_DID, stop_4.TOO_MUCH]
+
+
+def test_the_part_of_the_author_belongs_to_the_author():
+    other = CREDITS.replace("The author picked", "The author helped. Claude picked")
+    assert stop_4.wrong_credits(other) == [stop_4.THE_AUTHOR_DID]
+
+
+def test_the_author_may_be_the_one_who_was_talked_to():
+    told = CREDITS.replace("One copy of Claude", "One copy, in a chat with the author,")
+    assert stop_4.wrong_credits(told) == []
 
 
 # In two parts, so that the real scan does not find them here.
@@ -121,7 +138,8 @@ PRIVATE = [
     *(HOME, "C:\\Us" + "ers\\somebody", "-Us" + "ers-somebody-project", "/Vol" + "umes/Disk"),
     *(MAIL, "Somebody" + "@MAIL.EXAMPLE.NET", "somebody at gma" + "il.com"),
     *("+1 (718) 555-" + "0100", "(718) 555-" + "0100", "718-555-" + "0100"),
-    *("+381 64 " + "1234567", "+44 7700 " + "900123"),
+    *("+381 64 " + "1234567", "+44 7700 " + "900123", "+381 (64) " + "123-45-67"),
+    *("718.555." + "0100", "718 555 " + "0100", "+1718" + "5550100", "+33 1 23 " + "45 67 89"),
     *("gh" + "p_" + "a" * 36, "github_" + "pat_" + "a1" * 20, "BEGIN PRI" + "VATE KEY"),
 ]
 

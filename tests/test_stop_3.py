@@ -311,6 +311,11 @@ def test_numbers_typed_into_code_are_found():
     assert stop_3.words_in_code('b::after { content: "over 9 decks" }') == ["over 9 decks"]
 
 
+def test_comments_are_not_part_of_the_text():
+    source = "One. // two\nhttps://a.example three /* four\n\nfive */ six"
+    assert stop_3.without_comments(source).split() == ["One.", "https://a.example", "three", "six"]
+
+
 def test_words_must_stand_together():
     near = "It is 109 (94.7 to 126), close to a\ncoin toss."
     assert stop_3.stand_together(near, ["109 (94.7 to 126)", "coin toss"])

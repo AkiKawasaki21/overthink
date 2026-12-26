@@ -14,7 +14,7 @@ table.
 |---|---|---|
 | **Your name** | Aleksa Vujosevic | README.md, DECISIONS.md, RELEASE.md, LICENSE, page/LICENSE.md, page/index.html, site/index.html, paper/LICENSE.md, paper/paper.typ, both PDFs (page 1 and their author field): paper/paper.pdf, site/paper.pdf, and two files that check this list: overthink/stop_4.py, tests/test_prove_stop_4.py |
 | **Your university** | Long Island University, Brooklyn | DECISIONS.md, RELEASE.md, paper/paper.typ, paper/paper.pdf, site/paper.pdf, overthink/stop_4.py |
-| **Your email provider** | Gmail. The address itself is in no file | DECISIONS.md (question 11), RELEASE.md |
+| **Your email provider** | Gmail. The address itself is in no file | DECISIONS.md (question 11), RELEASE.md, overthink/stop_4.py |
 | **Your GitHub name** | AkiKawasaki21 | BRIEF.md, RELEASE.md, the address of the code on the page and in the paper: page/index.html, site/index.html, paper/numbers.json, paper/paper.pdf, site/paper.pdf, scripts/paper_release.py, overthink/stop_4.py |
 | **Your computer** | An M4 MacBook Air with 16 GB of memory and a nearly full internal drive. The work lies on another drive that sometimes disconnects. LOG.md also says which programs are installed, and that the battery was once at 4% | BRIEF.md, CLAUDE.md, DECISIONS.md, LOG.md, PLAN.md, RELEASE.md, results/locked_time.md, scripts/last_call_control.py, scripts/locked_time.py, scripts/strong_last_call.py (deleted later), and one of the messages of commits and tags |
 | **Your other work** | Another AI agent, an iOS simulator and a second project ran at the same time | BRIEF.md, LOG.md, PLAN.md, RELEASE.md, results/locked_time.md, scripts/locked_time.py, and older versions of the file run |
@@ -65,8 +65,11 @@ private address. A push does not send them.
 2. **Settle the old commits first,** because the answer can take days. Write to [GitHub
    Support](https://support.github.com). The text is ready in the file `for-github-support.txt` in
    this folder. Git ignores that file, so it is only on your Mac. If GitHub says no, never make this
-   repository public. Rename it, make a new one with the old name, and push the same history there.
-   All links in the paper stay right.
+   repository public. Rename it, make a new one with the old name, and push the same history there,
+   as that file explains. All links in the paper stay right. But strangers then cannot see when the
+   predictions arrived on GitHub, only the order of the commits. Do not take step 7 before GitHub
+   has answered, and take it only with a repository in which the old commits cannot be opened. The
+   file says how to check that.
 3. **Read the whole paper yourself,** sentence by sentence. Your name is on it, so you answer for
    it.
 4. **Write the introduction.** Put your text into `paper/introduction.typ` instead of the points.
@@ -90,7 +93,7 @@ private address. A push does not send them.
    reviewed it. Afterwards change the sentences that say so, in README.md, EXPLAIN.md, and Section 8
    of the paper (`paper/paper.typ`), and build and save again.
 6. **Run the proof once more.** One line has to fail now, because the introduction is no longer only
-   bullet points:
+   bullet points. (In a new repository, the line about when the guesses were pushed fails, too.)
 
    ```bash
    ./run python scripts/prove_stop_4.py
@@ -119,5 +122,6 @@ private address. A push does not send them.
     paper does that on page 1 and in Section 8. A
     [license](https://info.arxiv.org/help/license/index.html) cannot be changed afterwards.
 
-**Never rewrite the history.** The commit IDs and GitHub's list of pushes show that the prediction
-and the guesses came before the runs.
+**Never rewrite the history, and never delete this repository.** The commit IDs and GitHub's list of
+pushes show that the prediction and the guesses came before the runs. A new repository would not
+have that list.

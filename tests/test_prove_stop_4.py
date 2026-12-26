@@ -6,13 +6,8 @@ import shutil
 import pytest
 
 from scripts import prove_stop_4 as prove
+from tests.changing import change
 from tests.repos import commit, git
-
-
-def change(path, old, new):
-    text = path.read_text()
-    assert old in text
-    path.write_text(text.replace(old, new, 1))
 
 
 def paper_that_says(monkeypatch, abstract, rest=""):

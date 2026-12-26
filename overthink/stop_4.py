@@ -21,23 +21,24 @@ SITE = ("index.html", "paper.pdf")
 RELEASE_PARTS = ("## What strangers would see about you", "## Steps to publish")
 MESSAGES, NAMES = "messages of commits and tags", "names of files, branches and tags"
 Places = dict[str, set[str]]  # [what was found][file, MESSAGES or NAMES]
-# Who did what. The gaps between the parts are short, so that nobody else can be meant.
+# Who did what. The gaps between the parts are short, and nobody else may come in between. The
+# author may only be named there as the one who was talked to, or as the owner of the answers.
+GAP = r"(?:(?!(?<!with )the author\b(?!'s)).){0,60}?"
 THE_AI_DID = "a copy of the AI suggested the question, wrote the rules and drafted most answers"
 THE_AUTHOR_DID = "the author picked the question, approved every stage and writes the introduction"
 CREDITS = {
-    THE_AI_DID: r"\b(?:copy|copies|instance)\b.{0,60}suggested the question.{0,60}"
-    r"wrote the (?:brief and the )?rules.{0,60}drafted most of (?:my|the author's) answers",
-    THE_AUTHOR_DID: r"\b(?:the author|i)\b.{0,30}picked the question.{0,40}approved every stage"
-    r".{0,20}writes? (?:the|its|the paper's) introduction",
+    THE_AI_DID: rf"\b(?:copy|copies|instance)\b{GAP}suggested the question{GAP}"
+    rf"wrote the (?:brief and the )?rules{GAP}drafted most of (?:my|the author's) answers",
+    THE_AUTHOR_DID: r"\b(?:the author|i)\b[^.]{0,30}picked the question[^.]{0,40}"
+    r"approved every stage[^.]{0,20}writes? (?:the|its|the paper's) introduction",
 }
-# Sentences of the earlier versions that gave the author too much, or are no longer true.
+TOO_MUCH = "gives the author the question or the rules"
+CLAIMS = (
+    r"\b(?:the author|i)(?: \w+){0,3} (?:asked|chose|sets?|wrote|suggested)\b"
+    r"[^.]{0,40}\b(?:questions?|rules|brief)\b"
+)
+# Sentences of the earlier versions that are no longer true.
 OUTDATED = (
-    "the author chose the question",
-    "the author asked the question",
-    "the author asked this question",
-    "i chose the question",
-    "set the rules",
-    "sets the rules",
     "do not have its code",
     "do not know why",
     "private for now",
@@ -67,8 +68,8 @@ NEVER = {
     "a drive": r"/Volumes/\w",
     "a key": r"BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{30,}|\bgithub_pat_\w{20,}"
     r"|\bsk-[\w-]{20,}|\bAKIA[0-9A-Z]{16}",
-    "a phone number": r"\+\d{1,3}[ .-]\(?\d{2,4}\)?[ .-]?\d{3}[ .-]?\d{3,4}\b"
-    r"|\(\d{3}\) ?\d{3}-\d{4}\b|(?<![\w.-])\d{3}-\d{3}-\d{4}(?![\w-])",
+    "a phone number": r"(?<!\w)\+\d(?:[ .()-]{0,2}\d){8,14}\b"
+    r"|(?<![\w.-])\(?\d{3}\)?[ .-]{1,2}\d{3}[ .-]\d{4}(?![\w.-]*\d)",
 }
 
 
@@ -113,6 +114,7 @@ def wrong_credits(text: str) -> list[str]:
     parts of each credit have to stand together, in this order, after the one who did them."""
     plain = " ".join(re.sub(r"[*_`]", "", text).split()).replace("\u2019", "'").lower()
     missing = [words for words, pattern in CREDITS.items() if not re.search(pattern, plain)]
+    missing += [TOO_MUCH] if re.search(CLAIMS, plain) else []
     return missing + [f"still says {words!r}" for words in OUTDATED if words in plain]
 
 

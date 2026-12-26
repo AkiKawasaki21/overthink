@@ -13,7 +13,7 @@ from scripts.paper_facts import ROOT, Facts, from_file, listed, percent, read, t
 
 REPOSITORY = "github.com/AkiKawasaki21/overthink"
 ITS_README = "second_solver/README.md"
-SHORT = 10  # "fewer than ten" iterations
+WEAK_TRAINING = "6 to 9"  # iterations, "six to nine" in the abstract
 LICENSE = "paper/LICENSE.md"
 LICENSE_NAME = re.compile(r"CC BY \d\.\d")
 
@@ -83,8 +83,8 @@ def words_of_the_abstract(facts: Facts) -> None:
     usual = float(facts["usual-rate"].text)
     true(
         {
-            "a weak poker blueprint has had fewer than ten iterations": ends("weak-training")[1]
-            < SHORT,
+            "a weak poker blueprint has had six to nine iterations": facts["weak-training"].text
+            == WEAK_TRAINING,
             "the rate is about one from the usual start": abs(usual - 1) < 0.05,
             "solving once helps more than the repair and than short solves": ends("harm-once")[1]
             < min(ends("harm-kept-last")[0], ends("harm-short")[0]),

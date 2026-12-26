@@ -230,6 +230,7 @@ def report(runs: Runs) -> tuple[dict, list[str]]:
     restart = [some[USUAL][0] / some[UNTOUCHED][0] for some in runs.values()]
     raisers = [openers(ranks) for ranks in found]
     clearly = [average(gains(one[USUAL][0], one[OWN_AMOUNT])).low > 1 for one in runs.values()]
+    harm = [deck.gain[OWN_AMOUNT].high < 1 for deck in found.values()]
     rows = [
         [
             game_words(f"leduc-{ranks}"),
@@ -267,10 +268,10 @@ def report(runs: Runs) -> tuple[dict, list[str]]:
         f"2. **Random amounts after a usual first pass: right in {right[1]} of {len(found)} "
         "decks.** Here the regrets of every hand are multiplied by a random number of its own. "
         "That changes how long a hand sticks to its choice, but not what it plays next. It does "
-        "not help, and even does a little harm: without these numbers, the same start loses only "
-        f"{span([deck.gain[own].centre for deck in found.values()])} times as much. Even next to "
-        "the plain usual start, which has one pass less, they clearly help in only "
-        f"{sum(clearly)} decks.",
+        f"not help. In {sum(harm)} decks it clearly does a little harm: without these numbers, "
+        f"the same start loses only {span([deck.gain[own].centre for deck in found.values()])} "
+        "times as much. Even next to the plain usual start, which has one pass less, they clearly "
+        f"help in only {sum(clearly)} decks.",
         "So a part of the reason stays open.",
         table(heads, rows),
         "The last three columns compare with the usual start when it is stopped after its first "

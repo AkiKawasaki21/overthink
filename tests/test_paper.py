@@ -357,7 +357,7 @@ def test_a_sentence_that_the_results_no_longer_support_stops_the_paper(
 @pytest.mark.parametrize(
     ("name", "text", "words"),
     [
-        ("weak-training", "6 to 11", "fewer than ten iterations"),
+        ("weak-training", "5 to 9", "six to nine iterations"),
         ("usual-rate", "1.24", "about one from the usual start"),
         ("harm-once", "0.324 to 0.680", "solving once helps more"),
     ],
