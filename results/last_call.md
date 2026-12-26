@@ -19,3 +19,17 @@ I looked at these first, after seeing the results. So here this is an explanatio
 | Leduc, 20 ranks | 0.693 (0.656 to 0.733) | 0.676 (0.641 to 0.713) | 1.16 (1.12 to 1.21) | 0.674 (0.637 to 0.714) | 1.37 (1.33 to 1.41) | 2.26 (2.18 to 2.35) |
 
 With 1,024 steps, thinking makes a weak bot worse in 9 of 9 decks. If the bot keeps its trained answer at its last fold or call, thinking makes it better in 9 of 9, and in 9 with the whole 95% interval.
+
+## The five new decks: guess (d)
+
+[GUESS_D.md](../GUESS_D.md) was on GitHub before anyone ran these.
+
+| Game | 16 steps, keeps: nowhere | 16 steps, keeps: last fold or call | 1,024 steps, keeps: nowhere | 1,024 steps, keeps: last fold or call | 1,024 steps, keeps: first answer to a raise | 1,024 steps, keeps: check or raise |
+|---|---|---|---|---|---|---|
+| Leduc, 14 ranks | 0.671 (0.648 to 0.694) | 0.662 (0.641 to 0.685) | 1.13 (1.07 to 1.19) | 0.647 (0.624 to 0.669) | 1.36 (1.30 to 1.42) | 2.27 (2.19 to 2.35) |
+| Leduc, 15 ranks | 0.737 (0.702 to 0.773) | 0.704 (0.677 to 0.731) | 1.15 (1.09 to 1.21) | 0.685 (0.657 to 0.714) | 1.35 (1.30 to 1.40) | 2.25 (2.17 to 2.34) |
+| Leduc, 17 ranks | 0.698 (0.671 to 0.727) | 0.678 (0.649 to 0.709) | 1.16 (1.12 to 1.21) | 0.660 (0.630 to 0.692) | 1.39 (1.36 to 1.43) | 2.24 (2.15 to 2.35) |
+| Leduc, 18 ranks | 0.721 (0.695 to 0.748) | 0.697 (0.673 to 0.722) | 1.20 (1.15 to 1.25) | 0.686 (0.660 to 0.714) | 1.40 (1.34 to 1.45) | 2.20 (2.13 to 2.28) |
+| Leduc, 19 ranks | 0.736 (0.701 to 0.771) | 0.697 (0.666 to 0.729) | 1.18 (1.13 to 1.23) | 0.692 (0.659 to 0.726) | 1.37 (1.32 to 1.42) | 2.22 (2.15 to 2.29) |
+
+With 1,024 steps, thinking makes a weak bot worse in 5 of 5 decks. If the bot keeps its trained answer at its last fold or call, thinking makes it better in 5 of 5, and in 5 with the whole 95% interval.
