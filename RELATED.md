@@ -171,12 +171,19 @@ known. I found nobody who measured the rate.**
   safe kinds first lose more than the trained bot and need many steps to beat it. Bigger games need
   more. Each game has one trained bot.
 - [Burch, Johanson and Bowling](https://arxiv.org/abs/1303.4441), figure 5, do the same for one bot.
+- [2608.30635](https://arxiv.org/abs/2608.30635) saw safe thinking add a little loss for its best
+  bots in Goofspiel and Leduc, and suspects that the time was too short.
 
 **(c) With simple thinking before every move, a few steps are best for a weak bot and many are
-worse than none. The shape is known from other kinds of search. I found nobody who shows it for
-this one, or who shows that it ends up worse than not thinking.**
-- [Lisý, Lanctot and Bowling (2015)](https://mlanctot.info/files/papers/aamas15-iioos.pdf) show it
-  for tree search with hidden cards. In three small games the plan first gets better and then
+worse than none. Half of this has been shown: more simple thinking can make a bot worse and worse.
+I found nobody who shows the turn from gain to loss for one weak bot, or where the harm sits.**
+- [2608.30635](https://arxiv.org/abs/2608.30635) comes closest. In its figure 2, simple thinking in
+  matching pennies and rock-paper-scissors makes a nearly perfect bot worse with every step. In its
+  figure 3, for Battleship, thinking before every decision for 2, 5 and 10 seconds makes the middle
+  and the strongest bot worse each time, and worse than no thinking. The text explains the first
+  and does not mention the second. Their weakest bot gains more with more time.
+- [Lisý, Lanctot and Bowling (2015)](https://mlanctot.info/files/papers/aamas15-iioos.pdf) show the
+  turn for tree search with hidden cards. In three small games the plan first gets better and then
   always starts to get worse. In Goofspiel, more time per move also makes the bot worse. In Liar's
   Dice it does not.
 - In figure 20.12 of Schmid's thesis the bot with the weakest trained values is best at about 20
@@ -186,7 +193,8 @@ this one, or who shows that it ends up worse than not thinking.**
   better than no thinking. The text does not mention that either.
 
 So I will not call either shape a discovery. What I add is the measured rate in (b) over many
-decks, and for (c) the price of too many steps, compared with not thinking at all.
+decks. For (c) I add where the gain turns into a loss, measured against not thinking at all, and
+the one decision that carries the harm ([results/last_call.md](results/last_call.md)).
 
 ## How others compare a one-time cost with a repeated one
 
