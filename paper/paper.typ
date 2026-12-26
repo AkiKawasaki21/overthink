@@ -106,10 +106,11 @@ would match it. We give them for the length of a solve where they are highest.
 
 *Solver.* We wrote a solver in C++. In #n("checks") comparisons with OpenSpiel, with linear
 programming and, on short runs, with a separate Python version, it always agreed. It also kept the
-guarantee of safe solving in #n("guarantees") tests. The same AI model wrote a second solver in a separate conversation (@sec-ai). With other random
-starts it agrees on #n("second-agree") of the #n("predicted") numbers of @tab-truth (it measured #n("second-measured")), on
-the repair of @sec-last (#n("second-repairs") ranks), on the curve that fails in @sec-advance
-(#n("second-curve") ranks), and on the usual start being worse (#n("second-usual") ranks).
+guarantee of safe solving in #n("guarantees") tests. The same AI model wrote a second solver in a
+separate conversation (@sec-ai). With other random starts it agrees on #n("second-agree") of the
+#n("predicted") numbers of @tab-truth (it measured #n("second-measured")), on the repair of
+@sec-last (#n("second-repairs") ranks), on the curve that fails in @sec-advance (#n("second-curve")
+ranks), and on the usual start being worse (#n("second-usual") ranks).
 
 *What was fixed in advance.* We fixed #n("questions") yes-or-no questions and their pass marks before
 the full runs, but after pilot runs with #n("pilot-decks") ranks, and the last three after we had
@@ -164,11 +165,11 @@ but all #n("rates-per-deck") rates of a deck only in #n("usual-decks-new") new a
 *A rule of thumb.* So a solve that is as long as the training of its blueprint is no gain. In Leduc
 poker, after #n("solve-passes") training iterations, it leaves #n("solve-same-usual") times the
 exploitability on average from the usual start, and #n("solve-same-ours") times from ours. Twice as
-long helped in all #n("solve-twice-cases") cases (#n("all-decks") decks, #n("solve-levels") levels of
-training, both timings and both kinds of start), but in the other games only in
+long helped in all #n("solve-twice-cases") cases (#n("all-decks") decks, #n("solve-levels") levels
+of training, both timings and both kinds of start), but in the other games only in
 #n("solve-twice-elsewhere") of #n("solve-twice-elsewhere-cases"). In Leduc poker, four times as long
-leaves #n("solve-four-usual") and #n("solve-four-ours") times, hardly more than our longest solves (#n("solve-longest-usual") and
-#n("solve-longest-ours")).
+leaves #n("solve-four-usual") and #n("solve-four-ours") times, hardly more than our longest solves
+(#n("solve-longest-usual") and #n("solve-longest-ours")).
 
 #drawing(
   "rate",
@@ -182,24 +183,26 @@ leaves #n("solve-four-usual") and #n("solve-four-ours") times, hardly more than 
 ) <fig-rate>
 
 *Why.* Burch's bound for continual resolving shrinks only if the blueprint and every solve both get
-more iterations @burch2017. A simple model says how fast they have to grow together. Suppose that $T$
-training iterations leave an exploitability of $a T^(-p)$, and that a solve of $N$ iterations keeps a
-share $r$ of it and adds an error $c N^(-q)$ of its own. Then solving breaks even at #break-even,
-which grows with the power $q\/p$. We fit $a$ and $p$ to the blueprints, and $r$, $c$ and $q$ to all
-their solves, with #n("rate-steps") iterations each. In Leduc poker this describes an exploitability
-to within #n("model-off") on average. Training and solving improve about equally fast ($p$ is
-#n("power-training"), $q$ is #n("power-solving")), so the model expects a power of
-#n("power-expected"). The measured #n("growth") is close, though #n("model-differs") of #n("model-cases") differences exceed the noise.
+more iterations @burch2017. A simple model says how fast they have to grow together. Suppose that
+$T$ training iterations leave an exploitability of $a T^(-p)$, and that a solve of $N$ iterations
+keeps a share $r$ of it and adds an error $c N^(-q)$ of its own. Then solving breaks even at
+#break-even, which grows with the power $q\/p$. We fit $a$ and $p$ to the blueprints, and $r$, $c$
+and $q$ to all their solves, with #n("rate-steps") iterations each. In Leduc poker this describes an
+exploitability to within #n("model-off") on average. Training and solving improve about equally fast
+($p$ is #n("power-training"), $q$ is #n("power-solving")), so the model expects a power of
+#n("power-expected"). The measured #n("growth") is close, though #n("model-differs") of
+#n("model-cases") differences exceed the noise.
 
 The other games show what breaks the pattern. In Goofspiel with #n("goofspiel-low") cards solving
-improves faster than training, and the power is #n("goofspiel-low-growth"). With #n("goofspiel-high")
-cards, resolving once has almost nothing to gain. After #n("most-steps") iterations, blueprints
-at #n("share-left-at") of random play's exploitability keep #n("goofspiel-shares") times theirs (in
-Leduc poker #n("share-left"), with little change), and even #n("goofspiel-longest") iterations leave
-#n("goofspiel-limit") times (#n("goofspiel-limit-cases") blueprints of one start). So small errors
-decide where solving breaks even, and the power is only #n("goofspiel-growth"). In Liar's Dice it is #n("liars-growth"), but the rate itself is often lower.
-Only #n("other-rates-near") of #n("other-rates") rates of these other games are in the band.
-We fitted the model after the fact, so it describes and does not predict.
+improves faster than training, and the power is #n("goofspiel-low-growth"). With
+#n("goofspiel-high") cards, resolving once has almost nothing to gain. After #n("most-steps")
+iterations, blueprints at #n("share-left-at") of random play's exploitability keep
+#n("goofspiel-shares") times theirs (in Leduc poker #n("share-left"), with little change), and even
+#n("goofspiel-longest") iterations leave #n("goofspiel-limit") times (#n("goofspiel-limit-cases")
+blueprints of one start). So small errors decide where solving breaks even, and the power is only
+#n("goofspiel-growth"). In Liar's Dice it is #n("liars-growth"), but the rate itself is often lower.
+Only #n("other-rates-near") of #n("other-rates") rates of these other games are in the band. We
+fitted the model after the fact, so it describes and does not predict.
 
 == A few unsafe iterations help, many hurt <sec-turn>
 
@@ -309,8 +312,8 @@ most, #n("hand-part") of its harm. Only the other ace beats the agent's king. Af
 iterations, the opponent inside the solve still raises with too many hands, and calling pays. After
 #n("most-steps") iterations that opponent bluffs just often enough that calling and folding cost
 almost the same. Nothing in the solve then favours a mix of the two, a tiny error decides, and the
-agent always folds. The best response raises with every card. In all #n("hand-bots") agents of this deck, the most costly new action is a last fold of a hand
-that they called before.
+agent always folds. The best response raises with every card. In all #n("hand-bots") agents of this
+deck, the most costly new action is a last fold of a hand that they called before.
 
 This is a case of the _non-correspondence problem_ @sokota2023. When the agent solves, the raise it
 faces already lies in the past, so the solve sees no price for folding too often. For strong
@@ -503,15 +506,15 @@ far below no search @sokota2025.
 = How AI was used <sec-ai>
 
 Claude, an AI model by Anthropic, did nearly all of this work. One instance of it, in a separate
-conversation with the author, suggested the question, wrote the brief and the rules, and drafted most of the author's answers at the stops between stages. It also
-reviewed the work at these stops, with a solver of its own. It noticed the regularities of @sec-rate
-and @sec-turn and that one yes in @sec-advance was shaky, and it suggested one reason why the usual
-start is worse. Its code and saved runs are in the folder
-#code(folder: "second_solver")[`second_solver`] of our repository. Another instance, a coding agent,
-searched the literature, wrote all other code, ran all other experiments, made the figures and
-drafted every section except the introduction. Further instances attacked drafts of this paper as
-strict reviewers. The author picked the question from the suggestions, approved every stage, and
-writes the introduction. All reviewers of the paper so far were instances of this model. A script reads every
-number from the results files, which are in the repository too.
+conversation with the author, suggested the question, wrote the brief and the rules, and drafted
+most of the author's answers at the stops between stages. It also reviewed the work at these stops,
+with a solver of its own. It noticed the regularities of @sec-rate and @sec-turn and that one yes in
+@sec-advance was shaky, and it suggested one reason why the usual start is worse. Its code and saved
+runs are in the folder #code(folder: "second_solver")[`second_solver`] of our repository. Another
+instance, a coding agent, searched the literature, wrote all other code, ran all other experiments,
+made the figures and drafted every section except the introduction. Further instances attacked
+drafts of this paper as strict reviewers. The author picked the question from the suggestions,
+approved every stage, and writes the introduction. All reviewers of the paper so far were instances
+of this model. A script reads every number from the results files, which are in the repository too.
 
 #bibliography("references.yml")

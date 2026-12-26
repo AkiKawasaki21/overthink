@@ -597,3 +597,26 @@ Everything tried, including what failed. Newest entries at the bottom.
 - One of my changes broke a check of the last proof: it built the original paper instead of the changed
   copy, so it could not have noticed a difference. A test from stage 7 failed because of that, and I
   fixed it.
+- **A helper reviewed the new code.** It worked out the key numbers again, and all matched. But the new
+  proof was too easy to satisfy, and I wrote a failing test for each hole before I closed it:
+  - The scan for personal things saw a file with the same content only once. So it never noticed that
+    `site/paper.pdf` carries the author's name, because `paper/paper.pdf` is the same file. It also
+    missed many ways to write a phone number or an address, links in PDFs, and names of files and
+    branches.
+  - The check of who did what only looked for the right words. A text that gave the author all the credit
+    would have passed.
+  - Nothing compared the first two sentences of README.md with the results.
+  - The picture did not say how sure it is. By the 95% intervals, 1,024 steps clearly hurt in 11 of
+    the 14 decks, and in the other three it could be noise. Now it says so.
+  - "Random amounts bring nothing" was only true next to the same start without them. Next to the plain
+    usual start they clearly help in 4 of 13 decks. The report says both now.
+- **Another helper read everything as a stranger would.** It found no secret, but things that RELEASE.md
+  did not list: the times at which the author approved each stop, the email provider, a file that
+  mentioned another program on the Mac, and that older versions gave the author more credit than was
+  right.
+- **Tried a fresh copy of the repository**, as README.md says. Two tests failed because Typst was not
+  there yet, and drawing the figures printed hundreds of font warnings. Then I put in a made-up
+  introduction of 450 words: two tests and one check broke, only because they expected bullet points or
+  a page break in a certain place. All fixed.
+- Tried the line in RELEASE.md that publishes `site/`, against a made-up remote in the cache folder.
+  The new branch holds the two files and nothing else, and no commit changes.
