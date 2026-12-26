@@ -1,8 +1,8 @@
 # Decisions
 
-Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25, and
-14 to 17 at the prediction check, on 2026-12-26. For new choices I carry on with my pick until
-you write something. **New since then: 18 and 19, both about stage 7.**
+Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25, 14 to
+17 at the prediction check and 18 and 19 at STOP 2, both on 2026-12-26. For new choices I carry
+on with my pick until you write something.
 
 ## 1. When does the bot think?
 
@@ -164,7 +164,7 @@ you write something. **New since then: 18 and 19, both about stage 7.**
   and 19.
 - **My pick:** all five, with simple thinking and resolving. That takes about half an hour on 4 free
   cores. They are a side question and change none of the nine answers.
-- **Your answer:**
+- **Your answer:** all five decks. Push three guesses before they run, and count which were right.
 
 ## 19. What does the demo page work with?
 
@@ -175,4 +175,4 @@ you write something. **New since then: 18 and 19, both about stage 7.**
 - **My pick:** (a). The page then shows exactly the numbers in the paper, for every game, and answers
   at once. A solver in the page would only manage the smallest deck, and it would be a second program
   that has to be checked.
-- **Your answer:**
+- **Your answer:** your pick, saved results.

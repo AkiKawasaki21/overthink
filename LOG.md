@@ -352,3 +352,14 @@ Everything tried, including what failed. Newest entries at the bottom.
 - The locked runs took 2.9 hours, not counting the time the Mac slept. I had estimated 1.8 to 3.1.
   The Mac was busy with other work, and at 4% of battery I froze my programs until the charger was
   back.
+
+### Stage 7: one sharper number, five new decks, the paper and the page
+
+- **The author approved STOP 2** and answered decisions 18 and 19. Merged `stage-6` into `main` and
+  tagged it `stop-2-approved` (commit 28ba2d1).
+- **The author's second reviewer ran its own solver on 20 ranks with other random starts.** Five of
+  the eight numbers match ours. One does not: with 105 starts, thinking once stops helping after 102
+  passes (88.9 to 117) there, and we had said 117 (88.0 to 155). With our 20 starts added it is 104.
+  Then the frozen code would say no to question 6 for thinking once: the curve from small decks says
+  134, and copying 8 ranks would be good enough. Twenty starts are too few for this number, so I
+  measure it again with 200 new ones. The answer stays as the plan scored it.
