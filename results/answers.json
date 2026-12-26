@@ -762,6 +762,64 @@
     }
    }
   },
+  "6": {
+   "once": {
+    "answer": "yes",
+    "evidence": {
+     "truth": {
+      "stopping_point": 116.70856839290919,
+      "worth": 1.4782489797240592,
+      "break_even_hands": 23.61741698571149
+     },
+     "predicted": {
+      "all_sizes": {
+       "stopping_point": 124.0,
+       "worth": 1.439,
+       "break_even_hands": 19.98
+      },
+      "small_sizes": {
+       "stopping_point": 134.2,
+       "worth": 1.439,
+       "break_even_hands": 17.16
+      },
+      "safe_worth": 1.199
+     },
+     "copied from 8 ranks": {
+      "stopping_point": 86.6565827484626,
+      "worth": 1.6107191056519565,
+      "break_even_hands": 12.15145288582906
+     }
+    }
+   },
+   "every_move": {
+    "answer": "yes",
+    "evidence": {
+     "truth": {
+      "stopping_point": 5.066369163807466,
+      "worth": 0.8927605685992442,
+      "break_even_hands": 30.041946915161315
+     },
+     "predicted": {
+      "all_sizes": {
+       "stopping_point": 4.973,
+       "worth": 0.9276,
+       "break_even_hands": 29.28
+      },
+      "small_sizes": {
+       "stopping_point": 4.59,
+       "worth": 0.9322,
+       "break_even_hands": 30.63
+      },
+      "safe_worth": 1.185
+     },
+     "copied from 8 ranks": {
+      "stopping_point": 5.807512232828774,
+      "worth": 0.9554022658453247,
+      "break_even_hands": 14.858425338459327
+     }
+    }
+   }
+  },
   "7": {
    "once": {
     "answer": "no",
@@ -1030,6 +1088,22 @@
       0.9943484098908838,
       1.0092562561945797
      ]
+    }
+   }
+  },
+  "9": {
+   "once": {
+    "answer": "yes",
+    "evidence": {
+     "truth": 1.1569488194334427,
+     "predicted": 1.199
+    }
+   },
+   "every_move": {
+    "answer": "yes",
+    "evidence": {
+     "truth": 1.1892261711509484,
+     "predicted": 1.185
     }
    }
   }

@@ -81,7 +81,8 @@ def small_reports(stored: float) -> tuple[dict, dict, dict, dict]:
     found["answers"] |= {
         key: {timing: {"answer": "no"} for timing in answers.WAYS} for key in LOCKED_QUESTIONS
     }
-    number = {"real": 1.0, "shown": "1.00", "rule": 1.0, "small": 1.0, "copies": {}}
+    number = {"real": 1.0, "low": 0.9, "high": 1.1, "shown": "1.00"}
+    number |= {"rule": 1.0, "small": 1.0, "copies": {}}
     locked = {
         "numbers": [
             {**number, "name": name, "timing": timing, "right": name == "worth"}

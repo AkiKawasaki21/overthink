@@ -7,6 +7,8 @@ refused.
   thinking that decides tests 6 and 9. The eight numbers are then read from its results.
 - The other two games: OpenSpiel scores real bots. It has no Leduc with 20 ranks.
 - Short runs: the package's Python for Leduc, and the plain solver for the other two games.
+- Goofspiel: safe thinking hurts strong bots there after 1,024 steps. In theory only too few steps
+  can cause that, so three bots think for up to 64 times longer.
 
 Usage: ./run python scripts/check_locked.py    (a few minutes)
 Writes results/locked_checks.json and results/locked_checks.md.
@@ -24,7 +26,7 @@ from typing import NamedTuple
 import numpy as np
 
 from overthink import proof, solver
-from overthink.answers import TARGET, safe_rate, three_numbers
+from overthink.answers import SAFER, TARGET, safe_rate, three_numbers
 from overthink.fast import KINDS, TIMINGS, FastGame, built_version
 from overthink.leduc import Strategy, make_leduc
 from overthink.matching import Matching
@@ -34,8 +36,8 @@ from overthink.resolving import think_resolving, think_resolving_every_move
 from overthink.runs import EVEN_START, RUNS, Run
 from overthink.score import loss_per_hand
 from overthink.sweep import Group as Trainees
-from overthink.sweep import levels_near, seeds_of, train
-from overthink.tables import BUDGET, WAYS, Group, game_words, load_group, save, table
+from overthink.sweep import first_regrets, levels_near, seeds_of, train
+from overthink.tables import BUDGET, WAYS, Group, game_words, load_group, number, save, table
 from overthink.tables import KINDS as KIND_WORDS
 from overthink.thinking import think_every_move, think_simple_many
 from scripts.check_solver import (
@@ -56,6 +58,10 @@ SCORED_KINDS = ("simple", "resolving")  # that tests 6 and 9 are about
 SCORED_PLACES = (3, 10, 19)  # training levels whose bots OpenSpiel scores: 4, 48, 1,024 passes
 SAME_NUMBER = 1e-3  # how far apart the eight numbers may be. Rounding grows in long runs.
 SAME_LOSS = 1e-6  # how far OpenSpiel's loss may be from the saved one, as a share of it
+LONGER_GAME = ("goofspiel", 5)
+LONGER_PASSES = (64, 256, 1024)
+LONGER_STEPS = (1024, 4096, 16384, 65536)
+ALMOST_SAFE = 1.05  # what may be left of the harm after the most steps
 
 Wanted = Mapping[tuple[str, str], Mapping[int, list[int]]]  # kind, timing -> level's place: budgets
 Key = tuple[str, str, int, int]  # kind, timing, place of the training level, budget
@@ -86,6 +92,14 @@ class Gap(NamedTuple):
     timing: str
     passes: int
     share: float  # of the loss
+
+
+class Longer(NamedTuple):
+    """One bot that thinks once with a safe kind, for longer and longer."""
+
+    passes: int
+    kind: str
+    ratios: dict[int, float]  # steps -> loss with thinking divided by loss without
 
 
 def deciding(kind: str, group: Group) -> dict[int, list[int]]:
@@ -257,6 +271,16 @@ def score_with_openspiel(family: str, size: int, places: Iterable[int]) -> list[
     return gaps
 
 
+def think_longer(
+    family: str, size: int, passes: int, kind: str, steps: Sequence[int] = LONGER_STEPS
+) -> Longer:
+    """Does the harm of a safe kind go away with more steps? The first random start."""
+    game = FastGame(family, size)
+    bot = game.train([passes], first_regrets(game, EVEN_START + 1))[0]
+    losses = game.think(bot, kind, "once", steps).losses / game.loss(bot)
+    return Longer(passes, kind, dict(zip(steps, losses.tolist(), strict=True)))
+
+
 # Every check below also fails if a difference is not a number.
 def check_limits(rows: Iterable[Found]) -> None:
     """Stop if a short run is further off than the plan allows for the open games."""
@@ -275,6 +299,12 @@ def check_pairs(pairs: Iterable[Pair]) -> None:
     for pair in pairs:
         if not abs(pair.python / pair.fast - 1) <= SAME_NUMBER:
             raise ValueError(f"the two programs disagree about {pair.name} ({pair.timing}): {pair}")
+
+
+def check_longer(rows: Iterable[Longer]) -> None:
+    for row in rows:
+        if not row.ratios[max(row.ratios)] <= ALMOST_SAFE:
+            raise ValueError(f"{row.kind} still hurts after its most steps: {row}")
 
 
 def percent(share: float) -> str:
@@ -303,12 +333,27 @@ def openspiel_table(gaps: Sequence[Gap]) -> str:
     return table(head, rows)
 
 
+def longer_table(rows: Sequence[Longer]) -> str:
+    """Loss with thinking divided by loss without it, for more and more steps."""
+    steps = list(rows[0].ratios)
+    lines = [
+        [f"{row.passes:,}", KIND_WORDS[row.kind], *(number(row.ratios[n]) for n in steps)]
+        for row in rows
+    ]
+    return table(["Passes of training", "Kind", *(f"{n:,} steps" for n in steps)], lines)
+
+
 def report(
-    short: Sequence[Found], pairs: Sequence[Pair], worst: Mapping, others: Sequence[Gap]
+    short: Sequence[Found],
+    pairs: Sequence[Pair],
+    worst: Mapping,
+    others: Sequence[Gap],
+    longer: Sequence[Longer],
 ) -> list[str]:
     check_limits(short)
     check_pairs(pairs)
     check_shares(others)
+    check_longer(longer)
     rows = [{**one._asdict(), "game": f"{one.family}-{one.size}"} for one in short]
     return [
         "# Is the fast solver right on the locked games too?",
@@ -326,6 +371,12 @@ def report(
         "**Real bots of the other two games**, scored by OpenSpiel: the first random start, "
         f"{BUDGET:,} steps per plan. The difference is a share of the loss in the results files.",
         openspiel_table(others),
+        f"**Safe thinking in {game_words('{}-{}'.format(*LONGER_GAME))}.** After {BUDGET:,} steps "
+        "resolving makes strong bots clearly worse there. In theory a safe plan only does harm if "
+        "it is not solved far enough. That is what happens here: the table shows the loss with "
+        "thinking divided by the loss without it, for the first random start, thinking once. The "
+        "better the bot, the more steps a safe plan needs.",
+        longer_table(longer),
         "**Short runs.** For Liar's Dice and Goofspiel a plain solver walks OpenSpiel's own games "
         "one history at a time. It is slow, so these runs are much shorter than for the open "
         "games. Differences are in chips per hand, for costs a share of the cost.",
@@ -356,11 +407,17 @@ def main() -> None:
     with ProcessPoolExecutor(CORES) as pool:
         short = all_short_runs(pool, plan)
         scored = [pool.submit(score_with_openspiel, *game, SCORED_PLACES) for game in others]
+        thinks = [
+            pool.submit(think_longer, *LONGER_GAME, passes, kind)
+            for passes in LONGER_PASSES
+            for kind in SAFER
+        ]
         levels = plan["training"]["full"]["levels"]
         repeats = repeat_all(pool, ranks, seeds, levels, wanted)
         # each job of the plain solver checks the training again, which gives the very same row
         found = list(dict.fromkeys(one for job in short for one in job.result()))
         gaps = [gap for job in scored for gap in job.result()]
+        longer = [job.result() for job in thinks]
     again = {
         key: [with_python(c, r, *key) for c, r in zip(group.seeds, repeats, strict=True)]
         for key, group in groups.items()
@@ -373,9 +430,10 @@ def main() -> None:
         "eight_numbers": [pair._asdict() for pair in pairs],
         "largest_differences": worst,
         "openspiel": [gap._asdict() for gap in gaps],
+        "longer": [row._asdict() for row in longer],
         "short": [one._asdict() for one in found],
     }
-    print(save("locked_checks", content, report(found, pairs, worst, gaps)))
+    print(save("locked_checks", content, report(found, pairs, worst, gaps, longer)))
 
 
 if __name__ == "__main__":

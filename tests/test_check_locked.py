@@ -74,6 +74,22 @@ def test_openspiel_scores_real_bots():
     check_locked.check_shares(gaps)
 
 
+def test_more_steps_make_a_safe_plan_safe():
+    found = check_locked.think_longer("goofspiel", 4, 1024, "resolving", steps=(64, 4096))
+    assert (found.passes, found.kind) == (1024, "resolving")
+    assert found.ratios[64] > 1.5 > found.ratios[4096]
+    text = check_locked.longer_table([found])
+    assert "| 1,024 | resolving |" in text and "| 64 steps | 4,096 steps |" in text
+
+
+def test_a_safe_kind_that_stays_harmful_stops_the_report():
+    fine = check_locked.Longer(1024, "resolving", {1024: 2.8, 65536: 1.01})
+    check_locked.check_longer([fine])
+    for bad in (1.2, float("nan")):
+        with pytest.raises(ValueError, match="resolving"):
+            check_locked.check_longer([fine, fine._replace(ratios={1024: 2.8, 65536: bad})])
+
+
 def test_a_disagreement_stops_the_report():
     fine = Found("leduc", 20, proof.PYTHON[0], 1e-12, "3 bots")
     check_locked.check_limits([fine])
@@ -97,7 +113,8 @@ def test_the_report_shows_both_programs_side_by_side():
     gap = check_locked.Gap("liars_dice-6", "simple", "once", 48, 1e-15)
     short = [Found("leduc", 20, proof.PYTHON[0], 1e-12, "3 bots")]
     worst = {"losses": 2.5e-5, "costs": 1e-12}
-    text = "\n".join(check_locked.report(short, pairs, worst, [gap]))
+    longer = [check_locked.Longer(1024, "resolving", {1024: 2.8, 65536: 1.01})]
+    text = "\n".join(check_locked.report(short, pairs, worst, [gap], longer))
     assert "| Worth of simple thinking for a weak bot | once | 1.4782 | 1.4783 |" in text
     assert "0.0025%" in text
     assert "| Liar's Dice, 6 sides | simple, once |" in text

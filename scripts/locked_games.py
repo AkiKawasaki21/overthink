@@ -17,6 +17,7 @@ from typing import NamedTuple
 import numpy as np
 
 from overthink.answers import (
+    BUDGET,
     CLOSE,
     FITS,
     LOCKED_QUESTIONS,
@@ -36,15 +37,21 @@ from overthink.answers import (
     safe_rate_holds,
 )
 from overthink.locks import PREDICTION
-from overthink.measures import Curves
+from overthink.measures import Curves, Read, stopping_level, weak_hands, weak_worth
 from overthink.runs import RUNS, Run
-from overthink.tables import SHAKY, WAYS, Group, game_words, load_group, save, table
+from overthink.tables import SHAKY, WAYS, Group, game_words, load_group, measure, save, table
 from scripts.answers import TRENDS, evidence_table
 from scripts.predict import NAMES, SAFE, SHOWN, Load, said, values_of
 
 ROOT = Path(__file__).resolve().parent.parent
 MAIN_GAME = "{}-{}".format(*TARGET)
 TOO_FEW = "too few sizes"
+READS: dict[str, Read] = {  # as in the frozen code of tests 6 and 9
+    "stopping_point": stopping_level(BUDGET),
+    "worth": weak_worth(BUDGET),
+    "break_even_hands": weak_hands,
+    SAFE: weak_worth(BUDGET),
+}
 DRAWS = 1000  # of 20 random starts, to see how much of an answer was luck
 Verdicts = Mapping[str, Mapping[str, Verdict]]  # [test][timing]
 Repeated = Mapping[str, Mapping[str, Mapping[str, Verdict]]]  # [test][timing][family]
@@ -56,7 +63,9 @@ class Row(NamedTuple):
     name: str
     timing: str
     real: float | None
-    shown: str  # the real number with its interval, or why there is none
+    low: float | None  # its 95% interval, if it has one
+    high: float | None
+    shown: str  # the same in words, or why there is none
     rule: float | None  # fitted on all open decks
     small: float | None  # fitted on 3 to 8 ranks only
     copies: dict[int, float | None]  # the value of a smaller deck
@@ -103,9 +112,19 @@ def is_close(guess: float | None, real: float | None, factor: float) -> bool:
 
 def in_words(load: Load, game: str, name: str, timing: str) -> str:
     """The real number with its interval, or why there is none."""
+    return SHOWN[name](group_for(load, game, name, timing))
+
+
+def group_for(load: Load, game: str, name: str, timing: str) -> Group:
+    """The results that one number is read from."""
     family, size = game.rsplit("-", 1)
-    kind = "resolving" if name == SAFE else "simple"
-    return SHOWN[name](load(family, int(size), kind, timing))
+    return load(family, int(size), "resolving" if name == SAFE else "simple", timing)
+
+
+def limits(load: Load, game: str, name: str, timing: str) -> tuple[float | None, float | None]:
+    """The 95% interval of one number."""
+    found = measure(group_for(load, game, name, timing), READS[name])
+    return (found.low, found.high) if found else (None, None)
 
 
 def main_test(load: Load, plan: Mapping, prediction: Mapping) -> list[Row]:
@@ -119,13 +138,14 @@ def main_test(load: Load, plan: Mapping, prediction: Mapping) -> list[Row]:
         for name in NAMES:
             real, copies = values[name][size], {n: values[name][n] for n in copied}
             words = in_words(load, MAIN_GAME, name, timing)
+            ends = limits(load, MAIN_GAME, name, timing)
             if name == SAFE:
                 rule, small = guess[SAFE], None
                 right = is_close(rule, real, SAFE_CLOSE)
             else:
                 rule, small = (guess[fit][name] for fit in FITS)
                 right = _is_right(real, copies[LONG_JUMP_FROM[1]], rule, small)
-            rows.append(Row(name, timing, real, words, rule, small, copies, right))
+            rows.append(Row(name, timing, real, *ends, words, rule, small, copies, right))
     return rows
 
 
@@ -356,6 +376,21 @@ def closer(rows: Sequence[Row]) -> tuple[int, int]:
     return sum(copy < rule for rule, copy in real), len(real)
 
 
+def inside(rows: Sequence[Row]) -> tuple[int, int]:
+    """How many predictions lie inside the 95% interval of the truth, and out of how many."""
+    pairs = [(row.rule, row.low, row.high) for row in rows]
+    there = [low <= rule <= high for rule, low, high in pairs if rule and low and high]
+    return sum(there), len(there)
+
+
+def inside_words(rows: Sequence[Row]) -> str:
+    good, total = inside(rows)
+    return (
+        f"Right does not mean exact: {total - good} of {total} predictions lie outside the 95% "
+        "interval of the truth."
+    )
+
+
 def report(
     verdicts: Verdicts,
     rows: Sequence[Row],
@@ -381,6 +416,7 @@ def report(
         f"worth of resolving: within a factor of {SAFE_CLOSE}. {SHAKY.strip()} means that the "
         "ratio crosses 1 more than once, so the interval is too narrow.",
         truth_table(rows),
+        inside_words(rows),
         "**How much of this was luck?** The truth is also measured, with 20 random starts. So I "
         f"drew the starts again {DRAWS:,} times, with repeats, and asked the same frozen code. "
         f"{luck_words(lucks)} This check was not in the plan.",

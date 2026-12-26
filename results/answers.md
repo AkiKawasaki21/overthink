@@ -1,6 +1,6 @@
-# Answers on the open games
+# The nine answers
 
-Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Full training passes, 20 random starts, 95% intervals in brackets. Tests 6 and 9 need the locked game. A weak bot loses 25% of what random play loses, a strong one 0.1%. Crossings count how often the raw ratio crosses 1. More than one means that the interval of that stopping point is too narrow.
+Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Full training passes, 20 random starts, 95% intervals in brackets. Tests 6 and 9 compare the prediction with Leduc with 20 ranks, which stayed locked until the prediction was on GitHub. The other tests are about the open games. A weak bot loses 25% of what random play loses, a strong one 0.1%. Crossings count how often the raw ratio crosses 1. More than one means that the interval of that stopping point is too narrow.
 
 | # | Question | Thinking once | Thinking every move | Yes means |
 |---|---|---|---|---|
@@ -9,8 +9,10 @@ Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Ful
 | 3 | Does simple thinking backfire for strong bots? | **no** | **no** | ratio above 1.10 in every game, after 1,024 and after 4,096 steps |
 | 4 | Does the backfire point move as the game grows? | **not reached** | **no** | a downward trend in both games: the whole interval below 1 |
 | 5 | Do the safer kinds fix it? | **no** | **no** | ratio below 1.05 in every game, for both kinds |
+| 6 | Does a simple rule predict the locked game? | **yes** | **yes** | all three numbers for 20 ranks within a factor of 1.25, and learned from small decks |
 | 7 | Is safe thinking worth extra training? | **no** | **no** | worth above 1.10 for weak bots and above 1 for strong ones, in every game |
 | 8 | Is planning again harmless once it is safe? |  | **yes** | at most 1.10 times the loss of thinking once, in every game |
+| 9 | Does the safe rate hold in a bigger game? | **yes** | **yes** | the worth of resolving with 20 ranks within a factor of 1.10 |
 
 **One game that says no makes the whole answer no.** Here is the same frozen code on one game at a time. Questions 2 and 4 compare sizes, so they look at a whole family.
 
@@ -130,6 +132,10 @@ Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Ful
 | max_margin: liars_dice-5 | 0.728 (0.692 to 0.767) | 0.715 (0.677 to 0.754) |
 | max_margin: goofspiel-4 | 0.439 (0.287 to 0.672) | 0.438 (0.286 to 0.670) |
 
+## 6. Does a simple rule predict the locked game?
+
+Every number is in [locked_games.md](locked_games.md).
+
 ## 7. Is safe thinking worth extra training?
 
 |  | Thinking once | Thinking every move |
@@ -173,3 +179,7 @@ Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Ful
 | liars_dice-4, strong bots | 1.01 (0.998 to 1.02) |
 | liars_dice-5, strong bots | 0.930 (0.898 to 0.963) |
 | goofspiel-4, strong bots | 1.00 (0.994 to 1.01) |
+
+## 9. Does the safe rate hold in a bigger game?
+
+Every number is in [locked_games.md](locked_games.md).

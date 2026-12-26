@@ -1,6 +1,6 @@
 # Five kinds of thinking
 
-Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95% intervals in brackets. A weak bot loses 25% of what random play loses, a strong one 0.1%. The plan scores the games with a star. The one-step update only exists for every move, and its steps are playouts for each legal move.
+Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95% intervals in brackets. A weak bot loses 25% of what random play loses, a strong one 0.1%. The plan scores the games with a star. The locked games were run last, after the prediction was on GitHub. The one-step update only exists for every move, and its steps are playouts for each legal move.
 
 ## Weak bots: how much training is thinking worth? (1,024 steps)
 
@@ -16,10 +16,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 1.57 (1.51 to 1.63) | 1.18 (1.16 to 1.21) | 1.34 (1.32 to 1.36) | 1.48 (1.44 to 1.52) |
 | Leduc, 13 ranks | 1.46 (1.39 to 1.52) | 1.16 (1.14 to 1.17) | 1.31 (1.29 to 1.33) | 1.42 (1.38 to 1.46) |
 | Leduc, 16 ranks * | 1.48 (1.39 to 1.57) | 1.17 (1.14 to 1.20) | 1.33 (1.29 to 1.36) | 1.42 (1.36 to 1.48) |
+| Leduc, 20 ranks (locked) | 1.48 (1.42 to 1.54) | 1.16 (1.14 to 1.17) | 1.31 (1.28 to 1.34) | 1.39 (1.36 to 1.43) |
 | Liar's Dice, 3 sides * | 1.28 (1.16 to 1.41) | 1.22 (1.18 to 1.25) | 1.37 (1.32 to 1.42) | 1.40 (1.33 to 1.46) |
 | Liar's Dice, 4 sides * | 1.04 (0.929 to 1.17) | 1.14 (1.12 to 1.16) | 1.66 (1.59 to 1.74) | 1.56 (1.52 to 1.60) |
 | Liar's Dice, 5 sides * | 1.23 (1.15 to 1.31) | 1.10 (1.09 to 1.11) | 1.56 (1.51 to 1.61) | 1.55 (1.50 to 1.60) |
+| Liar's Dice, 6 sides (locked) | 1.27 (1.22 to 1.33) | 1.10 (1.09 to 1.11) | 1.42 (1.39 to 1.44) | 1.53 (1.50 to 1.56) |
 | Goofspiel, 4 cards * | 1.32 (1.16 to 1.50) | 1.17 (1.09 to 1.25) | 1.16 (1.08 to 1.24) | 1.36 (1.23 to 1.51) |
+| Goofspiel, 5 cards (locked) | 1.96 (1.83 to 2.09) | 1.02 (1.01 to 1.02) | 1.23 (1.19 to 1.27) | 1.78 (1.69 to 1.88) |
 
 **Thinking every move**
 
@@ -33,10 +36,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 0.953 (0.912 to 0.996) | 1.22 (1.20 to 1.23) | 1.33 (1.31 to 1.35) | 1.40 (1.37 to 1.43) | 1.02 (1.02 to 1.03) |
 | Leduc, 13 ranks | 0.910 (0.878 to 0.944) | 1.19 (1.18 to 1.21) | 1.30 (1.28 to 1.32) | 1.36 (1.33 to 1.38) | 1.02 (1.02 to 1.03) |
 | Leduc, 16 ranks * | 0.897 (0.867 to 0.928) | 1.20 (1.18 to 1.23) | 1.32 (1.28 to 1.35) | 1.36 (1.31 to 1.41) | 1.02 (1.02 to 1.03) |
+| Leduc, 20 ranks (locked) | 0.893 (0.865 to 0.921) | 1.19 (1.17 to 1.21) | 1.30 (1.27 to 1.33) | 1.34 (1.30 to 1.37) | 1.02 (1.02 to 1.03) |
 | Liar's Dice, 3 sides * | 1.05 (0.961 to 1.15) | 1.19 (1.15 to 1.22) | 1.33 (1.28 to 1.37) | 1.30 (1.25 to 1.35) | 1.09 (1.07 to 1.11) |
 | Liar's Dice, 4 sides * | 0.685 (0.632 to 0.742) | 1.21 (1.19 to 1.23) | 1.68 (1.61 to 1.74) | 1.44 (1.41 to 1.47) | 1.05 (1.04 to 1.05) |
 | Liar's Dice, 5 sides * | 0.900 (0.849 to 0.954) | 1.16 (1.14 to 1.17) | 1.63 (1.57 to 1.69) | 1.41 (1.37 to 1.44) | 1.06 (1.05 to 1.07) |
+| Liar's Dice, 6 sides (locked) | 0.919 (0.891 to 0.948) | 1.14 (1.13 to 1.15) | 1.49 (1.46 to 1.52) | 1.37 (1.35 to 1.39) | 1.08 (1.07 to 1.09) |
 | Goofspiel, 4 cards * | 1.32 (1.16 to 1.50) | 1.17 (1.09 to 1.25) | 1.17 (1.09 to 1.26) | 1.36 (1.23 to 1.51) | 1.03 (1.01 to 1.05) |
+| Goofspiel, 5 cards (locked) | 1.20 (1.16 to 1.23) | 1.11 (1.10 to 1.13) | 1.32 (1.27 to 1.38) | 1.80 (1.70 to 1.90) | 1.02 (1.01 to 1.03) |
 
 ## Strong bots: how much training is thinking worth? (4,096 steps)
 
@@ -52,10 +58,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 0.653 (0.609 to 0.700) | 1.12 (1.11 to 1.13) | 1.23 (1.20 to 1.25) | 1.33 (1.29 to 1.38) |
 | Leduc, 13 ranks | 0.761 (0.724 to 0.799) | 1.12 (1.12 to 1.13) | 1.19 (1.18 to 1.20) | 1.25 (1.23 to 1.27) |
 | Leduc, 16 ranks * | 0.636 (0.612 to 0.662) | 1.13 (1.12 to 1.14) | 1.21 (1.20 to 1.22) | 1.26 (1.24 to 1.28) |
+| Leduc, 20 ranks (locked) | 0.699 (0.677 to 0.721) | 1.15 (1.14 to 1.16) | 1.23 (1.22 to 1.24) | 1.27 (1.25 to 1.29) |
 | Liar's Dice, 3 sides * | 1.05 (0.778 to 1.41) | 1.14 (1.12 to 1.17) | 1.16 (1.13 to 1.19) | 1.18 (1.15 to 1.21) |
 | Liar's Dice, 4 sides * | 0.127 (0.122 to 0.132) | 1.07 (1.06 to 1.09) | 1.18 (1.16 to 1.21) | 1.18 (1.15 to 1.20) |
 | Liar's Dice, 5 sides * | 0.135 (0.105 to 0.172) | 1.04 (1.04 to 1.05) | 1.20 (1.17 to 1.23) | 1.26 (1.23 to 1.30) |
+| Liar's Dice, 6 sides (locked) | 0.0343 (0.0301 to 0.0391) | 1.02 (1.00 to 1.03) | 1.20 (1.18 to 1.23) | 1.24 (1.19 to 1.28) |
 | Goofspiel, 4 cards * | 3.18 (1.55 to 6.52) | 1.14 (1.03 to 1.25) | 2.00 (1.38 to 2.91) | 3.07 (1.55 to 6.07) |
+| Goofspiel, 5 cards (locked) | 0.403 (0.377 to 0.431) | 0.838 (0.803 to 0.874) | 1.25 (1.13 to 1.39) | 1.66 (1.44 to 1.92) |
 
 **Thinking every move**
 
@@ -69,10 +78,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 0.0243 (0.0233 to 0.0255) | 1.14 (1.13 to 1.15) | 1.23 (1.20 to 1.25) | 1.33 (1.29 to 1.38) | 0.999 (0.995 to 1.00) |
 | Leduc, 13 ranks | 0.0320 (0.0309 to 0.0332) | 1.14 (1.13 to 1.14) | 1.19 (1.18 to 1.20) | 1.24 (1.22 to 1.26) | 1.00 (1.00 to 1.00) |
 | Leduc, 16 ranks * | 0.0301 (0.0292 to 0.0310) | 1.14 (1.13 to 1.15) | 1.20 (1.19 to 1.21) | 1.23 (1.21 to 1.25) | 1.000 (0.998 to 1.00) |
+| Leduc, 20 ranks (locked) | 0.0283 (0.0273 to 0.0292) | 1.15 (1.14 to 1.17) | 1.22 (1.21 to 1.23) | 1.26 (1.25 to 1.28) | 1.00 (1.00 to 1.00) |
 | Liar's Dice, 3 sides * | 0.908 (0.680 to 1.21) | 1.12 (1.10 to 1.15) | 1.14 (1.11 to 1.17) | 1.15 (1.13 to 1.18) | 0.984 (0.852 to 1.14) |
 | Liar's Dice, 4 sides * | 0.0563 (0.0505 to 0.0626) | 1.07 (1.05 to 1.08) | 1.15 (1.13 to 1.17) | 1.16 (1.13 to 1.18) | 1.02 (1.01 to 1.02) |
 | Liar's Dice, 5 sides * | 0.0424 (0.0393 to 0.0457) | 1.08 (1.06 to 1.10) | 1.22 (1.18 to 1.26) | 1.17 (1.15 to 1.20) | 0.944 (0.918 to 0.971) |
+| Liar's Dice, 6 sides (locked) | 0.0221 (0.0202 to 0.0241) | 1.09 (1.06 to 1.12) | 1.23 (1.20 to 1.27) | 1.18 (1.14 to 1.21) | 0.983 (0.966 to 1.000) |
 | Goofspiel, 4 cards * | 1.31 (0.764 to 2.24) | 1.13 (1.04 to 1.24) | 2.01 (1.38 to 2.92) | 3.07 (1.56 to 6.03) | 0.774 (0.622 to 0.964) |
+| Goofspiel, 5 cards (locked) | 0.0706 (0.0651 to 0.0765) | 0.848 (0.813 to 0.885) | 1.40 (1.29 to 1.51) | 1.88 (1.60 to 2.21) | 0.721 (0.640 to 0.813) |
 
 ## Strong bots: loss with thinking divided by loss without it (1,024 steps)
 
@@ -88,10 +100,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 1.62 (1.50 to 1.75) | 0.829 (0.817 to 0.841) | 0.726 (0.707 to 0.745) | 0.740 (0.716 to 0.765) |
 | Leduc, 13 ranks | 1.36 (1.25 to 1.47) | 0.811 (0.798 to 0.823) | 0.734 (0.720 to 0.749) | 0.771 (0.757 to 0.786) |
 | Leduc, 16 ranks * | 2.03 (1.90 to 2.17) | 0.794 (0.781 to 0.807) | 0.730 (0.716 to 0.744) | 0.752 (0.738 to 0.766) |
+| Leduc, 20 ranks (locked) | 1.67 (1.54 to 1.82) | 0.771 (0.759 to 0.784) | 0.697 (0.685 to 0.709) | 0.741 (0.729 to 0.754) |
 | Liar's Dice, 3 sides * | 0.938 (0.519 to 1.69) | 0.755 (0.727 to 0.784) | 0.740 (0.707 to 0.775) | 0.699 (0.670 to 0.729) |
 | Liar's Dice, 4 sides * | 48.5 (45.3 to 52.0) | 0.852 (0.828 to 0.877) | 0.821 (0.790 to 0.855) | 0.843 (0.815 to 0.872) |
 | Liar's Dice, 5 sides * | 31.8 (20.4 to 49.4) | 0.996 (0.976 to 1.02) | 0.728 (0.692 to 0.767) | 0.712 (0.684 to 0.741) |
+| Liar's Dice, 6 sides (locked) | 102 (87.2 to 119) | 1.06 (1.04 to 1.08) | 0.764 (0.752 to 0.776) | 0.864 (0.853 to 0.875) |
 | Goofspiel, 4 cards * | 0.254 (0.157 to 0.409) | 1.01 (0.865 to 1.19) | 0.439 (0.287 to 0.672) | 0.445 (0.362 to 0.546) |
+| Goofspiel, 5 cards (locked) | 3.43 (2.50 to 4.70) | 1.96 (1.86 to 2.07) | 0.911 (0.840 to 0.987) | 1.67 (1.58 to 1.76) |
 
 **Thinking every move**
 
@@ -105,10 +120,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 215 (207 to 225) | 0.809 (0.796 to 0.822) | 0.726 (0.708 to 0.745) | 0.730 (0.705 to 0.755) | 1.00 (0.997 to 1.01) |
 | Leduc, 13 ranks | 231 (223 to 239) | 0.776 (0.764 to 0.787) | 0.735 (0.722 to 0.749) | 0.746 (0.732 to 0.759) | 0.997 (0.995 to 0.999) |
 | Leduc, 16 ranks * | 219 (215 to 223) | 0.778 (0.767 to 0.790) | 0.753 (0.739 to 0.766) | 0.751 (0.737 to 0.764) | 1.00 (0.998 to 1.00) |
+| Leduc, 20 ranks (locked) | 242 (237 to 247) | 0.761 (0.749 to 0.774) | 0.712 (0.700 to 0.725) | 0.726 (0.713 to 0.739) | 0.997 (0.996 to 0.999) |
 | Liar's Dice, 3 sides * | 1.21 (0.685 to 2.13) | 0.773 (0.745 to 0.803) | 0.763 (0.732 to 0.795) | 0.733 (0.704 to 0.764) | 1.03 (0.776 to 1.37) |
 | Liar's Dice, 4 sides * | 135 (121 to 150) | 0.859 (0.831 to 0.888) | 0.866 (0.834 to 0.899) | 0.846 (0.820 to 0.873) | 0.973 (0.968 to 0.979) |
 | Liar's Dice, 5 sides * | 148 (133 to 166) | 0.860 (0.830 to 0.890) | 0.715 (0.677 to 0.754) | 0.759 (0.726 to 0.793) | 1.13 (1.06 to 1.20) |
+| Liar's Dice, 6 sides (locked) | 208 (193 to 225) | 0.865 (0.845 to 0.886) | 0.795 (0.783 to 0.806) | 0.805 (0.796 to 0.815) | 1.02 (0.999 to 1.04) |
 | Goofspiel, 4 cards * | 11.3 (5.29 to 24.1) | 1.01 (0.865 to 1.18) | 0.438 (0.286 to 0.670) | 0.443 (0.355 to 0.552) | 1.41 (1.11 to 1.81) |
+| Goofspiel, 5 cards (locked) | 113 (113 to 113) | 2.24 (2.14 to 2.34) | 1.35 (1.25 to 1.46) | 1.70 (1.56 to 1.86) | 1.54 (1.32 to 1.79) |
 
 ## Passes of training after which thinking stops helping (1,024 steps)
 
@@ -126,10 +144,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 135 (118 to 154) | 813 (775 to 853) | always helped | 927 (852 to 1,009) |
 | Leduc, 13 ranks | 154 (139 to 172) | 591 (554 to 631) | 741 (690 to 795) | 623 (581 to 667) |
 | Leduc, 16 ranks * | 61.1 (55.5 to 67.3) | 652 (621 to 685) | 770 (730 to 813) | 715 (673 to 759) |
+| Leduc, 20 ranks (locked) | 117 (88.0 to 155) | 769 (738 to 802) | 864 (828 to 903) | 787 (764 to 810) |
 | Liar's Dice, 3 sides * | not in every sample | 954 (893 to 1,019) | 999 (938 to 1,063) | always helped |
 | Liar's Dice, 4 sides * | 8.50 (6.37 to 11.3) | 376 (308 to 459) | 437 (389 to 492) | 413 (382 to 447) |
 | Liar's Dice, 5 sides * | 9.88 (8.73 to 11.2) | 218 (179 to 265) | 353 (332 to 376) | 357 (329 to 387) |
+| Liar's Dice, 6 sides (locked) | 12.0 (9.73 to 14.8) | 229 (220 to 238) | 917 (877 to 958) | 746 (686 to 813) |
 | Goofspiel, 4 cards * | not in every sample | always helped | always helped | always helped |
+| Goofspiel, 5 cards (locked) | 207 (183 to 233) | 28.6 (24.2 to 33.8) | 575 (506 to 654) | 272 (240 to 309) |
 
 **Thinking every move**
 
@@ -143,10 +164,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 5.65 (5.28 to 6.05) | 839 (800 to 880) | always helped | 935 (860 to 1,018) | 210 (119 to 370) |
 | Leduc, 13 ranks | 5.39 (5.16 to 5.62) | 659 (617 to 703) | 713 (666 to 763) | 664 (623 to 709) | 433 (381 to 492) |
 | Leduc, 16 ranks * | 5.19 (4.94 to 5.46) | 629 (600 to 659) | 670 (635 to 707) | 660 (626 to 696) | 213 (63.5 to 712) |
+| Leduc, 20 ranks (locked) | 5.07 (4.85 to 5.29) | 759 (710 to 811) | 766 (725 to 809) | 774 (745 to 804) | 313 (250 to 392) |
 | Liar's Dice, 3 sides * | 14.1 (0.00680 to 29,139) † | 1,005 (932 to 1,085) | 952 (892 to 1,017) | 985 (914 to 1,060) | 74.8 (9.85 to 569) |
 | Liar's Dice, 4 sides * | 2.65 (2.14 to 3.27) | 308 (277 to 343) | 339 (295 to 390) | 325 (295 to 359) | always helped |
 | Liar's Dice, 5 sides * | 3.87 (2.82 to 5.30) | 380 (334 to 433) | 362 (337 to 389) | 345 (319 to 374) | 141 (119 to 167) † |
+| Liar's Dice, 6 sides (locked) | 6.52 (6.28 to 6.78) | 833 (738 to 942) | 795 (766 to 824) | always helped | 317 (280 to 359) |
 | Goofspiel, 4 cards * | 146 (136 to 156) | always helped | always helped | always helped | 33.4 (7.18 to 155) † |
+| Goofspiel, 5 cards (locked) | 17.5 (16.5 to 18.7) | 103 (85.9 to 124) | 387 (355 to 422) | 306 (277 to 338) | 48.4 (6.84 to 343) † |
 
 ## Weak bots: hands over which thinking is the cheaper choice (best budget)
 
@@ -162,10 +186,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 14.0 (12.4 to 15.7) | 2.77 (2.34 to 3.28) | 7.37 (6.74 to 8.07) | 3.67 (3.15 to 4.27) |
 | Leduc, 13 ranks | 16.3 (14.4 to 18.4) | 2.69 (2.35 to 3.07) | 8.82 (8.30 to 9.38) | 3.86 (3.39 to 4.39) |
 | Leduc, 16 ranks * | 18.7 (15.3 to 22.9) | 3.51 (2.80 to 4.41) | 10.7 (9.88 to 11.6) | 4.89 (4.12 to 5.82) |
+| Leduc, 20 ranks (locked) | 23.6 (21.4 to 26.0) | 3.63 (3.04 to 4.34) | 12.4 (11.5 to 13.3) | 5.40 (4.77 to 6.11) |
 | Liar's Dice, 3 sides * | 0.715 (0.397 to 1.29) | 0.383 (0.321 to 0.458) | 0.677 (0.528 to 0.867) | 0.438 (0.378 to 0.507) |
 | Liar's Dice, 4 sides * | 0.223 (0.0875 to 0.568) | 0.147 (0.117 to 0.185) | 1.17 (1.08 to 1.28) | 0.207 (0.181 to 0.236) |
 | Liar's Dice, 5 sides * | 0.717 (0.561 to 0.916) | 0.146 (0.108 to 0.199) | 1.03 (0.934 to 1.14) | 0.213 (0.180 to 0.252) |
+| Liar's Dice, 6 sides (locked) | 1.17 (1.04 to 1.33) | 0.170 (0.139 to 0.208) | 0.969 (0.910 to 1.03) | 0.257 (0.239 to 0.277) |
 | Goofspiel, 4 cards * | 0.418 (0.281 to 0.621) | 0.116 (0.0598 to 0.226) | 0.145 (0.0740 to 0.285) | 0.201 (0.114 to 0.354) |
+| Goofspiel, 5 cards (locked) | 0.707 (0.615 to 0.811) | 0.00203 (0.00126 to 0.00326) | 0.200 (0.158 to 0.253) | 0.137 (0.117 to 0.161) |
 
 **Thinking every move**
 
@@ -179,10 +206,13 @@ Made by `scripts/thinking_kinds.py`. Full training passes, 20 random starts, 95%
 | Leduc, 10 ranks * | 19.2 (16.9 to 21.8) | 4.31 (3.91 to 4.76) | 8.61 (7.86 to 9.43) | 4.64 (4.21 to 5.11) | 7,394 (6,596 to 8,287) |
 | Leduc, 13 ranks | 23.3 (20.2 to 26.8) | 4.95 (4.55 to 5.38) | 10.1 (9.51 to 10.8) | 5.40 (4.98 to 5.85) | 14,656 (12,822 to 16,754) |
 | Leduc, 16 ranks * | 26.9 (22.7 to 31.9) | 6.20 (5.52 to 6.96) | 12.1 (11.0 to 13.3) | 6.75 (6.07 to 7.50) | 26,744 (21,643 to 33,047) |
+| Leduc, 20 ranks (locked) | 30.0 (26.0 to 34.7) | 6.61 (6.02 to 7.26) | 13.7 (12.7 to 14.8) | 7.26 (6.66 to 7.92) | 53,796 (46,547 to 62,175) |
 | Liar's Dice, 3 sides * | 0.264 (0.0541 to 1.29) | 0.511 (0.434 to 0.602) | 0.872 (0.747 to 1.02) | 0.525 (0.436 to 0.633) | 215 (178 to 259) |
 | Liar's Dice, 4 sides * | never pays | 0.641 (0.561 to 0.733) | 1.69 (1.55 to 1.84) | 0.651 (0.576 to 0.737) | 763 (688 to 847) |
 | Liar's Dice, 5 sides * | never pays | 0.637 (0.557 to 0.728) | 1.38 (1.22 to 1.55) | 0.695 (0.585 to 0.826) | 3,098 (2,774 to 3,460) |
+| Liar's Dice, 6 sides (locked) | 0.628 (0.446 to 0.885) | 0.555 (0.484 to 0.636) | 1.17 (1.08 to 1.27) | 0.575 (0.504 to 0.655) | 17,785 (16,211 to 19,512) |
 | Goofspiel, 4 cards * | 0.280 (0.185 to 0.424) | 0.0733 (0.0420 to 0.128) | 0.0965 (0.0482 to 0.193) | 0.137 (0.0789 to 0.237) | 51.1 (29.0 to 90.0) |
+| Goofspiel, 5 cards (locked) | 0.587 (0.495 to 0.696) | 0.0297 (0.0228 to 0.0387) | 0.159 (0.128 to 0.197) | 0.111 (0.0937 to 0.133) | 520 (343 to 787) |
 
 ## Weak bots: worth for each number of steps, in the scored games
 

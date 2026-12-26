@@ -46,6 +46,16 @@ def test_every_predicted_number_is_compared():
     assert len(numbers) == 14  # everything that PREDICTION.md says about 20 ranks
 
 
+def test_right_does_not_mean_inside_the_interval():
+    rows = by_name(world())
+    stop = rows["stopping_point", "once"]
+    assert stop.right and stop.low < stop.real < stop.high
+    close = stop._replace(rule=stop.high * 1.01)  # a little off, but well within the factor
+    assert locked_games.inside([stop, close, stop._replace(low=None, high=None)]) == (1, 2)
+    text = locked_games.inside_words([stop, close])
+    assert text.startswith("Right does not mean exact: 1 of 2 predictions lie outside")
+
+
 def test_a_surprise_in_the_locked_game_makes_a_number_wrong():
     rows = by_name(only_locked(0.1))
     stop = rows["stopping_point", "once"]
