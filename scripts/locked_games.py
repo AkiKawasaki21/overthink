@@ -41,6 +41,7 @@ from overthink.measures import Curves, Read, stopping_level, weak_hands, weak_wo
 from overthink.runs import RUNS, Run
 from overthink.tables import SHAKY, WAYS, Group, game_words, load_group, measure, save, table
 from scripts.answers import TRENDS, evidence_table
+from scripts.notes import new_starts_note
 from scripts.predict import NAMES, SAFE, SHOWN, Load, said, values_of
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -376,6 +377,23 @@ def closer(rows: Sequence[Row]) -> tuple[int, int]:
     return sum(copy < rule for rule, copy in real), len(real)
 
 
+def copies_right(rows: Sequence[Row]) -> int:
+    """How many numbers would be right if the biggest open deck had simply been copied."""
+    biggest = max(rows[0].copies)
+    return sum(
+        is_close(row.copies[biggest], row.real, SAFE_CLOSE if row.name == SAFE else CLOSE)
+        for row in rows
+    )
+
+
+def copies_words(right: int, total: int, deck: int) -> str:
+    return (
+        f"**Simply copying {deck} ranks would get {right} of the {total} numbers right**, by the "
+        f"same factors of {CLOSE} and {SAFE_CLOSE}. The rule gets all {total}. So most of these "
+        "numbers are easy to guess from a neighbouring deck."
+    )
+
+
 def inside(rows: Sequence[Row]) -> tuple[int, int]:
     """How many predictions lie inside the 95% interval of the truth, and out of how many."""
     pairs = [(row.rule, row.low, row.high) for row in rows]
@@ -436,6 +454,7 @@ def report(
         "anyone trained or thought on these games. Full training passes, 20 random starts, 95% "
         "intervals in brackets. In brackets after an answer: how many of its numbers were right.",
         verdict_table(rows, verdicts),
+        new_starts_note(),
         f"## {game_words(MAIN_GAME)}: every predicted number",
         f'"Right" is what the plan asks for. For test 6, the first three numbers: within a factor '
         f"of {CLOSE}, and the prediction from small decks must beat copying the "
@@ -452,6 +471,7 @@ def report(
         f"so the value of 16 ranks is a fair rival. Copying {max(rows[0].copies)} ranks is closer "
         f"than the rule for {wins} of {total} numbers.",
         copies_table(rows),
+        copies_words(copies_right(rows), len(rows), max(rows[0].copies)),
         "## The other two locked games",
         "Guesses, reported and not scored. For Goofspiel they simply copy the 4-card values.",
     ]
@@ -486,6 +506,7 @@ def main() -> None:
     content = {
         "tests": {t: {way: v._asdict() for way, v in by.items()} for t, by in verdicts.items()},
         "numbers": [row._asdict() for row in rows],
+        "copies_right": copies_right(rows),
         "luck": [luck._asdict() for luck in lucks],
         "guesses": [row._asdict() for row in others],
         "repeated": {

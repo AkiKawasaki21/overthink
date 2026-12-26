@@ -12,7 +12,8 @@ from pathlib import Path
 from overthink.answers import BUDGET, LOCKED_QUESTIONS, LONG_BUDGET, YES
 from overthink.tables import KINDS, RESULTS, SHAKY, WAYS, every_game, number, save, table
 from scripts.answers import WORDS
-from scripts.locked_games import Row, numbers_of, surely_right
+from scripts.locked_games import Row, copies_words, numbers_of, surely_right
+from scripts.notes import new_starts_note
 
 ROOT = Path(__file__).resolve().parent.parent
 COLUMNS = {
@@ -141,6 +142,12 @@ def report(
         "asks for all of them.",
         answers_table(answers, locked),
         *doubts(answers, locked),
+        new_starts_note(),
+        copies_words(
+            locked["copies_right"],
+            len(locked["numbers"]),
+            max(int(deck) for deck in locked["numbers"][0]["copies"]),
+        ),
         f"**What each kind of thinking does**, from the lowest to the highest of all {len(games)} "
         f"games, the locked ones too. {BUDGET:,} steps per plan, the best budget for break-even "
         f"hands, and {LONG_BUDGET:,} steps in the last column. It counts the games where thinking "

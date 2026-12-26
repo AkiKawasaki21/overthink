@@ -83,8 +83,9 @@ def small_reports(stored: float) -> tuple[dict, dict, dict, dict]:
         key: {timing: {"answer": "no"} for timing in answers.WAYS} for key in LOCKED_QUESTIONS
     }
     number = {"real": 1.0, "low": 0.9, "high": 1.1, "shown": "1.00"}
-    number |= {"rule": 1.0, "small": 1.0, "copies": {}}
+    number |= {"rule": 1.0, "small": 1.0, "copies": {"8": 1.0, "16": 1.0}}
     locked = {
+        "copies_right": 2,
         "numbers": [
             {**number, "name": name, "timing": timing, "right": name == "worth"}
             for name in (*RULE_NUMBERS, SAFE)
@@ -122,7 +123,7 @@ def test_a_yes_that_needed_luck_is_marked():
     found["answers"]["6"] = {timing: {"answer": "yes"} for timing in answers.WAYS}
     luck = [{**row, "yes": 0.701 if row["timing"] == "once" else 0.99} for row in locked["luck"]]
     numbers = [{**row, "right": True, "low": 0.7} for row in locked["numbers"]]
-    locked = {"numbers": numbers, "luck": luck}
+    locked = {"numbers": numbers, "luck": luck, "copies_right": 2}
     text = "\n".join(summary.report(found, kinds, side, locked, PLAN))
     six = next(line for line in text.splitlines() if line.startswith("| 6 "))
     assert "| **yes** (3 of 3) † | **yes** (3 of 3) |" in six

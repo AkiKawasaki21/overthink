@@ -14,6 +14,8 @@ Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Ful
 | 8 | Is planning again harmless once it is safe? |  | **yes** | at most 1.10 times the loss of thinking once, in every game |
 | 9 | Does the safe rate hold in a bigger game? | **yes** | **yes** | the worth of resolving with 20 ranks within a factor of 1.10 |
 
+**Question 6, thinking once, measured again.** This yes leans on a number that 20 random starts cannot pin down. With 200 new starts, thinking once stops helping after 109 (94.7 to 126) passes with 20 ranks, not 117. The frozen rule still says yes, but only just: below 107 it says no. If the new starts are drawn again, it is a yes in 61.4% of the draws, so it is close to a coin toss. The answer stays as the plan scored it. See [more_starts.md](more_starts.md).
+
 **One game that says no makes the whole answer no.** Here is the same frozen code on one game at a time. Questions 2 and 4 compare sizes, so they look at a whole family.
 
 | # | Thinking | Say yes | The others |
@@ -135,6 +137,8 @@ Made by `scripts/answers.py` with the frozen code in `overthink/answers.py`. Ful
 ## 6. Does a simple rule predict the locked game?
 
 Every number is in [locked_games.md](locked_games.md).
+
+**Question 6, thinking once, measured again.** This yes leans on a number that 20 random starts cannot pin down. With 200 new starts, thinking once stops helping after 109 (94.7 to 126) passes with 20 ranks, not 117. The frozen rule still says yes, but only just: below 107 it says no. If the new starts are drawn again, it is a yes in 61.4% of the draws, so it is close to a coin toss. The answer stays as the plan scored it. See [more_starts.md](more_starts.md).
 
 ## 7. Is safe thinking worth extra training?
 

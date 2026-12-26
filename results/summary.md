@@ -18,6 +18,10 @@ Made by `scripts/summary.py` from [answers.md](answers.md), [locked_games.md](lo
 
 † Question 6, thinking once: this yes needed some luck. With the random starts drawn again, it is a yes in 70.1% of the draws. If the whole 95% interval had to be close to the prediction, and not just its middle, it would be a no. See [locked_games.md](locked_games.md).
 
+**Question 6, thinking once, measured again.** This yes leans on a number that 20 random starts cannot pin down. With 200 new starts, thinking once stops helping after 109 (94.7 to 126) passes with 20 ranks, not 117. The frozen rule still says yes, but only just: below 107 it says no. If the new starts are drawn again, it is a yes in 61.4% of the draws, so it is close to a coin toss. The answer stays as the plan scored it. See [more_starts.md](more_starts.md).
+
+**Simply copying 16 ranks would get 6 of the 8 numbers right**, by the same factors of 1.25 and 1.1. The rule gets all 8. So most of these numbers are easy to guess from a neighbouring deck.
+
 **What each kind of thinking does**, from the lowest to the highest of all 15 games, the locked ones too. 1,024 steps per plan, the best budget for break-even hands, and 4,096 steps in the last column. It counts the games where thinking clearly makes strong bots better: worth above 1, with the whole 95% interval.
 
 | Kind | Thinking | Weak bots: worth, times the training | Weak bots: break-even hands | Strong bots: loss with thinking ÷ loss without | Strong bots: thinking for longer helps in |

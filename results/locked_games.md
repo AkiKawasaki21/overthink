@@ -7,6 +7,8 @@ Made by `scripts/locked_games.py`. [PREDICTION.md](../PREDICTION.md) was on GitH
 | 6 | Does a simple rule predict the locked game? | **yes** (3 of 3) | **yes** (3 of 3) |
 | 9 | Does the safe rate hold in a bigger game? | **yes** (1 of 1) | **yes** (1 of 1) |
 
+**Question 6, thinking once, measured again.** This yes leans on a number that 20 random starts cannot pin down. With 200 new starts, thinking once stops helping after 109 (94.7 to 126) passes with 20 ranks, not 117. The frozen rule still says yes, but only just: below 107 it says no. If the new starts are drawn again, it is a yes in 61.4% of the draws, so it is close to a coin toss. The answer stays as the plan scored it. See [more_starts.md](more_starts.md).
+
 ## Leduc, 20 ranks: every predicted number
 
 "Right" is what the plan asks for. For test 6, the first three numbers: within a factor of 1.25, and the prediction from small decks must beat copying the 8-rank value, or be within 1.25 if copying is too. For test 9, the worth of resolving: within a factor of 1.1. † means that the ratio crosses 1 more than once, so the interval is too narrow.
@@ -40,6 +42,8 @@ Right does not mean exact: 3 of 8 predictions lie outside the 95% interval of th
 | Break-even hands for a weak bot, simple thinking | every move | 30.6 | 1.02 (too high) | 14.9 | 2.02 (too low) | 26.9 | 1.12 (too low) |
 | Worth of resolving for a weak bot | once |  |  | 1.19 | 1.03 (too high) | 1.17 | 1.01 (too high) |
 | Worth of resolving for a weak bot | every move |  |  | 1.23 | 1.03 (too high) | 1.20 | 1.01 (too high) |
+
+**Simply copying 16 ranks would get 6 of the 8 numbers right**, by the same factors of 1.25 and 1.1. The rule gets all 8. So most of these numbers are easy to guess from a neighbouring deck.
 
 ## The other two locked games
 

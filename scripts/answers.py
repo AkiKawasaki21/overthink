@@ -21,8 +21,10 @@ from overthink.locks import PREDICTION
 from overthink.measures import Curves
 from overthink.runs import RUNS, Run
 from overthink.tables import GAMES, WAYS, game_words, load_group, save, show, table
+from scripts.notes import new_starts_note
 
 ROOT = Path(__file__).resolve().parent.parent
+RULE_QUESTION = "6"  # its yes for thinking once needs a note
 WORDS = dict(sorted({**{k: q.words for k, q in QUESTIONS.items()}, **LOCKED_QUESTIONS}.items()))
 MARKS = {
     "1": "worth above 1.25 in every game",
@@ -133,6 +135,7 @@ def report(found: Mapping[str, Mapping[str, Verdict]], alone: Mapping) -> list[s
         "play loses, a strong one 0.1%. Crossings count how often the raw ratio crosses 1. More "
         "than one means that the interval of that stopping point is too narrow.",
         summary(found),
+        new_starts_note(),
         "**One game that says no makes the whole answer no.** Here is the same frozen code on one "
         "game at a time. Questions 2 and 4 compare sizes, so they look at a whole family.",
         split_table(alone),
@@ -141,6 +144,8 @@ def report(found: Mapping[str, Mapping[str, Verdict]], alone: Mapping) -> list[s
         locked = "Every number is in [locked_games.md](locked_games.md)."
         behind = locked if key in LOCKED_QUESTIONS else evidence_table(verdicts)
         parts += [f"## {key}. {WORDS[key]}", behind]
+        if key == RULE_QUESTION:
+            parts.append(new_starts_note())
     return parts
 
 
