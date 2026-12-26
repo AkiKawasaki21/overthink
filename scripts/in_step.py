@@ -38,7 +38,9 @@ from overthink.leduc import Leduc, Strategy, make_leduc, round_shapes
 from overthink.leduc_layout import to_fast
 from overthink.solver import TINY, start_training, train
 from overthink.sweep import open_game
-from scripts.usual_start import SETTLED
+from overthink.tables import game_words, number, save, show, table
+from scripts.other_training import decks
+from scripts.usual_start import EXCEPTION, SETTLED
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "in_step"
