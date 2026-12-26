@@ -1,7 +1,8 @@
 # Decisions
 
-Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25.
-For new choices I carry on with my pick until you write something. **New since then: 14 to 17.**
+Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25, and
+14 to 17 at the prediction check, on 2026-12-26. For new choices I carry on with my pick until
+you write something.
 
 ## 1. When does the bot think?
 
@@ -123,7 +124,7 @@ For new choices I carry on with my pick until you write something. **New since t
 - **My pick:** what did best (`results/recipes.md`). Sampled training is the plain version. The
   networks have two layers of 64 units. The one-step update takes a step of half the largest
   payoff, with no pull towards even play.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 15. What the rule says when a number does not exist
 
@@ -132,7 +133,7 @@ For new choices I carry on with my pick until you write something. **New since t
   how it decides.
 - **Options:** go by most of the open decks; go by the biggest one.
 - **My pick:** the biggest deck the rule may see. I fixed this before looking at any scored deck.
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 16. How long sampled and network training run
 
@@ -142,7 +143,7 @@ For new choices I carry on with my pick until you write something. **New since t
 - **My pick:** sampled training from an eighth of a full pass up to the cost of 4,096, networks up to
   33.5 million positions. That covers weak bots, except for networks in Liar's Dice with 5 sides.
   It is rarely enough for strong ones. The reports then say "not reached".
-- **Your answer:**
+- **Your answer:** your pick.
 
 ## 17. More decks between 13 and 20 ranks?
 
@@ -152,4 +153,4 @@ For new choices I carry on with my pick until you write something. **New since t
 - **Options:** run them now, before the locked games open; run them after STOP 2; do not run them.
 - **My pick:** after STOP 2, as a side question. Running them now would tell me a lot about 20 ranks,
   and the prediction should come only from the decks in the plan.
-- **Your answer:**
+- **Your answer:** your pick. So the extra decks come after STOP 2.

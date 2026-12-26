@@ -275,3 +275,15 @@ Everything tried, including what failed. Newest entries at the bottom.
   locked game. For 20 ranks it says that thinking once stops helping after 124 passes, and thinking
   before every move after 5. It also says that test 6 may well fail. The locked games stay closed
   until the author writes that they may open.
+
+## 2026-12-26
+
+### Stage 6: opening the locked games
+
+- **The author wrote that the locked games may open**, for the prediction as it stands (commit
+  d433529), and answered decisions 14 to 17: my pick each time. The extra decks between 13 and 20
+  ranks come after STOP 2.
+- The author passed on a check of the early stop with 16 ranks. A second solver, written
+  separately, also finds it: thinking once stops helping after about 70 passes, against about 118
+  with 10 ranks (10 random starts each). Ours says 61.1 (55.5 to 67.3) and 135 (118 to 154), from 20
+  starts each.
