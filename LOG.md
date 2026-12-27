@@ -682,3 +682,9 @@ Everything tried, including what failed. Newest entries at the bottom.
   was made with `git subtree push`, which changes no commit.
 - From now on `scripts/prove_stop_4.py` cannot pass any more, and should not: it also proves that
   nothing had been published yet.
+- **Two sentences of the introduction are corrected, with the author's OK.** They said a little more
+  than we had measured. "As a rule, each solve needs more iterations than the whole training had" is
+  now "each solve needs about as many iterations as the whole training had, or more", because that
+  also holds for the usual start. And "in the other games they mostly did not" now says that the
+  first and the third pattern mostly did not hold there, and that we tested the second only in
+  poker. The check has the fingerprint of the new words.

@@ -35,7 +35,7 @@ PAPER, PAGE = ROOT / "paper", ROOT / "page"
 TEXTS = ("paper.typ", "introduction.typ")
 INCLUDED = '#include "introduction.typ"'
 # The words of the introduction that the author approved, see question 27 in DECISIONS.md.
-APPROVED_WORDS = "3cda8fa2dec63f7b5255e0997e00a34671e57a15410f7adf9d09448fd071006e"
+APPROVED_WORDS = "556592625dcb14b1695b740a9ba36aca2f4e698b20920b6860bdd822e9d5d3e7"
 
 Finding = tuple[bool, str]
 
