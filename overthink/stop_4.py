@@ -38,11 +38,12 @@ CREDITS = {
     r"approved every stage",
 }
 TOO_MUCH = "gives the author the question, the rules or the introduction"
+AUTHOR = r"\b(?:the author|aleks[a]|i)\b"
 CLAIMS = (
-    r"\b(?:the author|i)(?: \w+){0,3} (?:asked|chose|sets?|wrote|suggested)\b"
+    rf"{AUTHOR}(?: \w+){{0,3}} (?:asked|chose|sets?|wrote|suggested)\b"
     r"[^.]{0,40}\b(?:questions?|rules|brief)\b"
-    r"|(?<!with )\b(?:the author|i)\b(?!'s)[^.]*\b(?:writes?|wrote|drafted)\b[^.]{0,20}"
-    r"\bintroduction\b"
+    rf"|(?<!with ){AUTHOR}(?!'s)[^.]*\b(?:writes?|wrote|drafted)\b[^.]{{0,20}}\bintroduction\b"
+    rf"|\bintroduction\b[^.]{{0,20}}\bby {AUTHOR}"
 )
 # Sentences of the earlier versions that are no longer true.
 OUTDATED = (

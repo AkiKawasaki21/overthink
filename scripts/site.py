@@ -12,6 +12,7 @@ import shutil
 
 from scripts import page, paper
 
+ADDRESS = "https://akikawasaki21.github.io/overthink/"  # where GitHub Pages shows this folder
 SITE = page.ROOT / "site"
 INDEX, PDF = SITE / "index.html", SITE / page.PAPER_ONLINE
 

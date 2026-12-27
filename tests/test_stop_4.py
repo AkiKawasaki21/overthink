@@ -122,6 +122,12 @@ def test_the_introduction_is_not_by_the_author():
     assert stop_4.wrong_credits(CREDITS + " The author wrote its introduction.") == [
         stop_4.TOO_MUCH
     ]
+    for more in (
+        "The introduction was written by the author.",
+        "The introduction is by the author.",
+        "Aleks" + "a writes the introduction.",
+    ):
+        assert stop_4.wrong_credits(f"{CREDITS} {more}") == [stop_4.TOO_MUCH]
     for words in ("except the introduction", "except for the introduction"):
         rest = f"{CREDITS} Another copy drafted every section {words}."
         assert stop_4.wrong_credits(rest) == [f"still says {words!r}"]

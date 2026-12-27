@@ -255,7 +255,7 @@ test" below come from it, too. For new choices I carry on with my pick until you
 - **The issue:** the brief says that you write the introduction of the paper, and that I only leave
   bullet points for it.
 - **Options:** (a) you write it; (b) the second Claude drafts it, and you approve it.
-- **My pick:** (a), as the brief says.
+- **My pick:** none. You decided this yourself.
 - **Your answer:** (b). "I decided that the second Claude drafts the introduction instead of me." The
   text went into the paper word for word. The rule in CLAUDE.md has changed, BRIEF.md stays as it is,
   and the paper, the page, README.md and EXPLAIN.md say who drafted it.

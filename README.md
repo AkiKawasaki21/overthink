@@ -6,8 +6,9 @@ that around: if the bot keeps its trained answer at its last fold or call, long 
 
 ![Line chart for 14 deck sizes. With 16 steps of thinking before each move, a weak poker bot loses 18% to 33% fewer chips than without thinking. With 1,024 steps it loses 2% to 24% more. If it keeps its trained answer at the last fold or call, 1,024 steps make it lose 23% to 37% fewer.](results/finding.svg)
 
-- **Try it:** the demo page, [site/index.html](site/index.html). Two sliders, training and thinking,
-  show which bot wins. Download the file and open it in a browser. It needs no internet.
+- **Try it:** the demo page,
+  [akikawasaki21.github.io/overthink](https://akikawasaki21.github.io/overthink/). Two sliders,
+  training and thinking, show which bot wins.
 - **Read it:** the paper, [paper/paper.pdf](paper/paper.pdf), eight pages for researchers.
 - **In simple English:** [EXPLAIN.md](EXPLAIN.md), with the five hardest questions about this work.
 

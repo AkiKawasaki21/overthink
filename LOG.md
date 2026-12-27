@@ -670,3 +670,15 @@ Everything tried, including what failed. Newest entries at the bottom.
   still fit.
 - RELEASE.md was the author's own list for publishing. It is not in git any more, only on the
   author's Mac. Older commits still have it.
+- A fresh reviewer looked at the last change before anything went public. It found nothing that had
+  to wait. Two small things are fixed: question 27 named a pick that I had never made, and the
+  credits check did not know the sentence "the introduction was written by the author".
+- It also noticed that the third pattern, the repair at the last fold or call, was only ever run in
+  Leduc. So "in the other games they mostly did not" in the introduction can only be about the first
+  two. The words are the author's to change.
+- The whole proof passed on the last private commit (`b902d94`): 43 checks, READY FOR STOP 4. Then
+  the author's OK was used: the repository is public, and GitHub Pages shows the two files of
+  `site/` from the branch `gh-pages` at <https://akikawasaki21.github.io/overthink/>. That branch
+  was made with `git subtree push`, which changes no commit.
+- From now on `scripts/prove_stop_4.py` cannot pass any more, and should not: it also proves that
+  nothing had been published yet.
