@@ -1,7 +1,8 @@
 """Checks that prove the project is ready for strangers.
 
 They look at the abstract, at site/, at the beginning of README.md, at who did what, and at the list
-of personal things in RELEASE.md. The checks of the earlier stops are in proof.py and stop_3.py.
+of personal things in RELEASE.md, which is only on the author's computer. The checks of the earlier
+stops are in proof.py and stop_3.py.
 """
 
 import io
@@ -24,31 +25,39 @@ Places = dict[str, set[str]]  # [what was found][file, MESSAGES or NAMES]
 # Who did what. The gaps between the parts are short, and nobody else may come in between. The
 # author may only be named there as the one who was talked to, or as the owner of the answers.
 GAP = r"(?:(?!(?<!with )the author\b(?!'s)).){0,60}?"
-THE_AI_DID = "a copy of the AI suggested the question, wrote the rules and drafted most answers"
-THE_AUTHOR_DID = "the author picked the question, approved every stage and writes the introduction"
+THE_AI_DID = (
+    "a copy of the AI suggested the question, wrote the rules, and drafted the introduction and "
+    "most answers"
+)
+THE_AUTHOR_DID = "the author picked the question and approved every stage"
 CREDITS = {
     THE_AI_DID: rf"\b(?:copy|copies|instance)\b{GAP}suggested the question{GAP}"
-    rf"wrote the (?:brief and the )?rules{GAP}drafted most of (?:my|the author's) answers",
+    rf"wrote the (?:brief and the )?rules{GAP}drafted (?:the|the paper's) introduction and most of "
+    r"(?:my|the author's) answers",
     THE_AUTHOR_DID: r"\b(?:the author|i)\b[^.]{0,30}picked the question[^.]{0,40}"
-    r"approved every stage[^.]{0,20}writes? (?:the|its|the paper's) introduction",
+    r"approved every stage",
 }
-TOO_MUCH = "gives the author the question or the rules"
+TOO_MUCH = "gives the author the question, the rules or the introduction"
 CLAIMS = (
     r"\b(?:the author|i)(?: \w+){0,3} (?:asked|chose|sets?|wrote|suggested)\b"
     r"[^.]{0,40}\b(?:questions?|rules|brief)\b"
+    r"|(?<!with )\b(?:the author|i)\b(?!'s)[^.]*\b(?:writes?|wrote|drafted)\b[^.]{0,20}"
+    r"\bintroduction\b"
 )
 # Sentences of the earlier versions that are no longer true.
 OUTDATED = (
     "do not have its code",
     "do not know why",
     "private for now",
+    "except the introduction",
+    "except for the introduction",
 )
 # Personal things that are there on purpose, by their row in RELEASE.md: [row][pattern].
 # The brackets keep a pattern from finding itself.
 LISTED = {
     "your name": r"Aleks[a]|Vujosevi[c]",
     "your university": r"Long Island Universit[y]",
-    "your github name": r"AkiKawasaki2[1]|8139121[8]",
+    "your github name": r"[Aa]ki[Kk]awasaki2[1]|8139121[8]",
     "your email provider": r"Gmai[l]",
     "your computer": r"MacBoo[k]|\bM[4]\b|full interna[l]|batter[y]|the Mac (?:was|slep[t])"
     r"|drive[^.]{0,30}disconnec[t]|disconnec[t] costs|survive a disconnec[t]"

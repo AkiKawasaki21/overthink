@@ -5,6 +5,7 @@ mistakes and shortcuts. When the guesses were pushed is taken from GitHub's own 
 here can write.
 """
 
+import hashlib
 import json
 import math
 import re
@@ -271,20 +272,9 @@ def typed_digits(source: str) -> list[str]:
     return re.findall(r"\S*\d\S*", text)
 
 
-def only_bullet_points(source: str) -> tuple[bool, str]:
-    """The introduction is left to the author: nothing but bullet points and comments. A point may
-    go on in the next line, but not after an empty one."""
-    points, inside = 0, False
-    for line in source.splitlines():
-        if line.startswith("//"):
-            continue
-        goes_on = inside and line.startswith("  ")
-        if line.startswith("- "):
-            points += 1
-        elif line.strip() and not goes_on:
-            return False, f"not a bullet point: {line.strip()[:60]!r}"
-        inside = bool(line.strip())
-    return points > 0, f"{points} bullet points and nothing else"
+def fingerprint(text: str) -> str:
+    """The same for the same words, wherever the lines break."""
+    return hashlib.sha256(" ".join(text.split()).encode()).hexdigest()
 
 
 def section(source: str, name: str) -> str:

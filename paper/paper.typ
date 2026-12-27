@@ -9,7 +9,7 @@
   author: "Aleksa Vujosevic",
   place: "Long Island University, Brooklyn",
   notice: [An AI model suggested the question, wrote the code, ran the experiments and drafted this
-    text, except for the introduction. See @sec-ai. Not peer reviewed. License: #n("license").],
+    text. See @sec-ai. Not peer reviewed. License: #n("license").],
   abstract: [
     In small poker games, a little unsafe subgame solving helps a weak blueprint, and a lot hurts.
     If an agent solves before every decision, #n("few") iterations of CFR+ per solve are worth
@@ -502,15 +502,15 @@ falls far below no search @sokota2025.
 = How AI was used <sec-ai>
 
 Claude, an AI model by Anthropic, did nearly all of this work. One instance of it, in a separate
-conversation with the author, suggested the question, wrote the brief and the rules, and drafted
-most of the author's answers at the stops between stages. It also reviewed the work at these stops,
-with a solver of its own. It noticed the regularities of @sec-rate and @sec-turn and that one yes in
-@sec-advance was shaky, and it suggested one reason why the usual start is worse. Its code and saved
-runs are in the folder #code(folder: "second_solver")[`second_solver`] of our repository. Another
-instance, a coding agent, searched the literature, wrote all other code, ran all other experiments,
-made the figures and drafted every section except the introduction. Further instances attacked
-drafts of this paper as strict reviewers. The author picked the question from the suggestions,
-approved every stage, and writes the introduction. No human expert has reviewed the paper yet. A
-script reads every number from the results files.
+conversation with the author, suggested the question, wrote the brief and the rules, and drafted the
+introduction and most of the author's answers at the stops between stages. It also reviewed the work
+at these stops, with a solver of its own. It noticed the regularities of @sec-rate and @sec-turn and
+that one yes in @sec-advance was shaky, and it suggested one reason why the usual start is worse.
+Its code and saved runs are in the folder #code(folder: "second_solver")[`second_solver`] of our
+repository. Another instance, a coding agent, searched the literature, wrote all other code, ran all
+other experiments, made the figures and drafted every other section. Further instances attacked
+drafts of this paper as strict reviewers. The author picked the question from the suggestions and
+approved every stage. No human expert has reviewed the paper yet. A script reads every number from
+the results files.
 
 #bibliography("references.yml")

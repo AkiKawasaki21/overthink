@@ -209,16 +209,10 @@ def test_digits_typed_into_the_paper_are_found():
     assert stop_3.typed_digits('#n("few") of 14') == ["14"]
 
 
-def test_the_introduction_may_only_hold_bullet_points():
-    good = "// for the author\n\n- *One.* A point\n  that goes on.\n- Two.\n"
-    assert stop_3.only_bullet_points(good) == (True, "2 bullet points and nothing else")
-    for bad in (
-        good + "We study poker.\n",
-        good + "\n  We study poker, and the line starts with spaces.\n",
-        "// nothing\n",
-        "  text without a point\n- One.\n",
-    ):
-        assert not stop_3.only_bullet_points(bad)[0], bad
+def test_a_fingerprint_belongs_to_the_words_and_not_to_the_lines():
+    approved = stop_3.fingerprint("We study poker. It is small.")
+    assert stop_3.fingerprint("\nWe study\npoker.  It is small.\n") == approved
+    assert stop_3.fingerprint("We study poker. It is large.") != approved
 
 
 def test_a_section_ends_where_the_next_one_begins():

@@ -42,9 +42,7 @@ def test_every_row_of_results_is_copied_from_a_report(name):
     assert [row for row in rows if row not in made] == []
 
 
-@pytest.mark.parametrize(
-    "name", [*DOCUMENTS, "PLAN.md", "DECISIONS.md", "RELATED.md", "RELEASE.md"]
-)
+@pytest.mark.parametrize("name", [*DOCUMENTS, "PLAN.md", "DECISIONS.md", "RELATED.md"])
 def test_every_link_to_a_file_works(name):
     links = LINK.findall((ROOT / name).read_text())
     assert [link for link in links if not (ROOT / link).exists()] == []

@@ -27,13 +27,12 @@ GOAL = "STOP 4"
 FIRST, APPROVED = proof.APPROVED_TAG, "stop-3-approved"
 SITE = site.SITE
 MOST_WORDS, ABOUT_EIGHT = 170, range(6, 11)  # in the abstract: words, and how many numbers
-INTRODUCTION = 400  # words that the author may still write
 NEW_WORK, ITS_SECTION = "lisy2016", "Setup"  # that section is the third
 CAME_WITH = "d32cb62"  # the commit that added the second solver, as the author gave it to us
 SECOND_SOLVER = "second_solver"
 AGREES = {"repairs": (6, 10, 14, 15, 18), "stops": (15, 18), "usual": (6, 10, 14)}  # ranks
 READ_FIRST = ("site/index.html", "paper/paper.pdf", "EXPLAIN.md")
-ANSWERED = range(20, 24)  # questions in DECISIONS.md
+ANSWERED = range(20, 28)  # questions in DECISIONS.md
 MIT = ("MIT License", "Permission is hereby granted, free of charge", 'PROVIDED "AS IS"')
 CREATIVE_COMMONS = page.LINKS["license"]
 JUDGES = tuple(
@@ -53,11 +52,6 @@ def abstract_is_short() -> Finding:
     words, numbers = len(abstract.split()), len(stop_3.NUMBER.findall(abstract))
     passed = words <= MOST_WORDS and numbers in ABOUT_EIGHT
     return passed, f"{words} words and {numbers} numbers"
-
-
-def introduction_fits() -> Finding:
-    pages = paper.pages_with_introduction(INTRODUCTION)
-    return pages <= paper.MOST_PAGES, f"with {INTRODUCTION} words it has {pages} pages"
 
 
 def new_references_opened() -> Finding:
@@ -195,6 +189,9 @@ def nothing_private() -> Finding:
 
 
 def list_is_complete() -> Finding:
+    """Git ignores the list, so it is not on GitHub."""
+    if not (ROOT / "RELEASE.md").exists():
+        return False, "RELEASE.md is only on the author's computer"
     text, found = words_of("RELEASE.md"), stop_4.scan(ROOT, stop_4.LISTED)
     if missing := stop_4.not_listed(text, found):
         return False, f"missing in RELEASE.md: {missing[0]}"
@@ -236,7 +233,6 @@ def no_website() -> Finding:
 CHECKS: tuple[tuple[str, Callable[[], Finding]], ...] = (
     ("What judges the results is unchanged", judges_unchanged),
     ("The abstract has at most 170 words and about eight numbers", abstract_is_short),
-    ("About 400 words of introduction still fit into 8 pages", introduction_fits),
     ("Every new reference was opened", new_references_opened),
     ("The second solver is here as it came", second_solver_untouched),
     ("The second solver agrees where the paper says so", second_solver_agrees),

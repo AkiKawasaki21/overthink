@@ -77,8 +77,8 @@ def test_a_page_that_could_reach_the_internet_fails(copied, old, new):
 
 @pytest.fixture
 def paper_text(tmp_path, monkeypatch):
-    shutil.copy(prove.PAPER / "paper.typ", tmp_path)
-    (tmp_path / "introduction.typ").write_text("- *One.* A point for the author.\n")
+    for name in prove.TEXTS:
+        shutil.copy(prove.PAPER / name, tmp_path)
     monkeypatch.setattr(prove, "PAPER", tmp_path)
     return tmp_path
 
@@ -96,9 +96,23 @@ def test_a_paper_that_hides_the_coin_toss_fails(paper_text):
 
 
 def test_prose_around_the_introduction_fails(paper_text):
-    assert prove.introduction_is_open()[0]
+    assert prove.introduction_is_approved()[0]
     change(paper_text, "paper.typ", prove.INCLUDED, f"We study poker.\n\n{prove.INCLUDED}")
-    assert not prove.introduction_is_open()[0]
+    assert prove.introduction_is_approved()[1] == "paper.typ adds something to the introduction"
+
+
+def test_the_introduction_has_the_approved_words(paper_text):
+    file = paper_text / "introduction.typ"
+    first, _, words = file.read_text().partition("\n")
+    file.write_text(first + "\n" + words.replace(". ", ".\n"))  # other lines, the same words
+    assert prove.introduction_is_approved()[0]
+    change(paper_text, "introduction.typ", "a few iterations", "many iterations")
+    assert prove.introduction_is_approved()[1] == "these are not the words that the author approved"
+
+
+def test_an_introduction_that_does_not_say_who_drafted_it_fails(paper_text):
+    change(paper_text, "introduction.typ", "Claude drafted it", "The author wrote it")
+    assert prove.introduction_is_approved()[1] == "it does not say who drafted it"
 
 
 def test_sliders_that_begin_elsewhere_fail(monkeypatch):

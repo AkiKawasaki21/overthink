@@ -34,6 +34,8 @@ AGAIN = (10, 13, 16, 20)  # the known decks with 200 more starts
 PAPER, PAGE = ROOT / "paper", ROOT / "page"
 TEXTS = ("paper.typ", "introduction.typ")
 INCLUDED = '#include "introduction.typ"'
+# The words of the introduction that the author approved, see question 27 in DECISIONS.md.
+APPROVED_WORDS = "3cda8fa2dec63f7b5255e0997e00a34671e57a15410f7adf9d09448fd071006e"
 
 Finding = tuple[bool, str]
 
@@ -214,11 +216,17 @@ def every_reference_opened() -> Finding:
     return True, f"{len(works)} links opened on {' and '.join(days)}, each showed its title"
 
 
-def introduction_is_open() -> Finding:
-    """The author writes the introduction. Until then it holds bullet points and nothing else."""
+def introduction_is_approved() -> Finding:
+    """The second Claude drafted the introduction, and the author approved it word for word."""
     if stop_3.section((PAPER / "paper.typ").read_text(), "Introduction") != INCLUDED:
         return False, "paper.typ adds something to the introduction"
-    return stop_3.only_bullet_points((PAPER / "introduction.typ").read_text())
+    first, _, text = (PAPER / "introduction.typ").read_text().partition("\n")
+    if first != paper.DRAFTED_BY:
+        return False, "it does not say who drafted it"
+    if stop_3.fingerprint(text) != APPROVED_WORDS:
+        return False, "these are not the words that the author approved"
+    count = sum(not word.startswith("@") for word in text.split())
+    return True, f"{count} words, as the author approved them"
 
 
 def says_what_failed() -> Finding:
@@ -317,7 +325,7 @@ CHECKS: tuple[tuple[str, Callable[[], Finding]], ...] = (
     ("The paper is built from the results files", built_from_the_results),
     ("Every number in the paper comes from a results file", every_number_known),
     ("Every reference has a link that was opened", every_reference_opened),
-    ("The introduction is only bullet points", introduction_is_open),
+    ("The introduction has the words that the author approved", introduction_is_approved),
     ("The paper says what failed and how AI was used", says_what_failed),
     ("Every number on the page comes from a results file", page_from_the_results),
     ("The page loads nothing from the internet", page_loads_nothing),

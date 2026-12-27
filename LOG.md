@@ -592,7 +592,7 @@ Everything tried, including what failed. Newest entries at the bottom.
   a winner.
 - **Looked for personal things in every version of every file** (`overthink/stop_4.py`). There is no
   key, password, phone number or private address in any of them. What strangers would see is listed in
-  [RELEASE.md](RELEASE.md). GitHub itself still keeps the 16 commits from before STOP 1, so there is a
+  RELEASE.md. GitHub itself still keeps the 16 commits from before STOP 1, so there is a
   new question 24 in [DECISIONS.md](DECISIONS.md).
 - One of my changes broke a check of the last proof: it built the original paper instead of the changed
   copy, so it could not have noticed a difference. A test from stage 7 failed because of that, and I
@@ -651,3 +651,22 @@ Everything tried, including what failed. Newest entries at the bottom.
     still finds none.
   - RELEASE.md had lost the words "wait for the answer". They are back: the repository does not
     become public before GitHub has answered and the old commits are gone.
+
+## Publishing (after STOP 4, on 2026-12-27)
+
+- The author approved STOP 4. `release` is merged into `main` and tagged `stop-4-approved`. From
+  here on, all work is on `main`.
+- **The second Claude drafted the introduction.** The brief had left it to the author, but the
+  author decided otherwise and approved this text (question 27 in [DECISIONS.md](DECISIONS.md)). It
+  is in the paper word for word. A fingerprint of these words is in `scripts/prove_stop_3.py`, so
+  that nobody changes them by accident.
+- I compared the introduction with its six sources and with our results before I put it in. One
+  sentence depends on the start: "as a rule, each solve needs more iterations than the whole
+  training had". That is so in 170 of 196 cases from our random starts, but only in 87 of 196 from
+  the usual start. The abstract names both rates.
+- Corrected every place that said "the author writes the introduction": page 1 and Section 8 of the
+  paper, the page, README.md, EXPLAIN.md, CLAUDE.md, and the checks with their tests. Two checks are
+  gone, because the introduction is there now: that it holds only bullet points, and that 400 words
+  still fit.
+- RELEASE.md was the author's own list for publishing. It is not in git any more, only on the
+  author's Mac. Older commits still have it.

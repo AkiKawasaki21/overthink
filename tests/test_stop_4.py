@@ -96,8 +96,8 @@ def test_a_readme_that_does_not(pictured, old, new, words):
 
 
 CREDITS = """One copy of Claude suggested the question, wrote the brief and the
-rules, and drafted most of the author's answers. The author picked the question, approved every
-stage, and writes the introduction."""
+rules, and drafted the introduction and most of the author's answers. The author picked the question
+and approved every stage."""
 
 
 def test_who_did_what():
@@ -109,6 +109,22 @@ def test_who_did_what():
     assert stop_4.wrong_credits(CREDITS + " We do not know why.") == [
         "still says 'do not know why'"
     ]
+
+
+def test_the_introduction_is_not_by_the_author():
+    silent = CREDITS.replace("the introduction and ", "")
+    assert stop_4.wrong_credits(silent) == [stop_4.THE_AI_DID]
+    old = CREDITS.replace(
+        "question\nand approved every stage",
+        "question, approved every stage, and writes the introduction",
+    )
+    assert stop_4.wrong_credits(old) == [stop_4.TOO_MUCH]
+    assert stop_4.wrong_credits(CREDITS + " The author wrote its introduction.") == [
+        stop_4.TOO_MUCH
+    ]
+    for words in ("except the introduction", "except for the introduction"):
+        rest = f"{CREDITS} Another copy drafted every section {words}."
+        assert stop_4.wrong_credits(rest) == [f"still says {words!r}"]
 
 
 def test_all_the_right_words_about_the_wrong_one():

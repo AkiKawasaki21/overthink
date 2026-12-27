@@ -1,20 +1,13 @@
-// The author writes the introduction. Until then this file holds only bullet points for it.
-// About 450 words fit in place of the points before the paper needs a ninth page.
+// The introduction. Claude drafted it, and the author approved it.
 
-- *This section is the author's.* Below are points that it could make.
-- *The question.* A program can train before the game and think during it. How much of the one is
-  the other worth, and when does thinking do harm?
-- *Why it matters.* Strong poker programs do both @moravcik2017 @brown2020. One earlier study gave
-  search and more training the same extra time in large games, and search won @kubicek2026b. We found
-  none that says how much of the one the other is worth when information is hidden.
-- *What was known.* Unsafe subgame solving helps poor blueprints and hurts good ones @kubicek2026a.
-  A bound for safe solving shrinks only if training and every solve both get more iterations
-  @burch2017. In Hex, a game without hidden information, training and search trade at a steady rate
-  @jones2021.
-- *What we add.* One exchange rate for training and solving, scored exactly over training level,
-  solve length, kind of solving and game size. Two regularities in Leduc poker with CFR+, written
-  down before five new decks were run. One decision that turns the loss of weak blueprints into a
-  gain, if the agent does not solve again there.
-- *What we do not claim.* That the shapes of the curves are new, that they hold outside Leduc
-  poker or for other kinds of training, or anything about large games.
-- *In your own words.* Why did you pick this question, and what surprised you?
+A poker program can get better in two ways. It can train before the game, and it can stop and think during the game. Strong programs do both @moravcik2017 @brown2020. But training is paid for once, and thinking is paid for again in every hand. So we wanted to know what thinking is worth. If a program solves its current situation again before it acts, how much more training would have made it just as good?
+
+For a game without hidden information there is an answer. In the board game Hex, ten times more training can replace about fifteen times more search @jones2021. With hidden information we found none. One study gave search and further training the same extra time in large games, and search won @kubicek2026b. That shows which of the two was better there, but not how much of one replaces the other.
+
+Hidden information also brings a danger. The simple way to solve a situation again, called unsafe solving, takes for granted that the opponent has played as the program expected. It is known to help weak programs and to hurt strong ones @kubicek2026a. Safe solving comes with a guarantee, but a known bound for it only shrinks if training and solving both get longer @burch2017.
+
+In this paper we put a price on thinking. We use games that are small enough to compute exactly what a strategy loses to a perfect opponent: Leduc poker with up to twenty card ranks, Liar's Dice and Goofspiel. In each of them we change how long the program trains, how long it solves, and in which way.
+
+In Leduc poker we found three things. If a program with little training solves before every decision, it gains from a few iterations of unsafe solving and loses from many. The loss turns into a gain if it leaves one decision to its training, the last choice between folding and calling. And safe solving has to keep up with training: as a rule, each solve needs more iterations than the whole training had. We saw these patterns only after the first runs, so we wrote them down as predictions before we ran new deck sizes, and they held. In the other games they mostly did not, and most of the questions that we had fixed before the full runs got a no. We report those too.
+
+All of this comes from small games, and we do not claim that the numbers carry over to large ones. That thinking can help or hurt was known before. What we add is its price, and the decision behind the loss.

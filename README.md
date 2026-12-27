@@ -11,9 +11,6 @@ that around: if the bot keeps its trained answer at its last fold or call, long 
 - **Read it:** the paper, [paper/paper.pdf](paper/paper.pdf), eight pages for researchers.
 - **In simple English:** [EXPLAIN.md](EXPLAIN.md), with the five hardest questions about this work.
 
-**Status:** the research is finished. The paper still needs its introduction, which the author
-writes.
-
 ## The question
 
 In poker-like games, how much extra training is thinking before each move worth? When does thinking
@@ -239,7 +236,6 @@ resolving ([results/side_questions.md](results/side_questions.md)).
 | [site](site) | The demo page and the paper side by side, ready for any website |
 | [page](page) | The parts that the demo page is built from |
 | [EXPLAIN.md](EXPLAIN.md) | The project in simple English, with the five hardest questions |
-| [RELEASE.md](RELEASE.md) | How to publish this, and what it shows about the author |
 | [BRIEF.md](BRIEF.md) | The brief that the work began with, word for word: stages, stops and rules |
 | [PLAN.md](PLAN.md) | The exact tests and pass marks, written before the full runs |
 | [PREDICTION.md](PREDICTION.md) | What the rule said about the locked games, and where it might fail |
@@ -374,17 +370,17 @@ The demo page, and then the folder `site/`:
 Nearly everything here was made with Claude, an AI model. Several copies of it had different jobs.
 
 - **One copy, in a separate chat with the author, suggested the question.** It also wrote the brief
-  and the rules ([BRIEF.md](BRIEF.md)), and drafted most of the author's answers at the stops
-  between the stages ([DECISIONS.md](DECISIONS.md)). The quick-test numbers in the brief came from
-  Claude, too. This copy also reviewed the work at the stops, with its own solver, and noticed the
-  first two patterns, that one number was shaky, and one reason why the usual start trains worse
-  bots.
+  and the rules ([BRIEF.md](BRIEF.md)), and drafted the paper's introduction and most of the
+  author's answers at the stops between the stages ([DECISIONS.md](DECISIONS.md)). The quick-test
+  numbers in the brief came from Claude, too. This copy also reviewed the work at the stops, with
+  its own solver, and noticed the first two patterns, that one number was shaky, and one reason why
+  the usual start trains worse bots.
 - **Another copy, the coding agent (Claude Code),** searched the literature, wrote all other code,
-  ran all other experiments, made the demo page, and drafted these documents and every section of
-  the paper except the introduction.
+  ran all other experiments, made the demo page, and drafted these documents and every other section
+  of the paper.
 - **More copies, started by the coding agent,** reviewed its code and attacked drafts of the paper.
-- **The author, Aleksa Vujosevic,** picked the question from the suggestions, approved every stage,
-  and writes the paper's introduction.
+- **The author, Aleksa Vujosevic,** picked the question from the suggestions and approved every
+  stage.
 
 So far nobody but copies of this one AI model has reviewed the work, and one copy can miss the same
 mistake as another. So the solver is also checked against OpenSpiel and a standard solver for linear

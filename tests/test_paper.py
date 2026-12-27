@@ -51,9 +51,8 @@ def test_every_number_names_the_file_it_comes_from(saved):
         assert (paper_facts.ROOT / name).exists(), name
 
 
-def test_the_introduction_is_left_to_the_author():
-    points = (PAPER / "introduction.typ").read_text()
-    assert points.startswith(paper.BY_THE_AUTHOR) or stop_3.only_bullet_points(points)[0]
+def test_the_introduction_says_who_drafted_it():
+    assert (PAPER / "introduction.typ").read_text().startswith(f"{paper.DRAFTED_BY}\n")
     text = (PAPER / "paper.typ").read_text()
     assert stop_3.section(text, "Introduction") == '#include "introduction.typ"'
 
@@ -380,19 +379,6 @@ def test_spans_and_shares_are_written_like_in_the_reports():
 def test_a_missing_typst_is_named(tmp_path):
     with pytest.raises(FileNotFoundError, match="get_typst"):
         paper.typst(tmp_path)
-
-
-def test_the_text_that_stands_in_for_the_introduction():
-    points = "// a comment\n- *One.* Two three @a2017 @b2020c.\n- Four @a2017.\n"
-    text = paper.stand_in(points, 250)
-    assert len(text.split()) == 250 + 2 and text.split()[-2:] == ["@a2017", "@b2020c"]
-    assert text.count("\n\n") == 2 and "comment" not in text and "*" not in text
-
-
-@needs.typst
-def test_a_long_introduction_needs_another_page():
-    assert paper.pages_with_introduction(400) <= paper.MOST_PAGES
-    assert paper.pages_with_introduction(900) > paper.MOST_PAGES
 
 
 @needs.typst

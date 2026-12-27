@@ -37,6 +37,7 @@ repository public, or install anything outside this folder.
 - Take every number in the README and the paper from a script, with a 95% interval wherever
   there is randomness, and at least 10 seeds.
 - Report what you find, even if the answer is no.
-- Say plainly how AI was used. The author writes the paper's introduction.
+- Say plainly how AI was used. The second Claude drafted the paper's introduction, and the author
+  approved it (question 27 in `DECISIONS.md`).
 - Never reword a request to get around a safety filter. If one moves you to another model,
   note it in `LOG.md` and carry on.

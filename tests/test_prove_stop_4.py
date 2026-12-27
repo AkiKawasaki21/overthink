@@ -28,12 +28,6 @@ def test_the_abstract_is_counted(monkeypatch, words, numbers, passed):
     assert found is passed and detail == f"{words + numbers} words and {numbers} numbers"
 
 
-@pytest.mark.parametrize(("pages", "passed"), [(8, True), (9, False)])
-def test_the_introduction_needs_room(monkeypatch, pages, passed):
-    monkeypatch.setattr(prove.paper, "pages_with_introduction", lambda words: pages)
-    assert prove.introduction_fits()[0] is passed
-
-
 @pytest.fixture
 def works(tmp_path, monkeypatch):
     """The list of works and what the check of them found, where a test can change them."""
@@ -134,7 +128,7 @@ def test_a_site_that_needs_something_else_fails(site, old, new):
 @pytest.fixture
 def root(tmp_path, monkeypatch):
     """Copies of the documents, where a test can change them."""
-    for name in ("README.md", "EXPLAIN.md", "DECISIONS.md", "RELEASE.md", "LICENSE"):
+    for name in ("README.md", "EXPLAIN.md", "DECISIONS.md", "LICENSE"):
         shutil.copy(prove.ROOT / name, tmp_path / name)
     for name in ("paper/LICENSE.md", "page/LICENSE.md", "results/finding.svg"):
         (tmp_path / name).parent.mkdir(exist_ok=True)
@@ -201,10 +195,22 @@ def test_a_person_with_a_private_address_fails(root):
     assert not passed and "example" not in detail  # the proof itself must not show an address
 
 
+def made_up_list(root):
+    """A RELEASE.md with every personal thing in these copies. The real one is not on GitHub."""
+    found = prove.stop_4.scan(root, prove.stop_4.LISTED)
+    rows = [f"| {what} | {', '.join(sorted(places))} |" for what, places in found.items()]
+    (root / "RELEASE.md").write_text("\n".join([*prove.stop_4.RELEASE_PARTS, *rows]))
+
+
 def test_a_personal_thing_that_is_not_on_the_list_fails(history):
+    made_up_list(history)
     assert prove.list_is_complete()[0]
     commit(history, "notes.md", "by Aleks" + "a")
     assert prove.list_is_complete() == (False, "missing in RELEASE.md: your name: notes.md")
+
+
+def test_the_list_is_only_on_the_authors_computer(history):
+    assert prove.list_is_complete() == (False, "RELEASE.md is only on the author's computer")
 
 
 def test_a_change_of_what_judges_the_results_is_seen(tmp_path, monkeypatch):

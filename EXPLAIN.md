@@ -67,14 +67,10 @@ changes with training and with the size of the game. We also found one decision 
 into help.
 
 **Who did what.** Copies of Claude, an AI model, did nearly all of the work. One copy suggested the
-question, wrote the brief and the rules, and drafted most of the author's answers at the stops. It
-also checked the work with a solver of its own. Another copy, the coding agent, wrote the rest of
-the code, ran the experiments and drafted the paper. The author picked the question from the
-suggestions, approved every stage, and writes the introduction.
-
-**What happens next.** The paper ([paper/paper.pdf](paper/paper.pdf)) still needs that introduction.
-The demo page ([site/index.html](site/index.html)) works on its own. [RELEASE.md](RELEASE.md) has
-the steps to publish both, and says what they show about the author.
+question, wrote the brief and the rules, and drafted the paper's introduction and most of the
+author's answers at the stops. It also checked the work with a solver of its own. Another copy, the
+coding agent, wrote the rest of the code, ran the experiments and drafted the rest of the paper. The
+author picked the question from the suggestions and approved every stage.
 
 ---
 
@@ -108,6 +104,6 @@ in real poker, and we report both.
 It is checked against tools the AI did not write: OpenSpiel gives the same losses, and a standard
 linear programming solver finds the same perfect play. The pass marks, the prediction and the
 guesses were fixed before the runs they judge. Every number in the paper is read from a results file
-by a script. I picked the question from the AI's suggestions, approved every stage, and write the
-introduction. Another copy of the AI, in a separate chat, wrote the brief and the rules and drafted
-most of my answers. No expert has reviewed the work yet. I say all of this openly.
+by a script. I picked the question from the AI's suggestions and approved every stage. Another copy
+of the AI, in a separate chat, wrote the brief and the rules, and drafted the introduction and most
+of my answers. No expert has reviewed the work yet. I say all of this openly.

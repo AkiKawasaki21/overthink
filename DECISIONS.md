@@ -1,10 +1,10 @@
 # Decisions
 
-Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25. The other
-answers are from 2026-12-26: 14 to 17 at the prediction check, 18 and 19 at STOP 2, and 20 to 23 at
-STOP 3. The second Claude drafted most of these answers, and you approved them. It also wrote the
-brief, so "your question" and "your quick test" below come from it, too. 24 to 26 are open. For new
-choices I carry on with my pick until you write something.
+Each real choice, my pick, and your answer. You answered 1 to 13 at STOP 1, on 2026-12-25. The
+answers 14 to 23 are from 2026-12-26: 14 to 17 at the prediction check, 18 and 19 at STOP 2, and 20
+to 23 at STOP 3. You answered 24 to 27 at STOP 4, on 2026-12-27. The second Claude drafted most of
+these answers, and you approved them. It also wrote the brief, so "your question" and "your quick
+test" below come from it, too. For new choices I carry on with my pick until you write something.
 
 ## 1. When does the bot think?
 
@@ -225,19 +225,18 @@ choices I carry on with my pick until you write something.
   every link stays the same, but strangers lose GitHub's list of pushes. That list proves when the
   prediction and the guesses arrived. (c) Publish as it is.
 - **My pick:** (a), and (b) if GitHub says no. GitHub writes that it only removes sensitive data, so
-  it may say no. An address that is out cannot be taken back. The steps are in
-  [RELEASE.md](RELEASE.md).
-- **Your answer:**
+  it may say no. An address that is out cannot be taken back.
+- **Your answer:** (c), publish as it is.
 
 ## 25. How much strangers see of the way you worked
 
 - **The issue:** the files tell more than the science: the brief with your computer and its full
   drive, these answers, the log, and five questions that you might be asked in an interview, with
-  answers that the AI drafted. [RELEASE.md](RELEASE.md) has the full list.
+  answers that the AI drafted. The file RELEASE.md had the full list.
 - **Options:** keep everything; or take some files out. The history would still show them.
 - **My pick:** keep everything. It is the honest record of how the AI was used. I only changed the
   heading in EXPLAIN.md to "The five hardest questions", because strangers will ask the same ones.
-- **Your answer:**
+- **Your answer:** your pick, keep everything except RELEASE.md. That file stays only on my Mac.
 
 ## 26. When and where to publish
 
@@ -246,6 +245,17 @@ choices I carry on with my pick until you write something.
   also send the paper to arXiv or a workshop.
 - **My pick:** (b), once the introduction is written, question 24 is settled, and one person who
   knows this field has read the paper. So far only copies of Claude have reviewed it. (c) can come
-  later. arXiv asks new authors for an endorsement by someone who has published there, wants the use
-  of AI reported in the paper, and does not let you change the license afterwards.
-- **Your answer:**
+  later. arXiv asks new authors for an endorsement by someone who has published there, wants the use of
+  AI reported in the paper, and does not let you change the license afterwards.
+- **Your answer:** (b), now. A person who knows the field reads the paper before arXiv, not before
+  the repository goes public.
+
+## 27. Who writes the introduction?
+
+- **The issue:** the brief says that you write the introduction of the paper, and that I only leave
+  bullet points for it.
+- **Options:** (a) you write it; (b) the second Claude drafts it, and you approve it.
+- **My pick:** (a), as the brief says.
+- **Your answer:** (b). "I decided that the second Claude drafts the introduction instead of me." The
+  text went into the paper word for word. The rule in CLAUDE.md has changed, BRIEF.md stays as it is,
+  and the paper, the page, README.md and EXPLAIN.md say who drafted it.
