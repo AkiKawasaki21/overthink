@@ -95,62 +95,41 @@ def test_a_readme_that_does_not(pictured, old, new, words):
     assert not passed and words in detail
 
 
-CREDITS = """One copy of Claude suggested the question, wrote the brief and the
-rules, and drafted the introduction and most of the author's answers. The author picked the question
-and approved every stage."""
+CREDITS = """The author directed this project. He picked the question, decided at every stop whether
+to go on, and decided when to publish. Claude, an AI model, did the work under his direction. It
+suggested questions to choose from, wrote the plan, the code and the drafts of the paper."""
 
 
 def test_who_did_what():
     assert stop_4.wrong_credits(CREDITS) == []
-    assert stop_4.wrong_credits(CREDITS.replace("suggested", "liked")) == [stop_4.THE_AI_DID]
-    assert stop_4.wrong_credits(CREDITS.replace("approved", "saw")) == [stop_4.THE_AUTHOR_DID]
-    old = CREDITS + " The author chose the question."
-    assert stop_4.wrong_credits(old) == [stop_4.TOO_MUCH]
+    for word in ("suggested", "the code", "the drafts of the paper", "Claude, an AI model"):
+        assert stop_4.wrong_credits(CREDITS.replace(word, "x")) == [stop_4.THE_AI_DID]
+    for word in ("directed this", "picked", "decided at every stop"):
+        assert stop_4.wrong_credits(CREDITS.replace(word, "x")) == [stop_4.THE_AUTHOR_DID]
     assert stop_4.wrong_credits(CREDITS + " We do not know why.") == [
         "still says 'do not know why'"
     ]
 
 
-def test_the_introduction_is_not_by_the_author():
-    silent = CREDITS.replace("the introduction and ", "")
-    assert stop_4.wrong_credits(silent) == [stop_4.THE_AI_DID]
-    old = CREDITS.replace(
-        "question\nand approved every stage",
-        "question, approved every stage, and writes the introduction",
-    )
-    assert stop_4.wrong_credits(old) == [stop_4.TOO_MUCH]
-    assert stop_4.wrong_credits(CREDITS + " The author wrote its introduction.") == [
-        stop_4.TOO_MUCH
-    ]
-    for more in (
+@pytest.mark.parametrize(
+    "more",
+    [
+        "The author chose the question himself and wrote the rules.",
+        "He also wrote the brief.",
+        "He wrote the introduction.",
+        "The author writes its introduction.",
         "The introduction was written by the author.",
-        "The introduction is by the author.",
         "Aleks" + "a writes the introduction.",
-    ):
-        assert stop_4.wrong_credits(f"{CREDITS} {more}") == [stop_4.TOO_MUCH]
-    for words in ("except the introduction", "except for the introduction"):
-        rest = f"{CREDITS} Another copy drafted every section {words}."
-        assert stop_4.wrong_credits(rest) == [f"still says {words!r}"]
+    ],
+)
+def test_the_author_does_not_get_the_work_of_the_ai(more):
+    assert stop_4.wrong_credits(f"{CREDITS} {more}") == [stop_4.TOO_MUCH]
 
 
-def test_all_the_right_words_about_the_wrong_one():
-    everything = CREDITS.replace("One copy of Claude", "The author").replace(". The author", ", ")
-    assert stop_4.wrong_credits(everything) == [stop_4.THE_AI_DID, stop_4.TOO_MUCH]
-    assert stop_4.wrong_credits(CREDITS + " The author set the rules.") != []
-    more = " The author also asked the research question and wrote all the rules."
-    assert stop_4.wrong_credits(CREDITS + more) != []
-    swapped = "A copy of the AI helped. " + CREDITS.replace("One copy of Claude", "The author")
-    assert stop_4.wrong_credits(swapped) == [stop_4.THE_AI_DID, stop_4.TOO_MUCH]
-
-
-def test_the_part_of_the_author_belongs_to_the_author():
-    other = CREDITS.replace("The author picked", "The author helped. Claude picked")
-    assert stop_4.wrong_credits(other) == [stop_4.THE_AUTHOR_DID]
-
-
-def test_the_author_may_be_the_one_who_was_talked_to():
-    told = CREDITS.replace("One copy of Claude", "One copy, in a chat with the author,")
-    assert stop_4.wrong_credits(told) == []
+def test_the_ai_has_to_be_named_for_its_work():
+    swapped = CREDITS.replace("Claude, an AI model, did the work under his direction. It", "He")
+    assert stop_4.THE_AI_DID in stop_4.wrong_credits(swapped)
+    assert stop_4.TOO_MUCH in stop_4.wrong_credits(swapped)
 
 
 # In two parts, so that the real scan does not find them here.

@@ -12,6 +12,8 @@ that around: if the bot keeps its trained answer at its last fold or call, long 
 - **Read it:** the paper, [paper/paper.pdf](paper/paper.pdf), eight pages for researchers.
 - **In simple English:** [EXPLAIN.md](EXPLAIN.md), with the five hardest questions about this work.
 
+A research project by **Aleksa Vujosevic**, Long Island University, Brooklyn.
+
 ## The question
 
 In poker-like games, how much extra training is thinking before each move worth? When does thinking
@@ -368,24 +370,14 @@ The demo page, and then the folder `site/`:
 
 ## How AI was used
 
-Nearly everything here was made with Claude, an AI model. Several copies of it had different jobs.
+**Aleksa Vujosevic directed this project.** He picked the question, decided at every stop whether
+the work was good enough to go on, and decided when the locked games could be opened and when to
+publish. He ran two separate copies of Claude, so that one checked the other's work with its own
+solver. He is responsible for the result.
 
-- **One copy, in a separate chat with the author, suggested the question.** It also wrote the brief
-  and the rules ([BRIEF.md](BRIEF.md)), and drafted the paper's introduction and most of the
-  author's answers at the stops between the stages ([DECISIONS.md](DECISIONS.md)). The quick-test
-  numbers in the brief came from Claude, too. This copy also reviewed the work at the stops, with
-  its own solver, and noticed the first two patterns, that one number was shaky, and one reason why
-  the usual start trains worse bots.
-- **Another copy, the coding agent (Claude Code),** searched the literature, wrote all other code,
-  ran all other experiments, made the demo page, and drafted these documents and every other section
-  of the paper.
-- **More copies, started by the coding agent,** reviewed its code and attacked drafts of the paper.
-- **The author, Aleksa Vujosevic,** picked the question from the suggestions and approved every
-  stage.
-
-So far nobody but copies of this one AI model has reviewed the work, and one copy can miss the same
-mistake as another. So the solver is also checked against OpenSpiel and a standard solver for linear
-programs, which Claude did not write. The pass marks were set before the full experiments.
+**Claude, an AI model, did the work under his direction.** It suggested questions to choose from,
+wrote the plan, the code and the drafts of the paper, and ran the experiments. No human expert has
+reviewed the work yet. The details are in [DECISIONS.md](DECISIONS.md).
 
 ## License
 

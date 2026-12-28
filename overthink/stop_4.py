@@ -22,23 +22,18 @@ SITE = ("index.html", "paper.pdf")
 RELEASE_PARTS = ("## What strangers would see about you", "## Steps to publish")
 MESSAGES, NAMES = "messages of commits and tags", "names of files, branches and tags"
 Places = dict[str, set[str]]  # [what was found][file, MESSAGES or NAMES]
-# Who did what. The gaps between the parts are short, and nobody else may come in between. The
-# author may only be named there as the one who was talked to, or as the owner of the answers.
-GAP = r"(?:(?!(?<!with )the author\b(?!'s)).){0,60}?"
-THE_AI_DID = (
-    "a copy of the AI suggested the question, wrote the rules, and drafted the introduction and "
-    "most answers"
-)
-THE_AUTHOR_DID = "the author picked the question and approved every stage"
+# Who did what, as the author wants it told: first who directed the work, then what the AI did.
+THE_AI_DID = "Claude suggested questions, and wrote the plan, the code and the drafts of the paper"
+THE_AUTHOR_DID = "the author directed the project, picked the question and decided at every stop"
 CREDITS = {
-    THE_AI_DID: rf"\b(?:copy|copies|instance)\b{GAP}suggested the question{GAP}"
-    rf"wrote the (?:brief and the )?rules{GAP}drafted (?:the|the paper's) introduction and most of "
-    r"(?:my|the author's) answers",
-    THE_AUTHOR_DID: r"\b(?:the author|i)\b[^.]{0,30}picked the question[^.]{0,40}"
-    r"approved every stage",
+    THE_AI_DID: r"\bclaude, an ai model[^.]{0,20}, did the work under his direction\. it suggested "
+    r"questions to choose from, wrote the plan, the code[^.]{0,20} and the drafts of "
+    r"(?:the|this) paper",
+    THE_AUTHOR_DID: r"\b(?:the author|aleks[a] vujosevic) directed this project\. he picked the "
+    r"question, decided at every stop",
 }
 TOO_MUCH = "gives the author the question, the rules or the introduction"
-AUTHOR = r"\b(?:the author|aleks[a]|i)\b"
+AUTHOR = r"\b(?:the author|aleks[a]|he|i)\b"
 CLAIMS = (
     rf"{AUTHOR}(?: \w+){{0,3}} (?:asked|chose|sets?|wrote|suggested)\b"
     r"[^.]{0,40}\b(?:questions?|rules|brief)\b"
@@ -120,8 +115,8 @@ def begins_with_the_finding(text: str, folder: Path, links: Iterable[str]) -> tu
 
 
 def wrong_credits(text: str) -> list[str]:
-    """What a text does not say about who did what, or what it should no longer say. The three
-    parts of each credit have to stand together, in this order, after the one who did them."""
+    """What a text does not say about who did what, or what it should no longer say. The parts
+    of each credit have to stand together, in this order, after the one who did them."""
     plain = " ".join(re.sub(r"[*_`]", "", text).split()).replace("\u2019", "'").lower()
     missing = [words for words, pattern in CREDITS.items() if not re.search(pattern, plain)]
     missing += [TOO_MUCH] if re.search(CLAIMS, plain) else []

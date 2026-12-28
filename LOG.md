@@ -688,3 +688,8 @@ Everything tried, including what failed. Newest entries at the bottom.
   also holds for the usual start. And "in the other games they mostly did not" now says that the
   first and the third pattern mostly did not hold there, and that we tested the second only in
   poker. The check has the fingerprint of the new words.
+- **The author asked for softer words about who did what,** because the texts named him last and in
+  one line. They begin with him now: he directed the project, picked the question, decided at every
+  stop, and ran two copies of Claude against each other. Then they say that Claude did the work,
+  with the plan, the code and the drafts. README.md, EXPLAIN.md, the page and Section 8 of the paper
+  are shorter for it. The full detail is still in DECISIONS.md and in the entries above.

@@ -66,11 +66,11 @@ tiny games. We put a price on it: how much training it is worth, for how many ha
 changes with training and with the size of the game. We also found one decision that turns the harm
 into help.
 
-**Who did what.** Copies of Claude, an AI model, did nearly all of the work. One copy suggested the
-question, wrote the brief and the rules, and drafted the paper's introduction and most of the
-author's answers at the stops. It also checked the work with a solver of its own. Another copy, the
-coding agent, wrote the rest of the code, ran the experiments and drafted the rest of the paper. The
-author picked the question from the suggestions and approved every stage.
+**Who did what.** Aleksa Vujosevic directed this project. He picked the question, decided at every
+stop whether the work was good enough to go on, and decided when the locked games could be opened
+and when to publish. He ran two separate copies of Claude, so that one checked the other's work with
+its own solver. Claude, an AI model, did the work under his direction. It suggested questions to
+choose from, wrote the plan, the code and the drafts of the paper, and ran the experiments.
 
 ---
 
@@ -100,10 +100,12 @@ both kinds of thinking we checked this with (simple and the resolving gadget). T
 when a bot sees a small share of the game's situations. That is false in our smallest games and true
 in real poker, and we report both.
 
-**5. An AI did nearly all of this. How do you know it is right, and what did you do?**
-It is checked against tools the AI did not write: OpenSpiel gives the same losses, and a standard
-linear programming solver finds the same perfect play. The pass marks, the prediction and the
-guesses were fixed before the runs they judge. Every number in the paper is read from a results file
-by a script. I picked the question from the AI's suggestions and approved every stage. Another copy
-of the AI, in a separate chat, wrote the brief and the rules, and drafted the introduction and most
-of my answers. No expert has reviewed the work yet. I say all of this openly.
+**5. What did you do, what did the AI do, and how do you know it is right?**
+I directed the project. I picked the question, decided at every stop whether the work was good
+enough to go on, and decided when to open the locked games and when to publish. I ran two separate
+copies of Claude, so that one checked the other's work with its own solver. Claude did the work: it
+suggested questions to choose from, and wrote the plan, the code and the drafts, including most of
+my written answers. The result is checked against tools the AI did not write: OpenSpiel gives the
+same losses, and a standard linear programming solver finds the same perfect play. The pass marks,
+the prediction and the guesses were fixed before the runs they judge. Every number in the paper is
+read from a results file by a script. No expert has reviewed the work yet. I say all of this openly.
